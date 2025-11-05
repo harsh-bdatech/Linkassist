@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
+import Logo from "@/components/ui/logo";
+import { useRouter } from "next/navigation";
+
+const navigationItems = [
+  { href: "features", label: "Features" },
+  { href: "how-it-works", label: "How It Works" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "testimonials", label: "Testimonials" },
+];
+
+export default function Navigation() {
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleNavigation = (href) => {
+    setIsOpen(false);
+    if (href.startsWith("/")) {
+      router.push(href);
+    } else {
+      if (window.location.pathname !== "/") {
+        router.push(`/#${href}`);
+      } else {
+        const element = document.getElementById(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+  };
+
+  const handleGetStarted = () => {
+    router.push("/contact");
+  };
+
+  return (
+    <nav className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16">
+          <div className="flex items-center">
+            <div className="shrink-0 flex items-center">
+              <button
+                onClick={() => router.push("/")}
+                className="cursor-pointer"
+              >
+                <Logo />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+            {navigationItems.map((item) => (
+              <button
+                key={item.href}
+                onClick={() => handleNavigation(item.href)}
+                className="text-gray-500 hover:text-gray-700 px-3 py-2 text-sm font-medium transition-colors"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button
+              onClick={handleGetStarted}
+              className="bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466]"
+            >
+              Get Started
+            </Button>
+          </div>
+
+          {/* Mobile Menu */}
+          <div className="md:hidden flex items-center" suppressHydrationWarning>
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" suppressHydrationWarning>
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col space-y-4 mt-8">
+                  {navigationItems.map((item) => (
+                    <button
+                      key={item.href}
+                      onClick={() => handleNavigation(item.href)}
+                      className="text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium text-left"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                  <div className="pt-4">
+                    <Button
+                      onClick={() => {
+                        setIsOpen(false);
+                        handleGetStarted();
+                      }}
+                      className="w-full bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466]"
+                    >
+                      Get Started
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}

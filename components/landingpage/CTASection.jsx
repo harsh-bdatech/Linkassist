@@ -1,0 +1,46 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+
+export default function CTASection() {
+  const router = useRouter();
+
+  const handleGetStarted = () => {
+    router.push("/contact");
+  };
+
+  return (
+    <section
+      id="cta-section"
+      className="bg-linear-to-r from-[#0077B5] to-[#005582] text-white"
+    >
+      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <span className="block">
+            Ready to grow your influence with LinkAssist.
+          </span>
+        </h2>
+        <div className="mt-8 flex flex-col sm:flex-row gap-4 lg:mt-0 lg:shrink-0">
+          <Button
+            size="lg"
+            variant="secondary"
+            className="bg-white text-[#0077B5] hover:bg-gray-50 hover:text-[#005582]"
+            onClick={handleGetStarted}
+            suppressHydrationWarning
+          >
+            Get Started
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-white text-black hover:bg-white hover:text-[#0077B5]"
+            suppressHydrationWarning
+          >
+            Watch Demo
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
