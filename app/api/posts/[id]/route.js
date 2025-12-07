@@ -1,0 +1,116 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import dbConnect from "@/lib/db";
+import Post from "@/lib/models/Post";
+
+// GET single post
+export async function GET(request, { params }) {
+  try {
+    await dbConnect();
+    
+    const { id } = await params;
+    
+    const post = await Post.findById(id)
+      .populate("category", "name slug")
+      .populate("author", "name email");
+    
+    if (!post) {
+      return NextResponse.json(
+        { error: "Post not found" },
+        { status: 404 }
+      );
+    }
+    
+    return NextResponse.json(post);
+  } catch (error) {
+    console.error("Error fetching post:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch post" },
+      { status: 500 }
+    );
+  }
+}
+
+// PUT update post
+export async function PUT(request, { params }) {
+  try {
+    const session = await getServerSession(authOptions);
+    
+    if (!session) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    await dbConnect();
+    
+    const { id } = await params;
+    const data = await request.json();
+    
+    // Set publishedAt if changing to published
+    if (data.status === "published") {
+      const existingPost = await Post.findById(id);
+      if (existingPost && existingPost.status !== "published") {
+        data.publishedAt = new Date();
+      }
+    }
+    
+    const post = await Post.findByIdAndUpdate(
+      id,
+      { ...data, updatedAt: new Date() },
+      { new: true, runValidators: true }
+    );
+    
+    if (!post) {
+      return NextResponse.json(
+        { error: "Post not found" },
+        { status: 404 }
+      );
+    }
+    
+    return NextResponse.json(post);
+  } catch (error) {
+    console.error("Error updating post:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to update post" },
+      { status: 500 }
+    );
+  }
+}
+
+// DELETE post
+export async function DELETE(request, { params }) {
+  try {
+    const session = await getServerSession(authOptions);
+    
+    if (!session) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    await dbConnect();
+    
+    const { id } = await params;
+    
+    const post = await Post.findByIdAndDelete(id);
+    
+    if (!post) {
+      return NextResponse.json(
+        { error: "Post not found" },
+        { status: 404 }
+      );
+    }
+    
+    return NextResponse.json({ message: "Post deleted successfully" });
+  } catch (error) {
+    console.error("Error deleting post:", error);
+    return NextResponse.json(
+      { error: "Failed to delete post" },
+      { status: 500 }
+    );
+  }
+}

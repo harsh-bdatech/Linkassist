@@ -11,7 +11,7 @@ function ComingSoonContent() {
   const description =
     searchParams.get("description") ||
     "We're working hard to bring you this feature. Stay tuned for updates!";
-  const expectedDate = searchParams.get("Q2 2025") || "Q2 2025";
+  const expectedDate = searchParams.get("Q1 2026") || "Q1 2026";
 
   return (
     <ComingSoon
