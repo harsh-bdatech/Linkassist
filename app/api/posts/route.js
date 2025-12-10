@@ -84,18 +84,37 @@ export async function POST(request) {
       data.publishedAt = new Date();
     }
 
-    // Sanitize array fields - ensure they are arrays, not null/undefined
-    if (!Array.isArray(data.metaKeywords)) {
-      data.metaKeywords = data.metaKeywords ? [data.metaKeywords] : [];
-    }
-    data.metaKeywords = data.metaKeywords.filter(k => k && typeof k === 'string');
+    // Sanitize array fields - ensure they are proper arrays
+    // Using Mixed type in schema now, so we can safely pass arrays
+    console.log("Before sanitization - metaKeywords:", data.metaKeywords, "tags:", data.tags);
     
-    if (!Array.isArray(data.tags)) {
-      data.tags = data.tags ? [data.tags] : [];
+    // Handle metaKeywords
+    if (!Array.isArray(data.metaKeywords)) {
+      if (typeof data.metaKeywords === 'string' && data.metaKeywords.trim()) {
+        data.metaKeywords = [data.metaKeywords.trim()];
+      } else {
+        data.metaKeywords = [];
+      }
+    } else {
+      data.metaKeywords = data.metaKeywords.filter(k => k && typeof k === 'string' && k.trim()).map(k => k.trim());
     }
-    data.tags = data.tags.filter(t => t && typeof t === 'string');
+    
+    // Handle tags
+    if (!Array.isArray(data.tags)) {
+      if (typeof data.tags === 'string' && data.tags.trim()) {
+        data.tags = [data.tags.trim()];
+      } else {
+        data.tags = [];
+      }
+    } else {
+      data.tags = data.tags.filter(t => t && typeof t === 'string' && t.trim()).map(t => t.trim());
+    }
 
-    const post = await Post.create(data);
+    console.log("After sanitization - metaKeywords:", data.metaKeywords, "tags:", data.tags);
+
+    // Create and save post
+    const post = new Post(data);
+    await post.save();
     
     return NextResponse.json(post, { status: 201 });
   } catch (error) {

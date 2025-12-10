@@ -4,7 +4,6 @@ import { SessionProvider, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminHeader from "@/components/admin/AdminHeader";
-import Breadcrumbs from "@/components/admin/Breadcrumbs";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 
@@ -53,7 +52,6 @@ function AdminContent({ children }) {
       <div className={`transition-all duration-300 ${isCollapsed ? 'lg:ml-16' : 'lg:ml-64'}`}>
         <AdminHeader session={session} setIsSidebarOpen={setIsSidebarOpen} />
         <main className="p-4 lg:p-6">
-          <Breadcrumbs />
           {children}
         </main>
       </div>

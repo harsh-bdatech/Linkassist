@@ -12,18 +12,24 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Breadcrumbs from "@/components/admin/Breadcrumbs";
 
 export default function AdminHeader({ session, setIsSidebarOpen }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/80 backdrop-blur px-4 lg:px-6">
-      <button
-        onClick={() => setIsSidebarOpen(prev => !prev)}
-        className="lg:hidden p-2 hover:bg-accent rounded-lg"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
-
-      <div className="flex-1" />
+      <div className="flex items-center gap-4">
+        <button
+          onClick={() => setIsSidebarOpen(prev => !prev)}
+          className="lg:hidden p-2 hover:bg-accent rounded-lg"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+        
+        {/* Breadcrumbs */}
+        <div className="hidden sm:block">
+          <Breadcrumbs />
+        </div>
+      </div>
 
       <div className="flex items-center gap-2">
         <ThemeToggle />

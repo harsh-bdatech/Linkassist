@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   await dbConnect();
   
   const { slug } = await params;
-  const post = await Post.findOne({ slug, status: 'published' });
+  const post = await Post.findOne({ slug, status: 'published' }).lean();
   
   if (!post) {
     return {
@@ -80,7 +80,7 @@ export async function generateMetadata({ params }) {
 export async function generateStaticParams() {
   await dbConnect();
   
-  const posts = await Post.find({ status: 'published' }).select('slug');
+  const posts = await Post.find({ status: 'published' }).select('slug').lean();
   
   return posts.map((post) => ({
     slug: post.slug,
@@ -92,7 +92,8 @@ async function getPost(slug) {
   
   const post = await Post.findOne({ slug, status: 'published' })
     .populate("category", "name slug")
-    .populate("author", "name");
+    .populate("author", "name")
+    .lean();
   
   if (!post) return null;
   
@@ -129,7 +130,8 @@ async function getRelatedPosts(post) {
     .populate("category", "name slug")
     .select('title slug excerpt featuredImage publishedAt views category')
     .sort({ publishedAt: -1 })
-    .limit(3);
+    .limit(3)
+    .lean();
   
   return JSON.parse(JSON.stringify(relatedPosts));
 }
