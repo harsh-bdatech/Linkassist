@@ -26,18 +26,26 @@ import {
   Settings,
   FileText,
   ExternalLink,
-  Trash2
+  Trash2,
+  Twitter,
+  Code,
+  Globe,
+  Calendar,
+  Target
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import SeoAnalyzer from "@/components/admin/SeoAnalyzer";
+import SerpPreview from "@/components/admin/SerpPreview";
+import InternalLinkSuggestions from "@/components/admin/InternalLinkSuggestions";
 
 const LexicalEditor = dynamic(
   () => import("@/components/admin/LexicalEditor"),
   { 
     ssr: false,
     loading: () => (
-      <div className="h-[400px] bg-zinc-900 border border-zinc-700 rounded-lg flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-zinc-500" />
+      <div className="h-[400px] bg-muted border rounded-lg flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
     )
   }
@@ -70,6 +78,33 @@ export default function EditPostPage() {
   const [ogTitle, setOgTitle] = useState("");
   const [ogDescription, setOgDescription] = useState("");
   const [ogImage, setOgImage] = useState("");
+  const [ogType, setOgType] = useState("article");
+  const [ogLocale, setOgLocale] = useState("en_US");
+  
+  // Twitter Cards
+  const [twitterCard, setTwitterCard] = useState("summary_large_image");
+  const [twitterTitle, setTwitterTitle] = useState("");
+  const [twitterDescription, setTwitterDescription] = useState("");
+  const [twitterImage, setTwitterImage] = useState("");
+  const [twitterSite, setTwitterSite] = useState("");
+  const [twitterCreator, setTwitterCreator] = useState("");
+  
+  // Schema Markup
+  const [pageType, setPageType] = useState("BlogPosting");
+  const [customSchema, setCustomSchema] = useState("");
+  
+  // Additional Settings
+  const [language, setLanguage] = useState("en");
+  const [nofollow, setNofollow] = useState(true);
+  const [publishDate, setPublishDate] = useState("");
+  const [updatedAt, setUpdatedAt] = useState(null);
+  
+  // Focus Keyword for SEO
+  const [focusKeyword, setFocusKeyword] = useState("");
+  
+  // Category
+  const [category, setCategory] = useState("");
+  const [categories, setCategories] = useState([]);
   
   // Featured Image
   const [featuredImage, setFeaturedImage] = useState({
@@ -80,7 +115,20 @@ export default function EditPostPage() {
 
   useEffect(() => {
     fetchPost();
+    fetchCategories();
   }, [postId]);
+  
+  const fetchCategories = async () => {
+    try {
+      const res = await fetch("/api/categories");
+      if (res.ok) {
+        const data = await res.json();
+        setCategories(data || []);
+      }
+    } catch (error) {
+      console.error("Failed to fetch categories");
+    }
+  };
 
   const fetchPost = async () => {
     try {
@@ -98,9 +146,36 @@ export default function EditPostPage() {
       setMetaDescription(post.metaDescription || "");
       setMetaKeywords(post.metaKeywords?.join(", ") || "");
       setCanonicalUrl(post.canonicalUrl || "");
+      
+      // OG Tags
       setOgTitle(post.ogTags?.title || "");
       setOgDescription(post.ogTags?.description || "");
       setOgImage(post.ogTags?.image || "");
+      setOgType(post.ogTags?.type || "article");
+      setOgLocale(post.ogTags?.locale || "en_US");
+      
+      // Twitter Cards
+      setTwitterCard(post.twitterCards?.card || "summary_large_image");
+      setTwitterTitle(post.twitterCards?.title || "");
+      setTwitterDescription(post.twitterCards?.description || "");
+      setTwitterImage(post.twitterCards?.image || "");
+      setTwitterSite(post.twitterCards?.site || "");
+      setTwitterCreator(post.twitterCards?.creator || "");
+      
+      // Schema
+      setPageType(post.pageType || "BlogPosting");
+      setCustomSchema(post.schema ? JSON.stringify(post.schema, null, 2) : "");
+      
+      // Additional Settings
+      setLanguage(post.language || "en");
+      setNofollow(post.nofollow !== false);
+      setPublishDate(post.publishedAt ? new Date(post.publishedAt).toISOString().slice(0, 16) : "");
+      setUpdatedAt(post.updatedAt);
+      
+      // Focus Keyword and Category
+      setFocusKeyword(post.focusKeyword || "");
+      setCategory(post.category?._id || post.category || "");
+      
       setFeaturedImage(post.featuredImage || { url: "", alt: "", title: "" });
       
       // Set content for editor
@@ -142,8 +217,25 @@ export default function EditPostPage() {
           title: ogTitle || title,
           description: ogDescription || excerpt,
           image: ogImage || featuredImage.url,
+          type: ogType,
+          locale: ogLocale,
         },
+        twitterCards: {
+          card: twitterCard,
+          title: twitterTitle || title,
+          description: twitterDescription || excerpt,
+          image: twitterImage || ogImage || featuredImage.url,
+          site: twitterSite,
+          creator: twitterCreator,
+        },
+        pageType,
+        schema: customSchema ? JSON.parse(customSchema) : null,
+        language,
+        nofollow,
+        publishedAt: publishDate ? new Date(publishDate) : (publishStatus === 'published' && !publishDate ? new Date() : null),
         featuredImage,
+        focusKeyword,
+        category: category || null,
       };
 
       const res = await fetch(`/api/posts/${postId}`, {
@@ -174,7 +266,7 @@ export default function EditPostPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="h-8 w-8 animate-spin text-zinc-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -185,18 +277,18 @@ export default function EditPostPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/admin/posts">
-            <Button variant="ghost" size="icon" className="text-zinc-400 hover:text-white">
+            <Button variant="ghost" size="icon">
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </Link>
           <div>
             <h1 className="text-2xl font-bold">Edit Post</h1>
-            <p className="text-zinc-400 mt-1">
+            <p className="text-muted-foreground mt-1">
               {status === 'published' ? (
                 <Link 
                   href={`/blog/${slug}`} 
                   target="_blank"
-                  className="flex items-center gap-1 hover:text-blue-400"
+                  className="flex items-center gap-1 hover:text-primary"
                 >
                   /blog/{slug} <ExternalLink className="h-3 w-3" />
                 </Link>
@@ -208,19 +300,12 @@ export default function EditPostPage() {
         </div>
         <div className="flex items-center gap-2">
           <Button
-            variant="outline"
-            onClick={() => handleSave("draft")}
+            onClick={() => handleSave(status)}
             disabled={saving}
-            className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+            className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white"
           >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save Draft"}
-          </Button>
-          <Button
-            onClick={() => handleSave("published")}
-            disabled={saving}
-            className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600"
-          >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : status === 'published' ? "Update" : "Publish"}
+            {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
+            Save Changes
           </Button>
         </div>
       </div>
@@ -228,37 +313,37 @@ export default function EditPostPage() {
       {/* Main Content - Same layout as NewPostPage */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <Card className="bg-zinc-900 border-zinc-800">
+          <Card>
             <CardContent className="pt-6 space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="title" className="text-zinc-300">Title</Label>
+                <Label htmlFor="title">Title</Label>
                 <Input
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter post title..."
-                  className="bg-zinc-800 border-zinc-700 text-white text-lg font-medium"
+                  className="text-lg font-medium"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="slug" className="text-zinc-300">URL Slug</Label>
+                <Label htmlFor="slug">URL Slug</Label>
                 <div className="flex items-center">
-                  <span className="text-zinc-500 text-sm mr-2">/blog/</span>
+                  <span className="text-muted-foreground text-sm mr-2">/blog/</span>
                   <Input
                     id="slug"
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
                     placeholder="post-url-slug"
-                    className="bg-zinc-800 border-zinc-700 text-white"
+                    className=""
                   />
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-zinc-900 border-zinc-800">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5" />
                 Content
               </CardTitle>
@@ -268,16 +353,16 @@ export default function EditPostPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-zinc-900 border-zinc-800">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white">Excerpt</CardTitle>
+              <CardTitle>Excerpt</CardTitle>
             </CardHeader>
             <CardContent>
               <Textarea
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value)}
                 placeholder="Write a short summary of your post..."
-                className="bg-zinc-800 border-zinc-700 text-white min-h-[100px]"
+                className="min-h-[100px]"
               />
             </CardContent>
           </Card>
@@ -285,18 +370,18 @@ export default function EditPostPage() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <Card className="bg-zinc-900 border-zinc-800">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Settings
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-zinc-300">Status</Label>
+                <Label>Status</Label>
                 <Select value={status} onValueChange={setStatus}>
-                  <SelectTrigger className="bg-zinc-800 border-zinc-700 text-white">
+                  <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -307,31 +392,144 @@ export default function EditPostPage() {
               </div>
               
               <div className="flex items-center justify-between">
-                <Label htmlFor="featured" className="text-zinc-300">Featured Post</Label>
+                <Label htmlFor="featured">Featured Post</Label>
                 <Switch
                   id="featured"
                   checked={featured}
                   onCheckedChange={setFeatured}
                 />
               </div>
+              
+              <div className="flex items-center justify-between">
+                <div>
+                  <Label htmlFor="nofollow">NoFollow Links</Label>
+                  <p className="text-xs text-muted-foreground">Apply nofollow to external links</p>
+                </div>
+                <Switch
+                  id="nofollow"
+                  checked={nofollow}
+                  onCheckedChange={setNofollow}
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label>Language</Label>
+                <Select value={language} onValueChange={setLanguage}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="en">English</SelectItem>
+                    <SelectItem value="es">Spanish</SelectItem>
+                    <SelectItem value="fr">French</SelectItem>
+                    <SelectItem value="de">German</SelectItem>
+                    <SelectItem value="hi">Hindi</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="space-y-2">
+                <Label>Publish Date</Label>
+                <Input
+                  type="datetime-local"
+                  value={publishDate}
+                  onChange={(e) => setPublishDate(e.target.value)}
+                />
+              </div>
+              
+              {updatedAt && (
+                <p className="text-xs text-muted-foreground">
+                  Last updated: {new Date(updatedAt).toLocaleString()}
+                </p>
+              )}
             </CardContent>
           </Card>
-
-          <Card className="bg-zinc-900 border-zinc-800">
+          
+          {/* SEO Focus Keyword */}
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2">
+                <Target className="h-5 w-5" />
+                Focus Keyword
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Input
+                  value={focusKeyword}
+                  onChange={(e) => setFocusKeyword(e.target.value)}
+                  placeholder="Enter main keyword..."
+                />
+                <p className="text-xs text-muted-foreground">
+                  The primary keyword to optimize this post for search engines.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Category */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Category
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Select value={category} onValueChange={setCategory}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select category..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">No Category</SelectItem>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat._id} value={cat._id}>
+                      {cat.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </CardContent>
+          </Card>
+          
+          {/* SEO Analysis Tools */}
+          <SeoAnalyzer
+            title={title}
+            metaTitle={metaTitle}
+            metaDescription={metaDescription}
+            focusKeyword={focusKeyword}
+            content={content.html}
+            slug={slug}
+            featuredImage={featuredImage}
+          />
+          
+          <SerpPreview
+            title={metaTitle || title}
+            description={metaDescription || excerpt}
+            url={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://linkassist.in'}/blog/${slug}`}
+            image={featuredImage.url}
+          />
+          
+          <InternalLinkSuggestions
+            currentPostId={postId}
+            category={category}
+          />
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
                 <ImageIcon className="h-5 w-5" />
                 Featured Image
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-zinc-300">Image URL</Label>
+                <Label>Image URL</Label>
                 <Input
                   value={featuredImage.url}
                   onChange={(e) => setFeaturedImage(prev => ({ ...prev, url: e.target.value }))}
                   placeholder="https://..."
-                  className="bg-zinc-800 border-zinc-700 text-white"
+                  className=""
                 />
               </div>
               {featuredImage.url && (
@@ -343,97 +541,229 @@ export default function EditPostPage() {
                 />
               )}
               <div className="space-y-2">
-                <Label className="text-zinc-300">Alt Text</Label>
+                <Label>Alt Text</Label>
                 <Input
                   value={featuredImage.alt}
                   onChange={(e) => setFeaturedImage(prev => ({ ...prev, alt: e.target.value }))}
                   placeholder="Image description for SEO"
-                  className="bg-zinc-800 border-zinc-700 text-white"
+                  className=""
                 />
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-zinc-900 border-zinc-800">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2">
                 <LinkIcon className="h-5 w-5" />
                 SEO
               </CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="meta" className="w-full">
-                <TabsList className="w-full bg-zinc-800">
-                  <TabsTrigger value="meta" className="flex-1">Meta</TabsTrigger>
-                  <TabsTrigger value="og" className="flex-1">Social</TabsTrigger>
+                <TabsList className="grid grid-cols-4 w-full">
+                  <TabsTrigger value="meta">Meta</TabsTrigger>
+                  <TabsTrigger value="og">OG</TabsTrigger>
+                  <TabsTrigger value="twitter">Twitter</TabsTrigger>
+                  <TabsTrigger value="schema">Schema</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="meta" className="space-y-4 mt-4">
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">Meta Title</Label>
+                    <Label>Meta Title</Label>
                     <Input
                       value={metaTitle}
                       onChange={(e) => setMetaTitle(e.target.value)}
                       placeholder={title || "Page title"}
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
+                    <p className="text-xs text-muted-foreground">
+                      {(metaTitle || title).length}/60 characters
+                    </p>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">Meta Description</Label>
+                    <Label>Meta Description</Label>
                     <Textarea
                       value={metaDescription}
                       onChange={(e) => setMetaDescription(e.target.value)}
                       placeholder={excerpt || "Page description"}
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
+                    <p className="text-xs text-muted-foreground">
+                      {(metaDescription || excerpt).length}/160 characters
+                    </p>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">Keywords</Label>
+                    <Label>Keywords</Label>
                     <Input
                       value={metaKeywords}
                       onChange={(e) => setMetaKeywords(e.target.value)}
                       placeholder="keyword1, keyword2"
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">Canonical URL</Label>
+                    <Label>Canonical URL</Label>
                     <Input
                       value={canonicalUrl}
                       onChange={(e) => setCanonicalUrl(e.target.value)}
                       placeholder="https://linkassist.in/blog/..."
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
                   </div>
                 </TabsContent>
                 
                 <TabsContent value="og" className="space-y-4 mt-4">
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">OG Title</Label>
+                    <Label>OG Title</Label>
                     <Input
                       value={ogTitle}
                       onChange={(e) => setOgTitle(e.target.value)}
                       placeholder={title}
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">OG Description</Label>
+                    <Label>OG Description</Label>
                     <Textarea
                       value={ogDescription}
                       onChange={(e) => setOgDescription(e.target.value)}
                       placeholder={excerpt}
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-zinc-300">OG Image URL</Label>
+                    <Label>OG Image URL</Label>
                     <Input
                       value={ogImage}
                       onChange={(e) => setOgImage(e.target.value)}
                       placeholder={featuredImage.url}
-                      className="bg-zinc-800 border-zinc-700 text-white"
+                      className=""
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>OG Type</Label>
+                    <Select value={ogType} onValueChange={setOgType}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="article">Article</SelectItem>
+                        <SelectItem value="website">Website</SelectItem>
+                        <SelectItem value="blog">Blog</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>OG Locale</Label>
+                    <Select value={ogLocale} onValueChange={setOgLocale}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="en_US">English (US)</SelectItem>
+                        <SelectItem value="en_GB">English (UK)</SelectItem>
+                        <SelectItem value="es_ES">Spanish</SelectItem>
+                        <SelectItem value="fr_FR">French</SelectItem>
+                        <SelectItem value="de_DE">German</SelectItem>
+                        <SelectItem value="hi_IN">Hindi</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="twitter" className="space-y-4 mt-4">
+                  <div className="space-y-2">
+                    <Label>Card Type</Label>
+                    <Select value={twitterCard} onValueChange={setTwitterCard}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="summary_large_image">Summary Large Image</SelectItem>
+                        <SelectItem value="summary">Summary</SelectItem>
+                        <SelectItem value="player">Player</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Twitter Title</Label>
+                    <Input
+                      value={twitterTitle}
+                      onChange={(e) => setTwitterTitle(e.target.value)}
+                      placeholder={title || "Title for Twitter"}
+                      className=""
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Twitter Description</Label>
+                    <Textarea
+                      value={twitterDescription}
+                      onChange={(e) => setTwitterDescription(e.target.value)}
+                      placeholder={excerpt || "Description for Twitter"}
+                      className=""
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Twitter Image URL</Label>
+                    <Input
+                      value={twitterImage}
+                      onChange={(e) => setTwitterImage(e.target.value)}
+                      placeholder={ogImage || featuredImage.url || "https://..."}
+                      className=""
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Twitter Site (@username)</Label>
+                    <Input
+                      value={twitterSite}
+                      onChange={(e) => setTwitterSite(e.target.value)}
+                      placeholder="@yoursite"
+                      className=""
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Twitter Creator (@username)</Label>
+                    <Input
+                      value={twitterCreator}
+                      onChange={(e) => setTwitterCreator(e.target.value)}
+                      placeholder="@authorhandle"
+                      className=""
+                    />
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="schema" className="space-y-4 mt-4">
+                  <div className="space-y-2">
+                    <Label>Page Type</Label>
+                    <Select value={pageType} onValueChange={setPageType}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="BlogPosting">Blog Posting</SelectItem>
+                        <SelectItem value="Article">Article</SelectItem>
+                        <SelectItem value="TechArticle">Tech Article</SelectItem>
+                        <SelectItem value="HowTo">How To</SelectItem>
+                        <SelectItem value="FAQPage">FAQ Page</SelectItem>
+                        <SelectItem value="NewsArticle">News Article</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">
+                      Schema type for structured data markup
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Custom Schema (JSON-LD)</Label>
+                    <Textarea
+                      value={customSchema}
+                      onChange={(e) => setCustomSchema(e.target.value)}
+                      placeholder={`{\n  "@context": "https://schema.org",\n  "@type": "BlogPosting",\n  ...\n}`}
+                      className="font-mono text-sm min-h-[200px]"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Leave empty to auto-generate. Must be valid JSON.
+                    </p>
                   </div>
                 </TabsContent>
               </Tabs>

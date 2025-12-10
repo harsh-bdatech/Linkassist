@@ -43,6 +43,19 @@ export async function POST(request) {
     
     return NextResponse.json(userObj, { status: 201 });
   } catch (error) {
-    return NextResponse.json({ error: "Failed to create user" }, { status: 500 });
+    console.error("Error creating user:", error);
+    
+    // Handle Mongoose validation errors
+    if (error.name === 'ValidationError') {
+      const messages = Object.values(error.errors).map(err => err.message);
+      return NextResponse.json({ error: messages.join(', ') }, { status: 400 });
+    }
+    
+    // Handle duplicate key error (shouldn't happen since we check above, but just in case)
+    if (error.code === 11000) {
+      return NextResponse.json({ error: "Email already exists" }, { status: 400 });
+    }
+    
+    return NextResponse.json({ error: error.message || "Failed to create user" }, { status: 500 });
   }
 }

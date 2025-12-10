@@ -84,6 +84,17 @@ export async function POST(request) {
       data.publishedAt = new Date();
     }
 
+    // Sanitize array fields - ensure they are arrays, not null/undefined
+    if (!Array.isArray(data.metaKeywords)) {
+      data.metaKeywords = data.metaKeywords ? [data.metaKeywords] : [];
+    }
+    data.metaKeywords = data.metaKeywords.filter(k => k && typeof k === 'string');
+    
+    if (!Array.isArray(data.tags)) {
+      data.tags = data.tags ? [data.tags] : [];
+    }
+    data.tags = data.tags.filter(t => t && typeof t === 'string');
+
     const post = await Post.create(data);
     
     return NextResponse.json(post, { status: 201 });

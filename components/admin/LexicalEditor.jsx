@@ -71,8 +71,8 @@ const theme = {
     ol: "list-decimal list-inside ml-4 my-2",
     listitem: "my-1",
   },
-  quote: "border-l-4 border-zinc-600 pl-4 italic text-zinc-400 my-4",
-  link: "text-blue-400 hover:underline cursor-pointer",
+  quote: "border-l-4 border-muted-foreground/30 pl-4 italic text-muted-foreground my-4",
+  link: "text-primary hover:underline cursor-pointer",
   paragraph: "mb-2",
 };
 
@@ -84,7 +84,7 @@ function ToolbarButton({ onClick, isActive, icon: Icon, tooltip }) {
           type="button"
           variant="ghost"
           size="icon"
-          className={`h-8 w-8 ${isActive ? "bg-zinc-700 text-white" : "text-zinc-400 hover:text-white hover:bg-zinc-800"}`}
+          className={`h-8 w-8 ${isActive ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground hover:bg-accent"}`}
           onClick={onClick}
         >
           <Icon className="h-4 w-4" />
@@ -147,7 +147,7 @@ function Toolbar() {
 
   return (
     <TooltipProvider>
-      <div className="flex flex-wrap items-center gap-1 p-2 border-b border-zinc-700 bg-zinc-800/50 rounded-t-lg">
+      <div className="flex flex-wrap items-center gap-1 p-2 border-b bg-muted/50 rounded-t-lg">
         {/* Text Formatting */}
         <ToolbarButton
           onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}
@@ -174,7 +174,7 @@ function Toolbar() {
           tooltip="Strikethrough"
         />
 
-        <Separator orientation="vertical" className="h-6 mx-1 bg-zinc-700" />
+        <Separator orientation="vertical" className="h-6 mx-1" />
 
         {/* Headings */}
         <ToolbarButton
@@ -193,7 +193,7 @@ function Toolbar() {
           tooltip="Heading 3"
         />
 
-        <Separator orientation="vertical" className="h-6 mx-1 bg-zinc-700" />
+        <Separator orientation="vertical" className="h-6 mx-1" />
 
         {/* Lists */}
         <ToolbarButton
@@ -212,7 +212,7 @@ function Toolbar() {
           tooltip="Quote"
         />
 
-        <Separator orientation="vertical" className="h-6 mx-1 bg-zinc-700" />
+        <Separator orientation="vertical" className="h-6 mx-1" />
 
         {/* Alignment */}
         <ToolbarButton
@@ -251,13 +251,13 @@ function EditorContent({ onChange }) {
   };
 
   return (
-    <>
+    <div className="relative">
       <RichTextPlugin
         contentEditable={
-          <ContentEditable className="min-h-[400px] p-4 bg-zinc-900 rounded-b-lg outline-none text-white prose prose-invert max-w-none" />
+          <ContentEditable className="min-h-[400px] p-4 bg-background rounded-b-lg outline-none prose dark:prose-invert max-w-none" />
         }
         placeholder={
-          <div className="absolute top-4 left-4 text-zinc-500 pointer-events-none">
+          <div className="absolute top-4 left-4 text-muted-foreground pointer-events-none">
             Start writing your post...
           </div>
         }
@@ -268,7 +268,7 @@ function EditorContent({ onChange }) {
       <ListPlugin />
       <LinkPlugin />
       <TablePlugin />
-    </>
+    </div>
   );
 }
 
@@ -293,7 +293,7 @@ export default function LexicalEditor({ initialContent, onChange }) {
   };
 
   return (
-    <div className="relative border border-zinc-700 rounded-lg overflow-hidden">
+    <div className="relative border rounded-lg overflow-hidden">
       <LexicalComposer initialConfig={initialConfig}>
         <Toolbar />
         <EditorContent onChange={onChange} />

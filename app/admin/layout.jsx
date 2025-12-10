@@ -4,12 +4,14 @@ import { SessionProvider, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminHeader from "@/components/admin/AdminHeader";
+import Breadcrumbs from "@/components/admin/Breadcrumbs";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 
 function AdminContent({ children }) {
   const { data: session, status } = useSession();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Mobile sidebar
+  const [isCollapsed, setIsCollapsed] = useState(false); // Desktop sidebar collapse
   const pathname = usePathname();
   
   // Login page - render children directly (no sidebar)
@@ -20,10 +22,10 @@ function AdminContent({ children }) {
   // Loading state - show spinner
   if (status === "loading") {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-blue-500 mx-auto mb-4" />
-          <p className="text-zinc-400">Loading...</p>
+          <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
     );
@@ -33,19 +35,25 @@ function AdminContent({ children }) {
   // but as a fallback, show nothing (proxy will redirect)
   if (!session) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-500" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
   }
   
   // Authenticated - show full admin layout
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      <AdminSidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-      <div className="lg:ml-64">
+    <div className="min-h-screen bg-background text-foreground">
+      <AdminSidebar 
+        isOpen={isSidebarOpen} 
+        setIsOpen={setIsSidebarOpen}
+        isCollapsed={isCollapsed}
+        setIsCollapsed={setIsCollapsed}
+      />
+      <div className={`transition-all duration-300 ${isCollapsed ? 'lg:ml-16' : 'lg:ml-64'}`}>
         <AdminHeader session={session} setIsSidebarOpen={setIsSidebarOpen} />
         <main className="p-4 lg:p-6">
+          <Breadcrumbs />
           {children}
         </main>
       </div>

@@ -162,7 +162,7 @@ export default function CategoriesPage() {
       </div>
 
       {/* Categories Table */}
-      <Card className="bg-zinc-900 border-zinc-800">
+      <Card className="">
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center py-12">
@@ -176,17 +176,17 @@ export default function CategoriesPage() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="border-zinc-800 hover:bg-transparent">
-                  <TableHead className="text-zinc-400">Name</TableHead>
-                  <TableHead className="text-zinc-400">Slug</TableHead>
-                  <TableHead className="text-zinc-400">Description</TableHead>
+                <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="text-muted-foreground">Name</TableHead>
+                  <TableHead className="text-muted-foreground">Slug</TableHead>
+                  <TableHead className="text-muted-foreground">Description</TableHead>
                   <TableHead className="text-zinc-400 w-[100px]">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {categories.map((category) => (
-                  <TableRow key={category._id} className="border-zinc-800 hover:bg-zinc-800/50">
-                    <TableCell className="font-medium text-white">{category.name}</TableCell>
+                  <TableRow key={category._id} className="border-border hover:bg-zinc-800/50">
+                    <TableCell className="font-medium ">{category.name}</TableCell>
                     <TableCell className="font-mono text-sm text-zinc-400">/{category.slug}</TableCell>
                     <TableCell className="text-zinc-400 max-w-[300px] truncate">
                       {category.description || "-"}
@@ -197,7 +197,7 @@ export default function CategoriesPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => openDialog(category)}
-                          className="h-8 w-8 text-zinc-400 hover:text-white"
+                          className="h-8 w-8 text-zinc-400 hover:"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -205,7 +205,7 @@ export default function CategoriesPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(category._id)}
-                          className="h-8 w-8 text-zinc-400 hover:text-red-400"
+                          className="h-8 w-8 hover:text-red-500"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -221,9 +221,9 @@ export default function CategoriesPage() {
 
       {/* Add/Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="bg-zinc-900 border-zinc-800 max-w-lg">
+        <DialogContent className=" max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">
+            <DialogTitle className="">
               {editingId ? "Edit Category" : "Add Category"}
             </DialogTitle>
           </DialogHeader>
@@ -231,59 +231,59 @@ export default function CategoriesPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-zinc-300">Name *</Label>
+                <Label className="">Name *</Label>
                 <Input
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="Technology"
-                  className="bg-zinc-800 border-zinc-700 text-white"
+                  className="bg-zinc-800 border-zinc-700 "
                 />
               </div>
               
               <div className="space-y-2">
-                <Label className="text-zinc-300">Slug</Label>
+                <Label className="">Slug</Label>
                 <Input
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="technology"
-                  className="bg-zinc-800 border-zinc-700 text-white font-mono"
+                  className=" font-mono"
                 />
               </div>
             </div>
             
             <div className="space-y-2">
-              <Label className="text-zinc-300">Description</Label>
+              <Label className="">Description</Label>
               <Textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Category description..."
-                className="bg-zinc-800 border-zinc-700 text-white"
+                className="bg-zinc-800 border-zinc-700 "
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-zinc-300">Meta Title (SEO)</Label>
+              <Label className="">Meta Title (SEO)</Label>
               <Input
                 value={metaTitle}
                 onChange={(e) => setMetaTitle(e.target.value)}
                 placeholder="Title for search engines"
-                className="bg-zinc-800 border-zinc-700 text-white"
+                className="bg-zinc-800 border-zinc-700 "
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-zinc-300">Meta Description (SEO)</Label>
+              <Label className="">Meta Description (SEO)</Label>
               <Textarea
                 value={metaDescription}
                 onChange={(e) => setMetaDescription(e.target.value)}
                 placeholder="Description for search engines..."
-                className="bg-zinc-800 border-zinc-700 text-white"
+                className="bg-zinc-800 border-zinc-700 "
               />
             </div>
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="border-zinc-700">
+            <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="">
               Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving} className="bg-blue-600 hover:bg-blue-700">

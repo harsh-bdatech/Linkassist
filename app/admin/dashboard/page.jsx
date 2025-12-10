@@ -42,7 +42,7 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="text-zinc-400 mt-1">Welcome to LinkAssist Admin</p>
+        <p className="text-muted-foreground mt-1">Welcome to LinkAssist Admin</p>
       </div>
 
       {/* Stats Grid */}
@@ -50,12 +50,12 @@ export default async function DashboardPage() {
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.title} className="bg-zinc-900 border-zinc-800">
+            <Card key={stat.title}>
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-zinc-400">{stat.title}</p>
-                    <p className="text-3xl font-bold text-white mt-1">{stat.value}</p>
+                    <p className="text-sm text-muted-foreground">{stat.title}</p>
+                    <p className="text-3xl font-bold mt-1">{stat.value}</p>
                   </div>
                   <div className={`p-3 rounded-xl bg-gradient-to-r ${stat.color}`}>
                     <Icon className="h-6 w-6 text-white" />
@@ -68,22 +68,22 @@ export default async function DashboardPage() {
       </div>
 
       {/* Recent Posts */}
-      <Card className="bg-zinc-900 border-zinc-800">
+      <Card>
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-white">Recent Posts</h2>
-            <Link href="/admin/posts" className="text-sm text-blue-400 hover:text-blue-300">
+            <h2 className="text-lg font-semibold">Recent Posts</h2>
+            <Link href="/admin/posts" className="text-sm text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300">
               View all →
             </Link>
           </div>
           
           {stats.recentPosts.length === 0 ? (
-            <div className="text-center py-8 text-zinc-500">
+            <div className="text-center py-8 text-muted-foreground">
               <FileText className="h-10 w-10 mx-auto mb-2 opacity-50" />
               <p>No posts yet</p>
               <Link 
                 href="/admin/posts/new" 
-                className="text-blue-400 hover:text-blue-300 text-sm mt-2 inline-block"
+                className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 text-sm mt-2 inline-block"
               >
                 Create your first post →
               </Link>
@@ -94,23 +94,23 @@ export default async function DashboardPage() {
                 <Link 
                   key={post._id}
                   href={`/admin/posts/edit/${post._id}`}
-                  className="flex items-center justify-between p-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"
+                  className="flex items-center justify-between p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-white truncate">{post.title || "Untitled"}</p>
-                    <p className="text-sm text-zinc-500">
+                    <p className="font-medium truncate">{post.title || "Untitled"}</p>
+                    <p className="text-sm text-muted-foreground">
                       {new Date(post.createdAt).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 ml-4">
-                    <span className="flex items-center gap-1 text-xs text-zinc-500">
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
                       <Eye className="h-3 w-3" />
                       {post.views || 0}
                     </span>
                     <span className={`px-2 py-1 text-xs rounded-full ${
                       post.status === 'published' 
-                        ? 'bg-green-500/20 text-green-400'
-                        : 'bg-yellow-500/20 text-yellow-400'
+                        ? 'bg-green-500/20 text-green-600 dark:text-green-400'
+                        : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
                     }`}>
                       {post.status}
                     </span>

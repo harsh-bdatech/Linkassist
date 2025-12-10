@@ -57,6 +57,21 @@ export async function PUT(request, { params }) {
       }
     }
     
+    // Sanitize array fields - ensure they are arrays, not null/undefined
+    if (data.metaKeywords !== undefined) {
+      if (!Array.isArray(data.metaKeywords)) {
+        data.metaKeywords = data.metaKeywords ? [data.metaKeywords] : [];
+      }
+      data.metaKeywords = data.metaKeywords.filter(k => k && typeof k === 'string');
+    }
+    
+    if (data.tags !== undefined) {
+      if (!Array.isArray(data.tags)) {
+        data.tags = data.tags ? [data.tags] : [];
+      }
+      data.tags = data.tags.filter(t => t && typeof t === 'string');
+    }
+    
     const post = await Post.findByIdAndUpdate(
       id,
       { ...data, updatedAt: new Date() },

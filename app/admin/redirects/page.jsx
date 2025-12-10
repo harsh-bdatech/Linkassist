@@ -152,11 +152,11 @@ export default function RedirectsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">URL Redirects</h1>
-          <p className="text-zinc-400 mt-1">Manage 301/302 redirects for your site</p>
+          <p className="text-muted-foreground mt-1">Manage 301/302 redirects for your site</p>
         </div>
         <Button
           onClick={() => openDialog()}
-          className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600"
+          className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white"
         >
           <Plus className="mr-2 h-4 w-4" />
           Add Redirect
@@ -164,38 +164,38 @@ export default function RedirectsPage() {
       </div>
 
       {/* Redirects Table */}
-      <Card className="bg-zinc-900 border-zinc-800">
+      <Card>
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-zinc-500" />
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
             </div>
           ) : redirects.length === 0 ? (
-            <div className="text-center py-12 text-zinc-500">
+            <div className="text-center py-12 text-muted-foreground">
               <ArrowLeftRight className="h-12 w-12 mx-auto mb-3 opacity-50" />
               <p>No redirects yet</p>
             </div>
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="border-zinc-800 hover:bg-transparent">
-                  <TableHead className="text-zinc-400">From</TableHead>
-                  <TableHead className="text-zinc-400">To</TableHead>
-                  <TableHead className="text-zinc-400">Type</TableHead>
-                  <TableHead className="text-zinc-400">Active</TableHead>
-                  <TableHead className="text-zinc-400 w-[100px]">Actions</TableHead>
+                <TableRow>
+                  <TableHead>From</TableHead>
+                  <TableHead>To</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Active</TableHead>
+                  <TableHead className="w-[100px]">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {redirects.map((redirect) => (
-                  <TableRow key={redirect._id} className="border-zinc-800 hover:bg-zinc-800/50">
-                    <TableCell className="font-mono text-sm text-white">{redirect.from}</TableCell>
-                    <TableCell className="font-mono text-sm text-zinc-400">{redirect.to}</TableCell>
+                  <TableRow key={redirect._id}>
+                    <TableCell className="font-mono text-sm">{redirect.from}</TableCell>
+                    <TableCell className="font-mono text-sm text-muted-foreground">{redirect.to}</TableCell>
                     <TableCell>
                       <span className={`px-2 py-1 text-xs rounded-full ${
                         redirect.type === 301 
-                          ? 'bg-blue-500/20 text-blue-400'
-                          : 'bg-yellow-500/20 text-yellow-400'
+                          ? 'bg-blue-500/20 text-blue-600 dark:text-blue-400'
+                          : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
                       }`}>
                         {redirect.type}
                       </span>
@@ -212,7 +212,7 @@ export default function RedirectsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => openDialog(redirect)}
-                          className="h-8 w-8 text-zinc-400 hover:text-white"
+                          className="h-8 w-8"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -220,7 +220,7 @@ export default function RedirectsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(redirect._id)}
-                          className="h-8 w-8 text-zinc-400 hover:text-red-400"
+                          className="h-8 w-8 hover:text-red-500"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -236,39 +236,39 @@ export default function RedirectsPage() {
 
       {/* Add/Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="bg-zinc-900 border-zinc-800">
+        <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-white">
+            <DialogTitle>
               {editingId ? "Edit Redirect" : "Add Redirect"}
             </DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-zinc-300">From URL</Label>
+              <Label>From URL</Label>
               <Input
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
                 placeholder="/old-page"
-                className="bg-zinc-800 border-zinc-700 text-white font-mono"
+                className="font-mono"
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-zinc-300">To URL</Label>
+              <Label>To URL</Label>
               <Input
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
                 placeholder="/new-page or https://..."
-                className="bg-zinc-800 border-zinc-700 text-white font-mono"
+                className="font-mono"
               />
             </div>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-zinc-300">Redirect Type</Label>
+                <Label>Redirect Type</Label>
                 <Select value={type} onValueChange={setType}>
-                  <SelectTrigger className="bg-zinc-800 border-zinc-700 text-white">
+                  <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -279,17 +279,17 @@ export default function RedirectsPage() {
               </div>
               
               <div className="space-y-2">
-                <Label className="text-zinc-300">Status</Label>
+                <Label>Status</Label>
                 <div className="flex items-center gap-2 h-10">
                   <Switch checked={active} onCheckedChange={setActive} />
-                  <span className="text-sm text-zinc-400">{active ? "Active" : "Inactive"}</span>
+                  <span className="text-sm text-muted-foreground">{active ? "Active" : "Inactive"}</span>
                 </div>
               </div>
             </div>
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="border-zinc-700">
+            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
               Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving} className="bg-blue-600 hover:bg-blue-700">
