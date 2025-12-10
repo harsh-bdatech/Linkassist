@@ -15,7 +15,7 @@ export async function generateMetadata({ params, searchParams }) {
   const { slug } = await params;
   const page = parseInt((await searchParams)?.page) || 1;
   
-  const category = await Category.findOne({ slug });
+  const category = await Category.findOne({ slug }).lean();
   
   if (!category) {
     return {
@@ -44,7 +44,7 @@ export async function generateMetadata({ params, searchParams }) {
 export async function generateStaticParams() {
   await dbConnect();
   
-  const categories = await Category.find().select("slug");
+  const categories = await Category.find().select("slug").lean();
   
   return categories.map((category) => ({
     slug: category.slug,
@@ -54,7 +54,7 @@ export async function generateStaticParams() {
 async function getCategoryPosts(slug, page = 1, limit = 12) {
   await dbConnect();
   
-  const category = await Category.findOne({ slug });
+  const category = await Category.findOne({ slug }).lean();
   
   if (!category) {
     return { category: null, posts: [], total: 0 };
@@ -70,7 +70,8 @@ async function getCategoryPosts(slug, page = 1, limit = 12) {
       .populate("category", "name slug")
       .sort({ publishedAt: -1 })
       .skip(skip)
-      .limit(limit),
+      .limit(limit)
+      .lean(),
     Post.countDocuments({ 
       category: category._id, 
       status: 'published' 
@@ -97,37 +98,36 @@ export default async function CategoryPage({ params, searchParams }) {
   }
   
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-gray-50">
       <Navigation />
       
       {/* Hero Section */}
-      <section className="relative py-20 px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-600/10 via-transparent to-transparent pointer-events-none" />
+      <section className="relative py-20 px-4 bg-gradient-to-b from-blue-50 to-gray-50">
         <div className="max-w-4xl mx-auto text-center relative">
           <Link 
             href="/blog"
-            className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors mb-6"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Blog
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             {page > 1 ? (
               <>
-                {category.name} <span className="text-zinc-400">- Page {page}</span>
+                {category.name} <span className="text-gray-500">- Page {page}</span>
               </>
             ) : (
               <>
-                Category: <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">{category.name}</span>
+                Category: <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">{category.name}</span>
               </>
             )}
           </h1>
           {category.description && (
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               {category.description}
             </p>
           )}
-          <p className="text-zinc-500 mt-4">
+          <p className="text-gray-500 mt-4">
             {total} {total === 1 ? 'article' : 'articles'} published
           </p>
         </div>
@@ -137,8 +137,8 @@ export default async function CategoryPage({ params, searchParams }) {
       <section className="max-w-6xl mx-auto px-4 pb-20">
         {posts.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-zinc-500 text-lg">No posts in this category yet.</p>
-            <Link href="/blog" className="text-blue-400 hover:text-blue-300 mt-4 inline-block">
+            <p className="text-gray-500 text-lg">No posts in this category yet.</p>
+            <Link href="/blog" className="text-blue-600 hover:text-blue-700 mt-4 inline-block">
               Browse all posts →
             </Link>
           </div>
@@ -147,7 +147,7 @@ export default async function CategoryPage({ params, searchParams }) {
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <Link key={post._id} href={`/blog/${post.slug}`}>
-                  <Card className="bg-zinc-900 border-zinc-800 hover:border-zinc-700 transition-all duration-300 h-full group overflow-hidden">
+                  <Card className="bg-white border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 h-full group overflow-hidden">
                     {post.featuredImage?.url && (
                       <div className="aspect-video overflow-hidden">
                         <img 
@@ -158,16 +158,16 @@ export default async function CategoryPage({ params, searchParams }) {
                       </div>
                     )}
                     <CardContent className="p-6">
-                      <Badge variant="secondary" className="mb-3 bg-blue-500/20 text-blue-400 hover:bg-blue-500/30">
+                      <Badge variant="secondary" className="mb-3 bg-blue-100 text-blue-700 hover:bg-blue-200">
                         {category.name}
                       </Badge>
-                      <h2 className="text-xl font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors line-clamp-2">
+                      <h2 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
                         {post.title}
                       </h2>
-                      <p className="text-zinc-400 text-sm mb-4 line-clamp-3">
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-3">
                         {post.excerpt || post.metaDescription}
                       </p>
-                      <div className="flex items-center justify-between text-xs text-zinc-500">
+                      <div className="flex items-center justify-between text-xs text-gray-500">
                         <div className="flex items-center gap-4">
                           <span className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" />
@@ -182,7 +182,7 @@ export default async function CategoryPage({ params, searchParams }) {
                             {post.views || 0}
                           </span>
                         </div>
-                        <span className="flex items-center gap-1 text-blue-400 group-hover:gap-2 transition-all">
+                        <span className="flex items-center gap-1 text-blue-600 group-hover:gap-2 transition-all">
                           Read <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>
@@ -198,7 +198,7 @@ export default async function CategoryPage({ params, searchParams }) {
                 {page > 1 && (
                   <Link
                     href={`/blog/category/${slug}?page=${page - 1}`}
-                    className="px-4 py-2 bg-zinc-800 text-zinc-300 rounded-lg hover:bg-zinc-700 transition-colors"
+                    className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
                   >
                     ← Previous
                   </Link>
@@ -214,13 +214,13 @@ export default async function CategoryPage({ params, searchParams }) {
                       
                       return (
                         <span key={p} className="flex items-center">
-                          {showEllipsis && <span className="px-2 text-zinc-500">...</span>}
+                          {showEllipsis && <span className="px-2 text-gray-400">...</span>}
                           <Link
                             href={`/blog/category/${slug}?page=${p}`}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${
                               p === page 
                                 ? 'bg-blue-600 text-white' 
-                                : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
                             }`}
                           >
                             {p}
@@ -233,7 +233,7 @@ export default async function CategoryPage({ params, searchParams }) {
                 {page < totalPages && (
                   <Link
                     href={`/blog/category/${slug}?page=${page + 1}`}
-                    className="px-4 py-2 bg-zinc-800 text-zinc-300 rounded-lg hover:bg-zinc-700 transition-colors"
+                    className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
                   >
                     Next →
                   </Link>

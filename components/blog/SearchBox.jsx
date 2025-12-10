@@ -90,7 +90,7 @@ export default function SearchBox({ className = "" }) {
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
         <Input
           ref={inputRef}
           type="search"
@@ -99,12 +99,12 @@ export default function SearchBox({ className = "" }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => query.length >= 2 && setIsOpen(true)}
-          className="pl-10 pr-10 bg-zinc-900 border-zinc-800 text-white placeholder:text-zinc-500 focus:border-blue-500"
+          className="pl-10 pr-10 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 shadow-sm"
         />
         {query && (
           <button
             onClick={clearSearch}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
           >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -117,9 +117,9 @@ export default function SearchBox({ className = "" }) {
 
       {/* Results Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-zinc-900 border border-zinc-800 rounded-lg shadow-xl z-50 overflow-hidden">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-xl z-50 overflow-hidden">
           {results.length === 0 ? (
-            <div className="p-4 text-center text-zinc-500">
+            <div className="p-4 text-center text-gray-500">
               {isLoading ? "Searching..." : "No results found"}
             </div>
           ) : (
@@ -132,8 +132,8 @@ export default function SearchBox({ className = "" }) {
                     setIsOpen(false);
                     setQuery("");
                   }}
-                  className={`flex items-start gap-3 p-3 hover:bg-zinc-800 transition-colors ${
-                    index === focusedIndex ? "bg-zinc-800" : ""
+                  className={`flex items-start gap-3 p-3 hover:bg-gray-50 transition-colors ${
+                    index === focusedIndex ? "bg-gray-100" : ""
                   }`}
                 >
                   {post.featuredImage?.url && (
@@ -144,23 +144,23 @@ export default function SearchBox({ className = "" }) {
                     />
                   )}
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-white font-medium truncate">{post.title}</h4>
-                    <p className="text-zinc-400 text-sm truncate">
+                    <h4 className="text-gray-900 font-medium truncate">{post.title}</h4>
+                    <p className="text-gray-500 text-sm truncate">
                       {post.excerpt || post.metaDescription || "No description"}
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-zinc-500 flex-shrink-0 mt-1" />
+                  <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0 mt-1" />
                 </Link>
               ))}
               
               {results.length > 0 && (
-                <div className="p-2 border-t border-zinc-800">
+                <div className="p-2 border-t border-gray-100">
                   <button
                     onClick={() => {
                       // Could navigate to a full search results page
                       setIsOpen(false);
                     }}
-                    className="w-full text-center text-sm text-blue-400 hover:text-blue-300 py-2"
+                    className="w-full text-center text-sm text-blue-600 hover:text-blue-700 py-2"
                   >
                     View all results for "{query}"
                   </button>

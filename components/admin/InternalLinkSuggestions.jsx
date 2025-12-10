@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Link as LinkIcon, ExternalLink, Plus, Loader2 } from "lucide-react";
+import { Link as LinkIcon, ExternalLink, Loader2 } from "lucide-react";
 import Link from "next/link";
 
 export default function InternalLinkSuggestions({
@@ -16,20 +16,23 @@ export default function InternalLinkSuggestions({
   const [suggestions, setSuggestions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(null);
+  const hasFetchedRef = useRef(false);
+  const lastCategoryRef = useRef(null);
   
-  useEffect(() => {
-    if (category || tags.length > 0) {
-      fetchSuggestions();
+  const fetchSuggestions = useCallback(async (categoryId) => {
+    // Don't fetch if no category or if it's "none"
+    if (!categoryId || categoryId === "none") {
+      setSuggestions([]);
+      return;
     }
-  }, [category, tags]);
-  
-  const fetchSuggestions = async () => {
+    
     setLoading(true);
+    
     try {
-      // Fetch related posts by category or tags
       const params = new URLSearchParams();
-      if (category) params.append('category', category);
+      params.append('category', categoryId);
       params.append('limit', '10');
+      params.append('status', 'published');
       
       const res = await fetch(`/api/posts?${params.toString()}`);
       if (res.ok) {
@@ -44,6 +47,33 @@ export default function InternalLinkSuggestions({
       console.error("Failed to fetch suggestions:", error);
     } finally {
       setLoading(false);
+    }
+  }, [currentPostId]);
+  
+  // Fetch when category changes
+  useEffect(() => {
+    // Skip if category hasn't actually changed
+    if (lastCategoryRef.current === category) {
+      return;
+    }
+    
+    lastCategoryRef.current = category;
+    
+    // Clear suggestions if no valid category
+    if (!category || category === "none") {
+      setSuggestions([]);
+      hasFetchedRef.current = false;
+      return;
+    }
+    
+    // Fetch suggestions for the new category
+    hasFetchedRef.current = true;
+    fetchSuggestions(category);
+  }, [category, fetchSuggestions]);
+  
+  const handleRefresh = () => {
+    if (category && category !== "none") {
+      fetchSuggestions(category);
     }
   };
   
@@ -66,6 +96,8 @@ export default function InternalLinkSuggestions({
     return content.toLowerCase().includes(`/blog/${slug.toLowerCase()}`);
   };
 
+  const hasValidCategory = category && category !== "none";
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -74,7 +106,12 @@ export default function InternalLinkSuggestions({
             <LinkIcon className="h-5 w-5" />
             Internal Link Suggestions
           </span>
-          <Button variant="ghost" size="sm" onClick={fetchSuggestions} disabled={loading}>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={handleRefresh} 
+            disabled={loading || !hasValidCategory}
+          >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
@@ -84,9 +121,17 @@ export default function InternalLinkSuggestions({
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {suggestions.length === 0 ? (
+        {!hasValidCategory ? (
           <p className="text-sm text-muted-foreground text-center py-4">
-            {loading ? "Loading suggestions..." : "Select a category to see suggestions"}
+            Select a category to see suggestions
+          </p>
+        ) : loading ? (
+          <div className="flex items-center justify-center py-4">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+          </div>
+        ) : suggestions.length === 0 ? (
+          <p className="text-sm text-muted-foreground text-center py-4">
+            No related posts found in this category
           </p>
         ) : (
           <div className="space-y-2">

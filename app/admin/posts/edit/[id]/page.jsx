@@ -174,12 +174,14 @@ export default function EditPostPage() {
       
       // Focus Keyword and Category
       setFocusKeyword(post.focusKeyword || "");
-      setCategory(post.category?._id || post.category || "");
+      setCategory(post.category?._id || post.category || "none");
       
       setFeaturedImage(post.featuredImage || { url: "", alt: "", title: "" });
       
-      // Set content for editor
-      setContent({ json: "", html: post.content || "" });
+      // Set content for editor - both current and initial
+      const postContent = post.content || "";
+      setContent({ json: "", html: postContent });
+      setInitialContent(postContent);
       
     } catch (error) {
       toast.error("Failed to load post");
@@ -235,7 +237,7 @@ export default function EditPostPage() {
         publishedAt: publishDate ? new Date(publishDate) : (publishStatus === 'published' && !publishDate ? new Date() : null),
         featuredImage,
         focusKeyword,
-        category: category || null,
+        category: category && category !== "none" ? category : null,
       };
 
       const res = await fetch(`/api/posts/${postId}`, {
@@ -349,7 +351,10 @@ export default function EditPostPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <LexicalEditor onChange={handleEditorChange} />
+              <LexicalEditor 
+                initialHtml={initialContent} 
+                onChange={handleEditorChange} 
+              />
             </CardContent>
           </Card>
 
@@ -481,7 +486,7 @@ export default function EditPostPage() {
                   <SelectValue placeholder="Select category..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">No Category</SelectItem>
+                  <SelectItem value="none">No Category</SelectItem>
                   {categories.map((cat) => (
                     <SelectItem key={cat._id} value={cat._id}>
                       {cat.name}
@@ -504,10 +509,15 @@ export default function EditPostPage() {
           />
           
           <SerpPreview
-            title={metaTitle || title}
-            description={metaDescription || excerpt}
-            url={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://linkassist.in'}/blog/${slug}`}
-            image={featuredImage.url}
+            title={title}
+            slug={slug}
+            metaTitle={metaTitle}
+            metaDescription={metaDescription}
+            excerpt={excerpt}
+            ogTitle={ogTitle}
+            ogDescription={ogDescription}
+            ogImage={ogImage}
+            featuredImage={featuredImage}
           />
           
           <InternalLinkSuggestions

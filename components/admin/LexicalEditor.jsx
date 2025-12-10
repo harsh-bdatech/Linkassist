@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   LexicalComposer,
 } from "@lexical/react/LexicalComposer";
@@ -17,7 +17,7 @@ import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
 import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { $generateHtmlFromNodes } from "@lexical/html";
+import { $generateHtmlFromNodes, $generateNodesFromDOM } from "@lexical/html";
 import {
   $getRoot,
   $getSelection,
@@ -25,6 +25,7 @@ import {
   FORMAT_TEXT_COMMAND,
   FORMAT_ELEMENT_COMMAND,
   $createParagraphNode,
+  $insertNodes,
 } from "lexical";
 import { $setBlocksType } from "@lexical/selection";
 import { $createHeadingNode, $createQuoteNode } from "@lexical/rich-text";
@@ -118,20 +119,11 @@ function Toolbar() {
     });
   }, [editor]);
 
-  const formatHeading = (headingSize) => {
+  const formatHeading = (level) => {
     editor.update(() => {
       const selection = $getSelection();
       if ($isRangeSelection(selection)) {
-        $setBlocksType(selection, () => $createHeadingNode(headingSize));
-      }
-    });
-  };
-
-  const formatQuote = () => {
-    editor.update(() => {
-      const selection = $getSelection();
-      if ($isRangeSelection(selection)) {
-        $setBlocksType(selection, () => $createQuoteNode());
+        $setBlocksType(selection, () => $createHeadingNode(level));
       }
     });
   };
@@ -141,6 +133,15 @@ function Toolbar() {
       const selection = $getSelection();
       if ($isRangeSelection(selection)) {
         $setBlocksType(selection, () => $createParagraphNode());
+      }
+    });
+  };
+
+  const formatQuote = () => {
+    editor.update(() => {
+      const selection = $getSelection();
+      if ($isRangeSelection(selection)) {
+        $setBlocksType(selection, () => $createQuoteNode());
       }
     });
   };
@@ -235,7 +236,35 @@ function Toolbar() {
   );
 }
 
-function EditorContent({ onChange }) {
+// Plugin to load initial HTML content
+function InitialContentPlugin({ initialHtml }) {
+  const [editor] = useLexicalComposerContext();
+  const hasInitialized = useRef(false);
+
+  useEffect(() => {
+    // Only run once and only if there's initial HTML
+    if (hasInitialized.current || !initialHtml) {
+      return;
+    }
+    hasInitialized.current = true;
+
+    editor.update(() => {
+      // Parse HTML and convert to Lexical nodes
+      const parser = new DOMParser();
+      const dom = parser.parseFromString(initialHtml, "text/html");
+      const nodes = $generateNodesFromDOM(editor, dom);
+      
+      // Clear existing content and insert new nodes
+      const root = $getRoot();
+      root.clear();
+      root.append(...nodes);
+    });
+  }, [editor, initialHtml]);
+
+  return null;
+}
+
+function EditorContent({ onChange, initialHtml }) {
   const [editor] = useLexicalComposerContext();
 
   const handleChange = (editorState) => {
@@ -263,6 +292,7 @@ function EditorContent({ onChange }) {
         }
         ErrorBoundary={LexicalErrorBoundary}
       />
+      <InitialContentPlugin initialHtml={initialHtml} />
       <OnChangePlugin onChange={handleChange} />
       <HistoryPlugin />
       <ListPlugin />
@@ -272,7 +302,7 @@ function EditorContent({ onChange }) {
   );
 }
 
-export default function LexicalEditor({ initialContent, onChange }) {
+export default function LexicalEditor({ initialHtml = "", onChange }) {
   const initialConfig = {
     namespace: "BlogEditor",
     theme,
@@ -289,14 +319,13 @@ export default function LexicalEditor({ initialContent, onChange }) {
     onError: (error) => {
       console.error("Lexical Error:", error);
     },
-    editorState: initialContent || null,
   };
 
   return (
     <div className="relative border rounded-lg overflow-hidden">
       <LexicalComposer initialConfig={initialConfig}>
         <Toolbar />
-        <EditorContent onChange={onChange} />
+        <EditorContent onChange={onChange} initialHtml={initialHtml} />
       </LexicalComposer>
     </div>
   );
