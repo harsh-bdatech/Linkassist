@@ -135,10 +135,7 @@ function GridBlogCard({ post }) {
 function InlineNewsletter() {
   return (
     <div className="w-full">
-      <div
-        className="relative bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500
-                    rounded-2xl p-8 md:p-10 overflow-hidden"
-      >
+      <div className="relative bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 rounded-2xl p-8 md:p-10 overflow-hidden">
         {/* Decorative Elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl"></div>
@@ -156,13 +153,11 @@ function InlineNewsletter() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-5 py-3 rounded-full bg-white/95 backdrop-blur-sm
-                       text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-white"
+              className="flex-1 px-5 py-3 rounded-full bg-white/95 backdrop-blur-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-white"
             />
             <button
               type="submit"
-              className="px-6 py-3 bg-gray-900 text-white rounded-full font-semibold
-                         hover:bg-gray-800 transition whitespace-nowrap"
+              className="px-6 py-3 bg-gray-900 text-white rounded-full font-semibold hover:bg-gray-800 transition whitespace-nowrap"
             >
               Subscribe Free
             </button>
