@@ -22,7 +22,9 @@ export default function SearchBox({ className = "" }) {
       if (query.length >= 2) {
         setIsLoading(true);
         try {
-          const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=5`);
+          const res = await fetch(
+            `/api/search?q=${encodeURIComponent(query)}&limit=5`
+          );
           const data = await res.json();
           setResults(data.results || []);
           setIsOpen(true);
@@ -44,7 +46,10 @@ export default function SearchBox({ className = "" }) {
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     }
@@ -60,7 +65,9 @@ export default function SearchBox({ className = "" }) {
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
-        setFocusedIndex((prev) => (prev < results.length - 1 ? prev + 1 : prev));
+        setFocusedIndex((prev) =>
+          prev < results.length - 1 ? prev + 1 : prev
+        );
         break;
       case "ArrowUp":
         e.preventDefault();
@@ -99,7 +106,7 @@ export default function SearchBox({ className = "" }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => query.length >= 2 && setIsOpen(true)}
-          className="pl-10 pr-10 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 shadow-sm"
+          className="pl-10 pr-10 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-[#0077B5] focus:ring-[#0077B5]/20 shadow-sm"
         />
         {query && (
           <button
@@ -144,7 +151,9 @@ export default function SearchBox({ className = "" }) {
                     />
                   )}
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-gray-900 font-medium truncate">{post.title}</h4>
+                    <h4 className="text-gray-900 font-medium truncate">
+                      {post.title}
+                    </h4>
                     <p className="text-gray-500 text-sm truncate">
                       {post.excerpt || post.metaDescription || "No description"}
                     </p>
@@ -152,7 +161,7 @@ export default function SearchBox({ className = "" }) {
                   <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0 mt-1" />
                 </Link>
               ))}
-              
+
               {results.length > 0 && (
                 <div className="p-2 border-t border-gray-100">
                   <button
@@ -160,7 +169,7 @@ export default function SearchBox({ className = "" }) {
                       // Could navigate to a full search results page
                       setIsOpen(false);
                     }}
-                    className="w-full text-center text-sm text-blue-600 hover:text-blue-700 py-2"
+                    className="w-full text-center text-sm text-[#0077B5] hover:text-[#005582] py-2"
                   >
                     View all results for "{query}"
                   </button>

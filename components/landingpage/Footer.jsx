@@ -22,7 +22,7 @@ const footerSections = [
       },
       {
         name: "Blog",
-        href: "/coming-soon?title=Blog&description=Insights, tips, and industry news about LinkedIn marketing and automation.&date=Q1 2025",
+        href: "/blog",
       },
     ],
   },
