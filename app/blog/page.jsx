@@ -7,7 +7,7 @@ import Navigation from "@/components/landingpage/Navigation";
 import Footer from "@/components/landingpage/Footer";
 import { BlogHero } from "@/components/blog/blog-hero";
 import { FeaturedPosts } from "@/components/blog/featured-posts";
-import { NewsletterCTA } from "@/components/blog/newsletter-cta";
+import { NewsletterCTA } from "@/components/blog/footer-cta";
 import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
 
 export async function generateMetadata({ searchParams }) {
@@ -124,14 +124,14 @@ function FeaturedPost({ post }) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-blue-400 to-cyan-500" />
+              <div className="w-full h-full bg-linear-to-br from-[#0077B5] to-[#005582]" />
             )}
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
             {/* Featured Badge */}
             <div className="absolute top-4 left-4">
-              <span className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+              <span className="inline-flex items-center gap-2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
                 <TrendingUp className="w-4 h-4" /> Featured
               </span>
             </div>
@@ -141,7 +141,7 @@ function FeaturedPost({ post }) {
           <div className="p-8 md:p-12 flex flex-col justify-center">
             {/* Category Badge */}
             {post.category && (
-              <span className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 mb-4">
+              <span className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0077B5]/10 dark:bg-[#0077B5]/20 text-[#0077B5] dark:text-[#0077B5] mb-4">
                 {post.category.name}
               </span>
             )}
@@ -176,7 +176,7 @@ function FeaturedPost({ post }) {
             {/* CTA */}
             <Link
               href={`/blog/${post.slug}`}
-              className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition group w-fit"
+              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-6 py-3 rounded-full font-semibold hover:from-[#005582] hover:to-[#004466] hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl group w-fit"
             >
               Read Full Article
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition" />

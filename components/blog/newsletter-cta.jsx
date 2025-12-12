@@ -3,30 +3,41 @@ import Link from "next/link";
 
 export function NewsletterCTA() {
   return (
-    <section className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 py-20">
+    <section className="bg-gray-50 dark:bg-gray-950 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="max-w">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100 md:text-4xl">
-              Transform how your organization operates with{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                LinkAssist
-              </span>
-            </h2>
-            <div className="flex gap-3 justify-center">
-              <Link href="/pricing">
-                <Button className="bg-blue-600 text-white hover:bg-blue-700">
-                  See pricing
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button
-                  variant="outline"
-                  className="border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 bg-transparent"
-                >
-                  Contact sales
-                </Button>
-              </Link>
+        <div className="flex items-center justify-center">
+          {/* Light LinkedIn Blue Circular Background */}
+          <div className="relative">
+            {/* Oval/Pill shaped container with light LinkedIn blue background */}
+            <div className="relative bg-[#0077B5]/5 dark:bg-[#0077B5]/10 border-2 border-[#0077B5]/20 dark:border-[#0077B5]/30 rounded-[60px] md:rounded-[80px] px-12 md:px-24 py-12 md:py-16 overflow-hidden">
+              {/* Decorative gradient circles */}
+              <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#0077B5]/10 dark:bg-[#0077B5]/20 rounded-full blur-3xl"></div>
+              <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-[#005582]/10 dark:bg-[#005582]/20 rounded-full blur-3xl"></div>
+
+              {/* Content */}
+              <div className="relative z-10 text-center max-w-2xl">
+                <h2 className="mb-6 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
+                  Transform how your organization operates with{" "}
+                  <span className="text-[#0077B5] dark:text-[#0077B5]">
+                    LinkAssist
+                  </span>
+                </h2>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Link href="/pricing">
+                    <Button className="bg-linear-to-r from-[#0077B5] to-[#005582] text-white hover:from-[#005582] hover:to-[#004466] px-6 py-2.5 rounded-lg font-medium shadow-lg shadow-[#0077B5]/20 hover:shadow-xl hover:shadow-[#0077B5]/30 hover:scale-105 transition-all duration-200">
+                      See pricing
+                    </Button>
+                  </Link>
+                  <Link href="/contact">
+                    <Button
+                      variant="outline"
+                      className="border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800 bg-white dark:bg-gray-800 px-6 py-2.5 rounded-lg font-medium transition-all"
+                    >
+                      Contact sales
+                    </Button>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

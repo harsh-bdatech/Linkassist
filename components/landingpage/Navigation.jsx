@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -11,18 +11,60 @@ import {
 } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import Logo from "@/components/ui/logo";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 const navigationItems = [
   { href: "features", label: "Features" },
   { href: "how-it-works", label: "How It Works" },
   { href: "/pricing", label: "Pricing" },
   { href: "testimonials", label: "Testimonials" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Navigation() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+
+  // Track active section based on scroll position (for homepage sections)
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const handleScroll = () => {
+      const sections = navigationItems
+        .filter((item) => !item.href.startsWith("/"))
+        .map((item) => item.href);
+
+      let currentSection = "";
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            currentSection = section;
+            break;
+          }
+        }
+      }
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial position
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
+
+  // Check if a nav item is active
+  const isActive = (href) => {
+    if (href.startsWith("/")) {
+      // For page routes like /pricing, /blog
+      return pathname === href || pathname.startsWith(href + "/");
+    } else {
+      // For homepage sections
+      return pathname === "/" && activeSection === href;
+    }
+  };
 
   const handleNavigation = (href) => {
     setIsOpen(false);
@@ -65,9 +107,16 @@ export default function Navigation() {
               <button
                 key={item.href}
                 onClick={() => handleNavigation(item.href)}
-                className="text-gray-500 hover:text-gray-700 px-3 py-2 text-sm font-medium transition-colors"
+                className={`px-3 py-2 text-sm font-medium transition-colors relative ${
+                  isActive(item.href)
+                    ? "text-[#0077B5] font-semibold"
+                    : "text-gray-500 hover:text-gray-700"
+                }`}
               >
                 {item.label}
+                {isActive(item.href) && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0077B5] rounded-full" />
+                )}
               </button>
             ))}
           </div>
@@ -99,7 +148,11 @@ export default function Navigation() {
                     <button
                       key={item.href}
                       onClick={() => handleNavigation(item.href)}
-                      className="text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium text-left"
+                      className={`px-3 py-2 text-base font-medium text-left rounded-lg transition-colors ${
+                        isActive(item.href)
+                          ? "text-[#0077B5] bg-[#0077B5]/10 font-semibold"
+                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                      }`}
                     >
                       {item.label}
                     </button>
