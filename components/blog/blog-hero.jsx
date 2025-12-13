@@ -46,17 +46,18 @@ export function BlogHero({ totalPosts = 500, totalReaders = "1M+" }) {
             method="get"
             className="relative max-w-xl mx-auto"
           >
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 z-10" />
             <input
               type="subscribe"
               name="subscribe"
-              placeholder="Subscribe our Newletter !"
-              className="w-full pl-14 pr-28 py-4 rounded-full bg-white/95 backdrop-blur-sm text-gray-900 
-                       placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-white shadow-lg"
+              placeholder="Subscribe our Newsletter !"
+              className="w-full pl-14 pr-[110px] sm:pr-28 py-4 rounded-full bg-white/95 backdrop-blur-sm text-gray-900 
+                       placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-white shadow-lg text-[13px] sm:text-base overflow-visible"
+              style={{ textOverflow: "clip" }}
             />
             <Button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-6 py-2 rounded-full hover:from-[#005582] hover:to-[#004466] transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-3 sm:px-6 py-2 rounded-full hover:from-[#005582] hover:to-[#004466] transition-all duration-200 shadow-lg hover:shadow-xl text-xs sm:text-base whitespace-nowrap z-10"
             >
               Subscribe
             </Button>

@@ -35,9 +35,9 @@ function calculateReadingTime(content) {
 }
 
 // Grid View Blog Card
-function GridBlogCard({ post }) {
+function GridBlogCard({ post, trendingThreshold = 500 }) {
   const readTime = calculateReadingTime(post.content);
-  const isTrending = (post.views || 0) > 500;
+  const isTrending = (post.views || 0) > trendingThreshold;
 
   const colorMap = {
     default: {
@@ -182,6 +182,7 @@ export function BlogGridWithFilters({
   totalPages,
   total,
   categorySlug,
+  trendingThreshold = 500,
 }) {
   const [viewMode, setViewMode] = useState("grid");
   const [sortBy, setSortBy] = useState("newest");
@@ -436,7 +437,10 @@ export function BlogGridWithFilters({
                     className="animate-fadeIn"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
-                    <GridBlogCard post={post} />
+                    <GridBlogCard
+                      post={post}
+                      trendingThreshold={trendingThreshold}
+                    />
                   </div>
                 ))}
 
@@ -449,7 +453,10 @@ export function BlogGridWithFilters({
                     className="animate-fadeIn"
                     style={{ animationDelay: `${(index + 6) * 50}ms` }}
                   >
-                    <GridBlogCard post={post} />
+                    <GridBlogCard
+                      post={post}
+                      trendingThreshold={trendingThreshold}
+                    />
                   </div>
                 ))}
               </div>

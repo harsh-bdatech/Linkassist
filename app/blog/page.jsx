@@ -1,7 +1,9 @@
 import dbConnect from "@/lib/db";
 import Post from "@/lib/models/Post";
 import Category from "@/lib/models/Category";
+import Settings from "@/lib/models/Settings";
 import Link from "next/link";
+import Image from "next/image";
 import { Eye, ArrowRight, Clock, TrendingUp } from "lucide-react";
 import Navigation from "@/components/landingpage/Navigation";
 import Footer from "@/components/landingpage/Footer";
@@ -9,6 +11,10 @@ import { BlogHero } from "@/components/blog/blog-hero";
 import { FeaturedPosts } from "@/components/blog/featured-posts";
 import { NewsletterCTA } from "@/components/blog/footer-cta";
 import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
+
+// Force dynamic rendering to always fetch fresh data
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata({ searchParams }) {
   const page = parseInt((await searchParams)?.page) || 1;
@@ -55,25 +61,38 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     }
   }
 
-  const [posts, total, categories, featuredPosts, totalPublished] =
-    await Promise.all([
-      Post.find(query)
-        .populate("category", "name slug")
-        .sort({ publishedAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-      Post.countDocuments(query),
-      Category.find().sort({ name: 1 }).lean(),
-      // Get featured/trending posts (most viewed)
-      Post.find({ status: "published" })
-        .populate("category", "name slug")
-        .sort({ views: -1 })
-        .limit(6)
-        .lean(),
-      // Total published posts count for "All Posts"
-      Post.countDocuments({ status: "published" }),
-    ]);
+  const [
+    posts,
+    total,
+    categories,
+    featuredPosts,
+    totalPublished,
+    heroFeaturedPost,
+  ] = await Promise.all([
+    Post.find(query)
+      .populate("category", "name slug")
+      .populate("author", "name email")
+      .sort({ publishedAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+    Post.countDocuments(query),
+    Category.find().sort({ name: 1 }).lean(),
+    // Get featured/trending posts (most viewed)
+    Post.find({ status: "published" })
+      .populate("category", "name slug")
+      .populate("author", "name email")
+      .sort({ views: -1 })
+      .limit(6)
+      .lean(),
+    // Total published posts count for "All Posts"
+    Post.countDocuments({ status: "published" }),
+    // Get admin-selected featured post
+    Post.findOne({ status: "published", featured: true })
+      .populate("category", "name slug")
+      .populate("author", "name email")
+      .lean(),
+  ]);
 
   // Get post counts per category
   const categoriesWithCounts = await Promise.all(
@@ -86,6 +105,10 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     })
   );
 
+  // Get trending threshold from settings
+  let settings = await Settings.findOne().lean();
+  const trendingThreshold = settings?.trendingThreshold || 500;
+
   return {
     posts: JSON.parse(JSON.stringify(posts)),
     total,
@@ -93,6 +116,10 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     categories: JSON.parse(JSON.stringify(categoriesWithCounts)),
     featuredPosts: JSON.parse(JSON.stringify(featuredPosts)),
     totalPublished,
+    heroFeaturedPost: heroFeaturedPost
+      ? JSON.parse(JSON.stringify(heroFeaturedPost))
+      : null,
+    trendingThreshold,
   };
 }
 
@@ -118,10 +145,12 @@ function FeaturedPost({ post }) {
           {/* Left: Image */}
           <div className="relative h-64 md:h-auto min-h-[300px]">
             {post.featuredImage?.url ? (
-              <img
+              <Image
                 src={post.featuredImage.url}
                 alt={post.featuredImage.alt || post.title}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
               />
             ) : (
               <div className="w-full h-full bg-linear-to-br from-[#0077B5] to-[#005582]" />
@@ -156,21 +185,29 @@ function FeaturedPost({ post }) {
               {post.excerpt || post.metaDescription}
             </p>
 
-            {/* Meta Info */}
-            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-6">
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" /> {readTime} min read
-              </span>
-              <span className="flex items-center gap-1">
-                <Eye className="w-4 h-4" /> {post.views || 0} views
-              </span>
-              <span>
-                {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
+            {/* Meta Info - stacked on small screens, row on sm+ */}
+            <div className="flex flex-col sm:flex-row gap-3 text-sm text-gray-500 dark:text-gray-400 mb-6">
+              <div className="w-full sm:w-auto flex items-center  sm:gap-1 gap-2 justify-start border-b sm:border-b-0 border-gray-100 pb-2 sm:pb-0">
+                <Clock className="w-4 h-4" />
+                <span>{readTime} min read</span>
+              </div>
+
+              <div className="w-full sm:w-auto flex items-center sm:gap-1 gap-2 justify-start border-b sm:border-b-0 border-gray-100 pb-2 sm:pb-0">
+                <Eye className="w-4 h-4" />
+                <span>{post.views || 0} views</span>
+              </div>
+
+              <div className="w-full sm:w-auto flex items-center sm:gap-1 gap-2 justify-start">
+                <span>
+                  <time className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </time>
+                </span>
+              </div>
             </div>
 
             {/* CTA */}
@@ -200,10 +237,14 @@ export default async function BlogPage({ searchParams }) {
     categories,
     featuredPosts,
     totalPublished,
+    heroFeaturedPost,
+    trendingThreshold,
   } = await getPosts(page, limit, categorySlug);
 
-  // Get the most viewed post as the featured one
-  const heroPost = featuredPosts.length > 0 ? featuredPosts[0] : posts[0];
+  // Use admin-selected featured post, or fallback to most viewed post
+  const heroPost =
+    heroFeaturedPost ||
+    (featuredPosts.length > 0 ? featuredPosts[0] : posts[0]);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -212,7 +253,7 @@ export default async function BlogPage({ searchParams }) {
       {/* Hero Section */}
       <BlogHero totalPosts={totalPublished} />
 
-      {/* Featured Post (most viewed) */}
+      {/* Featured Post (admin selected or most viewed) */}
       {heroPost && page === 1 && !categorySlug && (
         <FeaturedPost post={heroPost} />
       )}
@@ -230,6 +271,7 @@ export default async function BlogPage({ searchParams }) {
         totalPages={totalPages}
         total={total}
         categorySlug={categorySlug}
+        trendingThreshold={trendingThreshold}
       />
 
       {/* Newsletter CTA */}
@@ -240,6 +282,3 @@ export default async function BlogPage({ searchParams }) {
     </div>
   );
 }
-
-// Enable ISR - revalidate every hour
-export const revalidate = 3600;

@@ -6,19 +6,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Save, 
-  Loader2, 
-  Globe, 
-  Code, 
+import {
+  Save,
+  Loader2,
+  Globe,
+  Code,
   Image as ImageIcon,
   FileText,
   Map,
   RefreshCw,
   ExternalLink,
-  RotateCcw
+  RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
@@ -26,36 +32,40 @@ import Link from "next/link";
 export default function SeoSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  
+
   // Branding
   const [siteName, setSiteName] = useState("LinkAssist");
   const [favicon, setFavicon] = useState("");
   const [logo, setLogo] = useState("");
-  
+
   // Title Format
   const [titleSeparator, setTitleSeparator] = useState("|");
   const [titleFormat, setTitleFormat] = useState("PageTitle | SiteName");
-  
+
   // Default Meta
   const [defaultMetaDescription, setDefaultMetaDescription] = useState("");
   const [defaultOgImage, setDefaultOgImage] = useState("");
-  
+
   // Code Injection
   const [analyticsCode, setAnalyticsCode] = useState("");
   const [searchConsoleCode, setSearchConsoleCode] = useState("");
   const [customHeadCode, setCustomHeadCode] = useState("");
   const [customBodyCode, setCustomBodyCode] = useState("");
-  
+
   // Robots.txt
   const [robotsTxt, setRobotsTxt] = useState("");
-  
+
   // Sitemap Settings
   const [sitemapIncludePosts, setSitemapIncludePosts] = useState(true);
-  const [sitemapIncludeCategories, setSitemapIncludeCategories] = useState(true);
+  const [sitemapIncludeCategories, setSitemapIncludeCategories] =
+    useState(true);
   const [sitemapIncludePages, setSitemapIncludePages] = useState(true);
   const [sitemapChangefreq, setSitemapChangefreq] = useState("weekly");
   const [sitemapPriority, setSitemapPriority] = useState("0.8");
   const [customSitemapUrls, setCustomSitemapUrls] = useState("");
+
+  // Blog Settings
+  const [trendingThreshold, setTrendingThreshold] = useState(500);
 
   useEffect(() => {
     fetchSettings();
@@ -86,6 +96,8 @@ export default function SeoSettingsPage() {
           setSitemapChangefreq(data.sitemapChangefreq || "weekly");
           setSitemapPriority(data.sitemapPriority || "0.8");
           setCustomSitemapUrls(data.customSitemapUrls || "");
+          // Blog settings
+          setTrendingThreshold(data.trendingThreshold || 500);
         }
       }
     } catch (error) {
@@ -120,9 +132,10 @@ export default function SeoSettingsPage() {
           sitemapChangefreq,
           sitemapPriority,
           customSitemapUrls,
+          trendingThreshold,
         }),
       });
-      
+
       if (res.ok) {
         toast.success("Settings saved successfully!");
       } else {
@@ -163,25 +176,32 @@ Sitemap: https://linkassist.in/sitemap.xml`;
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">SEO Settings</h1>
-          <p className="text-muted-foreground mt-1">Configure global SEO and branding settings</p>
+          <p className="text-muted-foreground mt-1">
+            Configure global SEO and branding settings
+          </p>
         </div>
         <Button
           onClick={handleSave}
           disabled={saving}
           className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white"
         >
-          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+          {saving ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <Save className="mr-2 h-4 w-4" />
+          )}
           Save Changes
         </Button>
       </div>
 
       <Tabs defaultValue="branding" className="space-y-6">
-        <TabsList className="grid grid-cols-5 w-full max-w-2xl">
+        <TabsList className="grid grid-cols-6 w-full max-w-3xl">
           <TabsTrigger value="branding">Branding</TabsTrigger>
           <TabsTrigger value="meta">Meta & Title</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>
           <TabsTrigger value="robots">Robots.txt</TabsTrigger>
           <TabsTrigger value="sitemap">Sitemap</TabsTrigger>
+          <TabsTrigger value="blog">Blog</TabsTrigger>
         </TabsList>
 
         {/* Branding */}
@@ -192,7 +212,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 <ImageIcon className="h-5 w-5" />
                 Branding
               </CardTitle>
-              <CardDescription>Configure your site's brand identity</CardDescription>
+              <CardDescription>
+                Configure your site's brand identity
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
@@ -204,7 +226,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   className=""
                 />
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label>Favicon URL</Label>
@@ -218,7 +240,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                     <img src={favicon} alt="Favicon" className="h-8 w-8 mt-2" />
                   )}
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label>Logo URL</Label>
                   <Input
@@ -227,9 +249,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                     placeholder="https://..."
                     className=""
                   />
-                  {logo && (
-                    <img src={logo} alt="Logo" className="h-12 mt-2" />
-                  )}
+                  {logo && <img src={logo} alt="Logo" className="h-12 mt-2" />}
                 </div>
               </div>
             </CardContent>
@@ -244,7 +264,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 <Globe className="h-5 w-5" />
                 Meta & Title Format
               </CardTitle>
-              <CardDescription>Configure page titles and default meta tags</CardDescription>
+              <CardDescription>
+                Configure page titles and default meta tags
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -256,9 +278,11 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                     placeholder="|"
                     className="w-24"
                   />
-                  <p className="text-xs text-muted-foreground">Common options: | - • –</p>
+                  <p className="text-xs text-muted-foreground">
+                    Common options: | - • –
+                  </p>
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label>Title Format</Label>
                   <Input
@@ -267,10 +291,12 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                     placeholder="PageTitle | SiteName"
                     className=""
                   />
-                  <p className="text-xs text-muted-foreground">Preview: Blog Post {titleSeparator} {siteName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Preview: Blog Post {titleSeparator} {siteName}
+                  </p>
                 </div>
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Default Meta Description</Label>
                 <Textarea
@@ -280,7 +306,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   className=""
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Default OG Image URL</Label>
                 <Input
@@ -290,7 +316,11 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   className=""
                 />
                 {defaultOgImage && (
-                  <img src={defaultOgImage} alt="OG Preview" className="h-32 mt-2 rounded" />
+                  <img
+                    src={defaultOgImage}
+                    alt="OG Preview"
+                    className="h-32 mt-2 rounded"
+                  />
                 )}
               </div>
             </CardContent>
@@ -305,7 +335,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 <Code className="h-5 w-5" />
                 Code Injection
               </CardTitle>
-              <CardDescription>Add analytics, verification codes, and custom scripts</CardDescription>
+              <CardDescription>
+                Add analytics, verification codes, and custom scripts
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
@@ -318,7 +350,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   rows={4}
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Search Console Verification</Label>
                 <Input
@@ -328,7 +360,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   className="font-mono text-sm"
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Custom Head Code</Label>
                 <Textarea
@@ -339,7 +371,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   rows={4}
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Custom Body Code</Label>
                 <Textarea
@@ -364,7 +396,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                     <FileText className="h-5 w-5" />
                     Robots.txt
                   </CardTitle>
-                  <CardDescription>Configure search engine crawling rules</CardDescription>
+                  <CardDescription>
+                    Configure search engine crawling rules
+                  </CardDescription>
                 </div>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" onClick={resetRobotsTxt}>
@@ -403,7 +437,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                       <Map className="h-5 w-5" />
                       Sitemap Configuration
                     </CardTitle>
-                    <CardDescription>Control what's included in your XML sitemap</CardDescription>
+                    <CardDescription>
+                      Control what's included in your XML sitemap
+                    </CardDescription>
                   </div>
                   <Link href="/sitemap.xml" target="_blank">
                     <Button variant="outline" size="sm">
@@ -416,35 +452,43 @@ Sitemap: https://linkassist.in/sitemap.xml`;
               <CardContent className="space-y-6">
                 {/* Include Options */}
                 <div className="space-y-4">
-                  <Label className="text-base font-semibold">Include in Sitemap</Label>
-                  
+                  <Label className="text-base font-semibold">
+                    Include in Sitemap
+                  </Label>
+
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                       <div>
                         <p className="font-medium">Blog Posts</p>
-                        <p className="text-sm text-muted-foreground">Include all published blog posts</p>
+                        <p className="text-sm text-muted-foreground">
+                          Include all published blog posts
+                        </p>
                       </div>
                       <Switch
                         checked={sitemapIncludePosts}
                         onCheckedChange={setSitemapIncludePosts}
                       />
                     </div>
-                    
+
                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                       <div>
                         <p className="font-medium">Categories</p>
-                        <p className="text-sm text-muted-foreground">Include category pages</p>
+                        <p className="text-sm text-muted-foreground">
+                          Include category pages
+                        </p>
                       </div>
                       <Switch
                         checked={sitemapIncludeCategories}
                         onCheckedChange={setSitemapIncludeCategories}
                       />
                     </div>
-                    
+
                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                       <div>
                         <p className="font-medium">Static Pages</p>
-                        <p className="text-sm text-muted-foreground">About, Contact, Pricing, etc.</p>
+                        <p className="text-sm text-muted-foreground">
+                          About, Contact, Pricing, etc.
+                        </p>
                       </div>
                       <Switch
                         checked={sitemapIncludePages}
@@ -471,9 +515,11 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                       <option value="yearly">Yearly</option>
                       <option value="never">Never</option>
                     </select>
-                    <p className="text-xs text-muted-foreground">How often content typically changes</p>
+                    <p className="text-xs text-muted-foreground">
+                      How often content typically changes
+                    </p>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label>Default Priority</Label>
                     <select
@@ -492,7 +538,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                       <option value="0.2">0.2</option>
                       <option value="0.1">0.1 - Lowest</option>
                     </select>
-                    <p className="text-xs text-muted-foreground">Relative importance of pages</p>
+                    <p className="text-xs text-muted-foreground">
+                      Relative importance of pages
+                    </p>
                   </div>
                 </div>
               </CardContent>
@@ -502,7 +550,9 @@ Sitemap: https://linkassist.in/sitemap.xml`;
             <Card>
               <CardHeader>
                 <CardTitle>Custom Sitemap URLs</CardTitle>
-                <CardDescription>Add custom URLs that should be included in the sitemap</CardDescription>
+                <CardDescription>
+                  Add custom URLs that should be included in the sitemap
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <Textarea
@@ -513,7 +563,8 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   rows={6}
                 />
                 <p className="text-xs text-muted-foreground mt-2">
-                  Enter one URL per line. Lines starting with # are treated as comments.
+                  Enter one URL per line. Lines starting with # are treated as
+                  comments.
                 </p>
               </CardContent>
             </Card>
@@ -522,11 +573,15 @@ Sitemap: https://linkassist.in/sitemap.xml`;
             <Card>
               <CardHeader>
                 <CardTitle>Sitemap URLs</CardTitle>
-                <CardDescription>Quick reference for search engine submission</CardDescription>
+                <CardDescription>
+                  Quick reference for search engine submission
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
-                  <div className="font-mono text-sm">https://linkassist.in/sitemap.xml</div>
+                  <div className="font-mono text-sm">
+                    https://linkassist.in/sitemap.xml
+                  </div>
                   <Link href="/sitemap.xml" target="_blank">
                     <Button variant="outline" size="sm">
                       <ExternalLink className="h-4 w-4" />
@@ -534,11 +589,47 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   </Link>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Submit this URL to Google Search Console and other search engines.
+                  Submit this URL to Google Search Console and other search
+                  engines.
                 </p>
               </CardContent>
             </Card>
           </div>
+        </TabsContent>
+
+        {/* Blog Settings */}
+        <TabsContent value="blog">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-4" />
+                Blog Settings
+              </CardTitle>
+              <CardDescription>
+                Configure blog post display settings
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="trendingThreshold">
+                  Trending Badge Threshold
+                </Label>
+                <Input
+                  id="trendingThreshold"
+                  type="number"
+                  min="0"
+                  value={trendingThreshold}
+                  onChange={(e) => setTrendingThreshold(Number(e.target.value))}
+                  placeholder="500"
+                  className=""
+                />
+                <p className="text-xs text-muted-foreground">
+                  Posts with views exceeding this number will display a
+                  "Trending" badge. Current: {trendingThreshold} views
+                </p>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
       </Tabs>
     </div>

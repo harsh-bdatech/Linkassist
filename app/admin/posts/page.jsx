@@ -38,18 +38,20 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { 
-  Plus, 
-  Search, 
-  MoreHorizontal, 
-  Pencil, 
-  Trash2, 
+import {
+  Plus,
+  Search,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
   Eye,
   FileText,
   Loader2,
   ArrowUpDown,
   ChevronDown,
-  Filter
+  Filter,
+  Star,
+  StarOff,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -67,12 +69,22 @@ export default function PostsPage() {
   const [selectedPosts, setSelectedPosts] = useState([]);
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const [showBulkDelete, setShowBulkDelete] = useState(false);
+  const [featuringPost, setFeaturingPost] = useState(null); // Post being featured
+  const [showFeatureConfirm, setShowFeatureConfirm] = useState(false);
+  const [currentFeaturedPost, setCurrentFeaturedPost] = useState(null);
+  const [togglingFeatured, setTogglingFeatured] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     fetchPosts();
     fetchCategories();
   }, []);
+
+  // Find current featured post from posts list
+  useEffect(() => {
+    const featured = posts.find((p) => p.featured);
+    setCurrentFeaturedPost(featured || null);
+  }, [posts]);
 
   const fetchPosts = async () => {
     try {
@@ -98,16 +110,16 @@ export default function PostsPage() {
 
   const handleDelete = async () => {
     if (!deleteId) return;
-    
+
     setDeleting(true);
     try {
       const res = await fetch(`/api/posts/${deleteId}`, {
         method: "DELETE",
       });
-      
+
       if (res.ok) {
         toast.success("Post deleted successfully");
-        setPosts(posts.filter(p => p._id !== deleteId));
+        setPosts(posts.filter((p) => p._id !== deleteId));
       } else {
         toast.error("Failed to delete post");
       }
@@ -121,26 +133,28 @@ export default function PostsPage() {
 
   const handleBulkDelete = async () => {
     if (selectedPosts.length === 0) return;
-    
+
     setBulkDeleting(true);
     try {
       // Delete each selected post
       const results = await Promise.all(
-        selectedPosts.map(id =>
+        selectedPosts.map((id) =>
           fetch(`/api/posts/${id}`, { method: "DELETE" })
         )
       );
-      
-      const successCount = results.filter(r => r.ok).length;
-      
+
+      const successCount = results.filter((r) => r.ok).length;
+
       if (successCount > 0) {
         toast.success(`Deleted ${successCount} posts`);
-        setPosts(posts.filter(p => !selectedPosts.includes(p._id)));
+        setPosts(posts.filter((p) => !selectedPosts.includes(p._id)));
         setSelectedPosts([]);
       }
-      
+
       if (successCount < selectedPosts.length) {
-        toast.error(`Failed to delete ${selectedPosts.length - successCount} posts`);
+        toast.error(
+          `Failed to delete ${selectedPosts.length - successCount} posts`
+        );
       }
     } catch (error) {
       toast.error("Failed to delete posts");
@@ -150,17 +164,93 @@ export default function PostsPage() {
     }
   };
 
+  // Handle featuring a post
+  const handleFeatureClick = (post) => {
+    if (post.featured) {
+      // If already featured, just unfeature it
+      handleUnfeature(post._id);
+    } else {
+      // Check if there's already a featured post
+      if (currentFeaturedPost && currentFeaturedPost._id !== post._id) {
+        setFeaturingPost(post);
+        setShowFeatureConfirm(true);
+      } else {
+        // No current featured post, just feature this one
+        handleFeaturePost(post._id);
+      }
+    }
+  };
+
+  const handleFeaturePost = async (postId) => {
+    setTogglingFeatured(true);
+    try {
+      const res = await fetch("/api/posts/featured", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ postId }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        toast.success("Post set as featured!");
+        // Update local state
+        setPosts(
+          posts.map((p) => ({
+            ...p,
+            featured: p._id === postId,
+          }))
+        );
+      } else {
+        toast.error(data.error || "Failed to set featured post");
+      }
+    } catch (error) {
+      toast.error("Failed to set featured post");
+    } finally {
+      setTogglingFeatured(false);
+      setShowFeatureConfirm(false);
+      setFeaturingPost(null);
+    }
+  };
+
+  const handleUnfeature = async (postId) => {
+    setTogglingFeatured(true);
+    try {
+      const res = await fetch(`/api/posts/featured?postId=${postId}`, {
+        method: "DELETE",
+      });
+
+      if (res.ok) {
+        toast.success("Featured status removed");
+        // Update local state
+        setPosts(
+          posts.map((p) => ({
+            ...p,
+            featured: p._id === postId ? false : p.featured,
+          }))
+        );
+      } else {
+        const data = await res.json();
+        toast.error(data.error || "Failed to remove featured status");
+      }
+    } catch (error) {
+      toast.error("Failed to remove featured status");
+    } finally {
+      setTogglingFeatured(false);
+    }
+  };
+
   const toggleSelectAll = () => {
     if (selectedPosts.length === filteredPosts.length) {
       setSelectedPosts([]);
     } else {
-      setSelectedPosts(filteredPosts.map(p => p._id));
+      setSelectedPosts(filteredPosts.map((p) => p._id));
     }
   };
 
   const toggleSelect = (id) => {
     if (selectedPosts.includes(id)) {
-      setSelectedPosts(selectedPosts.filter(pid => pid !== id));
+      setSelectedPosts(selectedPosts.filter((pid) => pid !== id));
     } else {
       setSelectedPosts([...selectedPosts, id]);
     }
@@ -177,24 +267,27 @@ export default function PostsPage() {
 
   // Filter and sort posts
   const filteredPosts = posts
-    .filter(post => {
+    .filter((post) => {
       // Search filter
-      const matchesSearch = 
+      const matchesSearch =
         post.title?.toLowerCase().includes(search.toLowerCase()) ||
         post.slug?.toLowerCase().includes(search.toLowerCase());
-      
+
       // Status filter
-      const matchesStatus = statusFilter === "all" || post.status === statusFilter;
-      
+      const matchesStatus =
+        statusFilter === "all" || post.status === statusFilter;
+
       // Category filter
-      const matchesCategory = categoryFilter === "all" || 
-        (post.category?._id === categoryFilter || post.category === categoryFilter);
-      
+      const matchesCategory =
+        categoryFilter === "all" ||
+        post.category?._id === categoryFilter ||
+        post.category === categoryFilter;
+
       return matchesSearch && matchesStatus && matchesCategory;
     })
     .sort((a, b) => {
       let comparison = 0;
-      
+
       switch (sortBy) {
         case "title":
           comparison = (a.title || "").localeCompare(b.title || "");
@@ -207,7 +300,7 @@ export default function PostsPage() {
           comparison = new Date(a.createdAt) - new Date(b.createdAt);
           break;
       }
-      
+
       return sortOrder === "asc" ? comparison : -comparison;
     });
 
@@ -241,7 +334,7 @@ export default function PostsPage() {
                 className="pl-10"
               />
             </div>
-            
+
             {/* Status Filter */}
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-[150px]">
@@ -253,7 +346,7 @@ export default function PostsPage() {
                 <SelectItem value="draft">Draft</SelectItem>
               </SelectContent>
             </Select>
-            
+
             {/* Category Filter */}
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
               <SelectTrigger className="w-[180px]">
@@ -268,13 +361,16 @@ export default function PostsPage() {
                 ))}
               </SelectContent>
             </Select>
-            
+
             {/* Sort */}
-            <Select value={`${sortBy}-${sortOrder}`} onValueChange={(val) => {
-              const [field, order] = val.split("-");
-              setSortBy(field);
-              setSortOrder(order);
-            }}>
+            <Select
+              value={`${sortBy}-${sortOrder}`}
+              onValueChange={(val) => {
+                const [field, order] = val.split("-");
+                setSortBy(field);
+                setSortOrder(order);
+              }}
+            >
               <SelectTrigger className="w-[160px]">
                 <ArrowUpDown className="mr-2 h-4 w-4" />
                 <SelectValue placeholder="Sort" />
@@ -289,7 +385,7 @@ export default function PostsPage() {
               </SelectContent>
             </Select>
           </div>
-          
+
           {/* Bulk Actions */}
           {selectedPosts.length > 0 && (
             <div className="mt-4 flex items-center gap-4 p-3 bg-muted rounded-lg">
@@ -326,15 +422,21 @@ export default function PostsPage() {
           ) : filteredPosts.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
               <FileText className="h-12 w-12 mx-auto mb-3 opacity-50" />
-              <p>{search || statusFilter !== "all" || categoryFilter !== "all" ? "No posts found" : "No posts yet"}</p>
-              {!search && statusFilter === "all" && categoryFilter === "all" && (
-                <Link 
-                  href="/admin/posts/new"
-                  className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 text-sm mt-2 inline-block"
-                >
-                  Create your first post →
-                </Link>
-              )}
+              <p>
+                {search || statusFilter !== "all" || categoryFilter !== "all"
+                  ? "No posts found"
+                  : "No posts yet"}
+              </p>
+              {!search &&
+                statusFilter === "all" &&
+                categoryFilter === "all" && (
+                  <Link
+                    href="/admin/posts/new"
+                    className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 text-sm mt-2 inline-block"
+                  >
+                    Create your first post →
+                  </Link>
+                )}
             </div>
           ) : (
             <Table>
@@ -342,37 +444,49 @@ export default function PostsPage() {
                 <TableRow>
                   <TableHead className="w-[40px]">
                     <Checkbox
-                      checked={selectedPosts.length === filteredPosts.length && filteredPosts.length > 0}
+                      checked={
+                        selectedPosts.length === filteredPosts.length &&
+                        filteredPosts.length > 0
+                      }
                       onCheckedChange={toggleSelectAll}
                     />
                   </TableHead>
-                  <TableHead 
+                  <TableHead
                     className="cursor-pointer hover:text-foreground"
                     onClick={() => handleSort("title")}
                   >
                     Title
                     {sortBy === "title" && (
-                      <span className="ml-1">{sortOrder === "asc" ? "↑" : "↓"}</span>
+                      <span className="ml-1">
+                        {sortOrder === "asc" ? "↑" : "↓"}
+                      </span>
                     )}
                   </TableHead>
                   <TableHead>Category</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead 
+                  <TableHead className="w-[80px] text-center">
+                    Featured
+                  </TableHead>
+                  <TableHead
                     className="cursor-pointer hover:text-foreground"
                     onClick={() => handleSort("views")}
                   >
                     Views
                     {sortBy === "views" && (
-                      <span className="ml-1">{sortOrder === "asc" ? "↑" : "↓"}</span>
+                      <span className="ml-1">
+                        {sortOrder === "asc" ? "↑" : "↓"}
+                      </span>
                     )}
                   </TableHead>
-                  <TableHead 
+                  <TableHead
                     className="cursor-pointer hover:text-foreground"
                     onClick={() => handleSort("createdAt")}
                   >
                     Date
                     {sortBy === "createdAt" && (
-                      <span className="ml-1">{sortOrder === "asc" ? "↑" : "↓"}</span>
+                      <span className="ml-1">
+                        {sortOrder === "asc" ? "↑" : "↓"}
+                      </span>
                     )}
                   </TableHead>
                   <TableHead className="w-[50px]"></TableHead>
@@ -389,8 +503,12 @@ export default function PostsPage() {
                     </TableCell>
                     <TableCell>
                       <div>
-                        <p className="font-medium">{post.title || "Untitled"}</p>
-                        <p className="text-sm text-muted-foreground">/{post.slug}</p>
+                        <p className="font-medium">
+                          {post.title || "Untitled"}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          /{post.slug}
+                        </p>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -401,13 +519,39 @@ export default function PostsPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <span className={`px-2 py-1 text-xs rounded-full ${
-                        post.status === 'published' 
-                          ? 'bg-green-500/20 text-green-600 dark:text-green-400'
-                          : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
-                      }`}>
+                      <span
+                        className={`px-2 py-1 text-xs rounded-full ${
+                          post.status === "published"
+                            ? "bg-green-500/20 text-green-600 dark:text-green-400"
+                            : "bg-yellow-500/20 text-yellow-600 dark:text-yellow-400"
+                        }`}
+                      >
                         {post.status}
                       </span>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className={`h-8 w-8 ${
+                          post.featured
+                            ? "text-yellow-500 hover:text-yellow-600"
+                            : "text-muted-foreground hover:text-yellow-500"
+                        }`}
+                        onClick={() => handleFeatureClick(post)}
+                        disabled={togglingFeatured}
+                        title={
+                          post.featured
+                            ? "Remove from featured"
+                            : "Set as featured"
+                        }
+                      >
+                        {post.featured ? (
+                          <Star className="h-5 w-5 fill-yellow-500" />
+                        ) : (
+                          <Star className="h-5 w-5" />
+                        )}
+                      </Button>
                     </TableCell>
                     <TableCell className="text-muted-foreground">
                       {post.views || 0}
@@ -418,7 +562,11 @@ export default function PostsPage() {
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8"
+                          >
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -429,7 +577,7 @@ export default function PostsPage() {
                               Edit
                             </Link>
                           </DropdownMenuItem>
-                          {post.status === 'published' && (
+                          {post.status === "published" && (
                             <DropdownMenuItem asChild>
                               <Link href={`/blog/${post.slug}`} target="_blank">
                                 <Eye className="mr-2 h-4 w-4" />
@@ -437,7 +585,23 @@ export default function PostsPage() {
                               </Link>
                             </DropdownMenuItem>
                           )}
-                          <DropdownMenuItem 
+                          <DropdownMenuItem
+                            onClick={() => handleFeatureClick(post)}
+                            disabled={togglingFeatured}
+                          >
+                            {post.featured ? (
+                              <>
+                                <StarOff className="mr-2 h-4 w-4" />
+                                Remove Featured
+                              </>
+                            ) : (
+                              <>
+                                <Star className="mr-2 h-4 w-4" />
+                                Set as Featured
+                              </>
+                            )}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
                             onClick={() => setDeleteId(post._id)}
                             className="text-red-500 focus:text-red-500"
                           >
@@ -461,13 +625,12 @@ export default function PostsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Post</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this post? This action cannot be undone.
+              Are you sure you want to delete this post? This action cannot be
+              undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>
-              Cancel
-            </AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={deleting}
@@ -487,15 +650,16 @@ export default function PostsPage() {
       <AlertDialog open={showBulkDelete} onOpenChange={setShowBulkDelete}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {selectedPosts.length} Posts</AlertDialogTitle>
+            <AlertDialogTitle>
+              Delete {selectedPosts.length} Posts
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete {selectedPosts.length} posts? This action cannot be undone.
+              Are you sure you want to delete {selectedPosts.length} posts? This
+              action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>
-              Cancel
-            </AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleBulkDelete}
               disabled={bulkDeleting}
@@ -505,6 +669,63 @@ export default function PostsPage() {
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 `Delete ${selectedPosts.length} Posts`
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Feature Confirmation Dialog */}
+      <AlertDialog
+        open={showFeatureConfirm}
+        onOpenChange={setShowFeatureConfirm}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Star className="h-5 w-5 text-yellow-500" />
+              Change Featured Post
+            </AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-3">
+                <p>You can only have one featured post at a time.</p>
+                {currentFeaturedPost && (
+                  <div className="p-3 bg-muted rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      Current featured post:
+                    </p>
+                    <p className="font-medium text-foreground">
+                      {currentFeaturedPost.title}
+                    </p>
+                  </div>
+                )}
+                <p>
+                  Setting{" "}
+                  <span className="font-medium text-foreground">
+                    &quot;{featuringPost?.title}&quot;
+                  </span>{" "}
+                  as featured will remove the featured status from the current
+                  post.
+                </p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setFeaturingPost(null)}>
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => handleFeaturePost(featuringPost?._id)}
+              disabled={togglingFeatured}
+              className="bg-[#0077B5] hover:bg-[#005582] text-white"
+            >
+              {togglingFeatured ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <>
+                  <Star className="mr-2 h-4 w-4" />
+                  Set as Featured
+                </>
               )}
             </AlertDialogAction>
           </AlertDialogFooter>

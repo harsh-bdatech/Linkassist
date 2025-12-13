@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Clock, Eye, TrendingUp, ArrowRight } from "lucide-react";
 
 const categoryColorMap = {
@@ -29,9 +30,14 @@ export function BlogCard({
   readTime = "5",
   views = 0,
   image,
-  author = { name: "LinkAssist Team", avatar: "/images/logo.png" },
+  trendingThreshold = 500,
 }) {
-  const isTrending = views > 500;
+  const author = {
+    name: "Team LinkAssist",
+    avatar:
+      "https://pub-75976be09db24c83a91f58a1a2da0acb.r2.dev/uploads/1765604384417-2.png",
+  };
+  const isTrending = views > trendingThreshold;
 
   return (
     <Link
@@ -92,28 +98,28 @@ export function BlogCard({
         )}
 
         {/* Metadata footer */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 pt-4 border-t border-gray-100 dark:border-gray-700">
-          <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500" />
+        <div className="flex items-center justify-between gap-2 pt-4 border-t border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400">
+            <span className="flex items-center gap-1 whitespace-nowrap">
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-400 dark:text-gray-500" />
               {readTime} min
             </span>
-            <span className="flex items-center gap-1">
-              <Eye className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500" />
+            <span className="flex items-center gap-1 whitespace-nowrap">
+              <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-400 dark:text-gray-500" />
               {views > 1000 ? `${(views / 1000).toFixed(1)}K` : views}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            {author.avatar && (
-              <img
-                src={author.avatar}
-                alt={author.name}
-                className="w-7 h-7 rounded-full border border-gray-200 dark:border-gray-600 object-cover"
-              />
-            )}
+            <Image
+              src="https://pub-75976be09db24c83a91f58a1a2da0acb.r2.dev/uploads/1765604384417-2.png"
+              alt="Team LinkAssist"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-full border border-gray-200 dark:border-gray-600 object-cover"
+            />
             <span className="text-xs font-medium text-gray-700 dark:text-gray-300 hidden sm:inline truncate">
-              {author.name}
+              Team LinkAssist
             </span>
             <ArrowRight className="h-4 w-4 text-[#0077B5] dark:text-[#0077B5] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
           </div>

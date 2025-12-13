@@ -67,7 +67,7 @@ export default function ComingSoon({
           <CardContent className="p-12">
             {/* Logo */}
             <div className="mb-8">
-              <Logo className="-h-auto w-auto mx-auto" />
+              <Logo className="mx-auto" />
             </div>
 
             {/* Icon */}

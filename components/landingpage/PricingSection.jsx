@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { CheckCircle, Clock, Crown } from "lucide-react";
+import { CheckCircle, Clock, Crown, Building2 } from "lucide-react";
 
 const pricingPlans = {
   monthly: [
@@ -61,7 +61,7 @@ const pricingPlans = {
       ],
       popular: false,
       isEnterprise: true,
-      icon: <Crown className="h-5 w-5" />,
+      icon: <Building2 className="h-5 w-5" />,
     },
   ],
   yearly: [

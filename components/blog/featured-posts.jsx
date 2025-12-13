@@ -3,46 +3,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-// Default posts if no dynamic posts provided
-const defaultPosts = [
-  {
-    slug: "enterprises-building-ai-agents-2026",
-    title: "How enterprises are building AI agents in 2026",
-    date: "December 2025",
-    category: "Enterprise AI",
-  },
-  {
-    slug: "building-skills-automation",
-    title:
-      "Building Skills for Automation: Automating your procedural knowledge",
-    date: "December 2025",
-    category: "Coding",
-  },
-  {
-    slug: "improving-frontend-design",
-    title: "Improving frontend design through Skills",
-    date: "December 2025",
-    category: "Design",
-  },
-  {
-    slug: "ai-agents-financial-workflows",
-    title: "Building AI agents for financial workflows",
-    date: "December 2025",
-    category: "Enterprise AI",
-  },
-  {
-    slug: "linkassist-slack-integration",
-    title: "LinkAssist and Slack Integration",
-    date: "December 2025",
-    category: "Product",
-  },
-  {
-    slug: "structured-outputs-platform",
-    title: "Structured outputs on the Developer Platform",
-    date: "November 2025",
-    category: "Announcements",
-  },
-];
 
 function formatDate(dateString) {
   if (!dateString) return "December 2025";

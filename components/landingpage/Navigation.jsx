@@ -8,6 +8,7 @@ import {
   SheetTrigger,
   SheetHeader,
   SheetTitle,
+  SheetDescription,
 } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import Logo from "@/components/ui/logo";
@@ -87,9 +88,13 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b">
+    <nav
+      className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b"
+      style={{ position: "sticky", top: 0, zIndex: 50 }}
+      suppressHydrationWarning
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+        <div className="flex justify-between h-16" suppressHydrationWarning>
           <div className="flex items-center">
             <div className="shrink-0 flex items-center">
               <button
@@ -102,7 +107,10 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+          <div
+            className="hidden md:ml-6 md:flex md:items-center md:space-x-8"
+            suppressHydrationWarning
+          >
             {navigationItems.map((item) => (
               <button
                 key={item.href}
@@ -112,6 +120,7 @@ export default function Navigation() {
                     ? "text-[#0077B5] font-semibold"
                     : "text-gray-500 hover:text-gray-700"
                 }`}
+                suppressHydrationWarning
               >
                 {item.label}
                 {isActive(item.href) && (
@@ -139,34 +148,41 @@ export default function Navigation() {
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                <SheetHeader>
-                  <SheetTitle>Menu</SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col space-y-4 mt-8">
-                  {navigationItems.map((item) => (
-                    <button
-                      key={item.href}
-                      onClick={() => handleNavigation(item.href)}
-                      className={`px-3 py-2 text-base font-medium text-left rounded-lg transition-colors ${
-                        isActive(item.href)
-                          ? "text-[#0077B5] bg-[#0077B5]/10 font-semibold"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                  <div className="pt-4">
-                    <Button
-                      onClick={() => {
-                        setIsOpen(false);
-                        handleGetStarted();
-                      }}
-                      className="w-full bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466]"
-                    >
-                      Get Started
-                    </Button>
+              <SheetContent side="right" className="w-[280px] sm:w-[350px] p-0">
+                <div className="flex flex-col h-full">
+                  <SheetHeader className="px-6 py-4 border-b">
+                    <SheetTitle className="text-left">Menu</SheetTitle>
+                    <SheetDescription className="sr-only">
+                      Navigation menu
+                    </SheetDescription>
+                  </SheetHeader>
+                  <div className="flex-1 px-6 py-6">
+                    <div className="flex flex-col space-y-2">
+                      {navigationItems.map((item) => (
+                        <button
+                          key={item.href}
+                          onClick={() => handleNavigation(item.href)}
+                          className={`w-full px-4 py-3 text-base font-medium text-left rounded-lg transition-all duration-200 ${
+                            isActive(item.href)
+                              ? "text-[#0077B5] bg-[#0077B5]/10 font-semibold shadow-sm"
+                              : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-8 pt-6 border-t">
+                      <Button
+                        onClick={() => {
+                          setIsOpen(false);
+                          handleGetStarted();
+                        }}
+                        className="w-full bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] py-3 text-base font-semibold"
+                      >
+                        Get Started
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </SheetContent>

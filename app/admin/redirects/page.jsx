@@ -15,6 +15,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -28,13 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { 
-  Plus, 
-  Trash2, 
-  Pencil,
-  ArrowLeftRight,
-  Loader2
-} from "lucide-react";
+import { Plus, Trash2, Pencil, ArrowLeftRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export default function RedirectsPage() {
@@ -43,7 +38,7 @@ export default function RedirectsPage() {
   const [saving, setSaving] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  
+
   // Form state
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -95,13 +90,13 @@ export default function RedirectsPage() {
     try {
       const method = editingId ? "PUT" : "POST";
       const url = editingId ? `/api/redirects/${editingId}` : "/api/redirects";
-      
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ from, to, type: parseInt(type), active }),
       });
-      
+
       if (res.ok) {
         toast.success(editingId ? "Redirect updated!" : "Redirect created!");
         setIsDialogOpen(false);
@@ -119,12 +114,12 @@ export default function RedirectsPage() {
 
   const handleDelete = async (id) => {
     if (!confirm("Delete this redirect?")) return;
-    
+
     try {
       const res = await fetch(`/api/redirects/${id}`, { method: "DELETE" });
       if (res.ok) {
         toast.success("Redirect deleted");
-        setRedirects(redirects.filter(r => r._id !== id));
+        setRedirects(redirects.filter((r) => r._id !== id));
       }
     } catch (error) {
       toast.error("Failed to delete redirect");
@@ -138,9 +133,11 @@ export default function RedirectsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...redirect, active: !redirect.active }),
       });
-      setRedirects(redirects.map(r => 
-        r._id === redirect._id ? { ...r, active: !r.active } : r
-      ));
+      setRedirects(
+        redirects.map((r) =>
+          r._id === redirect._id ? { ...r, active: !r.active } : r
+        )
+      );
     } catch (error) {
       toast.error("Failed to update redirect");
     }
@@ -152,7 +149,9 @@ export default function RedirectsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">URL Redirects</h1>
-          <p className="text-muted-foreground mt-1">Manage 301/302 redirects for your site</p>
+          <p className="text-muted-foreground mt-1">
+            Manage 301/302 redirects for your site
+          </p>
         </div>
         <Button
           onClick={() => openDialog()}
@@ -189,14 +188,20 @@ export default function RedirectsPage() {
               <TableBody>
                 {redirects.map((redirect) => (
                   <TableRow key={redirect._id}>
-                    <TableCell className="font-mono text-sm">{redirect.from}</TableCell>
-                    <TableCell className="font-mono text-sm text-muted-foreground">{redirect.to}</TableCell>
+                    <TableCell className="font-mono text-sm">
+                      {redirect.from}
+                    </TableCell>
+                    <TableCell className="font-mono text-sm text-muted-foreground">
+                      {redirect.to}
+                    </TableCell>
                     <TableCell>
-                      <span className={`px-2 py-1 text-xs rounded-full ${
-                        redirect.type === 301 
-                          ? 'bg-blue-500/20 text-blue-600 dark:text-blue-400'
-                          : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
-                      }`}>
+                      <span
+                        className={`px-2 py-1 text-xs rounded-full ${
+                          redirect.type === 301
+                            ? "bg-blue-500/20 text-blue-600 dark:text-blue-400"
+                            : "bg-yellow-500/20 text-yellow-600 dark:text-yellow-400"
+                        }`}
+                      >
                         {redirect.type}
                       </span>
                     </TableCell>
@@ -241,8 +246,13 @@ export default function RedirectsPage() {
             <DialogTitle>
               {editingId ? "Edit Redirect" : "Add Redirect"}
             </DialogTitle>
+            <DialogDescription className="sr-only">
+              {editingId
+                ? "Edit an existing URL redirect"
+                : "Create a new URL redirect"}
+            </DialogDescription>
           </DialogHeader>
-          
+
           <div className="space-y-4">
             <div className="space-y-2">
               <Label>From URL</Label>
@@ -253,7 +263,7 @@ export default function RedirectsPage() {
                 className="font-mono"
               />
             </div>
-            
+
             <div className="space-y-2">
               <Label>To URL</Label>
               <Input
@@ -263,7 +273,7 @@ export default function RedirectsPage() {
                 className="font-mono"
               />
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Redirect Type</Label>
@@ -277,22 +287,28 @@ export default function RedirectsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Status</Label>
                 <div className="flex items-center gap-2 h-10">
                   <Switch checked={active} onCheckedChange={setActive} />
-                  <span className="text-sm text-muted-foreground">{active ? "Active" : "Inactive"}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {active ? "Active" : "Inactive"}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
-          
+
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleSave} disabled={saving} className="bg-blue-600 hover:bg-blue-700">
+            <Button
+              onClick={handleSave}
+              disabled={saving}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}
             </Button>
           </DialogFooter>
