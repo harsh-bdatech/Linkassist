@@ -9,7 +9,7 @@ import BlogPostClient from "./BlogPostClient";
 // Calculate reading time
 function calculateReadingTime(content) {
   if (!content) return 1;
-  const text = content.replace(/<[^>]*>/g, '');
+  const text = content.replace(/<[^>]*>/g, "");
   const wordCount = text.trim().split(/\s+/).length;
   const readingTime = Math.ceil(wordCount / 200);
   return readingTime < 1 ? 1 : readingTime;
@@ -18,10 +18,10 @@ function calculateReadingTime(content) {
 // Generate metadata for SEO
 export async function generateMetadata({ params }) {
   await dbConnect();
-  
+
   const { slug } = await params;
-  const post = await Post.findOne({ slug, status: 'published' }).lean();
-  
+  const post = await Post.findOne({ slug, status: "published" }).lean();
+
   if (!post) {
     return {
       title: "Post Not Found | LinkAssist",
@@ -29,40 +29,44 @@ export async function generateMetadata({ params }) {
   }
 
   const settings = await Settings.findOne();
-  const separator = settings?.titleSeparator || '|';
-  const siteName = settings?.siteName || 'LinkAssist';
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://linkassist.in';
-  
+  const separator = settings?.titleSeparator || "|";
+  const siteName = settings?.siteName || "LinkAssist";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.in";
+
   return {
     title: `${post.metaTitle || post.title} ${separator} ${siteName}`,
     description: post.metaDescription || post.excerpt,
-    keywords: post.metaKeywords?.join(', '),
+    keywords: post.metaKeywords?.join(", "),
     alternates: {
       canonical: post.canonicalUrl || `${siteUrl}/blog/${post.slug}`,
     },
     openGraph: {
       title: post.ogTags?.title || post.title,
       description: post.ogTags?.description || post.excerpt,
-      images: post.ogTags?.image || post.featuredImage?.url ? [
-        {
-          url: post.ogTags?.image || post.featuredImage?.url,
-          alt: post.featuredImage?.alt || post.title,
-        }
-      ] : [],
-      type: post.ogTags?.type || 'article',
+      images:
+        post.ogTags?.image || post.featuredImage?.url
+          ? [
+              {
+                url: post.ogTags?.image || post.featuredImage?.url,
+                alt: post.featuredImage?.alt || post.title,
+              },
+            ]
+          : [],
+      type: post.ogTags?.type || "article",
       url: `${siteUrl}/blog/${post.slug}`,
       siteName: post.ogTags?.siteName || siteName,
-      locale: post.ogTags?.locale || post.language || 'en_US',
+      locale: post.ogTags?.locale || post.language || "en_US",
       publishedTime: post.publishedAt?.toISOString(),
       modifiedTime: post.updatedAt?.toISOString(),
     },
     twitter: {
-      card: post.twitterCards?.card || 'summary_large_image',
+      card: post.twitterCards?.card || "summary_large_image",
       title: post.twitterCards?.title || post.title,
       description: post.twitterCards?.description || post.excerpt,
-      images: post.twitterCards?.image || post.featuredImage?.url ? [
+      images:
         post.twitterCards?.image || post.featuredImage?.url
-      ] : [],
+          ? [post.twitterCards?.image || post.featuredImage?.url]
+          : [],
     },
     robots: {
       index: true,
@@ -74,9 +78,9 @@ export async function generateMetadata({ params }) {
 // Generate static params for SSG
 export async function generateStaticParams() {
   await dbConnect();
-  
-  const posts = await Post.find({ status: 'published' }).select('slug').lean();
-  
+
+  const posts = await Post.find({ status: "published" }).select("slug").lean();
+
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -84,91 +88,95 @@ export async function generateStaticParams() {
 
 async function getPost(slug) {
   await dbConnect();
-  
-  const post = await Post.findOne({ slug, status: 'published' })
+
+  const post = await Post.findOne({ slug, status: "published" })
     .populate("category", "name slug")
     .populate("author", "name")
     .lean();
-  
+
   if (!post) return null;
-  
+
   // Increment views
   await Post.findByIdAndUpdate(post._id, { $inc: { views: 1 } });
-  
+
   return JSON.parse(JSON.stringify(post));
 }
 
 async function getRelatedPosts(post) {
   await dbConnect();
-  
+
   const query = {
     _id: { $ne: post._id },
-    status: 'published',
-    $or: []
+    status: "published",
+    $or: [],
   };
-  
+
   if (post.category) {
     query.$or.push({ category: post.category._id || post.category });
   }
-  
+
   if (post.tags && post.tags.length > 0) {
     query.$or.push({ tags: { $in: post.tags } });
   }
-  
+
   if (query.$or.length === 0) {
     delete query.$or;
   }
-  
+
   const relatedPosts = await Post.find(query)
     .populate("category", "name slug")
-    .select('title slug excerpt featuredImage publishedAt views category')
+    .select("title slug excerpt featuredImage publishedAt views category")
     .sort({ publishedAt: -1 })
     .limit(3)
     .lean();
-  
+
   return JSON.parse(JSON.stringify(relatedPosts));
 }
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
-  
+
   if (!post) {
     notFound();
   }
-  
+
   const relatedPosts = await getRelatedPosts(post);
   const readingTime = calculateReadingTime(post.content);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://linkassist.in';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.in";
   const postUrl = `${siteUrl}/blog/${post.slug}`;
 
   // Generate JSON-LD Schema
   const schema = post.schema || {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": post.title,
-    "description": post.excerpt || post.metaDescription,
-    "image": post.featuredImage?.url,
-    "datePublished": post.publishedAt,
-    "dateModified": post.updatedAt,
-    "author": {
+    headline: post.title,
+    description: post.excerpt || post.metaDescription,
+    image: post.featuredImage?.url,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: {
       "@type": "Person",
-      "name": post.author?.name || "LinkAssist Team"
+      name: post.author?.name || "LinkAssist Team",
     },
-    "publisher": {
+    publisher: {
       "@type": "Organization",
-      "name": "LinkAssist",
-      "logo": {
+      name: "LinkAssist",
+      logo: {
         "@type": "ImageObject",
-        "url": `${siteUrl}/logo.png`
-      }
+        url: `${siteUrl}/logo.png`,
+      },
     },
-    "mainEntityOfPage": {
+    mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": postUrl
+      "@id": postUrl,
     },
-    "wordCount": post.content?.replace(/<[^>]*>/g, '').trim().split(/\s+/).length || 0,
-    "timeRequired": `PT${readingTime}M`
+    wordCount:
+      post.content
+        ?.replace(/<[^>]*>/g, "")
+        .trim()
+        .split(/\s+/).length || 0,
+    timeRequired: `PT${readingTime}M`,
   };
 
   // Prepare post data for client component
@@ -194,10 +202,14 @@ export default async function BlogPostPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      
-      <div className="min-h-screen bg-gray-50 text-gray-900">
-        <Navigation />
-        <BlogPostClient post={postData} relatedPosts={relatedPosts} />
+
+      <div className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b">
+          <Navigation />
+        </div>
+        <div className="pt-16">
+          <BlogPostClient post={postData} relatedPosts={relatedPosts} />
+        </div>
         <Footer />
       </div>
     </>

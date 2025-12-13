@@ -216,3 +216,32 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Mobile responsiveness - prevent content overflow */
+@media (max-width: 640px) {
+  .prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.75rem;
+  }
+  
+  .prose code {
+    word-break: break-all;
+    font-size: 0.8em;
+  }
+  
+  .prose img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .prose iframe {
+    max-width: 100%;
+  }
+}

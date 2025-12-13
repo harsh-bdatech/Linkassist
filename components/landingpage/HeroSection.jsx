@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, Linkedin } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function HeroSection() {
@@ -50,8 +50,8 @@ export default function HeroSection() {
               className="bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] text-white px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
             >
               <div className="flex items-center">
-                <ArrowRight className="w-5 h-5 mr-2" />
-                Get Started
+                <span>Get Started with</span>
+                <Linkedin className="w-5 h-5 ml-2" />
               </div>
             </Button>
           </div>
