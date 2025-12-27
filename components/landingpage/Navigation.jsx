@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { sendGTMEvent } from "@/lib/gtm";
+import { redirectToApp } from "@/lib/redirect";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -84,7 +86,12 @@ export default function Navigation() {
   };
 
   const handleGetStarted = () => {
-    router.push("/contact");
+    // Track navigation to app
+    sendGTMEvent({
+      event: "navigation_to_app",
+      location: "navigation_bar",
+    });
+    redirectToApp();
   };
 
   return (
@@ -114,7 +121,15 @@ export default function Navigation() {
             {navigationItems.map((item) => (
               <button
                 key={item.href}
-                onClick={() => handleNavigation(item.href)}
+                onClick={() => {
+                  // Track navigation
+                  sendGTMEvent({
+                    event: "navigation_click",
+                    nav_item: item.label,
+                    nav_href: item.href,
+                  });
+                  handleNavigation(item.href);
+                }}
                 className={`px-3 py-2 text-sm font-medium transition-colors relative ${
                   isActive(item.href)
                     ? "text-[#0077B5] font-semibold"
@@ -161,7 +176,16 @@ export default function Navigation() {
                       {navigationItems.map((item) => (
                         <button
                           key={item.href}
-                          onClick={() => handleNavigation(item.href)}
+                          onClick={() => {
+                            // Track navigation
+                            sendGTMEvent({
+                              event: "navigation_click",
+                              nav_item: item.label,
+                              nav_href: item.href,
+                            });
+                            setIsOpen(false);
+                            handleNavigation(item.href);
+                          }}
                           className={`w-full px-4 py-3 text-base font-medium text-left rounded-lg transition-all duration-200 ${
                             isActive(item.href)
                               ? "text-[#0077B5] bg-[#0077B5]/10 font-semibold shadow-sm"

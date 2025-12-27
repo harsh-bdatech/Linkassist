@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { sendGTMEvent } from "@/lib/gtm";
 import {
   Search,
   LayoutGrid,
@@ -51,6 +52,15 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      onClick={() => {
+        sendGTMEvent({
+          event: "blog_grid_card_click",
+          blog_title: post.title,
+          blog_category: post.category?.name || "General",
+          blog_views: post.views || 0,
+          is_trending: isTrending,
+        });
+      }}
       className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0077B5] dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10"
     >
       <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden lg:w-[40%] lg:h-72">
@@ -194,11 +204,20 @@ export function BlogGridWithFilters({
   const [searchQuery, setSearchQuery] = useState("");
 
   const toggleCategory = (categoryName) => {
-    setSelectedCategories((prev) =>
-      prev.includes(categoryName)
+    setSelectedCategories((prev) => {
+      const updated = prev.includes(categoryName)
         ? prev.filter((c) => c !== categoryName)
-        : [...prev, categoryName]
-    );
+        : [...prev, categoryName];
+
+      // Track category filter
+      sendGTMEvent({
+        event: "blog_category_filter",
+        category: categoryName,
+        action: updated.includes(categoryName) ? "selected" : "deselected",
+      });
+
+      return updated;
+    });
   };
 
   // Filter and sort posts client-side
@@ -278,6 +297,11 @@ export function BlogGridWithFilters({
                       <button
                         key={option.value}
                         onClick={() => {
+                          sendGTMEvent({
+                            event: "blog_sort_change",
+                            sort_option: option.value,
+                            sort_label: option.label,
+                          });
                           setSortBy(option.value);
                         }}
                         className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-all duration-150 ${
@@ -357,7 +381,19 @@ export function BlogGridWithFilters({
                 <Input
                   placeholder="Search posts..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    const query = e.target.value;
+                    setSearchQuery(query);
+
+                    // Track search in grid
+                    if (query.length > 0) {
+                      sendGTMEvent({
+                        event: "blog_grid_search",
+                        search_query: query,
+                        results_count: filteredPosts.length,
+                      });
+                    }
+                  }}
                   className="border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 pl-11 py-2.5 md:py-5 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-[#0077B5] focus:ring-2 focus:ring-[#0077B5] rounded-full text-sm md:text-base transition-all duration-200"
                 />
               </div>

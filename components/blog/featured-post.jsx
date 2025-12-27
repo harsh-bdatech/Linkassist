@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { sendGTMEvent } from "@/lib/gtm";
 import { Star, Clock, Eye, ArrowRight } from "lucide-react";
 
 export function FeaturedPost() {
@@ -67,6 +70,14 @@ export function FeaturedPost() {
 
             <Link
               href={`/blog/${featuredPost.slug}`}
+              onClick={() => {
+                sendGTMEvent({
+                  event: "featured_post_click",
+                  blog_title: featuredPost.title,
+                  blog_category: featuredPost.category,
+                  section: "Hero Featured Post",
+                });
+              }}
               className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 
                          rounded-full font-semibold hover:bg-blue-700 transition group"
             >

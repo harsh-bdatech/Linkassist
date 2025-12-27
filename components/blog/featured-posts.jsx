@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { sendGTMEvent } from "@/lib/gtm";
 import { ArrowUpRight } from "lucide-react";
-
 
 function formatDate(dateString) {
   if (!dateString) return "December 2025";
@@ -47,6 +47,14 @@ export function FeaturedPosts({ posts = [] }) {
             <Link
               key={`${post.slug}-${index}`}
               href={`/blog/${post.slug}`}
+              onClick={() => {
+                sendGTMEvent({
+                  event: "featured_post_click",
+                  blog_title: post.title,
+                  blog_category: post.category,
+                  carousel_position: index % displayPosts.length,
+                });
+              }}
               className="group/card relative flex min-w-[280px] max-w-[280px] md:min-w-[340px] md:max-w-[340px] flex-col justify-between rounded-xl md:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 md:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0077B5]/50 dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 dark:hover:shadow-[#0077B5]/20"
             >
               {/* Category pill */}

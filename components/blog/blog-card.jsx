@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { sendGTMEvent } from "@/lib/gtm";
 import { Clock, Eye, TrendingUp, ArrowRight } from "lucide-react";
 
 const categoryColorMap = {
@@ -42,6 +45,15 @@ export function BlogCard({
   return (
     <Link
       href={`/blog/${slug}`}
+      onClick={() => {
+        sendGTMEvent({
+          event: "blog_card_click",
+          blog_title: title,
+          blog_category: category,
+          blog_views: views,
+          is_trending: isTrending,
+        });
+      }}
       className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0077B5] dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 animate-fadeIn"
     >
       <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden lg:w-[40%] lg:h-72">

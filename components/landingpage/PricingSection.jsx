@@ -1,4 +1,6 @@
 ﻿import { useState } from "react";
+import { sendGTMEvent } from "@/lib/gtm";
+import { redirectToApp } from "@/lib/redirect";
 import { CheckCircle, Clock, Crown, Building2 } from "lucide-react";
 
 const pricingPlans = {
@@ -203,7 +205,13 @@ export default function PricingSection() {
     }
 
     // Redirect to signup with plan
-    window.open(`https://app.linkassist.in/signup?plan=${plan.id}`, "_self");
+    sendGTMEvent({
+      event: "pricing_plan_selected",
+      plan_id: plan.id,
+      plan_name: plan.name,
+      billing_cycle: billingCycle,
+    });
+    redirectToApp(`/signup?plan=${plan.id}`);
   };
 
   return (
