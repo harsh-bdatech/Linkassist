@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sendGTMEvent } from "@/lib/gtm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,6 +42,13 @@ export function ContactForm() {
       setState(result);
 
       if (result.status === "success") {
+        // Track successful form submission
+        sendGTMEvent({
+          event: "contact_form_submitted",
+          topic: selectedTopic,
+          timestamp: new Date().toISOString(),
+        });
+
         toast({
           title: "Message sent",
           description: result.message ?? "We'll be in touch soon.",
@@ -49,6 +57,13 @@ export function ContactForm() {
         e.target.reset();
         setSelectedTopic("");
       } else if (result.status === "error" && !result.fieldErrors) {
+        // Track form submission error
+        sendGTMEvent({
+          event: "contact_form_error",
+          error: result.message,
+          timestamp: new Date().toISOString(),
+        });
+
         toast({
           title: "Error",
           description:

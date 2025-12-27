@@ -213,7 +213,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 Branding
               </CardTitle>
               <CardDescription>
-                Configure your site's brand identity
+                Configure your site&apos;s brand identity
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -361,7 +361,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 />
               </div>
 
-              <div className="space-y-2">
+              {/* <div className="space-y-2">
                 <Label>Custom Head Code</Label>
                 <Textarea
                   value={customHeadCode}
@@ -381,7 +381,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                   className="font-mono text-sm"
                   rows={4}
                 />
-              </div>
+              </div> */}
             </CardContent>
           </Card>
         </TabsContent>

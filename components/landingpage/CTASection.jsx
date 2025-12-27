@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@/lib/gtm";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
@@ -7,7 +8,22 @@ export default function CTASection() {
   const router = useRouter();
 
   const handleGetStarted = () => {
+    // Track CTA click
+    sendGTMEvent({
+      event: "cta_click",
+      cta_text: "Get Started",
+      section: "CTA Section",
+    });
     router.push("/contact");
+  };
+
+  const handleWatchDemo = () => {
+    // Track demo watch click
+    sendGTMEvent({
+      event: "cta_click",
+      cta_text: "Watch Demo",
+      section: "CTA Section",
+    });
   };
 
   return (
@@ -35,6 +51,7 @@ export default function CTASection() {
             size="lg"
             variant="outline"
             className="border-white text-black hover:bg-white hover:text-[#0077B5]"
+            onClick={handleWatchDemo}
             suppressHydrationWarning
           >
             Watch Demo

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { sendGTMEvent } from "@/lib/gtm";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Search, Loader2, X, ArrowRight } from "lucide-react";
@@ -28,6 +29,13 @@ export default function SearchBox({ className = "" }) {
           const data = await res.json();
           setResults(data.results || []);
           setIsOpen(true);
+
+          // Track search event
+          sendGTMEvent({
+            event: "blog_search",
+            search_query: query,
+            results_count: data.results?.length || 0,
+          });
         } catch (error) {
           console.error("Search error:", error);
           setResults([]);
@@ -136,6 +144,14 @@ export default function SearchBox({ className = "" }) {
                   key={post._id}
                   href={`/blog/${post.slug}`}
                   onClick={() => {
+                    // Track search result click
+                    sendGTMEvent({
+                      event: "blog_search_result_click",
+                      search_query: query,
+                      result_title: post.title,
+                      result_position: index + 1,
+                      result_id: post._id,
+                    });
                     setIsOpen(false);
                     setQuery("");
                   }}
