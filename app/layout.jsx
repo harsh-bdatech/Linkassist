@@ -20,11 +20,11 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-W8G5RS87";
+
   return (
     <html lang="en" suppressHydrationWarning>
-      {process.env.NODE_ENV === "production" ? (
-        <GoogleTagManager gtmId="GTM-W8G5RS87" />
-      ) : null}
+      <GoogleTagManager gtmId={gtmId} />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
