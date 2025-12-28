@@ -3,12 +3,14 @@ import Settings from "@/lib/models/Settings";
 
 export async function GET() {
   await dbConnect();
-  
+
   const settings = await Settings.findOne();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://linkassist.in';
-  
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+
   // Use custom robots.txt from settings or default
-  const robotsTxt = settings?.robotsTxt || `# LinkAssist Robots.txt
+  const robotsTxt =
+    settings?.robotsTxt ||
+    `# LinkAssist Robots.txt
 User-agent: *
 Allow: /
 
@@ -20,8 +22,8 @@ Sitemap: ${siteUrl}/sitemap.xml`;
 
   return new Response(robotsTxt, {
     headers: {
-      'Content-Type': 'text/plain',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      "Content-Type": "text/plain",
+      "Cache-Control": "public, max-age=86400, s-maxage=86400",
     },
   });
 }

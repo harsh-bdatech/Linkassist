@@ -102,7 +102,7 @@ function LoginForm() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="admin@linkassist.in"
+                  placeholder="email id"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10"

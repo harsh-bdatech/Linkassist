@@ -71,7 +71,7 @@ const socialLinks = [
   },
   // { name: "Facebook", href: "#", icon: "facebook" },
   // { name: "Instagram", href: "#", icon: "instagram" },
-  { name: "Mail", href: "mailto:support@linkassist.in", icon: "Mail" },
+  { name: "Mail", href: "mailto:support@linkassist.ai", icon: "Mail" },
 ];
 
 export default function Footer() {

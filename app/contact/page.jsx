@@ -52,7 +52,7 @@ export default function ContactPage() {
                   UP- 201306
                 </div>
                 <p className="mt-4 text-xs text-zinc-500">
-                  support@linkassist.in
+                  support@linkassist.ai
                 </p>
               </div>
 
