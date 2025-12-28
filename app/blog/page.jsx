@@ -12,9 +12,8 @@ import { FeaturedPosts } from "@/components/blog/featured-posts";
 import { NewsletterCTA } from "@/components/blog/footer-cta";
 import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
 
-// Force dynamic rendering to always fetch fresh data
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Enable ISR - revalidate every 5 minutes
+export const revalidate = 300;
 
 export async function generateMetadata({ searchParams }) {
   const page = parseInt((await searchParams)?.page) || 1;
@@ -55,11 +54,19 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
 
   // Filter by category if provided
   if (categorySlug) {
-    const category = await Category.findOne({ slug: categorySlug });
+    const category = await Category.findOne({ slug: categorySlug })
+      .select("_id")
+      .lean();
     if (category) {
       query.category = category._id;
     }
   }
+
+  // Use aggregation to get category counts in one query
+  const categoryCountsPromise = Post.aggregate([
+    { $match: { status: "published" } },
+    { $group: { _id: "$category", count: { $sum: 1 } } },
+  ]);
 
   const [
     posts,
@@ -68,8 +75,12 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     featuredPosts,
     totalPublished,
     heroFeaturedPost,
+    categoryCounts,
   ] = await Promise.all([
     Post.find(query)
+      .select(
+        "title slug excerpt featuredImage publishedAt views category author"
+      )
       .populate("category", "name slug")
       .populate("author", "name email")
       .sort({ publishedAt: -1 })
@@ -77,9 +88,12 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
       .limit(limit)
       .lean(),
     Post.countDocuments(query),
-    Category.find().sort({ name: 1 }).lean(),
-    // Get featured/trending posts (most viewed)
+    Category.find().select("name slug").sort({ name: 1 }).lean(),
+    // Get featured/trending posts (most viewed) - select only needed fields
     Post.find({ status: "published" })
+      .select(
+        "title slug excerpt featuredImage publishedAt views category author"
+      )
       .populate("category", "name slug")
       .populate("author", "name email")
       .sort({ views: -1 })
@@ -89,25 +103,37 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     Post.countDocuments({ status: "published" }),
     // Get admin-selected featured post
     Post.findOne({ status: "published", featured: true })
+      .select(
+        "title slug excerpt featuredImage publishedAt views category author content"
+      )
       .populate("category", "name slug")
       .populate("author", "name email")
       .lean(),
+    categoryCountsPromise,
   ]);
 
-  // Get post counts per category
-  const categoriesWithCounts = await Promise.all(
-    categories.map(async (cat) => {
-      const postCount = await Post.countDocuments({
-        category: cat._id,
-        status: "published",
-      });
-      return { ...cat, postCount };
-    })
+  // Map category counts
+  const countMap = new Map(
+    categoryCounts.map((c) => [c._id?.toString(), c.count])
   );
+  const categoriesWithCounts = categories.map((cat) => ({
+    ...cat,
+    postCount: countMap.get(cat._id.toString()) || 0,
+  }));
 
-  // Get trending threshold from settings
-  let settings = await Settings.findOne().lean();
-  const trendingThreshold = settings?.trendingThreshold || 500;
+  // Get trending threshold from settings (cached for 5 minutes)
+  const { unstable_cache } = await import("next/cache");
+  const getSettings = unstable_cache(
+    async () => {
+      const settings = await Settings.findOne()
+        .select("trendingThreshold")
+        .lean();
+      return settings?.trendingThreshold || 500;
+    },
+    ["blog-settings"],
+    { revalidate: 300 }
+  );
+  const trendingThreshold = await getSettings();
 
   return {
     posts: JSON.parse(JSON.stringify(posts)),

@@ -20,7 +20,11 @@ export async function generateMetadata({ params }) {
   await dbConnect();
 
   const { slug } = await params;
-  const post = await Post.findOne({ slug, status: "published" }).lean();
+  const post = await Post.findOne({ slug, status: "published" })
+    .select(
+      "title slug excerpt metaTitle metaDescription metaKeywords canonicalUrl ogTags twitterCards language publishedAt updatedAt featuredImage"
+    )
+    .lean();
 
   if (!post) {
     return {
@@ -75,11 +79,16 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// Generate static params for SSG
+// Generate static params for SSG - only for top posts
 export async function generateStaticParams() {
   await dbConnect();
 
-  const posts = await Post.find({ status: "published" }).select("slug").lean();
+  // Generate static pages for top 50 most viewed posts
+  const posts = await Post.find({ status: "published" })
+    .select("slug")
+    .sort({ views: -1 })
+    .limit(50)
+    .lean();
 
   return posts.map((post) => ({
     slug: post.slug,
@@ -105,30 +114,70 @@ async function getPost(slug) {
 async function getRelatedPosts(post) {
   await dbConnect();
 
-  const query = {
-    _id: { $ne: post._id },
-    status: "published",
-    $or: [],
-  };
+  // Use aggregation for better performance
+  const categoryId = post.category?._id || post.category;
+  const tags = post.tags || [];
 
-  if (post.category) {
-    query.$or.push({ category: post.category._id || post.category });
+  let relatedPosts;
+
+  if (categoryId || tags.length > 0) {
+    const matchConditions = [
+      { _id: { $ne: post._id } },
+      { status: "published" },
+    ];
+
+    const orConditions = [];
+    if (categoryId) orConditions.push({ category: categoryId });
+    if (tags.length > 0) orConditions.push({ tags: { $in: tags } });
+
+    if (orConditions.length > 0) {
+      matchConditions.push({ $or: orConditions });
+    }
+
+    relatedPosts = await Post.aggregate([
+      { $match: { $and: matchConditions } },
+      {
+        $addFields: {
+          relevanceScore: {
+            $add: [
+              { $cond: [{ $eq: ["$category", categoryId] }, 2, 0] },
+              { $size: { $setIntersection: ["$tags", tags] } },
+            ],
+          },
+        },
+      },
+      { $sort: { relevanceScore: -1, publishedAt: -1 } },
+      { $limit: 3 },
+      {
+        $project: {
+          title: 1,
+          slug: 1,
+          excerpt: 1,
+          featuredImage: 1,
+          publishedAt: 1,
+          views: 1,
+          category: 1,
+        },
+      },
+    ]);
+
+    // Populate category after aggregation
+    await Post.populate(relatedPosts, {
+      path: "category",
+      select: "name slug",
+    });
+  } else {
+    // Fallback to recent posts if no category or tags
+    relatedPosts = await Post.find({
+      _id: { $ne: post._id },
+      status: "published",
+    })
+      .populate("category", "name slug")
+      .select("title slug excerpt featuredImage publishedAt views category")
+      .sort({ publishedAt: -1 })
+      .limit(3)
+      .lean();
   }
-
-  if (post.tags && post.tags.length > 0) {
-    query.$or.push({ tags: { $in: post.tags } });
-  }
-
-  if (query.$or.length === 0) {
-    delete query.$or;
-  }
-
-  const relatedPosts = await Post.find(query)
-    .populate("category", "name slug")
-    .select("title slug excerpt featuredImage publishedAt views category")
-    .sort({ publishedAt: -1 })
-    .limit(3)
-    .lean();
 
   return JSON.parse(JSON.stringify(relatedPosts));
 }
@@ -216,5 +265,5 @@ export default async function BlogPostPage({ params }) {
   );
 }
 
-// Enable ISR - revalidate every hour
-export const revalidate = 3600;
+// Enable ISR - revalidate every 15 minutes
+export const revalidate = 900;

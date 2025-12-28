@@ -2,6 +2,7 @@
 
 import { sendGTMEvent } from "@/lib/gtm";
 import { Button } from "@/components/ui/button";
+import { redirectToApp } from "@/lib/redirect";
 import { useRouter } from "next/navigation";
 
 export default function CTASection() {
@@ -14,16 +15,17 @@ export default function CTASection() {
       cta_text: "Get Started",
       section: "CTA Section",
     });
-    router.push("/contact");
+    redirectToApp();
   };
 
   const handleWatchDemo = () => {
     // Track demo watch click
     sendGTMEvent({
       event: "cta_click",
-      cta_text: "Watch Demo",
+      cta_text: "Book a Demo",
       section: "CTA Section",
     });
+    router.push("/book-a-demo");
   };
 
   return (
@@ -54,7 +56,7 @@ export default function CTASection() {
             onClick={handleWatchDemo}
             suppressHydrationWarning
           >
-            Watch Demo
+            Book a Demo
           </Button>
         </div>
       </div>

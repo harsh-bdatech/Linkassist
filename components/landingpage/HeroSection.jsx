@@ -2,13 +2,11 @@
 
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Linkedin } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { redirectToApp } from "@/lib/redirect";
 
 export default function HeroSection() {
-  const router = useRouter();
-
   const handleGetStarted = () => {
-    router.push("/contact");
+    redirectToApp();
   };
 
   return (

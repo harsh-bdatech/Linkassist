@@ -95,34 +95,40 @@ export function ContactForm() {
           Send a message
         </span>
         <h2 className="mt-3 text-xl font-bold text-zinc-900">
-          We'll reply within 1–2 business days
+          We&apos;ll reply within 1 - 2 business days
         </h2>
         <p className="mt-1 text-sm text-zinc-600">
-          Tell us how we can help and we'll get back to you.
+          Tell us how we can help and we&apos;ll get back to you.
         </p>
       </div>
 
       {state.status === "success" && (
-        <Alert className="mb-6 border-green-200 bg-green-50">
-          <CheckCircle2 className="h-4 w-4" />
-          <AlertTitle>Success</AlertTitle>
-          <AlertDescription>{state.message}</AlertDescription>
+        <Alert className="mb-6 border-green-200 bg-green-50 text-green-800">
+          <CheckCircle2 className="h-4 w-4 text-green-600" />
+          <AlertTitle className="text-green-900">Success</AlertTitle>
+          <AlertDescription className="text-green-800">
+            {state.message}
+          </AlertDescription>
         </Alert>
       )}
 
       {state.status === "error" && !state.fieldErrors && (
-        <Alert className="mb-6 border-red-200 bg-red-50">
-          <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Error</AlertTitle>
-          <AlertDescription>{state.message}</AlertDescription>
+        <Alert className="mb-6 border-red-200 bg-red-50 text-red-800">
+          <AlertTriangle className="h-4 w-4 text-red-600" />
+          <AlertTitle className="text-red-900">Error</AlertTitle>
+          <AlertDescription className="text-red-800">
+            {state.message}
+          </AlertDescription>
         </Alert>
       )}
 
       {state.status === "error" && state.fieldErrors && (
-        <Alert className="mb-6 border-amber-200 bg-amber-50">
-          <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Check details</AlertTitle>
-          <AlertDescription>{state.message}</AlertDescription>
+        <Alert className="mb-6 border-amber-200 bg-amber-50 text-amber-800">
+          <AlertTriangle className="h-4 w-4 text-amber-600" />
+          <AlertTitle className="text-amber-900">Check details</AlertTitle>
+          <AlertDescription className="text-amber-800">
+            {state.message}
+          </AlertDescription>
         </Alert>
       )}
 

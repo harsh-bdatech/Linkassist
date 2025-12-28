@@ -209,7 +209,7 @@ export default function PricingSection() {
       event: "pricing_plan_selected",
       plan_id: plan.id,
       plan_name: plan.name,
-      billing_cycle: billingCycle,
+      billing_cycle: isYearly ? "yearly" : "monthly",
     });
     redirectToApp(`/signup?plan=${plan.id}`);
   };

@@ -1,3 +1,5 @@
+"use client";
+
 import { Linkedin, Mail } from "lucide-react";
 import Logo from "@/components/ui/logo";
 
@@ -169,6 +171,15 @@ export default function Footer() {
           {/* Copyright */}
           <p className="mt-8 md:mt-0 md:order-1 text-base text-gray-500 dark:text-gray-400">
             &copy; 2025 LinkAssist. All rights reserved.
+          </p>
+        </div>
+
+        {/* Disclaimer */}
+        <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+          <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+            Disclaimer: LinkAssist is not endorsed by or affiliated with the
+            LinkedIn Corporation, registered in the U.S. and other countries.
+            LinkedIn is a trademark of the LinkedIn Corporation.
           </p>
         </div>
       </div>
