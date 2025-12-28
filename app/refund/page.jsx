@@ -33,12 +33,12 @@ export default function RefundPage() {
         </h1>
         <div className="prose prose-lg max-w-none">
           <p className="text-muted-foreground mb-6">
-            Linkassist.in - Effective Date: January 1, 2025
+            linkassist.ai - Effective Date: January 1, 2025
           </p>
 
           <section className="mb-8">
             <p className="mb-6">
-              At Linkassist.in, our goal is to provide a powerful and intuitive
+              At linkassist.ai, our goal is to provide a powerful and intuitive
               AI tool to elevate your LinkedIn presence. We want you to be
               satisfied with our service. This policy outlines your rights and
               our procedures regarding cancellations and refunds.
@@ -192,12 +192,12 @@ export default function RefundPage() {
                   <li>
                     Please send an email to our support team at{" "}
                     <a
-                      href="mailto:support@linkassist.in"
+                      href="mailto:support@linkassist.ai"
                       className="text-blue-600 hover:text-blue-800"
                     >
-                      support@linkassist.in
+                      support@linkassist.ai
                     </a>{" "}
-                    from the email address associated with your Linkassist.in
+                    from the email address associated with your linkassist.ai
                     account.
                   </li>
                   <li>
@@ -222,7 +222,7 @@ export default function RefundPage() {
                   4. Technical Issues
                 </h2>
                 <p>
-                  If you are unable to use the Linkassist.in service due to a
+                  If you are unable to use the linkassist.ai service due to a
                   persistent technical failure or extended downtime originating
                   from our end, please contact our support team immediately. We
                   will investigate the issue, and if we determine it&apos;s a
@@ -249,7 +249,7 @@ export default function RefundPage() {
                   6. Policy Modifications
                 </h2>
                 <p>
-                  Linkassist.in reserves the right to modify this policy at any
+                  linkassist.ai reserves the right to modify this policy at any
                   time. We will notify you of any significant changes by posting
                   the new policy on our website or by sending you an email. Your
                   continued use of our service after such changes have been made
@@ -263,10 +263,10 @@ export default function RefundPage() {
                   If you have any questions about this policy, please don&apos;t
                   hesitate to contact us at{" "}
                   <a
-                    href="mailto:support@linkassist.in"
+                    href="mailto:support@linkassist.ai"
                     className="text-blue-600 hover:text-blue-800"
                   >
-                    support@linkassist.in
+                    support@linkassist.ai
                   </a>
                   .
                 </p>

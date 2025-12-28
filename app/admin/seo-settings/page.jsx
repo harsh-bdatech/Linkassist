@@ -157,7 +157,7 @@ Allow: /
 Disallow: /admin/
 
 # Sitemap
-Sitemap: https://linkassist.in/sitemap.xml`;
+Sitemap: https://linkassist.ai/sitemap.xml`;
     setRobotsTxt(defaultRobots);
     toast.success("Robots.txt reset to default");
   };
@@ -418,7 +418,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
               <Textarea
                 value={robotsTxt}
                 onChange={(e) => setRobotsTxt(e.target.value)}
-                placeholder={`User-agent: *\nAllow: /\n\nSitemap: https://linkassist.in/sitemap.xml`}
+                placeholder={`User-agent: *\nAllow: /\n\nSitemap: https://linkassist.ai/sitemap.xml`}
                 className="font-mono text-sm"
                 rows={12}
               />
@@ -558,7 +558,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
                 <Textarea
                   value={customSitemapUrls}
                   onChange={(e) => setCustomSitemapUrls(e.target.value)}
-                  placeholder={`# Add one URL per line\nhttps://linkassist.in/custom-page\nhttps://linkassist.in/landing/special`}
+                  placeholder={`# Add one URL per line\nhttps://linkassist.ai/custom-page\nhttps://linkassist.ai/landing/special`}
                   className="font-mono text-sm"
                   rows={6}
                 />
@@ -580,7 +580,7 @@ Sitemap: https://linkassist.in/sitemap.xml`;
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                   <div className="font-mono text-sm">
-                    https://linkassist.in/sitemap.xml
+                    https://linkassist.ai/sitemap.xml
                   </div>
                   <Link href="/sitemap.xml" target="_blank">
                     <Button variant="outline" size="sm">

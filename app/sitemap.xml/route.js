@@ -26,7 +26,7 @@ export async function GET() {
     sitemapIncludeCategories ? Category.find().select("slug updatedAt") : [],
   ]);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
 
   // Parse custom URLs
   const customUrlList = customUrls

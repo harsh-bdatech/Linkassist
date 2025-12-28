@@ -41,7 +41,7 @@ export async function generateMetadata({ searchParams }) {
       title: "Blog | LinkAssist",
       description: "Expert LinkedIn growth tips and strategies",
       type: "website",
-      url: "https://linkassist.in/blog",
+      url: "https://linkassist.ai/blog",
     },
   };
 }

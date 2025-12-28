@@ -531,7 +531,7 @@ export default function NewPostPage() {
                     <Input
                       value={canonicalUrl}
                       onChange={(e) => setCanonicalUrl(e.target.value)}
-                      placeholder="https://linkassist.in/blog/..."
+                      placeholder="https://linkassist.ai/blog/..."
                       className=""
                     />
                   </div>

@@ -39,8 +39,8 @@ export default function TermsPage() {
             <p>
               LinkAssist is an AI tool that helps users create LinkedIn content.
               The Service is provided by LinkAssist, having its office at Uttar
-              Pradesh, India and contact at support@linkassist.in. These Terms
-              govern your use of linkassist.in, the web app, and related
+              Pradesh, India and contact at support@linkassist.ai. These Terms
+              govern your use of linkassist.ai, the web app, and related
               services.
             </p>
           </section>
@@ -57,7 +57,7 @@ export default function TermsPage() {
           {/* Add more sections as needed from the full terms */}
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">27. Contact</h2>
-            <p>Questions about these Terms: support@linkassist.in</p>
+            <p>Questions about these Terms: support@linkassist.ai</p>
           </section>
         </div>
       </div>

@@ -13,19 +13,19 @@ const defaultCards = [
   {
     title: "Support",
     description: "Account, billing, or product questions.",
-    email: "support@linkassist.in",
+    email: "support@linkassist.ai",
     icon: "support",
   },
   {
     title: "Sales",
     description: "Plans, pricing, and deployment options.",
-    email: "support@linkassist.in",
+    email: "support@linkassist.ai",
     icon: "sales",
   },
   {
     title: "Partnerships",
     description: "Co-marketing, integrations, affiliates.",
-    email: "support@linkassist.in",
+    email: "support@linkassist.ai",
     icon: "partners",
   },
 ];

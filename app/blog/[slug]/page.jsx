@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
   const settings = await Settings.findOne();
   const separator = settings?.titleSeparator || "|";
   const siteName = settings?.siteName || "LinkAssist";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
 
   return {
     title: `${post.metaTitle || post.title} ${separator} ${siteName}`,
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }) {
 
   const relatedPosts = await getRelatedPosts(post);
   const readingTime = calculateReadingTime(post.content);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
   const postUrl = `${siteUrl}/blog/${post.slug}`;
 
   // Generate JSON-LD Schema
