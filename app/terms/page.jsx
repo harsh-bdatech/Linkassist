@@ -323,12 +323,20 @@ export default function TermsPage() {
               Legal notices and user concerns can be sent to:
             </p>
             <p className="mb-2">Grievance Officer: Ambesh Tiwari</p>
-            <p>Email: support@linkassist.in</p>
+            <p className="mt-2">
+              Email:{" "}
+              <a
+                href="mailto:support@linkassist.ai"
+                className="text-blue-600 hover:text-blue-800"
+              >
+                support@linkassist.ai
+              </a>
+            </p>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">27. Contact</h2>
-            <p>Questions about these Terms: support@linkassist.in</p>
+            <p>Questions about these Terms: support@linkassist.ai</p>
           </section>
         </div>
       </div>
@@ -337,4 +345,3 @@ export default function TermsPage() {
     </div>
   );
 }
-

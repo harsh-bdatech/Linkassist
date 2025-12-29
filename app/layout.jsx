@@ -17,6 +17,7 @@ export const metadata = {
   title: "LinkAssist - The Only LinkedIn Assistant You Ever Need",
   description:
     "Grow your LinkedIn influence with AI-powered content creation, smart scheduling, and analytics. Save 10+ hours weekly.",
+  yandex: "39fc807962616a99",
 };
 
 export default function RootLayout({ children }) {
