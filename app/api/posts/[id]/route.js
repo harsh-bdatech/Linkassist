@@ -84,7 +84,21 @@ export async function PUT(request, { params }) {
         { status: 404 }
       );
     }
-    
+
+    // Purge Cloudflare cache entries related to this post and listing
+    try {
+      const { purgeCloudflareUrls } = await import("@/lib/cloudflare");
+      const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+      const urlsToPurge = [
+        `${origin}/blog`,
+        `${origin}/blog?page=1`,
+        `${origin}/blog/${post.slug}`,
+      ];
+      purgeCloudflareUrls(urlsToPurge).then(() => null).catch(() => null);
+    } catch (e) {
+      console.warn("Skipping Cloudflare purge: helper not available", e.message);
+    }
+
     return NextResponse.json(post);
   } catch (error) {
     console.error("Error updating post:", error);
@@ -119,7 +133,21 @@ export async function DELETE(request, { params }) {
         { status: 404 }
       );
     }
-    
+
+    // Purge cache for the post and listing
+    try {
+      const { purgeCloudflareUrls } = await import("@/lib/cloudflare");
+      const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+      const urlsToPurge = [
+        `${origin}/blog`,
+        `${origin}/blog?page=1`,
+        `${origin}/blog/${post.slug}`,
+      ];
+      purgeCloudflareUrls(urlsToPurge).then(() => null).catch(() => null);
+    } catch (e) {
+      console.warn("Skipping Cloudflare purge: helper not available", e.message);
+    }
+
     return NextResponse.json({ message: "Post deleted successfully" });
   } catch (error) {
     console.error("Error deleting post:", error);

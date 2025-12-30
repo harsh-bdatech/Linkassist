@@ -8,12 +8,7 @@ import { Eye, ArrowRight, Clock, TrendingUp } from "lucide-react";
 import Navigation from "@/components/landingpage/Navigation";
 import Footer from "@/components/landingpage/Footer";
 import { BlogHero } from "@/components/blog/blog-hero";
-import dynamic from "next/dynamic";
-const FeaturedPosts = dynamic(
-  () =>
-    import("@/components/blog/featured-posts").then((mod) => mod.FeaturedPosts),
-  { ssr: false }
-);
+import { FeaturedPosts } from "@/components/blog/featured-posts";
 import { NewsletterCTA } from "@/components/blog/footer-cta";
 import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
 

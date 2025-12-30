@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "create-indexes": "node scripts/create-indexes.js",
+    "bench": "node scripts/bench.js",
+    "purge-cloudflare": "node scripts/purge-cloudflare.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.946.0",

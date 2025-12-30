@@ -9,7 +9,7 @@ import { generateSlug } from "@/lib/utils/generateSlug";
 export async function GET(request) {
   try {
     await dbConnect();
-    
+
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
     const category = searchParams.get("category");
@@ -52,33 +52,30 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     const session = await getServerSession(authOptions);
-    
+
     if (!session) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     await dbConnect();
-    
+
     const data = await request.json();
-    
+
     // Generate slug from title if not provided
     if (!data.slug && data.title) {
       data.slug = generateSlug(data.title);
     }
-    
+
     // Check for duplicate slug
     const existingPost = await Post.findOne({ slug: data.slug });
     if (existingPost) {
       // Append timestamp to make unique
       data.slug = `${data.slug}-${Date.now()}`;
     }
-    
+
     // Set author from session
     data.author = session.user.id;
-    
+
     // Set publishedAt if status is published
     if (data.status === "published" && !data.publishedAt) {
       data.publishedAt = new Date();
@@ -86,36 +83,70 @@ export async function POST(request) {
 
     // Sanitize array fields - ensure they are proper arrays
     // Using Mixed type in schema now, so we can safely pass arrays
-    console.log("Before sanitization - metaKeywords:", data.metaKeywords, "tags:", data.tags);
-    
+    console.log(
+      "Before sanitization - metaKeywords:",
+      data.metaKeywords,
+      "tags:",
+      data.tags
+    );
+
     // Handle metaKeywords
     if (!Array.isArray(data.metaKeywords)) {
-      if (typeof data.metaKeywords === 'string' && data.metaKeywords.trim()) {
+      if (typeof data.metaKeywords === "string" && data.metaKeywords.trim()) {
         data.metaKeywords = [data.metaKeywords.trim()];
       } else {
         data.metaKeywords = [];
       }
     } else {
-      data.metaKeywords = data.metaKeywords.filter(k => k && typeof k === 'string' && k.trim()).map(k => k.trim());
+      data.metaKeywords = data.metaKeywords
+        .filter((k) => k && typeof k === "string" && k.trim())
+        .map((k) => k.trim());
     }
-    
+
     // Handle tags
     if (!Array.isArray(data.tags)) {
-      if (typeof data.tags === 'string' && data.tags.trim()) {
+      if (typeof data.tags === "string" && data.tags.trim()) {
         data.tags = [data.tags.trim()];
       } else {
         data.tags = [];
       }
     } else {
-      data.tags = data.tags.filter(t => t && typeof t === 'string' && t.trim()).map(t => t.trim());
+      data.tags = data.tags
+        .filter((t) => t && typeof t === "string" && t.trim())
+        .map((t) => t.trim());
     }
 
-    console.log("After sanitization - metaKeywords:", data.metaKeywords, "tags:", data.tags);
+    console.log(
+      "After sanitization - metaKeywords:",
+      data.metaKeywords,
+      "tags:",
+      data.tags
+    );
 
     // Create and save post
     const post = new Post(data);
     await post.save();
-    
+
+    // Purge relevant Cloudflare cache entries (fire-and-forget)
+    try {
+      const { purgeCloudflareUrls } = await import("@/lib/cloudflare");
+      const origin =
+        process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+      const urlsToPurge = [
+        `${origin}/blog`,
+        `${origin}/blog?page=1`,
+        `${origin}/blog/${post.slug}`,
+      ];
+      purgeCloudflareUrls(urlsToPurge)
+        .then(() => null)
+        .catch(() => null);
+    } catch (e) {
+      console.warn(
+        "Skipping Cloudflare purge: helper not available",
+        e.message
+      );
+    }
+
     return NextResponse.json(post, { status: 201 });
   } catch (error) {
     console.error("Error creating post:", error);

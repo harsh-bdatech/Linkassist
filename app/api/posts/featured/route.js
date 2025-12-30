@@ -68,6 +68,24 @@ export async function POST(request) {
       .populate("category", "name slug")
       .populate("author", "name email");
 
+    // Purge blog listing and featured content when featured post changes
+    try {
+      const { purgeCloudflareUrls } = await import("@/lib/cloudflare");
+      const origin =
+        process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+      const urlsToPurge = [`${origin}/blog`, `${origin}/blog?page=1`];
+      if (updatedPost?.slug)
+        urlsToPurge.push(`${origin}/blog/${updatedPost.slug}`);
+      purgeCloudflareUrls(urlsToPurge)
+        .then(() => null)
+        .catch(() => null);
+    } catch (e) {
+      console.warn(
+        "Skipping Cloudflare purge: helper not available",
+        e.message
+      );
+    }
+
     return NextResponse.json({
       success: true,
       featuredPost: updatedPost,
