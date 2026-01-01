@@ -31,7 +31,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
         <div className="prose prose-lg max-w-none">
           <p className="text-muted-foreground mb-6">
-            Last Updated: January 1, 2025
+            Last Updated: January 1, 2026
           </p>
 
           <section className="mb-8">
@@ -70,7 +70,7 @@ export default function TermsPage() {
             <p>
               Provide accurate details when you register. Keep your password
               safe. You are responsible for all activity in your account. Tell
-              us at support@linkassist.in if you suspect misuse.
+              us at support@linkassist.ai if you suspect misuse.
             </p>
           </section>
 

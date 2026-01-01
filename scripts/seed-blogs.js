@@ -150,13 +150,13 @@ const categories = [
 // Sample blog posts
 const blogPosts = [
   {
-    title: "10 LinkedIn Profile Optimization Tips for 2025",
-    slug: "10-linkedin-profile-optimization-tips-2025",
+    title: "10 LinkedIn Profile Optimization Tips for 2026",
+    slug: "10-linkedin-profile-optimization-tips-2026",
     excerpt:
-      "Learn how to optimize your LinkedIn profile to attract more opportunities and connections in 2025.",
+      "Learn how to optimize your LinkedIn profile to attract more opportunities and connections in 2026.",
     content: `
 <h2>Introduction</h2>
-<p>Your LinkedIn profile is your digital first impression. In 2025, with over 1 billion users on the platform, standing out requires strategic optimization. Here are 10 proven tips to transform your profile.</p>
+<p>Your LinkedIn profile is your digital first impression. In 2026, with over 1 billion users on the platform, standing out requires strategic optimization. Here are 10 proven tips to transform your profile.</p>
 
 <h2>1. Craft a Compelling Headline</h2>
 <p>Your headline is prime real estate. Instead of just listing your job title, describe the value you bring. Use keywords your target audience searches for.</p>
@@ -193,13 +193,13 @@ const blogPosts = [
 <h2>Conclusion</h2>
 <p>An optimized LinkedIn profile is your 24/7 personal marketer. Implement these tips and watch your visibility, connections, and opportunities grow.</p>
     `,
-    metaTitle: "10 LinkedIn Profile Optimization Tips for 2025 | LinkAssist",
+    metaTitle: "10 LinkedIn Profile Optimization Tips for 2026 | LinkAssist",
     metaDescription:
-      "Discover 10 proven LinkedIn profile optimization tips for 2025. Learn how to attract more opportunities and stand out from the crowd.",
+      "Discover 10 proven LinkedIn profile optimization tips for 2026. Learn how to attract more opportunities and stand out from the crowd.",
     metaKeywords: [
       "LinkedIn optimization",
       "LinkedIn profile tips",
-      "LinkedIn 2025",
+      "LinkedIn 2026",
       "profile optimization",
     ],
     focusKeyword: "LinkedIn profile optimization",
@@ -271,9 +271,9 @@ const blogPosts = [
 <h2>Conclusion</h2>
 <p>Consistency beats virality. Show up daily, provide value, and your LinkedIn presence will compound over time.</p>
     `,
-    metaTitle: "Ultimate LinkedIn Content Strategy Guide 2025 | LinkAssist",
+    metaTitle: "Ultimate LinkedIn Content Strategy Guide 2026 | LinkAssist",
     metaDescription:
-      "Learn how to create a winning LinkedIn content strategy. Discover what works in 2025 and how to grow your audience.",
+      "Learn how to create a winning LinkedIn content strategy. Discover what works in 2026 and how to grow your audience.",
     metaKeywords: [
       "LinkedIn content strategy",
       "LinkedIn marketing",
@@ -495,8 +495,8 @@ const blogPosts = [
     categorySlug: "content-strategy",
   },
   {
-    title: "Social Selling on LinkedIn: Complete Guide for 2025",
-    slug: "social-selling-linkedin-complete-guide-2025",
+    title: "Social Selling on LinkedIn: Complete Guide for 2026",
+    slug: "social-selling-linkedin-complete-guide-2026",
     excerpt:
       "Learn how to use LinkedIn for social selling and generate leads consistently.",
     content: `
@@ -550,7 +550,7 @@ const blogPosts = [
 <h2>Conclusion</h2>
 <p>Social selling is a long game. Build relationships first, and sales will follow naturally.</p>
     `,
-    metaTitle: "Social Selling on LinkedIn: Complete 2025 Guide | LinkAssist",
+    metaTitle: "Social Selling on LinkedIn: Complete 2026 Guide | LinkAssist",
     metaDescription:
       "Master social selling on LinkedIn with this complete guide. Learn strategies to generate leads and close deals.",
     metaKeywords: [
@@ -571,8 +571,8 @@ const blogPosts = [
     categorySlug: "social-selling",
   },
   {
-    title: "LinkedIn Career Tips: Land Your Dream Job in 2025",
-    slug: "linkedin-career-tips-dream-job-2025",
+    title: "LinkedIn Career Tips: Land Your Dream Job in 2026",
+    slug: "linkedin-career-tips-dream-job-2026",
     excerpt:
       "Use LinkedIn strategically to find and land your dream job with these proven tips.",
     content: `
@@ -613,7 +613,7 @@ const blogPosts = [
     `,
     metaTitle: "LinkedIn Career Tips: Land Your Dream Job | LinkAssist",
     metaDescription:
-      "Learn how to use LinkedIn to find and land your dream job. Career tips and strategies for 2025.",
+      "Learn how to use LinkedIn to find and land your dream job. Career tips and strategies for 2026.",
     metaKeywords: ["LinkedIn job search", "career tips", "find a job LinkedIn"],
     focusKeyword: "LinkedIn career tips",
     featuredImage: {
@@ -694,13 +694,13 @@ const blogPosts = [
     categorySlug: "linkedin-growth",
   },
   {
-    title: "LinkedIn Hashtag Strategy: What Works in 2025",
-    slug: "linkedin-hashtag-strategy-2025",
+    title: "LinkedIn Hashtag Strategy: What Works in 2026",
+    slug: "linkedin-hashtag-strategy-2026",
     excerpt:
       "Learn how to use hashtags effectively on LinkedIn to increase your content reach.",
     content: `
 <h2>Do Hashtags Still Work on LinkedIn?</h2>
-<p>Yes! Hashtags help categorize your content and increase discoverability. But strategy matters more than ever in 2025.</p>
+<p>Yes! Hashtags help categorize your content and increase discoverability. But strategy matters more than ever in 2026.</p>
 
 <h2>How LinkedIn Hashtags Work</h2>
 <p>When you add hashtags, your post can appear in the hashtag feed for users who follow those tags. It's additional distribution beyond your network.</p>
@@ -739,9 +739,9 @@ const blogPosts = [
 <p>Hashtags are one tool in your LinkedIn toolkit. Use them strategically to complement great content, not replace it.</p>
     `,
     metaTitle:
-      "LinkedIn Hashtag Strategy for 2025 | Complete Guide | LinkAssist",
+      "LinkedIn Hashtag Strategy for 2026 | Complete Guide | LinkAssist",
     metaDescription:
-      "Master LinkedIn hashtags with this complete strategy guide. Learn what works in 2025 to increase reach.",
+      "Master LinkedIn hashtags with this complete strategy guide. Learn what works in 2026 to increase reach.",
     metaKeywords: ["LinkedIn hashtags", "hashtag strategy", "LinkedIn reach"],
     focusKeyword: "LinkedIn hashtag strategy",
     featuredImage: {

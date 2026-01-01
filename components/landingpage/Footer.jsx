@@ -11,7 +11,7 @@ const footerSections = [
       { name: "Pricing", href: "/pricing" },
       {
         name: "Integrations",
-        href: "/coming-soon?title=Integrations&description=Connect with your favorite tools and platforms. More integrations coming soon.&date=Q1 2025",
+        href: "/coming-soon?title=Integrations&description=Connect with your favorite tools and platforms. More integrations coming soon.&date=Q1 2026",
       },
     ],
   },
@@ -20,7 +20,7 @@ const footerSections = [
     links: [
       {
         name: "Guides",
-        href: "/coming-soon?title=User Guides&description=Step-by-step guides to master LinkedIn automation and grow your presence.&date=Q2 2025",
+        href: "/coming-soon?title=User Guides&description=Step-by-step guides to master LinkedIn automation and grow your presence.&date=Q2 2026",
       },
       {
         name: "Blog",
@@ -41,7 +41,7 @@ const footerSections = [
       },
       {
         name: "Partners",
-        href: "/coming-soon?title=Partners&description=Partnership opportunities and our ecosystem of trusted partners.&date=Q2 2025",
+        href: "/coming-soon?title=Partners&description=Partnership opportunities and our ecosystem of trusted partners.&date=Q2 2026",
       },
     ],
   },
@@ -170,7 +170,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <p className="mt-8 md:mt-0 md:order-1 text-base text-gray-500 dark:text-gray-400">
-            &copy; 2025 LinkAssist. All rights reserved.
+            &copy; 2026 LinkAssist. All rights reserved.
           </p>
         </div>
 

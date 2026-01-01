@@ -75,7 +75,6 @@ export async function POST(request) {
       !process.env.SMTP_USER ||
       !process.env.SMTP_PASS
     ) {
-
       // Still process the form data for logging
       const formData = await request.formData();
       const contactData = {
@@ -86,7 +85,6 @@ export async function POST(request) {
         message: formData.get("message"),
         timestamp: new Date().toISOString(),
       };
-
 
       return NextResponse.json({
         status: "success",
@@ -233,8 +231,8 @@ export async function POST(request) {
           </div>
           
           <div class="footer">
-            <p>© 2025 LinkAssist. All rights reserved.</p>
-            <p><a href="${process.env.NEXTAUTH_URL}">Visit our website</a> | <a href="mailto:support@linkassist.in">Contact support</a></p>
+            <p>© 2026 LinkAssist. All rights reserved.</p>
+            <p><a href="${process.env.NEXTAUTH_URL}">Visit our website</a> | <a href="mailto:support@linkassist.ai">Contact support</a></p>
           </div>
         </div>
       </body>
@@ -244,8 +242,8 @@ export async function POST(request) {
     try {
       // Send email to support team
       await transporter.sendMail({
-        from: `"LinkAssist Contact" <no-reply@linkassist.in>`,
-        to: "support@linkassist.in",
+        from: `"LinkAssist Contact" <no-reply@linkassist.ai>`,
+        to: "support@linkassist.ai",
         replyTo: contactData.email,
         subject: `New Contact: ${contactData.topic} - ${contactData.name}`,
         html: supportEmailHtml,
@@ -264,9 +262,9 @@ Reply to: ${contactData.email}
 
       // Send confirmation email to user
       await transporter.sendMail({
-        from: `"LinkAssist" <no-reply@linkassist.in>`,
+        from: `"LinkAssist" <no-reply@linkassist.ai>`,
         to: contactData.email,
-        replyTo: "support@linkassist.in",
+        replyTo: "support@linkassist.ai",
         subject: "Thank you for contacting LinkAssist",
         html: userEmailHtml,
         text: `
@@ -282,7 +280,6 @@ The LinkAssist Team
 Visit our website: ${process.env.NEXTAUTH_URL}
         `,
       });
-
     } catch (emailError) {
       console.error("Failed to send contact form emails", {
         error: emailError.message,

@@ -5,7 +5,7 @@ import { sendGTMEvent } from "@/lib/gtm";
 import { ArrowUpRight } from "lucide-react";
 
 function formatDate(dateString) {
-  if (!dateString) return "December 2025";
+  if (!dateString) return "December 2026";
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }

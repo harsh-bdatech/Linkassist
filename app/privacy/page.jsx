@@ -31,10 +31,10 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
         <div className="prose prose-lg max-w-none">
           <p className="text-muted-foreground mb-2">
-            linkassist.ai - Effective Date: January 1, 2025
+            linkassist.ai - Effective Date: January 1, 2026
           </p>
           <p className="text-muted-foreground mb-6">
-            Last Updated: December 28, 2025
+            Last Updated: December 28, 2026
           </p>
 
           <section className="mb-8 p-6 bg-blue-50 border border-blue-100 rounded-xl">

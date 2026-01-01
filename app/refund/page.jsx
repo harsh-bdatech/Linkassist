@@ -33,7 +33,7 @@ export default function RefundPage() {
         </h1>
         <div className="prose prose-lg max-w-none">
           <p className="text-muted-foreground mb-6">
-            linkassist.ai - Effective Date: January 1, 2025
+            linkassist.ai - Effective Date: January 1, 2026
           </p>
 
           <section className="mb-8">
