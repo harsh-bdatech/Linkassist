@@ -35,6 +35,13 @@ const emailStyles = `
       color: #ffffff; 
       padding: 24px; 
       text-align: center; 
+      display: block;
+    }
+    .header img {
+      display: block;
+      margin: 0 auto 12px;
+      max-width: 150px;
+      height: auto;
     }
     .header h1 { 
       margin: 0; 
@@ -62,8 +69,11 @@ const emailStyles = `
       color: #0A66C2; 
       text-decoration: none; 
     }
+    a { color: #0A66C2; text-decoration: none; }
+    a:hover { text-decoration: underline; }
     p { margin: 0 0 16px 0; }
     strong { color: #2c3e50; }
+    img { border: 0; display: block; outline: none; text-decoration: none; }
   </style>
 `;
 
@@ -160,6 +170,7 @@ export async function POST(request) {
       <body>
         <div class="container">
           <div class="header">
+            <img src="https://linkassist.ai/logo.png" alt="LinkAssist Logo" style="max-width: 150px; height: auto; margin-bottom: 12px;">
             <h1>New Contact Form Submission</h1>
           </div>
           
@@ -210,6 +221,7 @@ export async function POST(request) {
       <body>
         <div class="container">
           <div class="header">
+            <img src="https://linkassist.ai/LinkAssistLogo/logo.png" alt="LinkAssist Logo" style="max-width: 150px; height: auto; margin-bottom: 12px;">
             <h1>Thank you for contacting LinkAssist</h1>
           </div>
           
