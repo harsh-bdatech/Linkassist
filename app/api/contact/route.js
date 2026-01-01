@@ -79,6 +79,10 @@ const emailStyles = `
 
 export async function POST(request) {
   try {
+    // Get the site URL from environment
+    const siteUrl = process.env.NEXTAUTH_URL || "https://linkassist.ai";
+    const logoUrl = `${siteUrl}/linkassist.svg`;
+
     // Check if SMTP is configured
     if (
       !process.env.SMTP_HOST ||
@@ -170,7 +174,7 @@ export async function POST(request) {
       <body>
         <div class="container">
           <div class="header">
-            <img src="https://linkassist.ai/linkassist.svg" alt="LinkAssist Logo" style="max-width: 120px; height: auto; margin-bottom: 12px;">
+            <img src="${logoUrl}" alt="LinkAssist Logo" style="max-width: 120px; height: auto; margin-bottom: 12px;">
             <h1>New Contact Form Submission</h1>
           </div>
           
@@ -221,7 +225,7 @@ export async function POST(request) {
       <body>
         <div class="container">
           <div class="header">
-            <img src="https://linkassist.ai/linkassist.svg" alt="LinkAssist Logo" style="max-width: 120px; height: auto; margin-bottom: 12px;">
+            <img src="${logoUrl}" alt="LinkAssist Logo" style="max-width: 120px; height: auto; margin-bottom: 12px;">
             <h1>Thank you for contacting LinkAssist</h1>
           </div>
           
