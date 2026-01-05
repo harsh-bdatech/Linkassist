@@ -43,7 +43,7 @@ export default function AnalyticsSection() {
     <section className="py-16 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:text-center ">
-          <Badge variant="outline" className="text-[#0077B5] border-[#0077B5]">
+          <Badge variant="outline" className="text-[#0066B2] border-[#0066B2]">
             Analytics
           </Badge>
           <h2 className=" mt-2 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
@@ -58,7 +58,7 @@ export default function AnalyticsSection() {
               {analyticsFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-gradient-to-r from-[#0077B5] to-[#005582] text-white">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-gradient-to-r from-[#0066B2] to-[#004D8A] text-white">
                       <feature.icon className="h-6 w-6" />
                     </div>
                   </div>
@@ -105,7 +105,7 @@ export default function AnalyticsSection() {
                 {/* <div className="grid grid-cols-3 gap-4 text-center">
                   <Card>
                     <CardContent className="p-4">
-                      <div className="text-2xl font-bold text-[#0077B5]">
+                      <div className="text-2xl font-bold text-[#0066B2]">
                         12.5K
                       </div>
                       <div className="text-sm text-gray-500">Impressions</div>
@@ -113,7 +113,7 @@ export default function AnalyticsSection() {
                   </Card>
                   <Card>
                     <CardContent className="p-4">
-                      <div className="text-2xl font-bold text-[#0077B5]">
+                      <div className="text-2xl font-bold text-[#0066B2]">
                         1,847
                       </div>
                       <div className="text-sm text-gray-500">Engagements</div>
@@ -121,7 +121,7 @@ export default function AnalyticsSection() {
                   </Card>
                   <Card>
                     <CardContent className="p-4">
-                      <div className="text-2xl font-bold text-[#0077B5]">
+                      <div className="text-2xl font-bold text-[#0066B2]">
                         234
                       </div>
                       <div className="text-sm text-gray-500">New Followers</div>

@@ -6,7 +6,7 @@ import { sendGTMEvent } from "@/lib/gtm";
 import { Clock, Eye, TrendingUp, ArrowRight } from "lucide-react";
 
 const categoryColorMap = {
-  blue: "bg-[#0077B5]/10 text-[#0077B5] dark:bg-[#0077B5]/20 dark:text-[#0077B5]",
+  blue: "bg-[#0066B2]/10 text-[#0066B2] dark:bg-[#0066B2]/20 dark:text-[#0066B2]",
   teal: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/50 dark:text-cyan-300",
   coral:
     "bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300",
@@ -16,7 +16,7 @@ const categoryColorMap = {
 };
 
 const colorGradientMap = {
-  blue: "from-[#0077B5] to-[#005582]",
+  blue: "from-[#0066B2] to-[#004D8A]",
   teal: "from-cyan-400 to-cyan-600",
   coral: "from-orange-400 to-orange-600",
   green: "from-emerald-400 to-emerald-600",
@@ -54,7 +54,7 @@ export function BlogCard({
           is_trending: isTrending,
         });
       }}
-      className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0077B5] dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 animate-fadeIn"
+      className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0066B2] dark:hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10 animate-fadeIn"
     >
       <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden lg:w-[40%] lg:h-72">
         {image ? (
@@ -98,7 +98,7 @@ export function BlogCard({
         </div>
 
         {/* Title */}
-        <h3 className="mb-3 text-lg sm:text-xl lg:text-xl font-bold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-[#0077B5] dark:group-hover:text-[#0077B5] transition line-clamp-2">
+        <h3 className="mb-3 text-lg sm:text-xl lg:text-xl font-bold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-[#0066B2] dark:group-hover:text-[#0066B2] transition line-clamp-2">
           {title}
         </h3>
 
@@ -133,7 +133,7 @@ export function BlogCard({
             <span className="text-xs font-medium text-gray-700 dark:text-gray-300 hidden sm:inline truncate">
               Team LinkAssist
             </span>
-            <ArrowRight className="h-4 w-4 text-[#0077B5] dark:text-[#0077B5] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-[#0066B2] dark:text-[#0066B2] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
           </div>
         </div>
       </div>

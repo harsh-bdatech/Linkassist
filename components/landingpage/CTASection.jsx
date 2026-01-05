@@ -31,7 +31,7 @@ export default function CTASection() {
   return (
     <section
       id="cta-section"
-      className="bg-linear-to-r from-[#0077B5] to-[#005582] text-white"
+      className="bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white"
     >
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
         <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -43,7 +43,7 @@ export default function CTASection() {
           <Button
             size="lg"
             variant="secondary"
-            className="bg-white text-[#0077B5] hover:bg-gray-50 hover:text-[#005582]"
+            className="bg-white text-[#0066B2] hover:bg-gray-50 hover:text-[#004D8A]"
             onClick={handleGetStarted}
             suppressHydrationWarning
           >
@@ -52,7 +52,7 @@ export default function CTASection() {
           <Button
             size="lg"
             variant="outline"
-            className="border-white text-black hover:bg-white hover:text-[#0077B5]"
+            className="border-white text-black hover:bg-white hover:text-[#0066B2]"
             onClick={handleWatchDemo}
             suppressHydrationWarning
           >

@@ -132,14 +132,14 @@ export default function Navigation() {
                 }}
                 className={`px-3 py-2 text-sm font-medium transition-colors relative ${
                   isActive(item.href)
-                    ? "text-[#0077B5] font-semibold"
+                    ? "text-[#0066B2] font-semibold"
                     : "text-gray-500 hover:text-gray-700"
                 }`}
                 suppressHydrationWarning
               >
                 {item.label}
                 {isActive(item.href) && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0077B5] rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0066B2] rounded-full" />
                 )}
               </button>
             ))}
@@ -149,7 +149,7 @@ export default function Navigation() {
           <div className="hidden md:flex items-center space-x-4">
             <Button
               onClick={handleGetStarted}
-              className="bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466]"
+              className="bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70]"
             >
               Get Started
             </Button>
@@ -188,7 +188,7 @@ export default function Navigation() {
                           }}
                           className={`w-full px-4 py-3 text-base font-medium text-left rounded-lg transition-all duration-200 ${
                             isActive(item.href)
-                              ? "text-[#0077B5] bg-[#0077B5]/10 font-semibold shadow-sm"
+                              ? "text-[#0066B2] bg-[#0066B2]/10 font-semibold shadow-sm"
                               : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
                           }`}
                         >
@@ -202,7 +202,7 @@ export default function Navigation() {
                           setIsOpen(false);
                           handleGetStarted();
                         }}
-                        className="w-full bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] py-3 text-base font-semibold"
+                        className="w-full bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] py-3 text-base font-semibold"
                       >
                         Get Started
                       </Button>

@@ -22,7 +22,7 @@ export default function ContactPage() {
           <div className="mb-8 text-center">
             <Badge
               variant="outline"
-              className="text-[#0077B5] border-[#0077B5]"
+              className="text-[#0066B2] border-[#0066B2]"
             >
               Channels
             </Badge>

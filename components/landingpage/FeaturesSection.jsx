@@ -56,7 +56,7 @@ export default function FeaturesSection() {
     <section id="features" className="py-16 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:text-center">
-          <Badge variant="outline" className="text-[#0077B5] border-[#0077B5]">
+          <Badge variant="outline" className="text-[#0066B2] border-[#0066B2]">
             Features
           </Badge>
         </div>
@@ -79,7 +79,7 @@ export default function FeaturesSection() {
                 className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
                 <CardContent className="p-8">
-                  <div className="w-12 h-12 bg-gradient-to-r from-[#0077B5] to-[#005582] rounded-lg flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 bg-gradient-to-r from-[#0066B2] to-[#004D8A] rounded-lg flex items-center justify-center mb-6">
                     <feature.icon className="h-6 w-6 text-white" />
                   </div>
                   <CardTitle className="text-lg font-medium text-gray-900 dark:text-white mb-2">

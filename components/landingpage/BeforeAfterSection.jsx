@@ -83,14 +83,14 @@ export default function BeforeAfterSection() {
         <div className="lg:text-center">
           <Badge
             variant="outline"
-            className="text-[#0077B5] border-[#0077B5] mb-4"
+            className="text-[#0066B2] border-[#0066B2] mb-4"
           >
             Workflow Transformation
           </Badge>
 
           <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-3">
             Before vs. After{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0077B5] to-[#005582]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0066B2] to-[#004D8A]">
               LinkAssist
             </span>
           </h2>
@@ -207,7 +207,7 @@ export default function BeforeAfterSection() {
               {/* After Section - Always shows Autopilot */}
               <div className="p-6">
                 <div className="flex items-center ">
-                  <div className="w-3 h-3 bg-[#0077B5] rounded-full mr-3"></div>
+                  <div className="w-3 h-3 bg-[#0066B2] rounded-full mr-3"></div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     After LinkAssist
                   </h3>
@@ -223,10 +223,10 @@ export default function BeforeAfterSection() {
 
                     {/* Always On Toggle */}
                     <div className="relative inline-flex items-center">
-                      <div className="relative inline-flex h-13 w-23 items-center rounded-full bg-[#0077B5] shadow-lg cursor-not-allowed">
+                      <div className="relative inline-flex h-13 w-23 items-center rounded-full bg-[#0066B2] shadow-lg cursor-not-allowed">
                         <span className="inline-block h-8 w-8 transform rounded-full bg-white shadow-lg translate-x-13">
                           <span className="flex h-full w-full items-center justify-center">
-                            <span className="h-5 w-5 rounded-full border-2 border-[#0077B5] bg-[#0077B5]" />
+                            <span className="h-5 w-5 rounded-full border-2 border-[#0066B2] bg-[#0066B2]" />
                           </span>
                         </span>
                       </div>
@@ -242,19 +242,19 @@ export default function BeforeAfterSection() {
         <div className="mt-12 text-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-[#0077B5]">10x</div>
+              <div className="text-3xl font-bold text-[#0066B2]">10x</div>
               <div className="text-sm text-gray-500 dark:text-gray-400">
                 Faster Content Creation
               </div>
             </div>
             <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-[#0077B5]">95%</div>
+              <div className="text-3xl font-bold text-[#0066B2]">95%</div>
               <div className="text-sm text-gray-500 dark:text-gray-400">
                 Time Saved Weekly
               </div>
             </div>
             <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-[#0077B5]">300%</div>
+              <div className="text-3xl font-bold text-[#0066B2]">300%</div>
               <div className="text-sm text-gray-500 dark:text-gray-400">
                 Average Growth Increase
               </div>

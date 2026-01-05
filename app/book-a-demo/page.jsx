@@ -18,7 +18,7 @@ export default function BookDemoPage() {
             <div className="mx-auto max-w-3xl text-center">
               <Badge
                 variant="outline"
-                className="text-[#0077B5] border-[#0077B5]"
+                className="text-[#0066B2] border-[#0066B2]"
               >
                 Book a Demo
               </Badge>

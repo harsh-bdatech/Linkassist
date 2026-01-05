@@ -189,7 +189,7 @@ export default function FAQSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered FAQ Header */}
         <div className="lg:text-center mb-12">
-          <Badge variant="outline" className="text-[#0077B5] border-[#0077B5]">
+          <Badge variant="outline" className="text-[#0066B2] border-[#0066B2]">
             FAQ
           </Badge>
           <h2 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
@@ -240,10 +240,10 @@ export default function FAQSection() {
                               className="w-full flex items-start justify-between text-left group"
                             >
                               <div className="flex items-start space-x-3 flex-1">
-                                <span className="shrink-0 w-6 h-6 bg-blue-100 dark:bg-blue-900 text-[#0077B5] dark:text-[#0077B5] rounded-full flex items-center justify-center text-sm font-medium">
+                                <span className="shrink-0 w-6 h-6 bg-blue-100 dark:bg-blue-900 text-[#0066B2] dark:text-[#0066B2] rounded-full flex items-center justify-center text-sm font-medium">
                                   {index + 1}
                                 </span>
-                                <span className="text-gray-900 dark:text-white font-medium group-hover:text-[#0077B5] dark:group-hover:text-[#0077B5] transition-colors duration-200">
+                                <span className="text-gray-900 dark:text-white font-medium group-hover:text-[#0066B2] dark:group-hover:text-[#0066B2] transition-colors duration-200">
                                   {item.question}
                                 </span>
                               </div>

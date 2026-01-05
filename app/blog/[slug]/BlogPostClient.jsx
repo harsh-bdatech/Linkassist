@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
 import {
   ArrowLeft,
   Calendar,
@@ -53,11 +54,33 @@ function addHeadingIds(htmlContent) {
 
 export default function BlogPostClient({ post, relatedPosts }) {
   const [readingProgress, setReadingProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("");
   const [copied, setCopied] = useState(false);
+  const { toast } = useToast();
 
   const tableOfContents = extractHeadings(post.content);
   const processedContent = addHeadingIds(post.content);
+
+  // Track view count - non-blocking with sendBeacon
+  useEffect(() => {
+    // Use sendBeacon for reliable tracking without blocking page render
+    if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+      try {
+        const url = `/api/posts/${post.slug}/views`;
+        navigator.sendBeacon(url);
+        console.log(`✅ View tracked for: ${post.slug}`);
+      } catch (error) {
+        console.error("Failed to track view:", error);
+      }
+    } else {
+      // Fallback for older browsers - fire and forget with fetch
+      fetch(`/api/posts/${post.slug}/views`, {
+        method: "POST",
+        keepalive: true, // Keep connection alive even if page unloads
+      }).catch(() => {
+        // Silently fail - don't block page functionality
+      });
+    }
+  }, [post.slug]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,18 +89,6 @@ export default function BlogPostClient({ post, relatedPosts }) {
         document.documentElement.scrollHeight - window.innerHeight;
       const progress = (scrollTop / docHeight) * 100;
       setReadingProgress(Math.min(progress, 100));
-
-      // Find active section
-      const sections = tableOfContents.map((item) =>
-        document.getElementById(item.id)
-      );
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.getBoundingClientRect().top <= 150) {
-          setActiveSection(tableOfContents[i].id);
-          break;
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -129,7 +140,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
       {/* Reading Progress Bar - z-40 to stay below navbar */}
       <div className="fixed top-16 left-0 right-0 z-40 h-1 bg-gray-200">
         <div
-          className="h-full bg-linear-to-r from-[#0077B5] to-[#005582] transition-all duration-150"
+          className="h-full bg-linear-to-r from-brand-blue to-brand-blue-hover transition-all duration-150"
           style={{ width: `${readingProgress}%` }}
         />
       </div>
@@ -140,7 +151,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6">
-              <Link href="/blog" className="hover:text-[#0077B5] transition">
+              <Link href="/blog" className="hover:text-brand-blue transition">
                 Blog
               </Link>
               <span className="text-gray-300 dark:text-gray-600">→</span>
@@ -155,14 +166,14 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 href={`/blog?category=${post.category.slug}`}
                 className="inline-block mb-6"
               >
-                <span className="inline-flex px-4 py-1.5 rounded-full text-sm font-semibold bg-[#0077B5] text-white hover:bg-[#005582] transition-colors shadow-sm">
+                <span className="inline-flex px-4 py-1.5 rounded-full text-sm font-semibold bg-[#0066B2] text-white hover:bg-[#004D8A] transition-colors shadow-sm">
                   {post.category.name}
                 </span>
               </Link>
             )}
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8 leading-tight break-words">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8 leading-tight tracking-tight break-words">
               {post.title}
             </h1>
 
@@ -192,17 +203,17 @@ export default function BlogPostClient({ post, relatedPosts }) {
               <div className="hidden sm:block h-6 w-px bg-gray-200 dark:bg-gray-700"></div>
 
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#0077B5]" />
+                <Calendar className="w-4 h-4 text-[#0066B2]" />
                 <span>{formattedDate}</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#0077B5]" />
+                <Clock className="w-4 h-4 text-[#0066B2]" />
                 <span>{post.readingTime} min read</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[#0077B5]" />
+                <Eye className="w-4 h-4 text-[#0066B2]" />
                 <span>
                   {post.views > 1000
                     ? `${(post.views / 1000).toFixed(1)}K`
@@ -224,7 +235,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   )}&url=${encodeURIComponent(post.postUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0077B5] hover:border-[#0077B5] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
+                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
@@ -234,7 +245,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0077B5] hover:border-[#0077B5] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
+                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -244,13 +255,19 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0077B5] hover:border-[#0077B5] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
+                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
                 <button
-                  onClick={() => navigator.clipboard.writeText(post.postUrl)}
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0077B5] hover:border-[#0077B5] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
+                  onClick={() => {
+                    navigator.clipboard.writeText(post.postUrl);
+                    toast({
+                      title: "Link copied!",
+                      description: "Share link has been copied to clipboard.",
+                    });
+                  }}
+                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
                 >
                   <LinkIcon className="w-4 h-4" />
                 </button>
@@ -259,10 +276,10 @@ export default function BlogPostClient({ post, relatedPosts }) {
           </div>
         </section>
 
-        {/* Content with Sidebar */}
+        {/* Content */}
         <section className="py-8 sm:py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid lg:grid-cols-[1fr_280px] gap-8 lg:gap-12">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <div>
               {/* Main Content */}
               <article className="prose prose-base sm:prose-lg max-w-none overflow-x-hidden">
                 {/* Featured Image */}
@@ -276,9 +293,9 @@ export default function BlogPostClient({ post, relatedPosts }) {
                       className="object-cover rounded-xl"
                     />
                   ) : (
-                    <div className="relative h-full bg-[#0077B5]/10 rounded-xl overflow-hidden">
+                    <div className="relative h-full bg-[#0066B2]/10 rounded-xl overflow-hidden">
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-6xl font-bold text-[#0077B5]/30">
+                        <span className="text-6xl font-bold text-[#0066B2]/30">
                           {post.title.charAt(0)}
                         </span>
                       </div>
@@ -288,7 +305,20 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
                 {/* Post Content */}
                 <div
-                  className="prose prose-base sm:prose-lg max-w-none overflow-x-auto prose-headings:text-gray-900 prose-headings:font-bold prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:mt-8 sm:prose-h2:mt-10 prose-h2:mb-3 sm:prose-h2:mb-4 prose-h2:scroll-mt-24 prose-h3:text-lg sm:prose-h3:text-xl prose-h3:mt-6 sm:prose-h3:mt-8 prose-h3:mb-2 sm:prose-h3:mb-3 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#0077B5] prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-ul:text-gray-700 prose-ol:text-gray-700 prose-li:marker:text-gray-400 prose-blockquote:border-l-[#0077B5] prose-blockquote:text-gray-600 prose-blockquote:bg-gray-50 prose-blockquote:py-1 prose-blockquote:px-4 prose-code:text-[#0077B5] prose-code:bg-gray-100 prose-code:px-1 sm:prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-normal prose-code:text-sm prose-code:break-all prose-pre:bg-gray-900 prose-pre:border prose-pre:border-gray-200 prose-pre:overflow-x-auto prose-pre:text-sm prose-img:rounded-xl prose-img:max-w-full"
+                  className="prose prose-base sm:prose-lg max-w-none overflow-x-auto 
+                  prose-headings:text-gray-900 prose-headings:font-bold 
+                  prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-12 sm:prose-h2:mt-16 prose-h2:mb-4 sm:prose-h2:mb-6 prose-h2:scroll-mt-24 prose-h2:pb-3 prose-h2:border-b prose-h2:border-gray-200 
+                  prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 sm:prose-h3:mt-10 prose-h3:mb-3 sm:prose-h3:mb-4 
+                  prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
+                  prose-a:text-brand-blue prose-a:no-underline prose-a:font-medium hover:prose-a:underline 
+                  prose-strong:text-gray-900 prose-strong:font-semibold
+                  prose-ul:text-gray-700 prose-ul:leading-relaxed prose-ul:my-6
+                  prose-ol:text-gray-700 prose-ol:leading-relaxed prose-ol:my-6
+                  prose-li:marker:text-brand-blue prose-li:mb-2
+                  prose-blockquote:border-l-4 prose-blockquote:border-l-brand-blue prose-blockquote:text-gray-600 prose-blockquote:bg-gray-50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:my-8 prose-blockquote:italic
+                  prose-code:text-brand-blue prose-code:bg-gray-100 prose-code:px-1.5 sm:prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:font-normal prose-code:before:content-[''] prose-code:after:content-['']
+                  prose-pre:bg-slate-950 prose-pre:border prose-pre:border-gray-800 prose-pre:overflow-x-auto prose-pre:text-sm prose-pre:rounded-lg prose-pre:my-8 prose-pre:p-6 prose-pre:shadow-xl
+                  prose-img:rounded-xl prose-img:max-w-full prose-img:shadow-lg prose-img:my-8"
                   dangerouslySetInnerHTML={{ __html: processedContent }}
                 />
 
@@ -308,70 +338,6 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   </div>
                 )}
               </article>
-
-              {/* Sidebar */}
-              <aside className="space-y-6 hidden lg:block">
-                <div className="sticky top-20 space-y-6">
-                  {/* Table of Contents */}
-                  {tableOfContents.length > 0 && (
-                    <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                      <h3 className="font-bold text-gray-900 mb-4">
-                        Table of Contents
-                      </h3>
-                      <nav className="space-y-1">
-                        {tableOfContents.map((item) => (
-                          <a
-                            key={item.id}
-                            href={`#${item.id}`}
-                            className={`block text-sm py-2 border-l-2 pl-3 transition
-                                      ${
-                                        activeSection === item.id
-                                          ? "border-[#0077B5] text-[#0077B5] font-medium bg-[#0077B5]/5"
-                                          : "border-gray-200 text-gray-600 hover:border-[#0077B5] hover:text-[#0077B5]"
-                                      }`}
-                          >
-                            {item.text}
-                          </a>
-                        ))}
-                      </nav>
-                    </div>
-                  )}
-
-                  {/* Actions */}
-                  <div className="space-y-3">
-                    <Button
-                      variant="outline"
-                      onClick={copyArticleAsMarkdown}
-                      className="w-full justify-start gap-2 border-gray-200 text-gray-700 bg-transparent"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-4 w-4 text-green-500" />
-                          <span className="text-green-600">Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-4 w-4" />
-                          Copy as Markdown
-                        </>
-                      )}
-                    </Button>
-                  </div>
-
-                  {/* CTA Card */}
-                  <div className="bg-linear-to-br from-[#0077B5] to-[#005582] rounded-xl p-6 text-white">
-                    <h4 className="font-bold text-xl mb-2">
-                      Try LinkAssist Free
-                    </h4>
-                    <p className="text-white/80 text-sm mb-4">
-                      Join 50,000+ professionals growing with AI
-                    </p>
-                    <Button className="w-full bg-white text-[#0077B5] font-semibold hover:bg-gray-100">
-                      Start Free Trial
-                    </Button>
-                  </div>
-                </div>
-              </aside>
             </div>
           </div>
         </section>
@@ -387,7 +353,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 )}&url=${encodeURIComponent(post.postUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0077B5]/10 hover:border-[#0077B5] transition"
+                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
               >
                 <Twitter className="w-4 h-4 text-gray-600" />
               </a>
@@ -397,7 +363,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0077B5]/10 hover:border-[#0077B5] transition"
+                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
               >
                 <Linkedin className="w-4 h-4 text-gray-600" />
               </a>
@@ -407,7 +373,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0077B5]/10 hover:border-[#0077B5] transition"
+                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
               >
                 <Facebook className="w-4 h-4 text-gray-600" />
               </a>
@@ -427,32 +393,34 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   <Link
                     key={relatedPost._id}
                     href={`/blog/${relatedPost.slug}`}
-                    className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 transition"
+                    className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10 transition"
                   >
                     <div className="relative h-40 overflow-hidden">
                       {relatedPost.featuredImage?.url ? (
-                        <img
+                        <Image
                           src={relatedPost.featuredImage.url}
                           alt={
                             relatedPost.featuredImage.alt || relatedPost.title
                           }
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full bg-[#0077B5]/5 flex items-center justify-center">
-                          <span className="text-4xl font-bold text-[#0077B5]/30">
+                        <div className="w-full h-full bg-[#0066B2]/5 flex items-center justify-center">
+                          <span className="text-4xl font-bold text-[#0066B2]/30">
                             {relatedPost.title.charAt(0)}
                           </span>
                         </div>
                       )}
                       {relatedPost.category && (
-                        <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-[#0077B5] text-white">
+                        <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-[#0066B2] text-white">
                           {relatedPost.category.name}
                         </span>
                       )}
                     </div>
                     <div className="p-5">
-                      <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-[#0077B5] transition">
+                      <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-[#0066B2] transition">
                         {relatedPost.title}
                       </h3>
                       <div className="flex items-center justify-between text-xs text-gray-500">
@@ -466,7 +434,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                             }
                           )}
                         </span>
-                        <span className="text-[#0077B5] font-semibold flex items-center gap-1">
+                        <span className="text-[#0066B2] font-semibold flex items-center gap-1">
                           Read <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>

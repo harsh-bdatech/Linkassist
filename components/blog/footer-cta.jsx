@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function NewsletterCTA() {
   return (
-    <section className="bg-linear-to-r from-[#0077B5] to-[#005582] dark:bg-gray-950 py-16 md:py-24">
+    <section className="bg-linear-to-r from-[#0066B2] to-[#004D8A] dark:bg-gray-950 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex items-center justify-center">
           {/* Light LinkedIn Blue Circular Background */}

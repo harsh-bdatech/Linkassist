@@ -717,7 +717,7 @@ export default function PostsPage() {
             <AlertDialogAction
               onClick={() => handleFeaturePost(featuringPost?._id)}
               disabled={togglingFeatured}
-              className="bg-[#0077B5] hover:bg-[#005582] text-white"
+              className="bg-[#0066B2] hover:bg-[#004D8A] text-white"
             >
               {togglingFeatured ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

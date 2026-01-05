@@ -114,7 +114,7 @@ export default function SearchBox({ className = "" }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => query.length >= 2 && setIsOpen(true)}
-          className="pl-10 pr-10 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-[#0077B5] focus:ring-[#0077B5]/20 shadow-sm"
+          className="pl-10 pr-10 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-[#0066B2] focus:ring-[#0066B2]/20 shadow-sm"
         />
         {query && (
           <button
@@ -185,7 +185,7 @@ export default function SearchBox({ className = "" }) {
                       // Could navigate to a full search results page
                       setIsOpen(false);
                     }}
-                    className="w-full text-center text-sm text-[#0077B5] hover:text-[#005582] py-2"
+                    className="w-full text-center text-sm text-[#0066B2] hover:text-[#004D8A] py-2"
                   >
                     View all results for "{query}"
                   </button>

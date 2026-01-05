@@ -140,8 +140,8 @@ const Badge = ({ children, className = "", variant = "default" }) => (
   <span
     className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
       variant === "outline"
-        ? "border border-[#0077B5] text-[#0077B5]"
-        : "bg-[#0077B5] text-white"
+        ? "border border-[#0066B2] text-[#0066B2]"
+        : "bg-[#0066B2] text-white"
     } ${className}`}
   >
     {children}
@@ -161,7 +161,7 @@ const Button = ({
     className={`inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
       variant === "outline"
         ? "border-2 border-gray-300 text-gray-700 hover:bg-gray-50"
-        : "bg-[#0077B5] text-white hover:bg-[#005582]"
+        : "bg-[#0066B2] text-white hover:bg-[#004D8A]"
     } ${
       disabled ? "opacity-50 cursor-not-allowed" : "hover:scale-105"
     } ${className}`}
@@ -218,7 +218,7 @@ export default function PricingSection() {
     <section id="pricing" className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:text-center">
-          <Badge variant="outline" className="text-[#0077B5] border-[#0077B5]">
+          <Badge variant="outline" className="text-[#0066B2] border-[#0066B2]">
             Pricing
           </Badge>
           <h2 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
@@ -237,7 +237,7 @@ export default function PricingSection() {
         <div className="flex justify-center mt-8 mb-16">
           <div className="relative bg-gray-200 rounded-full p-1 inline-flex items-center">
             <div
-              className={`absolute top-1 bottom-1 w-[calc(50%-5px)] bg-gradient-to-r from-[#0077B5] to-[#005582] rounded-full shadow-md transition-transform duration-300 ease-in-out ${
+              className={`absolute top-1 bottom-1 w-[calc(50%-5px)] bg-gradient-to-r from-[#0066B2] to-[#004D8A] rounded-full shadow-md transition-transform duration-300 ease-in-out ${
                 isYearly ? "transform translate-x-[calc(100%+2px)]" : ""
               }`}
             />
@@ -265,11 +265,11 @@ export default function PricingSection() {
             <Card
               key={`${plan.id}-${isYearly ? "yearly" : "monthly"}`}
               className={`relative hover:scale-105 transition-all duration-300 ${
-                plan.popular ? "ring-2 ring-[#0077B5] shadow-2xl scale-105" : ""
+                plan.popular ? "ring-2 ring-[#0066B2] shadow-2xl scale-105" : ""
               }`}
             >
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#0077B5] to-[#005582] border-0">
+                <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#0066B2] to-[#004D8A] border-0">
                   Most Popular
                 </Badge>
               )}
@@ -323,7 +323,7 @@ export default function PricingSection() {
                   <Button
                     className={`w-full transition-all duration-300 ${
                       plan.popular
-                        ? "bg-gradient-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] shadow-lg hover:shadow-xl"
+                        ? "bg-gradient-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] shadow-lg hover:shadow-xl"
                         : plan.isEnterprise
                         ? "bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
                         : ""

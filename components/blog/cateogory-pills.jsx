@@ -39,8 +39,8 @@ export function CategoryPills({
                       ${
                         (category.slug === "all" && !activeCategory) ||
                         activeCategory === category.slug
-                          ? "bg-linear-to-r from-[#0077B5] to-[#005582] text-white shadow-lg shadow-[#0077B5]/30"
-                          : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-[#0077B5] dark:hover:border-[#0077B5] hover:bg-[#0077B5]/5 dark:hover:bg-[#0077B5]/10"
+                          ? "bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white shadow-lg shadow-[#0066B2]/30"
+                          : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-[#0066B2] dark:hover:border-[#0066B2] hover:bg-[#0066B2]/5 dark:hover:bg-[#0066B2]/10"
                       }`}
           >
             {category.name}

@@ -42,9 +42,9 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
 
   const colorMap = {
     default: {
-      bg: "bg-[#0077B5]/10 dark:bg-[#0077B5]/20",
-      text: "text-[#0077B5] dark:text-[#0077B5]",
-      gradient: "from-[#0077B5] to-[#005582]",
+      bg: "bg-[#0066B2]/10 dark:bg-[#0066B2]/20",
+      text: "text-[#0066B2] dark:text-[#0066B2]",
+      gradient: "from-[#0066B2] to-[#004D8A]",
     },
   };
   const color = colorMap.default;
@@ -61,7 +61,7 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
           is_trending: isTrending,
         });
       }}
-      className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0077B5] dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10"
+      className="group flex flex-col lg:flex-row gap-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm transition-all duration-300 hover:border-[#0066B2] dark:hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10"
     >
       <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden lg:w-[40%] lg:h-72">
         {post.featuredImage?.url ? (
@@ -109,7 +109,7 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
         </div>
 
         {/* Title */}
-        <h3 className="mb-3 text-lg sm:text-xl lg:text-xl font-bold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-[#0077B5] dark:group-hover:text-[#0077B5] transition line-clamp-2">
+        <h3 className="mb-3 text-lg sm:text-xl lg:text-xl font-bold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-[#0066B2] dark:group-hover:text-[#0066B2] transition line-clamp-2">
           {post.title}
         </h3>
 
@@ -135,7 +135,7 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
             </span>
           </div>
 
-          <span className="flex items-center gap-1 text-[#0077B5] dark:text-[#0077B5] text-sm font-medium group-hover:gap-2 transition-all">
+          <span className="flex items-center gap-1 text-[#0066B2] dark:text-[#0066B2] text-sm font-medium group-hover:gap-2 transition-all">
             Read article <ArrowRight className="h-4 w-4" />
           </span>
         </div>
@@ -148,10 +148,10 @@ function GridBlogCard({ post, trendingThreshold = 500 }) {
 function InlineNewsletter() {
   return (
     <div className="w-full">
-      <div className="relative bg-linear-to-r from-[#0077B5] to-[#005582] rounded-2xl p-8 md:p-10 overflow-hidden">
+      <div className="relative bg-linear-to-r from-[#0066B2] to-[#004D8A] rounded-2xl p-8 md:p-10 overflow-hidden">
         {/* Decorative Elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0077B5]/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0066B2]/20 rounded-full blur-3xl"></div>
 
         <div className="relative z-10 max-w-2xl mx-auto text-center">
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
@@ -170,7 +170,7 @@ function InlineNewsletter() {
             />
             <button
               type="submit"
-              className="px-6 py-3 bg-white text-[#0077B5] rounded-full font-semibold hover:bg-gray-100 hover:scale-105 transition-all duration-200 shadow-lg whitespace-nowrap"
+              className="px-6 py-3 bg-white text-[#0066B2] rounded-full font-semibold hover:bg-gray-100 hover:scale-105 transition-all duration-200 shadow-lg whitespace-nowrap"
             >
               Subscribe Free
             </button>
@@ -282,7 +282,7 @@ export function BlogGridWithFilters({
               <div>
                 <button
                   onClick={() => setSortOpen(!sortOpen)}
-                  className="flex w-full items-center justify-between py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#0077B5] dark:hover:text-[#0077B5] transition-colors"
+                  className="flex w-full items-center justify-between py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#0066B2] dark:hover:text-[#0066B2] transition-colors"
                 >
                   Sort by
                   <ChevronDown
@@ -306,7 +306,7 @@ export function BlogGridWithFilters({
                         }}
                         className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-all duration-150 ${
                           sortBy === option.value
-                            ? "bg-[#0077B5]/10 dark:bg-[#0077B5]/20 text-[#0077B5] dark:text-[#0077B5] font-medium"
+                            ? "bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2] font-medium"
                             : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                         }`}
                       >
@@ -326,7 +326,7 @@ export function BlogGridWithFilters({
               <div>
                 <button
                   onClick={() => setCategoryOpen(!categoryOpen)}
-                  className="flex w-full items-center justify-between py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#0077B5] dark:hover:text-[#0077B5] transition-colors"
+                  className="flex w-full items-center justify-between py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#0066B2] dark:hover:text-[#0066B2] transition-colors"
                 >
                   Category
                   <ChevronDown
@@ -345,7 +345,7 @@ export function BlogGridWithFilters({
                         <Checkbox
                           checked={selectedCategories.includes(category.name)}
                           onCheckedChange={() => toggleCategory(category.name)}
-                          className="border-gray-300 dark:border-gray-600 data-[state=checked]:border-[#0077B5] data-[state=checked]:bg-[#0077B5]"
+                          className="border-gray-300 dark:border-gray-600 data-[state=checked]:border-[#0066B2] data-[state=checked]:bg-[#0066B2]"
                         />
                         <span className="flex-1">{category.name}</span>
                         <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -364,7 +364,7 @@ export function BlogGridWithFilters({
                     setSelectedCategories([]);
                     setSearchQuery("");
                   }}
-                  className="mt-4 w-full text-sm text-[#0077B5] dark:text-[#0077B5] hover:text-[#005582] dark:hover:text-[#005582] font-medium transition-colors"
+                  className="mt-4 w-full text-sm text-[#0066B2] dark:text-[#0066B2] hover:text-[#004D8A] dark:hover:text-[#004D8A] font-medium transition-colors"
                 >
                   Clear all filters
                 </button>
@@ -394,7 +394,7 @@ export function BlogGridWithFilters({
                       });
                     }
                   }}
-                  className="border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 pl-11 py-2.5 md:py-5 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-[#0077B5] focus:ring-2 focus:ring-[#0077B5] rounded-full text-sm md:text-base transition-all duration-200"
+                  className="border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 pl-11 py-2.5 md:py-5 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-[#0066B2] focus:ring-2 focus:ring-[#0066B2] rounded-full text-sm md:text-base transition-all duration-200"
                 />
               </div>
               <div className="flex gap-1 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-1 w-fit">
@@ -403,8 +403,8 @@ export function BlogGridWithFilters({
                   size="sm"
                   className={`gap-2 rounded-full text-sm transition-all duration-200 ${
                     viewMode === "grid"
-                      ? "bg-[#0077B5] text-white hover:bg-[#005582]"
-                      : "text-gray-500 dark:text-gray-400 hover:text-[#0077B5] dark:hover:text-[#0077B5] hover:bg-[#0077B5]/10"
+                      ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
+                      : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
                   }`}
                   onClick={() => setViewMode("grid")}
                 >
@@ -416,8 +416,8 @@ export function BlogGridWithFilters({
                   size="sm"
                   className={`gap-2 rounded-full text-sm transition-all duration-200 ${
                     viewMode === "list"
-                      ? "bg-[#0077B5] text-white hover:bg-[#005582]"
-                      : "text-gray-500 dark:text-gray-400 hover:text-[#0077B5] dark:hover:text-[#0077B5] hover:bg-[#0077B5]/10"
+                      ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
+                      : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
                   }`}
                   onClick={() => setViewMode("list")}
                 >
@@ -442,7 +442,7 @@ export function BlogGridWithFilters({
                 <>
                   {" "}
                   in{" "}
-                  <span className="text-[#0077B5] dark:text-[#0077B5] font-medium">
+                  <span className="text-[#0066B2] dark:text-[#0066B2] font-medium">
                     {categorySlug}
                   </span>
                 </>
@@ -460,7 +460,7 @@ export function BlogGridWithFilters({
                     setSelectedCategories([]);
                     setSearchQuery("");
                   }}
-                  className="mt-4 text-[#0077B5] dark:text-[#0077B5] hover:underline"
+                  className="mt-4 text-[#0066B2] dark:text-[#0066B2] hover:underline"
                 >
                   Clear filters
                 </button>
@@ -504,16 +504,16 @@ export function BlogGridWithFilters({
                     <Link
                       key={post._id}
                       href={`/blog/${post.slug}`}
-                      className="block px-4 py-4 md:px-5 md:py-4 hover:bg-[#0077B5]/5 dark:hover:bg-[#0077B5]/10 transition-colors duration-150"
+                      className="block px-4 py-4 md:px-5 md:py-4 hover:bg-[#0066B2]/5 dark:hover:bg-[#0066B2]/10 transition-colors duration-150"
                     >
                       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm md:text-base hover:text-[#0077B5] dark:hover:text-[#0077B5] transition-colors line-clamp-2">
+                          <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm md:text-base hover:text-[#0066B2] dark:hover:text-[#0066B2] transition-colors line-clamp-2">
                             {post.title}
                           </h3>
                           <div className="flex flex-wrap gap-2 mt-2 md:gap-3">
                             {post.category && (
-                              <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-[#0077B5]/10 dark:bg-[#0077B5]/20 text-[#0077B5] dark:text-[#0077B5]">
+                              <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2]">
                                 {post.category.name}
                               </span>
                             )}
@@ -587,7 +587,7 @@ export function BlogGridWithFilters({
                             }`}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-200 text-sm md:text-base font-medium ${
                               p === currentPage
-                                ? "bg-linear-to-r from-[#0077B5] to-[#005582] text-white shadow-lg shadow-[#0077B5]/25 hover:shadow-[#0077B5]/40"
+                                ? "bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white shadow-lg shadow-[#0066B2]/25 hover:shadow-[#0066B2]/40"
                                 : "border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800"
                             }`}
                           >

@@ -49,7 +49,7 @@ export default function PostSchedulingDemo() {
     <div className="py-16 bg-gray-50 dark:bg-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:text-center">
-          <Badge variant="outline" className="text-[#0077B5] border-[#0077B5]">
+          <Badge variant="outline" className="text-[#0066B2] border-[#0066B2]">
             Post Scheduling
           </Badge>
           <h2 className="mt-3 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
@@ -145,7 +145,7 @@ export default function PostSchedulingDemo() {
                 </div>
 
                 <div className="flex justify-end">
-                  <Button className="bg-gradient-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] shadow-md">
+                  <Button className="bg-gradient-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] shadow-md">
                     Schedule Post
                   </Button>
                 </div>
@@ -166,13 +166,13 @@ export default function PostSchedulingDemo() {
                   {scheduledPosts.map((post, index) => (
                     <div
                       key={index}
-                      className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border-l-4 border-[#0077B5]"
+                      className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border-l-4 border-[#0066B2]"
                     >
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
                           <p className="text-sm text-gray-500 dark:text-gray-400">
                             Scheduled for{" "}
-                            <span className="font-medium text-[#0077B5] border-[#0077B5]">
+                            <span className="font-medium text-[#0066B2] border-[#0066B2]">
                               {post.time}
                             </span>
                           </p>

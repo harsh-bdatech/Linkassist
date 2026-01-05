@@ -17,9 +17,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { 
-  Save, 
-  Loader2, 
+import {
+  Save,
+  Loader2,
   ArrowLeft,
   Image as ImageIcon,
   Link as LinkIcon,
@@ -31,7 +31,7 @@ import {
   Code,
   Globe,
   Calendar,
-  Target
+  Target,
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
@@ -41,46 +41,46 @@ import InternalLinkSuggestions from "@/components/admin/InternalLinkSuggestions"
 
 const LexicalEditor = dynamic(
   () => import("@/components/admin/LexicalEditor"),
-  { 
+  {
     ssr: false,
     loading: () => (
       <div className="h-[400px] bg-muted border rounded-lg flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
-    )
+    ),
   }
 );
 
 export default function EditPostPage() {
   const router = useRouter();
   const params = useParams();
-  const postId = params.id;
-  
+  const postId = params.slug;
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [content, setContent] = useState({ json: "", html: "" });
   const [initialContent, setInitialContent] = useState(null);
-  
+
   // Basic fields
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [status, setStatus] = useState("draft");
   const [featured, setFeatured] = useState(false);
-  
+
   // SEO fields
   const [metaTitle, setMetaTitle] = useState("");
   const [metaDescription, setMetaDescription] = useState("");
   const [metaKeywords, setMetaKeywords] = useState("");
   const [canonicalUrl, setCanonicalUrl] = useState("");
-  
+
   // OG Tags
   const [ogTitle, setOgTitle] = useState("");
   const [ogDescription, setOgDescription] = useState("");
   const [ogImage, setOgImage] = useState("");
   const [ogType, setOgType] = useState("article");
   const [ogLocale, setOgLocale] = useState("en_US");
-  
+
   // Twitter Cards
   const [twitterCard, setTwitterCard] = useState("summary_large_image");
   const [twitterTitle, setTwitterTitle] = useState("");
@@ -88,24 +88,24 @@ export default function EditPostPage() {
   const [twitterImage, setTwitterImage] = useState("");
   const [twitterSite, setTwitterSite] = useState("");
   const [twitterCreator, setTwitterCreator] = useState("");
-  
+
   // Schema Markup
   const [pageType, setPageType] = useState("BlogPosting");
   const [customSchema, setCustomSchema] = useState("");
-  
+
   // Additional Settings
   const [language, setLanguage] = useState("en");
   const [nofollow, setNofollow] = useState(true);
   const [publishDate, setPublishDate] = useState("");
   const [updatedAt, setUpdatedAt] = useState(null);
-  
+
   // Focus Keyword for SEO
   const [focusKeyword, setFocusKeyword] = useState("");
-  
+
   // Category
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState([]);
-  
+
   // Featured Image
   const [featuredImage, setFeaturedImage] = useState({
     url: "",
@@ -117,7 +117,7 @@ export default function EditPostPage() {
     fetchPost();
     fetchCategories();
   }, [postId]);
-  
+
   const fetchCategories = async () => {
     try {
       const res = await fetch("/api/categories");
@@ -134,9 +134,9 @@ export default function EditPostPage() {
     try {
       const res = await fetch(`/api/posts/${postId}`);
       if (!res.ok) throw new Error("Post not found");
-      
+
       const post = await res.json();
-      
+
       setTitle(post.title || "");
       setSlug(post.slug || "");
       setExcerpt(post.excerpt || "");
@@ -146,14 +146,14 @@ export default function EditPostPage() {
       setMetaDescription(post.metaDescription || "");
       setMetaKeywords(post.metaKeywords?.join(", ") || "");
       setCanonicalUrl(post.canonicalUrl || "");
-      
+
       // OG Tags
       setOgTitle(post.ogTags?.title || "");
       setOgDescription(post.ogTags?.description || "");
       setOgImage(post.ogTags?.image || "");
       setOgType(post.ogTags?.type || "article");
       setOgLocale(post.ogTags?.locale || "en_US");
-      
+
       // Twitter Cards
       setTwitterCard(post.twitterCards?.card || "summary_large_image");
       setTwitterTitle(post.twitterCards?.title || "");
@@ -161,28 +161,31 @@ export default function EditPostPage() {
       setTwitterImage(post.twitterCards?.image || "");
       setTwitterSite(post.twitterCards?.site || "");
       setTwitterCreator(post.twitterCards?.creator || "");
-      
+
       // Schema
       setPageType(post.pageType || "BlogPosting");
       setCustomSchema(post.schema ? JSON.stringify(post.schema, null, 2) : "");
-      
+
       // Additional Settings
       setLanguage(post.language || "en");
       setNofollow(post.nofollow !== false);
-      setPublishDate(post.publishedAt ? new Date(post.publishedAt).toISOString().slice(0, 16) : "");
+      setPublishDate(
+        post.publishedAt
+          ? new Date(post.publishedAt).toISOString().slice(0, 16)
+          : ""
+      );
       setUpdatedAt(post.updatedAt);
-      
+
       // Focus Keyword and Category
       setFocusKeyword(post.focusKeyword || "");
       setCategory(post.category?._id || post.category || "none");
-      
+
       setFeaturedImage(post.featuredImage || { url: "", alt: "", title: "" });
-      
+
       // Set content for editor - both current and initial
       const postContent = post.content || "";
       setContent({ json: "", html: postContent });
       setInitialContent(postContent);
-      
     } catch (error) {
       toast.error("Failed to load post");
       router.push("/admin/posts");
@@ -202,7 +205,7 @@ export default function EditPostPage() {
     }
 
     setSaving(true);
-    
+
     try {
       const postData = {
         title,
@@ -213,7 +216,10 @@ export default function EditPostPage() {
         featured,
         metaTitle,
         metaDescription,
-        metaKeywords: metaKeywords.split(",").map(k => k.trim()).filter(Boolean),
+        metaKeywords: metaKeywords
+          .split(",")
+          .map((k) => k.trim())
+          .filter(Boolean),
         canonicalUrl,
         ogTags: {
           title: ogTitle || title,
@@ -234,7 +240,11 @@ export default function EditPostPage() {
         schema: customSchema ? JSON.parse(customSchema) : null,
         language,
         nofollow,
-        publishedAt: publishDate ? new Date(publishDate) : (publishStatus === 'published' && !publishDate ? new Date() : null),
+        publishedAt: publishDate
+          ? new Date(publishDate)
+          : publishStatus === "published" && !publishDate
+          ? new Date()
+          : null,
         featuredImage,
         focusKeyword,
         category: category && category !== "none" ? category : null,
@@ -251,13 +261,14 @@ export default function EditPostPage() {
         throw new Error(error.error || "Failed to save post");
       }
 
-      toast.success(publishStatus === "published" ? "Post published!" : "Changes saved!");
-      
+      toast.success(
+        publishStatus === "published" ? "Post published!" : "Changes saved!"
+      );
+
       // Update status if changed
       if (publishStatus !== status) {
         setStatus(publishStatus);
       }
-      
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -286,9 +297,9 @@ export default function EditPostPage() {
           <div>
             <h1 className="text-2xl font-bold">Edit Post</h1>
             <p className="text-muted-foreground mt-1">
-              {status === 'published' ? (
-                <Link 
-                  href={`/blog/${slug}`} 
+              {status === "published" ? (
+                <Link
+                  href={`/blog/${slug}`}
                   target="_blank"
                   className="flex items-center gap-1 hover:text-primary"
                 >
@@ -306,7 +317,11 @@ export default function EditPostPage() {
             disabled={saving}
             className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white"
           >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+            ) : (
+              <Save className="h-4 w-4 mr-2" />
+            )}
             Save Changes
           </Button>
         </div>
@@ -330,7 +345,9 @@ export default function EditPostPage() {
               <div className="space-y-2">
                 <Label htmlFor="slug">URL Slug</Label>
                 <div className="flex items-center">
-                  <span className="text-muted-foreground text-sm mr-2">/blog/</span>
+                  <span className="text-muted-foreground text-sm mr-2">
+                    /blog/
+                  </span>
                   <Input
                     id="slug"
                     value={slug}
@@ -351,9 +368,9 @@ export default function EditPostPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <LexicalEditor 
-                initialHtml={initialContent} 
-                onChange={handleEditorChange} 
+              <LexicalEditor
+                initialHtml={initialContent}
+                onChange={handleEditorChange}
               />
             </CardContent>
           </Card>
@@ -395,7 +412,7 @@ export default function EditPostPage() {
                   </SelectContent>
                 </Select>
               </div>
-              
+
               <div className="flex items-center justify-between">
                 <Label htmlFor="featured">Featured Post</Label>
                 <Switch
@@ -404,11 +421,13 @@ export default function EditPostPage() {
                   onCheckedChange={setFeatured}
                 />
               </div>
-              
+
               <div className="flex items-center justify-between">
                 <div>
                   <Label htmlFor="nofollow">NoFollow Links</Label>
-                  <p className="text-xs text-muted-foreground">Apply nofollow to external links</p>
+                  <p className="text-xs text-muted-foreground">
+                    Apply nofollow to external links
+                  </p>
                 </div>
                 <Switch
                   id="nofollow"
@@ -416,7 +435,7 @@ export default function EditPostPage() {
                   onCheckedChange={setNofollow}
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Language</Label>
                 <Select value={language} onValueChange={setLanguage}>
@@ -432,7 +451,7 @@ export default function EditPostPage() {
                   </SelectContent>
                 </Select>
               </div>
-              
+
               <div className="space-y-2">
                 <Label>Publish Date</Label>
                 <Input
@@ -441,7 +460,7 @@ export default function EditPostPage() {
                   onChange={(e) => setPublishDate(e.target.value)}
                 />
               </div>
-              
+
               {updatedAt && (
                 <p className="text-xs text-muted-foreground">
                   Last updated: {new Date(updatedAt).toLocaleString()}
@@ -449,7 +468,7 @@ export default function EditPostPage() {
               )}
             </CardContent>
           </Card>
-          
+
           {/* SEO Focus Keyword */}
           <Card>
             <CardHeader>
@@ -471,7 +490,7 @@ export default function EditPostPage() {
               </div>
             </CardContent>
           </Card>
-          
+
           {/* Category */}
           <Card>
             <CardHeader>
@@ -496,7 +515,7 @@ export default function EditPostPage() {
               </Select>
             </CardContent>
           </Card>
-          
+
           {/* SEO Analysis Tools */}
           <SeoAnalyzer
             title={title}
@@ -507,7 +526,7 @@ export default function EditPostPage() {
             slug={slug}
             featuredImage={featuredImage}
           />
-          
+
           <SerpPreview
             title={title}
             slug={slug}
@@ -519,11 +538,8 @@ export default function EditPostPage() {
             ogImage={ogImage}
             featuredImage={featuredImage}
           />
-          
-          <InternalLinkSuggestions
-            currentPostId={postId}
-            category={category}
-          />
+
+          <InternalLinkSuggestions currentPostId={postId} category={category} />
 
           <Card>
             <CardHeader>
@@ -537,24 +553,34 @@ export default function EditPostPage() {
                 <Label>Image URL</Label>
                 <Input
                   value={featuredImage.url}
-                  onChange={(e) => setFeaturedImage(prev => ({ ...prev, url: e.target.value }))}
+                  onChange={(e) =>
+                    setFeaturedImage((prev) => ({
+                      ...prev,
+                      url: e.target.value,
+                    }))
+                  }
                   placeholder="https://..."
                   className=""
                 />
               </div>
               {featuredImage.url && (
-                <img 
-                  src={featuredImage.url} 
-                  alt="Preview" 
+                <img
+                  src={featuredImage.url}
+                  alt="Preview"
                   className="w-full rounded-lg"
-                  onError={(e) => e.target.style.display = 'none'}
+                  onError={(e) => (e.target.style.display = "none")}
                 />
               )}
               <div className="space-y-2">
                 <Label>Alt Text</Label>
                 <Input
                   value={featuredImage.alt}
-                  onChange={(e) => setFeaturedImage(prev => ({ ...prev, alt: e.target.value }))}
+                  onChange={(e) =>
+                    setFeaturedImage((prev) => ({
+                      ...prev,
+                      alt: e.target.value,
+                    }))
+                  }
                   placeholder="Image description for SEO"
                   className=""
                 />
@@ -577,7 +603,7 @@ export default function EditPostPage() {
                   <TabsTrigger value="twitter">Twitter</TabsTrigger>
                   <TabsTrigger value="schema">Schema</TabsTrigger>
                 </TabsList>
-                
+
                 <TabsContent value="meta" className="space-y-4 mt-4">
                   <div className="space-y-2">
                     <Label>Meta Title</Label>
@@ -622,7 +648,7 @@ export default function EditPostPage() {
                     />
                   </div>
                 </TabsContent>
-                
+
                 <TabsContent value="og" className="space-y-4 mt-4">
                   <div className="space-y-2">
                     <Label>OG Title</Label>
@@ -681,7 +707,7 @@ export default function EditPostPage() {
                     </Select>
                   </div>
                 </TabsContent>
-                
+
                 <TabsContent value="twitter" className="space-y-4 mt-4">
                   <div className="space-y-2">
                     <Label>Card Type</Label>
@@ -690,7 +716,9 @@ export default function EditPostPage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="summary_large_image">Summary Large Image</SelectItem>
+                        <SelectItem value="summary_large_image">
+                          Summary Large Image
+                        </SelectItem>
                         <SelectItem value="summary">Summary</SelectItem>
                         <SelectItem value="player">Player</SelectItem>
                       </SelectContent>
@@ -719,7 +747,9 @@ export default function EditPostPage() {
                     <Input
                       value={twitterImage}
                       onChange={(e) => setTwitterImage(e.target.value)}
-                      placeholder={ogImage || featuredImage.url || "https://..."}
+                      placeholder={
+                        ogImage || featuredImage.url || "https://..."
+                      }
                       className=""
                     />
                   </div>
@@ -742,7 +772,7 @@ export default function EditPostPage() {
                     />
                   </div>
                 </TabsContent>
-                
+
                 <TabsContent value="schema" className="space-y-4 mt-4">
                   <div className="space-y-2">
                     <Label>Page Type</Label>
@@ -751,12 +781,18 @@ export default function EditPostPage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="BlogPosting">Blog Posting</SelectItem>
+                        <SelectItem value="BlogPosting">
+                          Blog Posting
+                        </SelectItem>
                         <SelectItem value="Article">Article</SelectItem>
-                        <SelectItem value="TechArticle">Tech Article</SelectItem>
+                        <SelectItem value="TechArticle">
+                          Tech Article
+                        </SelectItem>
                         <SelectItem value="HowTo">How To</SelectItem>
                         <SelectItem value="FAQPage">FAQ Page</SelectItem>
-                        <SelectItem value="NewsArticle">News Article</SelectItem>
+                        <SelectItem value="NewsArticle">
+                          News Article
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">

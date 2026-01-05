@@ -9,22 +9,22 @@ export function NewsletterCTA() {
           {/* Light LinkedIn Blue Circular Background */}
           <div className="relative">
             {/* Oval/Pill shaped container with light LinkedIn blue background */}
-            <div className="relative bg-[#0077B5]/5 dark:bg-[#0077B5]/10 border-2 border-[#0077B5]/20 dark:border-[#0077B5]/30 rounded-[60px] md:rounded-[80px] px-12 md:px-24 py-12 md:py-16 overflow-hidden">
+            <div className="relative bg-[#0066B2]/5 dark:bg-[#0066B2]/10 border-2 border-[#0066B2]/20 dark:border-[#0066B2]/30 rounded-[60px] md:rounded-[80px] px-12 md:px-24 py-12 md:py-16 overflow-hidden">
               {/* Decorative gradient circles */}
-              <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#0077B5]/10 dark:bg-[#0077B5]/20 rounded-full blur-3xl"></div>
-              <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-[#005582]/10 dark:bg-[#005582]/20 rounded-full blur-3xl"></div>
+              <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#0066B2]/10 dark:bg-[#0066B2]/20 rounded-full blur-3xl"></div>
+              <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-[#004D8A]/10 dark:bg-[#004D8A]/20 rounded-full blur-3xl"></div>
 
               {/* Content */}
               <div className="relative z-10 text-center max-w-2xl">
                 <h2 className="mb-6 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
                   Transform how your organization operates with{" "}
-                  <span className="text-[#0077B5] dark:text-[#0077B5]">
+                  <span className="text-[#0066B2] dark:text-[#0066B2]">
                     LinkAssist
                   </span>
                 </h2>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link href="/pricing">
-                    <Button className="bg-linear-to-r from-[#0077B5] to-[#005582] text-white hover:from-[#005582] hover:to-[#004466] px-6 py-2.5 rounded-lg font-medium shadow-lg shadow-[#0077B5]/20 hover:shadow-xl hover:shadow-[#0077B5]/30 hover:scale-105 transition-all duration-200">
+                    <Button className="bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white hover:from-[#004D8A] hover:to-[#003A70] px-6 py-2.5 rounded-lg font-medium shadow-lg shadow-[#0066B2]/20 hover:shadow-xl hover:shadow-[#0066B2]/30 hover:scale-105 transition-all duration-200">
                       See pricing
                     </Button>
                   </Link>

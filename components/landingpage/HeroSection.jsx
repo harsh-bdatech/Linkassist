@@ -15,7 +15,7 @@ export default function HeroSection() {
         <div className="text-center">
           <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
             Only{" "}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#0077B5] to-[#005582]">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#0066B2] to-[#004D8A]">
               LinkedIn Assistant
             </span>{" "}
             You Ever Need
@@ -45,7 +45,7 @@ export default function HeroSection() {
             <Button
               size="lg"
               onClick={handleGetStarted}
-              className="bg-linear-to-r from-[#0077B5] to-[#005582] hover:from-[#005582] hover:to-[#004466] text-white px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              className="bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
             >
               <div className="flex items-center">
                 <span>Get Started with</span>

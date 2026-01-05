@@ -29,7 +29,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-3xl text-center">
               <Badge
                 variant="outline"
-                className="text-[#0077B5] border-[#0077B5]"
+                className="text-[#0066B2] border-[#0066B2]"
               >
                 About Us
               </Badge>
@@ -139,7 +139,7 @@ export default function AboutPage() {
           <div className="mb-6 text-center">
             <Badge
               variant="outline"
-              className="text-[#0077B5] border-[#0077B5]"
+              className="text-[#0066B2] border-[#0066B2]"
             >
               Our values
             </Badge>

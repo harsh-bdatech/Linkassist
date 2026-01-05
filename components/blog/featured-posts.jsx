@@ -33,7 +33,7 @@ export function FeaturedPosts({ posts = [] }) {
       {/* Section header */}
       <div className="mx-auto mb-6 max-w-7xl px-6 md:mb-8">
         <div className="flex items-center gap-3">
-          <div className="h-1 w-8 rounded-full bg-linear-to-r from-[#0077B5] to-[#005582]" />
+          <div className="h-1 w-8 rounded-full bg-linear-to-r from-[#0066B2] to-[#004D8A]" />
           <span className="text-xs md:text-sm font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
             Latest Articles
           </span>
@@ -56,17 +56,17 @@ export function FeaturedPosts({ posts = [] }) {
                   carousel_position: index % displayPosts.length,
                 });
               }}
-              className="group/card relative flex min-w-[280px] max-w-[280px] md:min-w-[340px] md:max-w-[340px] flex-col justify-between rounded-xl md:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 md:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0077B5]/50 dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 dark:hover:shadow-[#0077B5]/20"
+              className="group/card relative flex min-w-[280px] max-w-[280px] md:min-w-[340px] md:max-w-[340px] flex-col justify-between rounded-xl md:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 md:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0066B2]/50 dark:hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10 dark:hover:shadow-[#0066B2]/20"
             >
               {/* Category pill */}
               <div className="mb-3 md:mb-4">
-                <span className="inline-flex items-center rounded-full bg-[#0077B5]/10 dark:bg-[#0077B5]/20 px-2.5 md:px-3 py-1 text-xs font-medium text-[#0077B5] dark:text-[#0077B5]">
+                <span className="inline-flex items-center rounded-full bg-[#0066B2]/10 dark:bg-[#0066B2]/20 px-2.5 md:px-3 py-1 text-xs font-medium text-[#0066B2] dark:text-[#0066B2]">
                   {post.category}
                 </span>
               </div>
 
               {/* Title */}
-              <h3 className="mb-3 md:mb-4 line-clamp-2 text-base md:text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 transition-colors group-hover/card:text-[#0077B5] dark:group-hover/card:text-[#0077B5]">
+              <h3 className="mb-3 md:mb-4 line-clamp-2 text-base md:text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 transition-colors group-hover/card:text-[#0066B2] dark:group-hover/card:text-[#0066B2]">
                 {post.title}
               </h3>
 
@@ -75,14 +75,14 @@ export function FeaturedPosts({ posts = [] }) {
                 <span className="text-xs md:text-sm text-gray-400 dark:text-gray-500">
                   {post.date}
                 </span>
-                <span className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 transition-all group-hover/card:bg-[#0077B5] group-hover/card:text-white">
+                <span className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 transition-all group-hover/card:bg-[#0066B2] group-hover/card:text-white">
                   <ArrowUpRight className="h-3 w-3 md:h-4 md:w-4" />
                 </span>
               </div>
 
               {/* Decorative gradient line at top */}
               <div className="absolute left-0 top-0 h-1 w-full overflow-hidden rounded-t-xl md:rounded-t-2xl">
-                <div className="h-full w-0 bg-linear-to-r from-[#0077B5] to-[#005582] transition-all duration-300 group-hover/card:w-full" />
+                <div className="h-full w-0 bg-linear-to-r from-[#0066B2] to-[#004D8A] transition-all duration-300 group-hover/card:w-full" />
               </div>
             </Link>
           ))}
@@ -98,26 +98,26 @@ export function FeaturedPosts({ posts = [] }) {
               key={`${post.slug}-copy-${index}`}
               href={`/blog/${post.slug}`}
               prefetch={true}
-              className="group/card relative flex min-w-[280px] max-w-[280px] md:min-w-[340px] md:max-w-[340px] flex-col justify-between rounded-xl md:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 md:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0077B5]/50 dark:hover:border-[#0077B5] hover:shadow-lg hover:shadow-[#0077B5]/10 dark:hover:shadow-[#0077B5]/20"
+              className="group/card relative flex min-w-[280px] max-w-[280px] md:min-w-[340px] md:max-w-[340px] flex-col justify-between rounded-xl md:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 md:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0066B2]/50 dark:hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10 dark:hover:shadow-[#0066B2]/20"
             >
               <div className="mb-3 md:mb-4">
-                <span className="inline-flex items-center rounded-full bg-[#0077B5]/10 dark:bg-[#0077B5]/20 px-2.5 md:px-3 py-1 text-xs font-medium text-[#0077B5] dark:text-[#0077B5]">
+                <span className="inline-flex items-center rounded-full bg-[#0066B2]/10 dark:bg-[#0066B2]/20 px-2.5 md:px-3 py-1 text-xs font-medium text-[#0066B2] dark:text-[#0066B2]">
                   {post.category}
                 </span>
               </div>
-              <h3 className="mb-3 md:mb-4 line-clamp-2 text-base md:text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 transition-colors group-hover/card:text-[#0077B5] dark:group-hover/card:text-[#0077B5]">
+              <h3 className="mb-3 md:mb-4 line-clamp-2 text-base md:text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 transition-colors group-hover/card:text-[#0066B2] dark:group-hover/card:text-[#0066B2]">
                 {post.title}
               </h3>
               <div className="flex items-center justify-between">
                 <span className="text-xs md:text-sm text-gray-400 dark:text-gray-500">
                   {post.date}
                 </span>
-                <span className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 transition-all group-hover/card:bg-[#0077B5] group-hover/card:text-white">
+                <span className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 transition-all group-hover/card:bg-[#0066B2] group-hover/card:text-white">
                   <ArrowUpRight className="h-3 w-3 md:h-4 md:w-4" />
                 </span>
               </div>
               <div className="absolute left-0 top-0 h-1 w-full overflow-hidden rounded-t-xl md:rounded-t-2xl">
-                <div className="h-full w-0 bg-linear-to-r from-[#0077B5] to-[#005582] transition-all duration-300 group-hover/card:w-full" />
+                <div className="h-full w-0 bg-linear-to-r from-[#0066B2] to-[#004D8A] transition-all duration-300 group-hover/card:w-full" />
               </div>
             </Link>
           ))}

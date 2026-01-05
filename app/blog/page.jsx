@@ -11,12 +11,10 @@ import { BlogHero } from "@/components/blog/blog-hero";
 import { FeaturedPosts } from "@/components/blog/featured-posts";
 import { NewsletterCTA } from "@/components/blog/footer-cta";
 import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
+import { getCachedData, invalidateBlogCache } from "@/lib/cache/redis";
 
 // Enable ISR - revalidate every 5 minutes
 export const revalidate = 300;
-
-// Simple in-memory posts cache (server instance, TTL = 5 minutes)
-const postsCache = new Map();
 
 export async function generateMetadata({ searchParams }) {
   const page = parseInt((await searchParams)?.page) || 1;
@@ -49,224 +47,234 @@ export async function generateMetadata({ searchParams }) {
 }
 
 async function getPosts(page = 1, limit = 12, categorySlug = null) {
-  await dbConnect();
+  // Use Redis cache with fallback to direct DB query
+  const cacheKey = `blog:posts:p${page}:l${limit}:${categorySlug || "all"}`;
 
-  const cacheKey = `posts:${page}:${limit}:${categorySlug || "all"}`;
-  const cached = postsCache.get(cacheKey);
-  if (cached && cached.expires > Date.now()) {
-    return cached.value;
-  }
-
-  const start = Date.now();
-  const skip = (page - 1) * limit;
-
-  // Resolve category filter id if provided
-  let categoryId = null;
-  if (categorySlug) {
-    const category = await Category.findOne({ slug: categorySlug }).select(
-      "_id"
-    );
-    if (category) categoryId = category._id;
-  }
-
-  // Build base match
-  const baseMatch = { status: "published" };
-  if (categoryId) baseMatch.category = categoryId;
-
-  // Use a single aggregation with facets to reduce round-trips
-  const facetResult = await Post.aggregate([
-    {
-      $facet: {
-        posts: [
-          { $match: baseMatch },
-          { $sort: { publishedAt: -1 } },
-          { $skip: skip },
-          { $limit: limit },
-          {
-            $lookup: {
-              from: "categories",
-              localField: "category",
-              foreignField: "_id",
-              as: "category",
-            },
-          },
-          { $unwind: { path: "$category", preserveNullAndEmptyArrays: true } },
-          {
-            $lookup: {
-              from: "users",
-              localField: "author",
-              foreignField: "_id",
-              as: "author",
-            },
-          },
-          { $unwind: { path: "$author", preserveNullAndEmptyArrays: true } },
-          {
-            $project: {
-              title: 1,
-              slug: 1,
-              excerpt: 1,
-              featuredImage: 1,
-              publishedAt: 1,
-              views: 1,
-              "category._id": 1,
-              "category.name": 1,
-              "category.slug": 1,
-              "author.name": 1,
-              "author.email": 1,
-            },
-          },
-        ],
-        total: [{ $match: baseMatch }, { $count: "count" }],
-        featuredPosts: [
-          { $match: { status: "published" } },
-          { $sort: { views: -1 } },
-          { $limit: 6 },
-          {
-            $lookup: {
-              from: "categories",
-              localField: "category",
-              foreignField: "_id",
-              as: "category",
-            },
-          },
-          { $unwind: { path: "$category", preserveNullAndEmptyArrays: true } },
-          {
-            $lookup: {
-              from: "users",
-              localField: "author",
-              foreignField: "_id",
-              as: "author",
-            },
-          },
-          { $unwind: { path: "$author", preserveNullAndEmptyArrays: true } },
-          {
-            $project: {
-              title: 1,
-              slug: 1,
-              excerpt: 1,
-              featuredImage: 1,
-              publishedAt: 1,
-              views: 1,
-              "category._id": 1,
-              "category.name": 1,
-              "category.slug": 1,
-              "author.name": 1,
-              "author.email": 1,
-            },
-          },
-        ],
-        heroFeaturedPost: [
-          { $match: { status: "published", featured: true } },
-          { $limit: 1 },
-          {
-            $lookup: {
-              from: "categories",
-              localField: "category",
-              foreignField: "_id",
-              as: "category",
-            },
-          },
-          { $unwind: { path: "$category", preserveNullAndEmptyArrays: true } },
-          {
-            $lookup: {
-              from: "users",
-              localField: "author",
-              foreignField: "_id",
-              as: "author",
-            },
-          },
-          { $unwind: { path: "$author", preserveNullAndEmptyArrays: true } },
-          {
-            $project: {
-              title: 1,
-              slug: 1,
-              excerpt: 1,
-              featuredImage: 1,
-              publishedAt: 1,
-              views: 1,
-              content: 1,
-              "category._id": 1,
-              "category.name": 1,
-              "category.slug": 1,
-              "author.name": 1,
-              "author.email": 1,
-            },
-          },
-        ],
-        categoryCounts: [
-          { $match: { status: "published" } },
-          { $group: { _id: "$category", count: { $sum: 1 } } },
-        ],
-      },
-    },
-  ]).allowDiskUse(true);
-
-  const facet = facetResult[0] || {};
-
-  const posts = facet.posts || [];
-  const total = (facet.total && facet.total[0] && facet.total[0].count) || 0;
-  const featuredPosts = facet.featuredPosts || [];
-  const heroFeaturedPost =
-    (facet.heroFeaturedPost && facet.heroFeaturedPost[0]) || null;
-  const categoryCounts = facet.categoryCounts || [];
-
-  const categories = await Category.find()
-    .select("name slug")
-    .sort({ name: 1 })
-    .lean();
-
-  // Map category counts
-  const countMap = new Map(
-    categoryCounts.map((c) => [c._id?.toString(), c.count])
-  );
-  const categoriesWithCounts = categories.map((cat) => ({
-    ...cat,
-    postCount: countMap.get(cat._id.toString()) || 0,
-  }));
-
-  // Get trending threshold from settings (cached for 5 minutes)
-  const { unstable_cache } = await import("next/cache");
-  const getSettings = unstable_cache(
+  return await getCachedData(
+    cacheKey,
     async () => {
-      const settings = await Settings.findOne()
-        .select("trendingThreshold")
+      await dbConnect();
+
+      const start = Date.now();
+      const skip = (page - 1) * limit;
+
+      // Resolve category filter id if provided
+      let categoryId = null;
+      if (categorySlug) {
+        const category = await Category.findOne({ slug: categorySlug }).select(
+          "_id"
+        );
+        if (category) categoryId = category._id;
+      }
+
+      // Build base match
+      const baseMatch = { status: "published" };
+      if (categoryId) baseMatch.category = categoryId;
+
+      // Use a single aggregation with facets to reduce round-trips
+      const facetResult = await Post.aggregate([
+        {
+          $facet: {
+            posts: [
+              { $match: baseMatch },
+              { $sort: { publishedAt: -1 } },
+              { $skip: skip },
+              { $limit: limit },
+              {
+                $lookup: {
+                  from: "categories",
+                  localField: "category",
+                  foreignField: "_id",
+                  as: "category",
+                },
+              },
+              {
+                $unwind: {
+                  path: "$category",
+                  preserveNullAndEmptyArrays: true,
+                },
+              },
+              {
+                $lookup: {
+                  from: "users",
+                  localField: "author",
+                  foreignField: "_id",
+                  as: "author",
+                },
+              },
+              {
+                $unwind: { path: "$author", preserveNullAndEmptyArrays: true },
+              },
+              {
+                $project: {
+                  title: 1,
+                  slug: 1,
+                  excerpt: 1,
+                  featuredImage: 1,
+                  publishedAt: 1,
+                  views: 1,
+                  "category._id": 1,
+                  "category.name": 1,
+                  "category.slug": 1,
+                  "author.name": 1,
+                  "author.email": 1,
+                },
+              },
+            ],
+            total: [{ $match: baseMatch }, { $count: "count" }],
+            featuredPosts: [
+              { $match: { status: "published" } },
+              { $sort: { views: -1 } },
+              { $limit: 6 },
+              {
+                $lookup: {
+                  from: "categories",
+                  localField: "category",
+                  foreignField: "_id",
+                  as: "category",
+                },
+              },
+              {
+                $unwind: {
+                  path: "$category",
+                  preserveNullAndEmptyArrays: true,
+                },
+              },
+              {
+                $lookup: {
+                  from: "users",
+                  localField: "author",
+                  foreignField: "_id",
+                  as: "author",
+                },
+              },
+              {
+                $unwind: { path: "$author", preserveNullAndEmptyArrays: true },
+              },
+              {
+                $project: {
+                  title: 1,
+                  slug: 1,
+                  excerpt: 1,
+                  featuredImage: 1,
+                  publishedAt: 1,
+                  views: 1,
+                  "category._id": 1,
+                  "category.name": 1,
+                  "category.slug": 1,
+                  "author.name": 1,
+                  "author.email": 1,
+                },
+              },
+            ],
+            heroFeaturedPost: [
+              { $match: { status: "published", featured: true } },
+              { $limit: 1 },
+              {
+                $lookup: {
+                  from: "categories",
+                  localField: "category",
+                  foreignField: "_id",
+                  as: "category",
+                },
+              },
+              {
+                $unwind: {
+                  path: "$category",
+                  preserveNullAndEmptyArrays: true,
+                },
+              },
+              {
+                $lookup: {
+                  from: "users",
+                  localField: "author",
+                  foreignField: "_id",
+                  as: "author",
+                },
+              },
+              {
+                $unwind: { path: "$author", preserveNullAndEmptyArrays: true },
+              },
+              {
+                $project: {
+                  title: 1,
+                  slug: 1,
+                  excerpt: 1,
+                  featuredImage: 1,
+                  publishedAt: 1,
+                  views: 1,
+                  content: 1,
+                  "category._id": 1,
+                  "category.name": 1,
+                  "category.slug": 1,
+                  "author.name": 1,
+                  "author.email": 1,
+                },
+              },
+            ],
+            categoryCounts: [
+              { $match: { status: "published" } },
+              { $group: { _id: "$category", count: { $sum: 1 } } },
+            ],
+          },
+        },
+      ]).allowDiskUse(true);
+
+      const facet = facetResult[0] || {};
+
+      const posts = facet.posts || [];
+      const total =
+        (facet.total && facet.total[0] && facet.total[0].count) || 0;
+      const featuredPosts = facet.featuredPosts || [];
+      const heroFeaturedPost =
+        (facet.heroFeaturedPost && facet.heroFeaturedPost[0]) || null;
+      const categoryCounts = facet.categoryCounts || [];
+
+      const categories = await Category.find()
+        .select("name slug")
+        .sort({ name: 1 })
         .lean();
-      return settings?.trendingThreshold || 500;
+
+      // Map category counts
+      const countMap = new Map(
+        categoryCounts.map((c) => [c._id?.toString(), c.count])
+      );
+      const categoriesWithCounts = categories.map((cat) => ({
+        ...cat,
+        postCount: countMap.get(cat._id.toString()) || 0,
+      }));
+
+      // Get trending threshold from settings (cached for 5 minutes)
+      const { unstable_cache } = await import("next/cache");
+      const getSettings = unstable_cache(
+        async () => {
+          const settings = await Settings.findOne()
+            .select("trendingThreshold")
+            .lean();
+          return settings?.trendingThreshold || 500;
+        },
+        ["blog-settings"],
+        { revalidate: 300 }
+      );
+      const trendingThreshold = await getSettings();
+
+      const result = {
+        posts: JSON.parse(JSON.stringify(posts)),
+        total,
+        totalPages: Math.ceil(total / limit),
+        categories: JSON.parse(JSON.stringify(categoriesWithCounts)),
+        featuredPosts: JSON.parse(JSON.stringify(featuredPosts)),
+        totalPublished: await Post.countDocuments({ status: "published" }),
+        heroFeaturedPost: heroFeaturedPost
+          ? JSON.parse(JSON.stringify(heroFeaturedPost))
+          : null,
+        trendingThreshold,
+      };
+
+      return result;
     },
-    ["blog-settings"],
-    { revalidate: 300 }
+    600 // 10 minute Redis cache TTL
   );
-  const trendingThreshold = await getSettings();
-
-  const result = {
-    posts: JSON.parse(JSON.stringify(posts)),
-    total,
-    totalPages: Math.ceil(total / limit),
-    categories: JSON.parse(JSON.stringify(categoriesWithCounts)),
-    featuredPosts: JSON.parse(JSON.stringify(featuredPosts)),
-    totalPublished: await Post.countDocuments({ status: "published" }),
-    heroFeaturedPost: heroFeaturedPost
-      ? JSON.parse(JSON.stringify(heroFeaturedPost))
-      : null,
-    trendingThreshold,
-  };
-
-  // Cache the result for 5 minutes
-  postsCache.set(cacheKey, { value: result, expires: Date.now() + 300000 });
-
-  const duration = Date.now() - start;
-  // Basic timing log to help measure DB + aggregation time on the server
-  try {
-    console.log(
-      `[getPosts] page=${page} category=${
-        categorySlug || "all"
-      } limit=${limit} took ${duration}ms`
-    );
-  } catch (e) {
-    // ignore logging errors in constrained environments
-  }
-
-  return result;
 }
 
 // Calculate reading time
@@ -300,14 +308,14 @@ function FeaturedPost({ post }) {
                 className="object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-linear-to-br from-[#0077B5] to-[#005582]" />
+              <div className="w-full h-full bg-linear-to-br from-[#0066B2] to-[#004D8A]" />
             )}
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent"></div>
 
             {/* Featured Badge */}
             <div className="absolute top-4 left-4">
-              <span className="inline-flex items-center gap-2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+              <span className="inline-flex items-center gap-2 bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
                 <TrendingUp className="w-4 h-4" /> Featured
               </span>
             </div>
@@ -317,7 +325,7 @@ function FeaturedPost({ post }) {
           <div className="p-8 md:p-12 flex flex-col justify-center">
             {/* Category Badge */}
             {post.category && (
-              <span className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0077B5]/10 dark:bg-[#0077B5]/20 text-[#0077B5] dark:text-[#0077B5] mb-4">
+              <span className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2] mb-4">
                 {post.category.name}
               </span>
             )}
@@ -361,7 +369,7 @@ function FeaturedPost({ post }) {
             <Link
               href={`/blog/${post.slug}`}
               prefetch={true}
-              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0077B5] to-[#005582] text-white px-6 py-3 rounded-full font-semibold hover:from-[#005582] hover:to-[#004466] hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl group w-fit"
+              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white px-6 py-3 rounded-full font-semibold hover:from-[#004D8A] hover:to-[#003A70] hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl group w-fit"
             >
               Read Full Article
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition" />
