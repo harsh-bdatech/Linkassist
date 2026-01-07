@@ -127,6 +127,16 @@ export async function POST(request) {
     const post = new Post(data);
     await post.save();
 
+    // Revalidate paths for ISR (on-demand)
+    try {
+      const { revalidatePath } = await import("next/cache");
+      revalidatePath("/blog");
+      revalidatePath(`/blog/${post.slug}`);
+      console.log(`✅ Revalidated paths for new post: ${post.slug}`);
+    } catch (e) {
+      console.warn("Skipping path revalidation:", e.message);
+    }
+
     // Purge relevant Cloudflare cache entries (fire-and-forget)
     try {
       const { purgeCloudflareUrls } = await import("@/lib/cloudflare");

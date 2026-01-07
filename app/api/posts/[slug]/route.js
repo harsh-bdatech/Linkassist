@@ -99,6 +99,16 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
+    // Revalidate paths for ISR (on-demand)
+    try {
+      const { revalidatePath } = await import("next/cache");
+      revalidatePath("/blog");
+      revalidatePath(`/blog/${post.slug}`);
+      console.log(`✅ Revalidated paths for updated post: ${post.slug}`);
+    } catch (e) {
+      console.warn("Skipping path revalidation:", e.message);
+    }
+
     // Purge Cloudflare cache entries related to this post and listing
     try {
       const { purgeCloudflareUrls } = await import("@/lib/cloudflare");

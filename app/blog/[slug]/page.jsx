@@ -79,21 +79,29 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// Generate static params for SSG - only for top posts
+// Generate static params for SSG - generate for all published posts
 export async function generateStaticParams() {
-  await dbConnect();
+  try {
+    await dbConnect();
 
-  // Generate static pages for top 50 most viewed posts
-  const posts = await Post.find({ status: "published" })
-    .select("slug")
-    .sort({ views: -1 })
-    .limit(50)
-    .lean();
+    // Generate static pages for ALL published posts
+    const posts = await Post.find({ status: "published" })
+      .select("slug")
+      .lean();
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+    return posts.map((post) => ({
+      slug: post.slug,
+    }));
+  } catch (error) {
+    console.error("Error generating static params:", error);
+    // Fallback: return empty array so ISR takes over for all routes
+    return [];
+  }
 }
+
+// Enable ISR with fallback blocking for on-demand page generation
+export const revalidate = 180; // Revalidate every 3 minutes
+export const dynamicParams = true; // Allow ISR for paths not in generateStaticParams
 
 async function getPost(slug) {
   await dbConnect();
@@ -187,6 +195,7 @@ export default async function BlogPostPage({ params }) {
   const post = await getPost(slug);
 
   if (!post) {
+    console.warn(`📝 Post not found with slug: ${slug}`);
     notFound();
   }
 
@@ -264,6 +273,3 @@ export default async function BlogPostPage({ params }) {
     </>
   );
 }
-
-// Enable ISR - revalidate every 15 minutes
-export const revalidate = 900;
