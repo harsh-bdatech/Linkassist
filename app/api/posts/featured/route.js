@@ -134,6 +134,36 @@ export async function DELETE(request) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
+    // Invalidate Redis and Cloudflare caches
+    try {
+      const { invalidateBlogCache } = await import("@/lib/cache/redis");
+      await invalidateBlogCache();
+    } catch (e) {
+      console.warn(
+        "Skipping Redis cache invalidation: helper not available",
+        e.message
+      );
+    }
+
+    try {
+      const { purgeCloudflareUrls } = await import("@/lib/cloudflare");
+      const origin =
+        process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
+      const urlsToPurge = [
+        post.slug ? `${origin}/blog/${post.slug}` : null,
+        `${origin}/blog`,
+        `${origin}/blog?page=1`,
+      ].filter(Boolean);
+      purgeCloudflareUrls(urlsToPurge)
+        .then(() => null)
+        .catch(() => null);
+    } catch (e) {
+      console.warn(
+        "Skipping Cloudflare purge: helper not available",
+        e.message
+      );
+    }
+
     return NextResponse.json({
       success: true,
       message: "Featured status removed",

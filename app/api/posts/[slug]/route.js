@@ -158,6 +158,17 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
+    // Invalidate Redis cache
+    try {
+      const { invalidateBlogCache } = await import("@/lib/cache/redis");
+      await invalidateBlogCache();
+    } catch (e) {
+      console.warn(
+        "Skipping Redis cache invalidation: helper not available",
+        e.message
+      );
+    }
+
     // Purge cache for the post and listing
     try {
       const { purgeCloudflareUrls } = await import("@/lib/cloudflare");

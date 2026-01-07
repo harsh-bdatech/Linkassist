@@ -88,7 +88,9 @@ export default function PostsPage() {
 
   const fetchPosts = async () => {
     try {
-      const res = await fetch("/api/posts?limit=100");
+      const res = await fetch("/api/posts?limit=100", {
+        cache: "no-store",
+      });
       const data = await res.json();
       setPosts(data.posts || []);
     } catch (error) {
@@ -100,7 +102,9 @@ export default function PostsPage() {
 
   const fetchCategories = async () => {
     try {
-      const res = await fetch("/api/categories");
+      const res = await fetch("/api/categories", {
+        cache: "no-store",
+      });
       const data = await res.json();
       setCategories(data || []);
     } catch (error) {
@@ -119,7 +123,10 @@ export default function PostsPage() {
 
       if (res.ok) {
         toast.success("Post deleted successfully");
+        // Remove from local state immediately for UX
         setPosts(posts.filter((p) => p._id !== deleteId));
+        // Refetch to ensure consistency
+        await fetchPosts();
       } else {
         toast.error("Failed to delete post");
       }
@@ -147,8 +154,11 @@ export default function PostsPage() {
 
       if (successCount > 0) {
         toast.success(`Deleted ${successCount} posts`);
+        // Remove from local state immediately for UX
         setPosts(posts.filter((p) => !selectedPosts.includes(p._id)));
         setSelectedPosts([]);
+        // Refetch to ensure consistency
+        await fetchPosts();
       }
 
       if (successCount < selectedPosts.length) {
@@ -188,19 +198,15 @@ export default function PostsPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ postId }),
+        cache: "no-store",
       });
 
       const data = await res.json();
 
       if (res.ok) {
         toast.success("Post set as featured!");
-        // Update local state
-        setPosts(
-          posts.map((p) => ({
-            ...p,
-            featured: p._id === postId,
-          }))
-        );
+        // Refetch to ensure DB consistency
+        await fetchPosts();
       } else {
         toast.error(data.error || "Failed to set featured post");
       }
@@ -218,17 +224,13 @@ export default function PostsPage() {
     try {
       const res = await fetch(`/api/posts/featured?postId=${postId}`, {
         method: "DELETE",
+        cache: "no-store",
       });
 
       if (res.ok) {
         toast.success("Featured status removed");
-        // Update local state
-        setPosts(
-          posts.map((p) => ({
-            ...p,
-            featured: p._id === postId ? false : p.featured,
-          }))
-        );
+        // Refetch to ensure DB consistency
+        await fetchPosts();
       } else {
         const data = await res.json();
         toast.error(data.error || "Failed to remove featured status");
