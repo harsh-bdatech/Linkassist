@@ -29,9 +29,8 @@ export async function generateMetadata({ searchParams }) {
   }
 
   if (category) {
-    title = `${category} Articles${
-      page > 1 ? ` - Page ${page}` : ""
-    } | LinkAssist`;
+    title = `${category} Articles${page > 1 ? ` - Page ${page}` : ""
+      } | LinkAssist`;
   }
 
   return {

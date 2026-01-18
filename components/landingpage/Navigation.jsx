@@ -130,11 +130,10 @@ export default function Navigation() {
                   });
                   handleNavigation(item.href);
                 }}
-                className={`px-3 py-2 text-sm font-medium transition-colors relative ${
-                  isActive(item.href)
-                    ? "text-[#0066B2] font-semibold"
-                    : "text-gray-500 hover:text-gray-700"
-                }`}
+                className={`px-3 py-2 text-sm font-medium transition-colors relative ${isActive(item.href)
+                  ? "text-[#0066B2] font-semibold"
+                  : "text-gray-500 hover:text-gray-700"
+                  }`}
                 suppressHydrationWarning
               >
                 {item.label}
@@ -186,11 +185,10 @@ export default function Navigation() {
                             setIsOpen(false);
                             handleNavigation(item.href);
                           }}
-                          className={`w-full px-4 py-3 text-base font-medium text-left rounded-lg transition-all duration-200 ${
-                            isActive(item.href)
-                              ? "text-[#0066B2] bg-[#0066B2]/10 font-semibold shadow-sm"
-                              : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                          }`}
+                          className={`w-full px-4 py-3 text-base font-medium text-left rounded-lg transition-all duration-200 ${isActive(item.href)
+                            ? "text-[#0066B2] bg-[#0066B2]/10 font-semibold shadow-sm"
+                            : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                            }`}
                         >
                           {item.label}
                         </button>

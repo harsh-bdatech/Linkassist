@@ -1,0 +1,165 @@
+// components/tools/editor/EditorAnalysis.jsx
+'use client';
+
+import { AlertCircle, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+
+export default function EditorAnalysis({ text }) {
+    const analysis = analyzePost(text);
+
+    return (
+        <Card className="mt-4 bg-muted/50">
+            <CardHeader className="pb-3">
+                <CardTitle className="text-lg">Post Analysis</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {/* Character count status */}
+                <AnalysisItem
+                    status={analysis.charCount < 2800 ? 'success' : 'warning'}
+                    text={`${analysis.charCount} characters ${analysis.charCount > 2800 ? '(approaching limit)' : ''}`}
+                />
+
+                {/* Hook check */}
+                <AnalysisItem
+                    status={analysis.hasGoodHook ? 'success' : 'warning'}
+                    text={analysis.hasGoodHook ? 'Good hook (first line)' : 'First line could be stronger'}
+                />
+
+                {/* Line breaks */}
+                <AnalysisItem
+                    status={analysis.hasLineBreaks ? 'success' : 'info'}
+                    text={analysis.hasLineBreaks ? 'Good use of line breaks' : 'Consider adding line breaks'}
+                />
+
+                {/* Hashtags */}
+                <AnalysisItem
+                    status={analysis.hashtagStatus}
+                    text={`${analysis.hashtagCount} hashtag${analysis.hashtagCount !== 1 ? 's' : ''} ${analysis.hashtagCount === 0 ? '(add 3-5 for reach)' :
+                        analysis.hashtagCount > 5 ? '(reduce to 3-5)' :
+                            '(good)'
+                        }`}
+                />
+
+                {/* Emojis */}
+                {analysis.emojiCount > 0 && (
+                    <AnalysisItem
+                        status="success"
+                        text={`${analysis.emojiCount} emoji${analysis.emojiCount !== 1 ? 's' : ''} used`}
+                    />
+                )}
+
+                <div className="space-y-2 pt-2">
+                    <div className="flex justify-between text-sm">
+                        <span>Readability Score</span>
+                        <span className="font-medium">{analysis.readabilityScore}/100</span>
+                    </div>
+                    <Progress value={analysis.readabilityScore} className="h-2" />
+                </div>
+
+                {/* Suggestions */}
+                {analysis.suggestions.length > 0 && (
+                    <div className="pt-2">
+                        <Separator className="my-3" />
+                        <h4 className="text-sm font-semibold mb-2">Suggestions:</h4>
+                        <ul className="space-y-1">
+                            {analysis.suggestions.map((suggestion, i) => (
+                                <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                    <span className="text-primary mt-0.5">→</span>
+                                    {suggestion}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
+function AnalysisItem({ status, text }) {
+    const variants = {
+        success: 'default', // Using default/primary for success or maybe 'outline' with color classes? ShadCN badges are limited in color by default.
+        warning: 'destructive', // Close enough for warning
+        info: 'secondary',
+    };
+
+    // Mapping custom status to badge variants can be tricky with default ShadCN.
+    // Let's stick to icons + text layout but maybe make it cleaner, or use Badge for the status icon?
+    // Actually, the previous icon approach was good. Let's keep icons but wrap in a nice flex row.
+
+    const icons = {
+        success: <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-500" />,
+        warning: <AlertTriangle className="w-4 h-4 text-orange-600 dark:text-orange-500" />,
+        info: <AlertCircle className="w-4 h-4 text-blue-600 dark:text-blue-500" />,
+    };
+
+    return (
+        <div className="flex items-center gap-2 text-sm">
+            {icons[status] || icons.info}
+            <span className="text-foreground">{text}</span>
+        </div>
+    );
+}
+
+// Analysis logic
+function analyzePost(text) {
+    if (!text) return {
+        charCount: 0,
+        hasGoodHook: false,
+        hasLineBreaks: false,
+        hashtagCount: 0,
+        hashtagStatus: 'info',
+        emojiCount: 0,
+        readabilityScore: 0,
+        suggestions: []
+    };
+
+    const lines = text.split('\n').filter(line => line.trim());
+    const firstLine = lines[0] || '';
+    const hashtagCount = (text.match(/#\w+/g) || []).length;
+    const emojiCount = (text.match(/[\u{1F300}-\u{1F9FF}]/gu) || []).length;
+
+    const suggestions = [];
+
+    // Hook analysis
+    const hasGoodHook = firstLine.length > 10 && firstLine.length < 150;
+    if (!hasGoodHook && text.length > 0) {
+        suggestions.push('Start with a compelling hook (10-150 chars)');
+    }
+
+    // Line breaks
+    const hasLineBreaks = lines.length >= 3;
+    if (!hasLineBreaks && text.length > 200) {
+        suggestions.push('Break text into paragraphs (2-3 line breaks)');
+    }
+
+    // Hashtags
+    let hashtagStatus = 'success';
+    if (hashtagCount === 0) {
+        hashtagStatus = 'info';
+        suggestions.push('Add 3-5 relevant hashtags for better reach');
+    } else if (hashtagCount > 5) {
+        hashtagStatus = 'warning';
+        suggestions.push('Reduce hashtags to 3-5 (too many looks spammy)');
+    }
+
+    // Readability (simple calculation)
+    const avgLineLength = text.length / Math.max(lines.length, 1);
+    const readabilityScore = Math.min(100, Math.round(
+        100 - (avgLineLength / 3) + (hasLineBreaks ? 20 : 0) + (emojiCount * 2)
+    ));
+
+    return {
+        charCount: text.length,
+        hasGoodHook,
+        hasLineBreaks,
+        hashtagCount,
+        hashtagStatus,
+        emojiCount,
+        readabilityScore,
+        suggestions,
+    };
+}

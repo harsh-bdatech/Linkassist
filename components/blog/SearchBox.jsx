@@ -155,9 +155,8 @@ export default function SearchBox({ className = "" }) {
                     setIsOpen(false);
                     setQuery("");
                   }}
-                  className={`flex items-start gap-3 p-3 hover:bg-gray-50 transition-colors ${
-                    index === focusedIndex ? "bg-gray-100" : ""
-                  }`}
+                  className={`flex items-start gap-3 p-3 hover:bg-gray-50 transition-colors ${index === focusedIndex ? "bg-gray-100" : ""
+                    }`}
                 >
                   {post.featuredImage?.url && (
                     <img

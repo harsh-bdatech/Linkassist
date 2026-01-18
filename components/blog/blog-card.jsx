@@ -65,9 +65,8 @@ export function BlogCard({
           />
         ) : (
           <div
-            className={`h-full w-full bg-gradient-to-br ${
-              colorGradientMap[color] || colorGradientMap.blue
-            }`}
+            className={`h-full w-full bg-gradient-to-br ${colorGradientMap[color] || colorGradientMap.blue
+              }`}
           />
         )}
 
@@ -89,9 +88,8 @@ export function BlogCard({
             {date}
           </time>
           <span
-            className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold ${
-              categoryColorMap[color] || categoryColorMap.blue
-            }`}
+            className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold ${categoryColorMap[color] || categoryColorMap.blue
+              }`}
           >
             {category}
           </span>

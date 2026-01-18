@@ -15,11 +15,11 @@ export function FeaturedPosts({ posts = [] }) {
   const displayPosts =
     posts.length > 0
       ? posts.map((post) => ({
-          slug: post.slug,
-          title: post.title,
-          date: formatDate(post.publishedAt),
-          category: post.category?.name || "General",
-        }))
+        slug: post.slug,
+        title: post.title,
+        date: formatDate(post.publishedAt),
+        category: post.category?.name || "General",
+      }))
       : defaultPosts;
 
   const duplicatedPosts = [...displayPosts, ...displayPosts];

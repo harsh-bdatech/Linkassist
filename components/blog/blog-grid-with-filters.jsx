@@ -286,9 +286,8 @@ export function BlogGridWithFilters({
                 >
                   Sort by
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-200 ${
-                      sortOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 transition-transform duration-200 ${sortOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 {sortOpen && (
@@ -304,11 +303,10 @@ export function BlogGridWithFilters({
                           });
                           setSortBy(option.value);
                         }}
-                        className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-all duration-150 ${
-                          sortBy === option.value
-                            ? "bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2] font-medium"
-                            : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-                        }`}
+                        className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-all duration-150 ${sortBy === option.value
+                          ? "bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2] font-medium"
+                          : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                          }`}
                       >
                         {option.label}
                         {sortBy === option.value && (
@@ -330,9 +328,8 @@ export function BlogGridWithFilters({
                 >
                   Category
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-200 ${
-                      categoryOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 transition-transform duration-200 ${categoryOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 {categoryOpen && (
@@ -401,11 +398,10 @@ export function BlogGridWithFilters({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`gap-2 rounded-full text-sm transition-all duration-200 ${
-                    viewMode === "grid"
-                      ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
-                      : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
-                  }`}
+                  className={`gap-2 rounded-full text-sm transition-all duration-200 ${viewMode === "grid"
+                    ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
+                    : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
+                    }`}
                   onClick={() => setViewMode("grid")}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -414,11 +410,10 @@ export function BlogGridWithFilters({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`gap-2 rounded-full text-sm transition-all duration-200 ${
-                    viewMode === "list"
-                      ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
-                      : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
-                  }`}
+                  className={`gap-2 rounded-full text-sm transition-all duration-200 ${viewMode === "list"
+                    ? "bg-[#0066B2] text-white hover:bg-[#004D8A]"
+                    : "text-gray-500 dark:text-gray-400 hover:text-[#0066B2] dark:hover:text-[#0066B2] hover:bg-[#0066B2]/10"
+                    }`}
                   onClick={() => setViewMode("list")}
                 >
                   <List className="h-4 w-4" />
@@ -553,9 +548,8 @@ export function BlogGridWithFilters({
               <div className="mt-8 md:mt-12 flex items-center justify-center gap-1 md:gap-2 animate-slideIn">
                 {currentPage > 1 && (
                   <Link
-                    href={`/blog?page=${currentPage - 1}${
-                      categorySlug ? `&category=${categorySlug}` : ""
-                    }`}
+                    href={`/blog?page=${currentPage - 1}${categorySlug ? `&category=${categorySlug}` : ""
+                      }`}
                     className="px-3 md:px-4 py-2 md:py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100 bg-white dark:bg-gray-800 transition-all duration-200 text-sm md:text-base"
                   >
                     ← Previous
@@ -582,14 +576,12 @@ export function BlogGridWithFilters({
                             </span>
                           )}
                           <Link
-                            href={`/blog?page=${p}${
-                              categorySlug ? `&category=${categorySlug}` : ""
-                            }`}
-                            className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-200 text-sm md:text-base font-medium ${
-                              p === currentPage
-                                ? "bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white shadow-lg shadow-[#0066B2]/25 hover:shadow-[#0066B2]/40"
-                                : "border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800"
-                            }`}
+                            href={`/blog?page=${p}${categorySlug ? `&category=${categorySlug}` : ""
+                              }`}
+                            className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-200 text-sm md:text-base font-medium ${p === currentPage
+                              ? "bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white shadow-lg shadow-[#0066B2]/25 hover:shadow-[#0066B2]/40"
+                              : "border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800"
+                              }`}
                           >
                             {p}
                           </Link>
@@ -600,9 +592,8 @@ export function BlogGridWithFilters({
 
                 {currentPage < totalPages && (
                   <Link
-                    href={`/blog?page=${currentPage + 1}${
-                      categorySlug ? `&category=${categorySlug}` : ""
-                    }`}
+                    href={`/blog?page=${currentPage + 1}${categorySlug ? `&category=${categorySlug}` : ""
+                      }`}
                     className="px-3 md:px-4 py-2 md:py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100 bg-white dark:bg-gray-800 transition-all duration-200 text-sm md:text-base"
                   >
                     Next →
