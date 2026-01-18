@@ -110,19 +110,17 @@ export default function SummaryGeneratorPage() {
       {[1, 2, 3].map((s) => (
         <div key={s} className="flex items-center">
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-              step >= s
+            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= s
                 ? "bg-[#0066B2] text-white"
                 : "bg-muted text-muted-foreground"
-            }`}
+              }`}
           >
             {s}
           </div>
           {s < 3 && (
             <div
-              className={`w-12 h-1 mx-1 rounded ${
-                step > s ? "bg-[#0066B2]" : "bg-muted"
-              }`}
+              className={`w-12 h-1 mx-1 rounded ${step > s ? "bg-[#0066B2]" : "bg-muted"
+                }`}
             />
           )}
         </div>
@@ -324,15 +322,14 @@ export default function SummaryGeneratorPage() {
                         key={tone.value}
                         type="button"
                         onClick={() => setFormData((prev) => ({ ...prev, tone: tone.value }))}
-                        className={`p-4 text-left border rounded-lg transition-all ${
-                          formData.tone === tone.value
+                        className={`p-4 text-left border rounded-lg transition-all ${formData.tone === tone.value
                             ? "border-[#0066B2] bg-[#0066B2]/10"
                             : "border-input hover:border-muted-foreground"
-                        }`}
+                          }`}
                       >
                         <span className="font-medium text-foreground">{tone.label}</span>
                         <span className="text-sm text-muted-foreground ml-2">
-                          — {tone.description}
+                          -{tone.description}
                         </span>
                       </button>
                     ))}

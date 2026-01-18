@@ -215,8 +215,8 @@ export default function PostPreviewPage() {
                     <button
                       onClick={() => setViewMode("desktop")}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === "desktop"
-                          ? "bg-background text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
+                        ? "bg-background text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
                       <Monitor className="w-4 h-4" />
@@ -225,8 +225,8 @@ export default function PostPreviewPage() {
                     <button
                       onClick={() => setViewMode("mobile")}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === "mobile"
-                          ? "bg-background text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
+                        ? "bg-background text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
                       <Smartphone className="w-4 h-4" />
@@ -258,23 +258,23 @@ export default function PostPreviewPage() {
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-[#0066B2] font-bold">1.</span>
-                    <span><strong className="text-foreground">Hook in first line</strong> — Only 3 lines show before &quot;see more&quot;</span>
+                    <span><strong className="text-foreground">Hook in first line</strong> -Only 3 lines show before &quot;see more&quot;</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-[#0066B2] font-bold">2.</span>
-                    <span><strong className="text-foreground">Use white space</strong> — Short paragraphs, 1-3 lines each</span>
+                    <span><strong className="text-foreground">Use white space</strong> -Short paragraphs, 1-3 lines each</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-[#0066B2] font-bold">3.</span>
-                    <span><strong className="text-foreground">3-5 hashtags</strong> — Place at the end, mix popular + niche</span>
+                    <span><strong className="text-foreground">3-5 hashtags</strong> -Place at the end, mix popular + niche</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-[#0066B2] font-bold">4.</span>
-                    <span><strong className="text-foreground">End with CTA</strong> — Ask a question to drive comments</span>
+                    <span><strong className="text-foreground">End with CTA</strong> -Ask a question to drive comments</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-[#0066B2] font-bold">5.</span>
-                    <span><strong className="text-foreground">Optimal length</strong> — 150-300 words for best engagement</span>
+                    <span><strong className="text-foreground">Optimal length</strong> -150-300 words for best engagement</span>
                   </li>
                 </ul>
               </div>

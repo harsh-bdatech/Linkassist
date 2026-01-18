@@ -17,7 +17,7 @@ if (!MONGODB_URI) {
 async function createIndexes() {
   try {
     await dbConnect();
-    console.log("Connected to MongoDB — creating indexes...");
+    console.log("Connected to MongoDB -creating indexes...");
 
     // Create indexes defined in schemas
     await Promise.all([Post.createIndexes(), Category.createIndexes()]);

@@ -67,7 +67,7 @@ export default function ToolsPage() {
         <ToolsHero
           badge="100% Free"
           title="Free LinkedIn Tools"
-          description="AI-powered tools to help you create better LinkedIn content. Optimize your profile, generate hooks, craft headlines, and preview posts—all completely free."
+          description="AI-powered tools to help you create better LinkedIn content. Optimize your profile, generate hooks, craft headlines, and preview posts - all completely free."
         />
 
         <section className="max-w-6xl mx-auto px-4 py-16">

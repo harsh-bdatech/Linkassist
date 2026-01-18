@@ -20,7 +20,7 @@ const navigationItems = [
   { href: "features", label: "Features" },
   { href: "how-it-works", label: "How It Works" },
   { href: "/pricing", label: "Pricing" },
-  { href: "testimonials", label: "Testimonials" },
+  { href: "/tools", label: "Tools" },
   { href: "/blog", label: "Blog" },
 ];
 
