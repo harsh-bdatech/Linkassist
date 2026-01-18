@@ -6,19 +6,19 @@ import { FileText, Eye, TrendingUp, Clock } from "lucide-react";
 
 async function getStats() {
   await dbConnect();
-  
+
   const [total, published, drafts, viewsResult] = await Promise.all([
     Post.countDocuments(),
     Post.countDocuments({ status: 'published' }),
     Post.countDocuments({ status: 'draft' }),
     Post.aggregate([{ $group: { _id: null, total: { $sum: '$views' } } }]),
   ]);
-  
+
   const recentPosts = await Post.find()
     .sort({ createdAt: -1 })
     .limit(5)
     .select('title slug status createdAt views');
-  
+
   return {
     total,
     published,
@@ -76,13 +76,13 @@ export default async function DashboardPage() {
               View all →
             </Link>
           </div>
-          
+
           {stats.recentPosts.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <FileText className="h-10 w-10 mx-auto mb-2 opacity-50" />
               <p>No posts yet</p>
-              <Link 
-                href="/admin/posts/new" 
+              <Link
+                href="/admin/posts/new"
                 className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 text-sm mt-2 inline-block"
               >
                 Create your first post →
@@ -91,7 +91,7 @@ export default async function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {stats.recentPosts.map((post) => (
-                <Link 
+                <Link
                   key={post._id}
                   href={`/admin/posts/edit/${post._id}`}
                   className="flex items-center justify-between p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
@@ -107,11 +107,10 @@ export default async function DashboardPage() {
                       <Eye className="h-3 w-3" />
                       {post.views || 0}
                     </span>
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      post.status === 'published' 
-                        ? 'bg-green-500/20 text-green-600 dark:text-green-400'
-                        : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
-                    }`}>
+                    <span className={`px-2 py-1 text-xs rounded-full ${post.status === 'published'
+                      ? 'bg-green-500/20 text-green-600 dark:text-green-400'
+                      : 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
+                      }`}>
                       {post.status}
                     </span>
                   </div>

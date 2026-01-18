@@ -19,6 +19,10 @@ const footerSections = [
     title: "Resources",
     links: [
       {
+        name: "Free Tools",
+        href: "/tools",
+      },
+      {
         name: "Guides",
         href: "/coming-soon?title=User Guides&description=Step-by-step guides to master LinkedIn automation and grow your presence.&date=Q2 2026",
       },

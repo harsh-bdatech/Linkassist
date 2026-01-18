@@ -3,12 +3,12 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Image, 
-  Settings, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  Image,
+  Settings,
+  Users,
   ArrowLeftRight,
   PlusCircle,
   ChevronDown,
@@ -26,14 +26,14 @@ import {
 } from "@/components/ui/tooltip";
 
 const sidebarItems = [
-  { 
-    title: "Dashboard", 
-    href: "/admin/dashboard", 
-    icon: LayoutDashboard 
+  {
+    title: "Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard
   },
-  { 
-    title: "Posts", 
-    href: "/admin/posts", 
+  {
+    title: "Posts",
+    href: "/admin/posts",
     icon: FileText,
     children: [
       { title: "All Posts", href: "/admin/posts" },
@@ -41,25 +41,25 @@ const sidebarItems = [
       { title: "Categories", href: "/admin/categories" },
     ]
   },
-  { 
-    title: "Media", 
-    href: "/admin/media", 
-    icon: Image 
+  {
+    title: "Media",
+    href: "/admin/media",
+    icon: Image
   },
-  { 
-    title: "SEO Settings", 
-    href: "/admin/seo-settings", 
-    icon: Settings 
+  {
+    title: "SEO Settings",
+    href: "/admin/seo-settings",
+    icon: Settings
   },
-  { 
-    title: "Redirects", 
-    href: "/admin/redirects", 
-    icon: ArrowLeftRight 
+  {
+    title: "Redirects",
+    href: "/admin/redirects",
+    icon: ArrowLeftRight
   },
-  { 
-    title: "Users", 
-    href: "/admin/users", 
-    icon: Users 
+  {
+    title: "Users",
+    href: "/admin/users",
+    icon: Users
   },
 ];
 
@@ -68,8 +68,8 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
   const [expandedItems, setExpandedItems] = useState(["Posts"]);
 
   const toggleExpand = (title) => {
-    setExpandedItems(prev => 
-      prev.includes(title) 
+    setExpandedItems(prev =>
+      prev.includes(title)
         ? prev.filter(item => item !== title)
         : [...prev, title]
     );
@@ -83,12 +83,12 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
     <TooltipProvider delayDuration={0}>
       {/* Mobile overlay */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
-      
+
       {/* Sidebar */}
       <aside className={cn(
         "fixed left-0 top-0 z-50 h-full bg-card border-r border-border transition-all duration-300",
@@ -110,7 +110,7 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
               <img src="/LinkAssistLogo/2.png" className={cn(
                 "transition-all duration-300",
                 isCollapsed ? "lg:w-8 lg:h-8 w-12 h-12" : "w-12 h-12"
-              )} alt="LinkAssist" /> 
+              )} alt="LinkAssist" />
             </span>
             <span className={cn(
               "text-xs bg-muted px-2 py-0.5 rounded text-muted-foreground transition-opacity duration-300",
@@ -119,7 +119,7 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
               Admin
             </span>
           </Link>
-          
+
           {/* Mobile Close Button */}
           <Button
             variant="ghost"
@@ -131,7 +131,7 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
             <PanelLeftClose className="h-5 w-5" />
           </Button>
         </div>
-        
+
         {/* Desktop Toggle Button - positioned at edge */}
         <Button
           variant="ghost"
@@ -170,8 +170,8 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
                             href={item.href}
                             className={cn(
                               "flex items-center justify-center rounded-lg p-2.5 text-sm font-medium transition-colors lg:justify-center",
-                              isActive 
-                                ? "bg-accent text-accent-foreground" 
+                              isActive
+                                ? "bg-accent text-accent-foreground"
                                 : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                             )}
                           >
@@ -201,8 +201,8 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
                           onClick={() => toggleExpand(item.title)}
                           className={cn(
                             "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                            isActive 
-                              ? "bg-accent text-accent-foreground" 
+                            isActive
+                              ? "bg-accent text-accent-foreground"
                               : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                           )}
                         >
@@ -246,8 +246,8 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
                           href={item.href}
                           className={cn(
                             "flex items-center justify-center rounded-lg p-2.5 text-sm font-medium transition-colors",
-                            isActive 
-                              ? "bg-accent text-accent-foreground" 
+                            isActive
+                              ? "bg-accent text-accent-foreground"
                               : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                           )}
                           onClick={() => setIsOpen(false)}
@@ -264,8 +264,8 @@ export default function AdminSidebar({ isOpen, setIsOpen, isCollapsed, setIsColl
                       href={item.href}
                       className={cn(
                         "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                        isActive 
-                          ? "bg-accent text-accent-foreground" 
+                        isActive
+                          ? "bg-accent text-accent-foreground"
                           : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                       )}
                       onClick={() => setIsOpen(false)}

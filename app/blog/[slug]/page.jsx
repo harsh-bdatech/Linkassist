@@ -50,11 +50,11 @@ export async function generateMetadata({ params }) {
       images:
         post.ogTags?.image || post.featuredImage?.url
           ? [
-              {
-                url: post.ogTags?.image || post.featuredImage?.url,
-                alt: post.featuredImage?.alt || post.title,
-              },
-            ]
+            {
+              url: post.ogTags?.image || post.featuredImage?.url,
+              alt: post.featuredImage?.alt || post.title,
+            },
+          ]
           : [],
       type: post.ogTags?.type || "article",
       url: `${siteUrl}/blog/${post.slug}`,
