@@ -34,7 +34,7 @@ const CategorySchema = new mongoose.Schema(
     metaTitle: { type: String, default: "" },
     metaDescription: { type: String, default: "" },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Define Post schema
@@ -96,7 +96,7 @@ const PostSchema = new mongoose.Schema(
     author: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     views: { type: Number, default: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Sample categories
@@ -361,7 +361,7 @@ const blogPosts = [
       "Master professional networking on LinkedIn with these 15 proven strategies.",
     content: `
 <h2>The Power of LinkedIn Networking</h2>
-<p>LinkedIn isn't just a job board—it's the world's largest professional networking platform. With the right approach, you can build relationships that transform your career.</p>
+<p>LinkedIn isn't just a job board-it's the world's largest professional networking platform. With the right approach, you can build relationships that transform your career.</p>
 
 <h2>1. Personalize Connection Requests</h2>
 <p>Never send blank connection requests. Always include a personalized note explaining why you want to connect.</p>
@@ -472,7 +472,7 @@ const blogPosts = [
 <p>Use 3-5 relevant hashtags. Mix popular ones with niche-specific tags.</p>
 
 <h2>Conclusion</h2>
-<p>Virality isn't luck—it's strategy. Test, learn, and iterate on what works for your audience.</p>
+<p>Virality isn't luck-it's strategy. Test, learn, and iterate on what works for your audience.</p>
     `,
     metaTitle:
       "How to Write Viral LinkedIn Posts | Tips & Examples | LinkAssist",
@@ -782,16 +782,16 @@ const blogPosts = [
 </ul>
 
 <h2>Create Original Content</h2>
-<p>Thought leaders don't just share others' ideas—they create their own. Develop original frameworks, share unique insights, and challenge conventional thinking.</p>
+<p>Thought leaders don't just share others' ideas-they create their own. Develop original frameworks, share unique insights, and challenge conventional thinking.</p>
 
 <h2>Consistency Is Key</h2>
-<p>Post regularly about your area of expertise. One viral post won't make you a thought leader—sustained presence does.</p>
+<p>Post regularly about your area of expertise. One viral post won't make you a thought leader-sustained presence does.</p>
 
 <h2>Engage With Your Community</h2>
 <p>Respond to comments, engage with others' content, and participate in industry discussions. Thought leadership is a two-way conversation.</p>
 
 <h2>Amplify Through Multiple Channels</h2>
-<p>LinkedIn posts, articles, newsletters, podcasts, speaking engagements—use multiple formats to share your ideas.</p>
+<p>LinkedIn posts, articles, newsletters, podcasts, speaking engagements-use multiple formats to share your ideas.</p>
 
 <h2>Build Social Proof</h2>
 <p>Collect testimonials, showcase media mentions, and highlight speaking engagements. Social proof reinforces your authority.</p>
@@ -870,7 +870,7 @@ async function seed() {
         category: categoryMap[categorySlug],
         status: "published",
         publishedAt: new Date(
-          Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000
+          Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000,
         ), // Random date in last 30 days
       });
       console.log(`   ✅ Created post: ${post.title}`);

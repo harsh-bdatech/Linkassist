@@ -437,7 +437,7 @@ export default function PrivacyPage() {
                           models and is deleted after 30 days
                         </li>
                         <li>
-                          <strong>Google Gemini API:</strong> Same policy—API
+                          <strong>Google Gemini API:</strong> Same policy-API
                           data is NOT used for training
                         </li>
                         <li>
@@ -460,7 +460,7 @@ export default function PrivacyPage() {
                           other users
                         </li>
                         <li>
-                          No cross-user training—your data benefits only YOU
+                          No cross-user training-your data benefits only YOU
                         </li>
                       </ul>
                     </div>

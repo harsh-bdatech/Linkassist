@@ -25,17 +25,17 @@ const pricingPlans = {
     {
       id: "pro",
       name: "Pro",
-      price: "₹1,500",
+      price: "₹1,800",
       description:
         "Perfect for professionals looking to scale their LinkedIn presence with advanced features.",
       features: [
         "50 posts per month",
         "5 campaigns",
         "Unlimited content ideas",
-        "AI image generation (20/month)",
+        "AI image generation (30/month)",
+        "Custom image Avatar (10/month)",
         "Advanced scheduling",
         "Email support",
-        "All AI features",
         "Advanced analytics",
         "Scheduling Automation",
       ],
@@ -87,25 +87,25 @@ const pricingPlans = {
     {
       id: "pro",
       name: "Pro",
-      price: "₹10,000",
-      originalPrice: "₹18,000",
-      monthlyEquivalent: "₹833",
+      price: "₹15,000",
+      originalPrice: "₹21,600",
+      monthlyEquivalent: "₹1,250",
       description:
         "Perfect for professionals looking to scale their LinkedIn presence with advanced features.",
       features: [
         "50 posts per month",
         "5 campaigns",
         "Unlimited content ideas",
-        "AI image generation (20/month)",
+        "AI image generation (30/month)",
+        "Custom image Avatar (10/month)",
         "Advanced scheduling",
         "Email support",
-        "All AI features",
         "Advanced analytics",
         "Scheduling Automation",
-        "Save ₹8,000 annually",
+        "Save ₹6,600 annually",
       ],
       popular: true,
-      savings: "₹8,000",
+      savings: "₹6,600",
       icon: <Crown className="h-5 w-5" />,
     },
     {
@@ -226,7 +226,7 @@ export default function PricingSection() {
             free trial with full Pro features.
           </p>
           <div className="mt-4 inline-block bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
-            Yearly: Save ₹8,000 • No setup fees • Cancel anytime
+            Yearly: Save ₹6,600 • No setup fees • Cancel anytime
           </div>
         </div>
 

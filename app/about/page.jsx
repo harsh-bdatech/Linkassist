@@ -62,7 +62,7 @@ export default function AboutPage() {
               <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
                 <p className="text-zinc-700">
                   We believe your real voice wins. LinkAssist augments it with
-                  AI so you can show up consistently—without outsourcing your
+                  AI so you can show up consistently-without outsourcing your
                   tone or spending hours planning content.
                 </p>
                 <ul className="mt-4 grid grid-cols-1 gap-3 text-sm text-zinc-700 sm:grid-cols-2">
@@ -78,7 +78,7 @@ export default function AboutPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <LineChart className="mt-0.5 h-4 w-4 text-[#0A66C2]" />
-                    <span>Insights that improve performance—no guesswork</span>
+                    <span>Insights that improve performance-no guesswork</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="mt-0.5 h-4 w-4 text-[#0A66C2]" />

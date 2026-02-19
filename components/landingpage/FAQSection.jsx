@@ -12,7 +12,7 @@ export default function FAQSection() {
     setOpenSections((prev) =>
       prev.includes(sectionId)
         ? prev.filter((id) => id !== sectionId)
-        : [...prev, sectionId]
+        : [...prev, sectionId],
     );
   };
 
@@ -20,7 +20,7 @@ export default function FAQSection() {
     setOpenQuestions((prev) =>
       prev.includes(questionId)
         ? prev.filter((id) => id !== questionId)
-        : [...prev, questionId]
+        : [...prev, questionId],
     );
   };
 
@@ -40,7 +40,7 @@ export default function FAQSection() {
           id: "question-2",
           question: "Can I run multiple LinkedIn campaigns at the same time?",
           answer:
-            "Yes. You can manage multiple campaigns from a single dashboard. Activate both outreach and automation for as many campaigns as you need—no switching screens.",
+            "Yes. You can manage multiple campaigns from a single dashboard. Activate both outreach and automation for as many campaigns as you need-no switching screens.",
         },
         {
           id: "question-3",
@@ -52,7 +52,7 @@ export default function FAQSection() {
           id: "question-4",
           question: "Can I edit the content LinkAssist generates?",
           answer:
-            "Yes. You have full control over every post and message. Make any changes you want—LinkAssist adapts to your edits and improves your results over time.",
+            "Yes. You have full control over every post and message. Make any changes you want-LinkAssist adapts to your edits and improves your results over time.",
         },
         {
           id: "question-5",
@@ -76,7 +76,7 @@ export default function FAQSection() {
           id: "setup-2",
           question: "What LinkedIn account types are supported?",
           answer:
-            "LinkAssist works with all LinkedIn accounts—Personal, Premium, Sales Navigator, and Recruiter. Different plans allow different numbers of connected accounts.",
+            "LinkAssist works with all LinkedIn accounts-Personal, Premium, Sales Navigator, and Recruiter. Different plans allow different numbers of connected accounts.",
         },
         {
           id: "setup-3",
@@ -118,7 +118,7 @@ export default function FAQSection() {
           id: "campaign-4",
           question: "How do I track my campaign’s results?",
           answer:
-            "See every number live in your dashboard—impressions, engagement, new connections, and leads. Download reports any time for deeper analysis.",
+            "See every number live in your dashboard-impressions, engagement, new connections, and leads. Download reports any time for deeper analysis.",
         },
       ],
     },
@@ -130,7 +130,7 @@ export default function FAQSection() {
           id: "pricing-1",
           question: "Is there a free trial?",
           answer:
-            "Yes, you get 7 days free—all features, no card required. Upgrade anytime during or after the trial.",
+            "Yes, you get 7 days free-all features, no card required. Upgrade anytime during or after the trial.",
         },
         {
           id: "pricing-2",
@@ -142,13 +142,13 @@ export default function FAQSection() {
           id: "pricing-3",
           question: "Can I change my plan later?",
           answer:
-            "Yes, upgrade or downgrade any time—changes are instant and charges are adjusted automatically. No lock-in.",
+            "Yes, upgrade or downgrade any time-changes are instant and charges are adjusted automatically. No lock-in.",
         },
         {
           id: "pricing-4",
           question: "Do you offer refunds?",
           answer:
-            "Yes. We offer a 30-day money-back guarantee. If you’re not happy in the first 30 days, we’ll refund your payment—no questions asked.",
+            "Yes. We offer a 30-day money-back guarantee. If you’re not happy in the first 30 days, we’ll refund your payment-no questions asked.",
         },
       ],
     },
