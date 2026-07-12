@@ -3,12 +3,15 @@
 import { Linkedin, Mail } from "lucide-react";
 import Logo from "@/components/ui/logo";
 
+// Pricing lives on the app now — link straight there in a new tab.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.linkassist.ai";
+
 const footerSections = [
   {
     title: "Product",
     links: [
       { name: "Features", href: "/#features" },
-      { name: "Pricing", href: "/pricing" },
+      { name: "Pricing", href: `${APP_URL}/pricing`, newTab: true },
       {
         name: "Integrations",
         href: "/coming-soon?title=Integrations&description=Connect with your favorite tools and platforms. More integrations coming soon.&date=Q1 2026",
@@ -107,6 +110,7 @@ export default function Footer() {
                   <li key={link.name}>
                     <a
                       href={link.href}
+                      {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="text-base text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
                     >
                       {link.name}

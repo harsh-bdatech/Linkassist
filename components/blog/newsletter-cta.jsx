@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.linkassist.ai";
+
 export function NewsletterCTA() {
   return (
     <section className="bg-gray-50 dark:bg-gray-950 py-16 md:py-24">
@@ -23,11 +25,11 @@ export function NewsletterCTA() {
                   </span>
                 </h2>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Link href="/pricing">
+                  <a href={`${APP_URL}/pricing`} target="_blank" rel="noopener noreferrer">
                     <Button className="bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white hover:from-[#004D8A] hover:to-[#003A70] px-6 py-2.5 rounded-lg font-medium shadow-lg shadow-[#0066B2]/20 hover:shadow-xl hover:shadow-[#0066B2]/30 hover:scale-105 transition-all duration-200">
                       See pricing
                     </Button>
-                  </Link>
+                  </a>
                   <Link href="/contact">
                     <Button
                       variant="outline"

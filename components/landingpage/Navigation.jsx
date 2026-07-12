@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { sendGTMEvent } from "@/lib/gtm";
-import { redirectToApp } from "@/lib/redirect";
+import { redirectToApp, openAppInNewTab } from "@/lib/redirect";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -71,7 +71,11 @@ export default function Navigation() {
 
   const handleNavigation = (href) => {
     setIsOpen(false);
-    if (href.startsWith("/")) {
+    // Pricing lives on the app now — send people straight there in a new
+    // tab instead of a local page.
+    if (href === "/pricing") {
+      openAppInNewTab("/pricing");
+    } else if (href.startsWith("/")) {
       router.push(href);
     } else {
       if (window.location.pathname !== "/") {
