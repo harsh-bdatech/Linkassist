@@ -1,6 +1,6 @@
 "use client";
 
-import { PageNav } from "@/components/landingpage/PageNav";
+import NavV2 from "@/components/landingpage/NavV2";
 import {
   ToolsHeroV2,
   FeaturedTool,
@@ -12,7 +12,7 @@ import { CTAV2, FooterV2 } from "@/components/landingpage/SectionsD";
 export default function ToolsPage() {
   return (
     <div data-screen-label="LinkAssist · Free tools">
-      <PageNav active="tools" />
+      <NavV2 />
       <ToolsHeroV2 />
       <FeaturedTool />
       <ToolsGrid />

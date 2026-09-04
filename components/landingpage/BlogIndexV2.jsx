@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PageNav } from "./PageNav";
+import NavV2 from "./NavV2";
 import {
   BLOG_POSTS,
   BlogHeroV2,
@@ -37,7 +37,7 @@ export default function BlogIndexV2({ posts = [], categories = [] }) {
 
   return (
     <div data-screen-label="LinkAssist · Blog">
-      <PageNav active="blog" />
+      <NavV2 />
       <BlogHeroV2 query={query} setQuery={setQuery} />
       <CategoryRail cats={cats} active={cat} onSelect={setCat} />
       {cat === "All" && !query && featured && <FeaturedPost post={featured} />}

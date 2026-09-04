@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { V2 } from "./Tokens";
-import { signInToApp, startFreeTrial } from "@/lib/landingCta";
+import { startFreeTrial } from "@/lib/landingCta";
 
 export default function NavV2() {
   const router = useRouter();
@@ -93,11 +93,11 @@ export default function NavV2() {
       setActive("pricing");
       return;
     }
-    if (pathname === "/tools") {
+    if (pathname === "/tools" || pathname.startsWith("/tools/")) {
       setActive("tools");
       return;
     }
-    if (pathname === "/blog") {
+    if (pathname === "/blog" || pathname.startsWith("/blog/")) {
       setActive("blog");
       return;
     }
@@ -127,17 +127,14 @@ export default function NavV2() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  const PAGES = { tools: "/tools", blog: "/blog", about: "/about", pricing: "/pricing" };
+  const PAGES = { tools: "/tools", blog: "/blog", pricing: "/pricing" };
 
   const go = (href) => {
-    if (href === "pricing") {
-      router.push("/pricing");
-      return;
-    }
-    if (PAGES[href] && href !== "features" && href !== "how-it-works") {
+    if (PAGES[href]) {
       router.push(PAGES[href]);
       return;
     }
+
     const el = document.getElementById(href);
     if (el && typeof window !== "undefined" && window.location.pathname === "/") {
       window.__isNavScrolling = true;
@@ -155,7 +152,7 @@ export default function NavV2() {
     }
 
     if (typeof window !== "undefined") {
-      sessionStorage.removeItem("scrollToSection");
+      sessionStorage.setItem("scrollToSection", href);
     }
     router.push("/");
   };
@@ -274,23 +271,6 @@ export default function NavV2() {
           {/* Actions */}
           <div className="hidden md:flex items-center gap-3">
             <button
-              onClick={() => signInToApp("navigation_bar")}
-              style={{
-                font: "600 13.5px/1 Geist",
-                color: "#4B5563",
-                padding: "8px 12px",
-                border: 0,
-                background: "transparent",
-                cursor: "pointer",
-                transition: "color .15s",
-                textShadow: "0 1px 2px rgba(255,255,255,0.4)",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = V2.ink)}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#4B5563")}
-            >
-              Sign in
-            </button>
-            <button
               onClick={() => startFreeTrial("Navigation")}
               style={{
                 font: "600 13px/1 Geist",
@@ -386,24 +366,6 @@ export default function NavV2() {
             })}
             <hr style={{ border: 0, borderTop: "1px solid rgba(255,255,255,0.2)", margin: "6px 0" }} />
             <div className="flex flex-col gap-2 pt-1 pb-1">
-              <button
-                onClick={() => {
-                  setIsOpen(false);
-                  signInToApp("navigation_bar_mobile");
-                }}
-                style={{
-                  font: "600 14.5px Geist",
-                  color: "#374151",
-                  padding: "10px 14px",
-                  border: 0,
-                  background: "transparent",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  textShadow: "0 1px 2px rgba(255,255,255,0.4)",
-                }}
-              >
-                Sign in
-              </button>
               <button
                 onClick={() => {
                   setIsOpen(false);

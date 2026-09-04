@@ -46,7 +46,7 @@ const COMING_SOON = [
 export function ToolsHeroV2() {
   return (
     <section className="relative overflow-hidden"
-             style={{ background: V2.cream, paddingTop: 88, paddingBottom: 72 }}>
+             style={{ background: V2.cream, paddingTop: 96, paddingBottom: 72 }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{ position: "absolute", top: -120, right: -80, width: 520, height: 520,
                       background: "radial-gradient(closest-side, rgba(0,102,178,0.18), transparent 70%)",

@@ -48,7 +48,7 @@ export const BLOG_POSTS = [
 export function BlogHeroV2({ query, setQuery }) {
   return (
     <section className="relative overflow-hidden"
-             style={{ background: V2.cream, paddingTop: 88, paddingBottom: 56 }}>
+             style={{ background: V2.cream, paddingTop: 96, paddingBottom: 56 }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{ position: "absolute", top: -120, right: -120, width: 480, height: 480,
                       background: "radial-gradient(closest-side, rgba(10,102,194,0.16), transparent 70%)",

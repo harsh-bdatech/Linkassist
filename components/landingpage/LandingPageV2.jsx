@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import NavV2 from "./NavV2";
 import HeroV2 from "./HeroV2";
-import { LogoMarquee, FeaturesV2, HowItWorksV2 } from "./SectionsA";
+import { LogoMarquee, FeaturesV2 } from "./SectionsA";
+import { HowItWorksV2 } from "./HowItWorksV2";
 import { SchedulingDemoV2, AnalyticsV2 } from "./SectionsB";
 import { BeforeAfterV2 } from "./SectionsC";
 import { TestimonialsV2, FAQV2, CTAV2, FooterV2 } from "./SectionsD";
