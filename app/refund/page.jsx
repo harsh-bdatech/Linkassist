@@ -4,16 +4,12 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-// Import components
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import MarketingShell from "@/components/landingpage/MarketingShell";
 
 export default function RefundPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-
-      <div className="container mx-auto px-4 py-16 max-w-4xl">
+    <MarketingShell label="LinkAssist · Refund">
+      <div className="container mx-auto px-4 pb-16 max-w-4xl" style={{ paddingTop: 112 }}>
         <div className="mb-8">
           <Button
             variant="ghost"
@@ -275,8 +271,6 @@ export default function RefundPage() {
           </section>
         </div>
       </div>
-
-      <Footer />
-    </div>
+    </MarketingShell>
   );
 }

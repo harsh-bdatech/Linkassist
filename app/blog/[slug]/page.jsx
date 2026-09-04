@@ -2,8 +2,7 @@ import dbConnect from "@/lib/db";
 import Post from "@/lib/models/Post";
 import Settings from "@/lib/models/Settings";
 import { notFound } from "next/navigation";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import MarketingShell from "@/components/landingpage/MarketingShell";
 import BlogPostClient from "./BlogPostClient";
 
 // Calculate reading time
@@ -261,15 +260,11 @@ export default async function BlogPostPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b">
-          <Navigation />
-        </div>
-        <div className="pt-16">
+      <MarketingShell label="LinkAssist · Blog post">
+        <div style={{ paddingTop: 24 }}>
           <BlogPostClient post={postData} relatedPosts={relatedPosts} />
         </div>
-        <Footer />
-      </div>
+      </MarketingShell>
     </>
   );
 }

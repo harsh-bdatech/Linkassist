@@ -1,14 +1,15 @@
 "use client";
 
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import NavV2 from "@/components/landingpage/NavV2";
+import { FooterV2 } from "@/components/landingpage/SectionsD";
+import { V2 } from "@/components/landingpage/Tokens";
 
 export default function ClientLayout({ children }) {
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
+    <div className="min-h-screen" style={{ background: V2.cream, color: V2.ink }}>
+      <NavV2 />
       {children}
-      <Footer />
+      <FooterV2 />
     </div>
   );
 }

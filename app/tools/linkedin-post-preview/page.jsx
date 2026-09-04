@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import NavV2 from "@/components/landingpage/NavV2";
+import { FooterV2 } from "@/components/landingpage/SectionsD";
 import ToolsHero from "@/components/tools/ToolsHero";
 import PostPreviewCard from "@/components/tools/PostPreviewCard";
 import PostAnalyzer from "@/components/tools/PostAnalyzer";
@@ -125,7 +125,7 @@ export default function PostPreviewPage() {
 
   return (
     <>
-      <Navigation />
+      <NavV2 />
 
       <main className="min-h-screen bg-background">
         <ToolsHero
@@ -286,7 +286,7 @@ export default function PostPreviewPage() {
         </section>
       </main>
 
-      <Footer />
+      <FooterV2 />
     </>
   );
 }

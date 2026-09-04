@@ -14,7 +14,7 @@ export default function BookDemoPage() {
       <main className="bg-white">
         {/* Hero Section */}
         <section className="relative w-full bg-gradient-to-b from-blue-50 to-white">
-          <div className="mx-auto max-w-5xl px-4 py-14 md:py-18">
+          <div className="mx-auto max-w-5xl px-4 pt-28 pb-14 md:pt-32 md:pb-18">
             <div className="mx-auto max-w-3xl text-center">
               <Badge
                 variant="outline"

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import NavV2 from "@/components/landingpage/NavV2";
+import { FooterV2 } from "@/components/landingpage/SectionsD";
 import ToolsHero from "@/components/tools/ToolsHero";
 import SummaryVariations from "@/components/tools/SummaryVariations";
 import HowItWorks from "@/components/tools/HowItWorks";
@@ -130,7 +130,7 @@ export default function SummaryGeneratorPage() {
 
   return (
     <>
-      <Navigation />
+      <NavV2 />
 
       <main className="min-h-screen bg-background">
         <ToolsHero
@@ -417,7 +417,7 @@ export default function SummaryGeneratorPage() {
         </section>
       </main>
 
-      <Footer />
+      <FooterV2 />
     </>
   );
 }

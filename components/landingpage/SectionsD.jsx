@@ -430,24 +430,24 @@ export function FooterV2() {
       title: "Product", links: [
         { l: "Features", h: "/#features" },
         { l: "Pricing", h: "/pricing" },
-        { l: "Integrations", h: "#" },
-        { l: "Changelog", h: "#" },
+        { l: "Integrations", h: "/integrations" },
+        { l: "Changelog", h: "/changelog" },
       ]
     },
     {
       title: "Resources", links: [
         { l: "Free tools", h: "/tools" },
-        { l: "Guides", h: "/blog" },
+        { l: "Guides", h: "/guides" },
         { l: "Blog", h: "/blog" },
-        { l: "Brand kit", h: "#" },
+        { l: "Brand kit", h: "/brand" },
       ]
     },
     {
       title: "Company", links: [
         { l: "About", h: "/about" },
         { l: "Contact", h: "/contact" },
-        { l: "Partners", h: "#" },
-        { l: "Careers", h: "#" },
+        { l: "Partners", h: "/partners" },
+        { l: "Careers", h: "/careers" },
       ]
     },
     {
@@ -455,7 +455,7 @@ export function FooterV2() {
         { l: "Privacy", h: "/privacy" },
         { l: "Terms", h: "/terms" },
         { l: "Refund policy", h: "/refund" },
-        { l: "DPA", h: "#" },
+        { l: "DPA", h: "/dpa" },
       ]
     },
   ];
@@ -483,7 +483,7 @@ export function FooterV2() {
               </p>
               <div style={{ marginTop: 18, display: "flex", gap: 8 }}>
                 <a href="#" style={socialBtn} className="social-icon-hover"><Linkedin size={18} /></a>
-                <a href="#" style={socialBtn} className="social-icon-hover"><Mail size={18} /></a>
+                <a href="mailto:support@linkassist.ai" style={socialBtn} className="social-icon-hover"><Mail size={18} /></a>
               </div>
             </div>
 
@@ -497,7 +497,7 @@ export function FooterV2() {
                         font: "400 14px/1 Geist", color: "#6a7695",
                         textDecoration: "none", transition: "color .2s ease"
                       }}
-                        className="hover:text-[#5e2ced]">
+                        className="hover:text-[#0066B2]">
                         {l.l}
                       </Link>
                     </li>
@@ -685,9 +685,9 @@ export function FooterV2() {
           transition: all 0.2s linear;
         }
         .social-icon-hover:hover {
-          background: #5e2ced !important;
+          background: #0066B2 !important;
           color: #ffffff !important;
-          border-color: #5e2ced !important;
+          border-color: #0066B2 !important;
         }
         @media (max-width: 767px) {
           .footer-car {

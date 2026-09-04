@@ -1,86 +1,63 @@
 import Link from "next/link";
-import { ArrowLeft, Search } from "lucide-react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import MarketingShell from "@/components/landingpage/MarketingShell";
+import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
   title: "Post Not Found | LinkAssist",
-  description:
-    "The blog post you&apos;re looking for doesn&apos;t exist or has been removed.",
+  description: "The blog post you're looking for doesn't exist or has been removed.",
 };
 
 export default function NotFound() {
   return (
-    <>
-      <div className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b">
-          <Navigation />
-        </div>
-
-        <div className="pt-16">
-          <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4">
-            <div className="max-w-md w-full text-center">
-              {/* 404 Icon */}
-              <div className="mb-8">
-                <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-blue-100 to-cyan-100">
-                  <Search className="h-10 w-10 text-blue-600" />
-                </div>
-              </div>
-
-              {/* Heading */}
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">
-                Post Not Found
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-lg text-gray-600 mb-8">
-                The blog post you&apos;re looking for doesn&apos;t exist or has
-                been removed. Let&apos;s get you back on track.
-              </p>
-
-              {/* Description */}
-              <p className="text-sm text-gray-500 mb-8">
-                The page might have been deleted, moved, or the URL might be
-                incorrect. Check the URL and try again, or browse our latest
-                posts.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-medium rounded-lg hover:from-blue-700 hover:to-cyan-600 transition-all"
-                >
-                  View All Posts
-                </Link>
-
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 text-gray-700 font-medium rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-all"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Go Home
-                </Link>
-              </div>
-
-              {/* Help Text */}
-              <div className="mt-12 pt-8 border-t border-gray-200">
-                <p className="text-sm text-gray-600 mb-4">
-                  Looking for something specific?
-                </p>
-                <Link
-                  href="/contact"
-                  className="text-blue-600 hover:text-blue-700 font-medium text-sm"
-                >
-                  Contact us for help →
-                </Link>
-              </div>
-            </div>
+    <MarketingShell label="LinkAssist · Post not found">
+      <div
+        style={{
+          minHeight: "70vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "140px 24px 80px",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ maxWidth: 480 }}>
+          <h1 style={{ font: "800 32px/1.15 Geist", color: V2.ink, letterSpacing: "-0.03em" }}>
+            Post not found
+          </h1>
+          <p style={{ marginTop: 12, font: "400 16px/1.55 Geist", color: "#525B66" }}>
+            That article isn’t here. Browse the latest notes from the team.
+          </p>
+          <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link
+              href="/blog"
+              style={{
+                padding: "12px 18px",
+                borderRadius: 9999,
+                background: V2.blueGrad,
+                color: "#fff",
+                font: "600 14px/1 Geist",
+                textDecoration: "none",
+              }}
+            >
+              View all posts
+            </Link>
+            <Link
+              href="/"
+              style={{
+                padding: "12px 18px",
+                borderRadius: 9999,
+                border: "1px solid rgba(15,20,26,0.12)",
+                color: V2.ink,
+                font: "600 14px/1 Geist",
+                textDecoration: "none",
+                background: "#fff",
+              }}
+            >
+              Go home
+            </Link>
           </div>
         </div>
       </div>
-
-      <Footer />
-    </>
+    </MarketingShell>
   );
 }

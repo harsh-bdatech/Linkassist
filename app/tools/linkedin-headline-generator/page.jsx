@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import NavV2 from "@/components/landingpage/NavV2";
+import { FooterV2 } from "@/components/landingpage/SectionsD";
 import ToolsHero from "@/components/tools/ToolsHero";
 import OutputDisplay from "@/components/tools/OutputDisplay";
 import HowItWorks from "@/components/tools/HowItWorks";
@@ -74,7 +74,7 @@ export default function HeadlineGeneratorPage() {
 
   return (
     <>
-      <Navigation />
+      <NavV2 />
 
       <main className="min-h-screen bg-background">
         <ToolsHero
@@ -177,7 +177,7 @@ export default function HeadlineGeneratorPage() {
         </section>
       </main>
 
-      <Footer />
+      <FooterV2 />
     </>
   );
 }

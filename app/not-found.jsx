@@ -1,86 +1,64 @@
 import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
+import MarketingShell from "@/components/landingpage/MarketingShell";
+import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
   title: "Page Not Found | LinkAssist",
-  description:
-    "The page you&apos;re looking for doesn&apos;t exist or has been removed.",
+  description: "The page you're looking for doesn't exist or has been removed.",
 };
 
 export default function NotFound() {
   return (
-    <>
-      <div className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b">
-          <Navigation />
-        </div>
-
-        <div className="pt-16">
-          <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4">
-            <div className="max-w-md w-full text-center">
-              {/* 404 Number */}
-              <div className="mb-8">
-                <h2 className="text-9xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                  404
-                </h2>
-              </div>
-
-              {/* Heading */}
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">
-                Page Not Found
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-lg text-gray-600 mb-8">
-                Sorry, the page you&apos;re looking for doesn&apos;t exist or
-                has been removed.
-              </p>
-
-              {/* Description */}
-              <p className="text-sm text-gray-500 mb-8">
-                The page might have been deleted, moved, or the URL might be
-                incorrect. Check the URL and try again.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-medium rounded-lg hover:from-blue-700 hover:to-cyan-600 transition-all"
-                >
-                  <Home className="h-4 w-4" />
-                  Go Home
-                </Link>
-
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 text-gray-700 font-medium rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-all"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  View Blog
-                </Link>
-              </div>
-
-              {/* Help Text */}
-              <div className="mt-12 pt-8 border-t border-gray-200">
-                <p className="text-sm text-gray-600 mb-4">
-                  Need help finding something?
-                </p>
-                <Link
-                  href="/contact"
-                  className="text-blue-600 hover:text-blue-700 font-medium text-sm"
-                >
-                  Contact us for help →
-                </Link>
-              </div>
-            </div>
+    <MarketingShell label="LinkAssist · 404">
+      <div
+        style={{
+          minHeight: "70vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "140px 24px 80px",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ maxWidth: 480 }}>
+          <div style={{ font: "800 72px/1 Geist", color: V2.coral, letterSpacing: "-0.04em" }}>404</div>
+          <h1 style={{ marginTop: 16, font: "800 32px/1.15 Geist", color: V2.ink, letterSpacing: "-0.03em" }}>
+            This page doesn’t exist
+          </h1>
+          <p style={{ marginTop: 12, font: "400 16px/1.55 Geist", color: "#525B66" }}>
+            It may have moved. Try the homepage, tools, or blog.
+          </p>
+          <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link
+              href="/"
+              style={{
+                padding: "12px 18px",
+                borderRadius: 9999,
+                background: V2.blueGrad,
+                color: "#fff",
+                font: "600 14px/1 Geist",
+                textDecoration: "none",
+              }}
+            >
+              Go home
+            </Link>
+            <Link
+              href="/blog"
+              style={{
+                padding: "12px 18px",
+                borderRadius: 9999,
+                border: "1px solid rgba(15,20,26,0.12)",
+                color: V2.ink,
+                font: "600 14px/1 Geist",
+                textDecoration: "none",
+                background: "#fff",
+              }}
+            >
+              View blog
+            </Link>
           </div>
         </div>
       </div>
-
-      <Footer />
-    </>
+    </MarketingShell>
   );
 }

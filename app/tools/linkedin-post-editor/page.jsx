@@ -6,8 +6,8 @@ import EditorToolbar from '@/components/tools/editor/EditorToolbar';
 import EditorTextarea from '@/components/tools/editor/EditorTextarea';
 import PostPreviewCard from '@/components/tools/PostPreviewCard';
 import EditorAnalysis from '@/components/tools/editor/EditorAnalysis';
-import Footer from '@/components/landingpage/Footer';
-import Navigation from '@/components/landingpage/Navigation';
+import { FooterV2 } from '@/components/landingpage/SectionsD';
+import NavV2 from '@/components/landingpage/NavV2';
 import HowItWorks from '@/components/tools/HowItWorks';
 import RelatedTools from '@/components/tools/RelatedTools';
 import { applyBold, applyItalic, applyStrikethrough } from '@/lib/utils/textFormatting';
@@ -168,7 +168,7 @@ export default function LinkedInPostEditor() {
 
     return (
         <>
-            <Navigation />
+            <NavV2 />
 
             <main className="min-h-screen bg-background">
                 <ToolsHero
@@ -253,7 +253,7 @@ export default function LinkedInPostEditor() {
                 </section>
             </main>
 
-            <Footer />
+            <FooterV2 />
 
             {/* Template Replacement Confirmation Dialog */}
             <AlertDialog open={showTemplateDialog} onOpenChange={setShowTemplateDialog}>

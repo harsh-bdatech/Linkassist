@@ -89,7 +89,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm md:p-8">
+    <div className="rounded-3xl border border-[rgba(15,20,26,0.08)] bg-white p-6 shadow-sm md:p-8">
       <div className="mb-6 text-center md:text-left">
         <span className="inline-block rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700">
           Send a message
