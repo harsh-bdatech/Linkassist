@@ -1,17 +1,4 @@
-import dbConnect from "@/lib/db";
-import Post from "@/lib/models/Post";
-import Category from "@/lib/models/Category";
-import Settings from "@/lib/models/Settings";
-import Link from "next/link";
-import Image from "next/image";
-import { Eye, ArrowRight, Clock, TrendingUp } from "lucide-react";
-import Navigation from "@/components/landingpage/Navigation";
-import Footer from "@/components/landingpage/Footer";
-import { BlogHero } from "@/components/blog/blog-hero";
-import { FeaturedPosts } from "@/components/blog/featured-posts";
-import { NewsletterCTA } from "@/components/blog/footer-cta";
-import { BlogGridWithFilters } from "@/components/blog/blog-grid-with-filters";
-import { getCachedData, invalidateBlogCache } from "@/lib/cache/redis";
+import BlogIndexV2 from "@/components/landingpage/BlogIndexV2";
 
 // Enable ISR - revalidate every 5 minutes
 export const revalidate = 300;
@@ -46,7 +33,20 @@ export async function generateMetadata({ searchParams }) {
 }
 
 async function getPosts(page = 1, limit = 12, categorySlug = null) {
-  // Use Redis cache with fallback to direct DB query
+  const [
+    { default: dbConnect },
+    { default: Post },
+    { default: Category },
+    { default: Settings },
+    { getCachedData },
+  ] = await Promise.all([
+    import("@/lib/db"),
+    import("@/lib/models/Post"),
+    import("@/lib/models/Category"),
+    import("@/lib/models/Settings"),
+    import("@/lib/cache/redis"),
+  ]);
+
   const cacheKey = `blog:posts:p${page}:l${limit}:${categorySlug || "all"}`;
 
   return await getCachedData(
@@ -285,155 +285,59 @@ function calculateReadingTime(content) {
   return readingTime < 1 ? 1 : readingTime;
 }
 
-// Featured Post Component (Hero Featured)
-function FeaturedPost({ post }) {
-  if (!post) return null;
+function formatViews(n) {
+  const v = Number(n) || 0;
+  if (v >= 1000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(v);
+}
 
-  const readTime = calculateReadingTime(post.content);
-
-  return (
-    <section className="container mx-auto px-6 -mt-16 mb-12 relative z-20">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700">
-        <div className="grid md:grid-cols-2 gap-0">
-          {/* Left: Image */}
-          <div className="relative h-64 md:h-auto min-h-[300px]">
-            {post.featuredImage?.url ? (
-              <Image
-                src={post.featuredImage.url}
-                alt={post.featuredImage.alt || post.title}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-linear-to-br from-[#0066B2] to-[#004D8A]" />
-            )}
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent"></div>
-
-            {/* Featured Badge */}
-            <div className="absolute top-4 left-4">
-              <span className="inline-flex items-center gap-2 bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                <TrendingUp className="w-4 h-4" /> Featured
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Content */}
-          <div className="p-8 md:p-12 flex flex-col justify-center">
-            {/* Category Badge */}
-            {post.category && (
-              <span className="inline-flex w-fit items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0066B2]/10 dark:bg-[#0066B2]/20 text-[#0066B2] dark:text-[#0066B2] mb-4">
-                {post.category.name}
-              </span>
-            )}
-
-            {/* Title */}
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4 leading-tight">
-              {post.title}
-            </h2>
-
-            {/* Excerpt */}
-            <p className="text-gray-600 dark:text-gray-300 text-lg mb-6 line-clamp-3">
-              {post.excerpt || post.metaDescription}
-            </p>
-
-            {/* Meta Info - stacked on small screens, row on sm+ */}
-            <div className="flex flex-col sm:flex-row gap-3 text-sm text-gray-500 dark:text-gray-400 mb-6">
-              <div className="w-full sm:w-auto flex items-center  sm:gap-1 gap-2 justify-start border-b sm:border-b-0 border-gray-100 pb-2 sm:pb-0">
-                <Clock className="w-4 h-4" />
-                <span>{readTime} min read</span>
-              </div>
-
-              <div className="w-full sm:w-auto flex items-center sm:gap-1 gap-2 justify-start border-b sm:border-b-0 border-gray-100 pb-2 sm:pb-0">
-                <Eye className="w-4 h-4" />
-                <span>{post.views || 0} views</span>
-              </div>
-
-              <div className="w-full sm:w-auto flex items-center sm:gap-1 gap-2 justify-start">
-                <span>
-                  <time className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </time>
-                </span>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <Link
-              href={`/blog/${post.slug}`}
-              prefetch={true}
-              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0066B2] to-[#004D8A] text-white px-6 py-3 rounded-full font-semibold hover:from-[#004D8A] hover:to-[#003A70] hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl group w-fit"
-            >
-              Read Full Article
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition" />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+function mapPost(p, featured = false) {
+  return {
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt || "",
+    date: p.publishedAt
+      ? new Date(p.publishedAt).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      : "",
+    category: p.category?.name || "Strategy",
+    read: `${calculateReadingTime(p.content)} min`,
+    views: formatViews(p.views),
+    author: {
+      name: p.author?.name || "LinkAssist",
+      avatar: "/assets/logo-icon.png",
+    },
+    featured,
+  };
 }
 
 export default async function BlogPage({ searchParams }) {
   const page = parseInt((await searchParams)?.page) || 1;
   const categorySlug = (await searchParams)?.category || null;
-  const limit = 12;
 
-  const {
-    posts,
-    total,
-    totalPages,
-    categories,
-    featuredPosts,
-    totalPublished,
-    heroFeaturedPost,
-    trendingThreshold,
-  } = await getPosts(page, limit, categorySlug);
+  let posts = [];
+  let categories = [];
 
-  // Use admin-selected featured post, or fallback to most viewed post
-  const heroPost =
-    heroFeaturedPost ||
-    (featuredPosts.length > 0 ? featuredPosts[0] : posts[0]);
+  if (process.env.MONGODB_URI) {
+    try {
+      const data = await getPosts(page, 12, categorySlug);
+      const hero =
+        data.heroFeaturedPost ||
+        (data.featuredPosts?.length > 0 ? data.featuredPosts[0] : data.posts[0]);
+      posts = (data.posts || []).map((p) =>
+        mapPost(p, Boolean(hero && p.slug === hero.slug)),
+      );
+      if (hero && !posts.some((p) => p.featured)) {
+        posts = [mapPost(hero, true), ...posts.filter((p) => p.slug !== hero.slug)];
+      }
+      categories = (data.categories || []).map((c) => c.name).filter(Boolean);
+    } catch (error) {
+      console.error("Blog index using static v2 posts:", error?.message);
+    }
+  }
 
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-      <Navigation />
-
-      {/* Hero Section */}
-      <BlogHero totalPosts={totalPublished} />
-
-      {/* Featured Post (admin selected or most viewed) */}
-      {heroPost && page === 1 && !categorySlug && (
-        <FeaturedPost post={heroPost} />
-      )}
-
-      {/* Featured Posts Carousel */}
-      {page === 1 && !categorySlug && featuredPosts.length > 1 && (
-        <FeaturedPosts posts={featuredPosts.slice(1, 7)} />
-      )}
-
-      {/* Blog Grid with Sidebar Filters */}
-      <BlogGridWithFilters
-        initialPosts={posts}
-        categories={categories}
-        currentPage={page}
-        totalPages={totalPages}
-        total={total}
-        categorySlug={categorySlug}
-        trendingThreshold={trendingThreshold}
-      />
-
-      {/* Newsletter CTA */}
-      <NewsletterCTA />
-
-      {/* Footer */}
-      <Footer />
-    </div>
-  );
+  return <BlogIndexV2 posts={posts} categories={categories} />;
 }
