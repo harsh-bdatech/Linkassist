@@ -437,7 +437,7 @@ export function FooterV2() {
     {
       title: "Resources", links: [
         { l: "Free tools", h: "/tools" },
-        { l: "Guides", h: "/guides" },
+        { l: "Guides", h: "https://help.linkassist.ai/docs" },
         { l: "Blog", h: "/blog" },
         { l: "Brand kit", h: "/brand" },
       ]
@@ -493,7 +493,12 @@ export function FooterV2() {
                 <ul style={{ padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                   {s.links.map((l) => (
                     <li key={l.l}>
-                      <Link href={l.h} style={{
+                      <Link
+                        href={l.h}
+                        {...(l.h.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        style={{
                         font: "400 14px/1 Geist", color: "#6a7695",
                         textDecoration: "none", transition: "color .2s ease"
                       }}

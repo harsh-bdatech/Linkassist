@@ -55,406 +55,413 @@ const STEPS = [
   },
 ];
 
-const AUTOPLAY_MS = 5600;
-
 export function HowItWorksV2() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const sectionRef = useRef(null);
+  const [fill, setFill] = useState(0);
+  const pinRef = useRef(null);
+  const ticking = useRef(false);
   const step = STEPS[active];
 
   useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio > 0.25),
-      { threshold: [0.2, 0.35, 0.5] },
-    );
-    obs.observe(node);
-    return () => obs.disconnect();
+    const update = () => {
+      ticking.current = false;
+      const el = pinRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const scrolled = Math.min(total, Math.max(0, -rect.top));
+      const p = scrolled / total;
+      const raw = p * STEPS.length;
+      const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(raw)));
+      setActive((prev) => (prev === idx ? prev : idx));
+      setFill(Math.min(1, Math.max(0, raw - idx)));
+    };
+
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  useEffect(() => {
-    if (paused || !inView) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const select = (i) => {
+    const el = pinRef.current;
+    if (!el) {
+      setActive(i);
       return;
     }
-    const id = window.setTimeout(
-      () => setActive((i) => (i + 1) % STEPS.length),
-      AUTOPLAY_MS,
-    );
-    return () => window.clearTimeout(id);
-  }, [active, paused, inView]);
-
-  const select = (i) => {
-    setActive(i);
-    setPaused(true);
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const total = Math.max(1, el.offsetHeight - window.innerHeight);
+    const y = top + ((i + 0.2) / STEPS.length) * total;
+    window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (
     <section
       id="how-it-works"
-      ref={sectionRef}
-      className="scroll-mt-24 lg:scroll-mt-32 py-16 md:py-24"
-      style={{ background: V2.creamDeep, position: "relative", overflow: "hidden" }}
+      className="scroll-mt-24 lg:scroll-mt-32"
+      style={{ background: V2.creamDeep, position: "relative" }}
     >
-      <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <div
+        ref={pinRef}
+        className="relative h-[calc(5*100svh)]"
+      >
         <div
-          style={{
-            position: "absolute",
-            top: -80,
-            right: -60,
-            width: 420,
-            height: 420,
-            background: "radial-gradient(closest-side, rgba(0,102,178,0.14), transparent 72%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -120,
-            left: -80,
-            width: 380,
-            height: 380,
-            background: "radial-gradient(closest-side, rgba(10,102,194,0.10), transparent 70%)",
-          }}
-        />
-      </div>
-
-      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead
-          center
-          eyebrow="How It Works"
-          title={
-            <>
-              Your LinkedIn growth.{" "}
-              <TypewriterWords text="Five steps." color={V2.coral} />
-            </>
-          }
-          sub="One workflow from voice to inbound. Click a step — or just watch it play through."
-        />
-
-        <div
-          className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+        className="sticky top-0 flex items-center h-svh overflow-hidden"
+        style={{ padding: "80px 0 24px" }}
         >
-          <div className="lg:col-span-5">
+          <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
             <div
-              className="flex lg:hidden gap-2 overflow-x-auto pb-3 -mx-1 px-1"
-              role="tablist"
-              aria-label="How LinkAssist works"
-              style={{ scrollbarWidth: "none" }}
-            >
-              {STEPS.map((s, i) => (
-                <button
-                  key={s.n}
-                  type="button"
-                  role="tab"
-                  aria-selected={active === i}
-                  onClick={() => select(i)}
-                  style={{
-                    flexShrink: 0,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "10px 14px",
-                    borderRadius: 9999,
-                    border: active === i ? "1px solid rgba(0,102,178,0.35)" : "1px solid rgba(15,20,26,0.10)",
-                    background: active === i ? "#fff" : "transparent",
-                    color: active === i ? V2.blue : "#5C6670",
-                    font: "600 13px/1 Geist",
-                    cursor: "pointer",
-                    boxShadow: active === i ? "0 8px 20px -12px rgba(0,102,178,0.35)" : "none",
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 22,
-                      height: 22,
-                      borderRadius: 9999,
-                      background: active === i ? V2.blue : "rgba(15,20,26,0.08)",
-                      color: active === i ? "#fff" : "#5C6670",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      font: "700 10px/1 Geist",
-                    }}
-                  >
-                    {s.n}
-                  </span>
-                  {s.title}
-                </button>
-              ))}
-            </div>
+              style={{
+                position: "absolute",
+                top: -80,
+                right: -60,
+                width: 420,
+                height: 420,
+                background: "radial-gradient(closest-side, rgba(0,102,178,0.14), transparent 72%)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                bottom: -120,
+                left: -80,
+                width: 380,
+                height: 380,
+                background: "radial-gradient(closest-side, rgba(10,102,194,0.10), transparent 70%)",
+              }}
+            />
+          </div>
 
-            <div className="hidden lg:block" role="tablist" aria-label="How LinkAssist works" style={{ position: "relative" }}>
-              <div
-                aria-hidden
-                style={{
-                  position: "absolute",
-                  left: 23,
-                  top: 28,
-                  bottom: 28,
-                  width: 2,
-                  background: "linear-gradient(180deg, rgba(0,102,178,0.28), rgba(15,20,26,0.08))",
-                  borderRadius: 99,
-                }}
-              />
-              {STEPS.map((s, i) => {
-                const Icon = s.icon;
-                const on = active === i;
-                return (
-                  <button
-                    key={s.n}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    aria-controls="hiw-panel"
-                    onClick={() => select(i)}
-                    onFocus={() => setPaused(true)}
-                    style={{
-                      position: "relative",
-                      width: "100%",
-                      display: "grid",
-                      gridTemplateColumns: "48px 1fr",
-                      gap: 16,
-                      textAlign: "left",
-                      padding: "16px 18px 16px 0",
-                      background: "transparent",
-                      border: 0,
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span
+          <div className="relative w-full max-w-[1240px] mx-auto px-6 lg:px-10">
+            <SectionHead
+              center
+              eyebrow="How It Works"
+              title={
+                <>
+                  Your LinkedIn growth.{" "}
+                  <TypewriterWords text="Five steps." color={V2.coral} />
+                </>
+              }
+              sub="Scroll to walk through each step — or click one."
+            />
+
+            <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-5">
+                <div
+                  className="flex lg:hidden gap-2 overflow-x-auto pb-3 -mx-1 px-1"
+                  role="tablist"
+                  aria-label="How LinkAssist works"
+                  style={{ scrollbarWidth: "none" }}
+                >
+                  {STEPS.map((s, i) => (
+                    <button
+                      key={s.n}
+                      type="button"
+                      role="tab"
+                      aria-selected={active === i}
+                      onClick={() => select(i)}
                       style={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: 16,
-                        display: "flex",
+                        flexShrink: 0,
+                        display: "inline-flex",
                         alignItems: "center",
-                        justifyContent: "center",
-                        background: on ? V2.blue : "#fff",
-                        color: on ? "#fff" : V2.blue,
-                        border: on ? "1px solid transparent" : "1px solid rgba(15,20,26,0.10)",
-                        boxShadow: on
-                          ? "0 12px 24px -12px rgba(0,102,178,0.55)"
-                          : "0 1px 2px rgba(15,20,26,0.04)",
-                        transition: "background .2s, color .2s, box-shadow .2s",
-                        zIndex: 1,
-                      }}
-                    >
-                      <Icon size={20} />
-                    </span>
-                    <span
-                      style={{
-                        display: "block",
-                        padding: "12px 16px 14px",
-                        borderRadius: 16,
-                        background: on ? "#fff" : "transparent",
-                        border: on ? "1px solid rgba(0,102,178,0.16)" : "1px solid transparent",
-                        boxShadow: on ? "0 16px 40px -28px rgba(0,102,178,0.45)" : "none",
-                        transition: "background .2s, border-color .2s, box-shadow .2s",
-                        overflow: "hidden",
+                        gap: 8,
+                        padding: "10px 14px",
+                        borderRadius: 9999,
+                        border: active === i ? "1px solid rgba(0,102,178,0.35)" : "1px solid rgba(15,20,26,0.10)",
+                        background: active === i ? "#fff" : "transparent",
+                        color: active === i ? V2.blue : "#5C6670",
+                        font: "600 13px/1 Geist",
+                        cursor: "pointer",
+                        boxShadow: active === i ? "0 8px 20px -12px rgba(0,102,178,0.35)" : "none",
                       }}
                     >
                       <span
                         style={{
-                          display: "flex",
+                          width: 22,
+                          height: 22,
+                          borderRadius: 9999,
+                          background: active === i ? V2.blue : "rgba(15,20,26,0.08)",
+                          color: active === i ? "#fff" : "#5C6670",
+                          display: "inline-flex",
                           alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: 10,
+                          justifyContent: "center",
+                          font: "700 10px/1 Geist",
                         }}
                       >
-                        <span style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
-                          STEP {s.n}
-                        </span>
-                        <span style={{ font: "500 11px/1 Geist", color: "#8B95A1" }}>{s.meta}</span>
+                        {s.n}
                       </span>
-                      <span
+                      {s.title}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="hidden lg:block" role="tablist" aria-label="How LinkAssist works" style={{ position: "relative" }}>
+                  <div
+                    aria-hidden
+                    style={{
+                      position: "absolute",
+                      left: 23,
+                      top: 28,
+                      bottom: 28,
+                      width: 2,
+                      background: "linear-gradient(180deg, rgba(0,102,178,0.28), rgba(15,20,26,0.08))",
+                      borderRadius: 99,
+                    }}
+                  />
+                  {STEPS.map((s, i) => {
+                    const Icon = s.icon;
+                    const on = active === i;
+                    return (
+                      <button
+                        key={s.n}
+                        type="button"
+                        role="tab"
+                        aria-selected={on}
+                        aria-controls="hiw-panel"
+                        onClick={() => select(i)}
                         style={{
-                          display: "block",
-                          marginTop: 6,
-                          font: "700 18px/1.25 Geist",
-                          color: V2.ink,
-                          letterSpacing: "-0.02em",
+                          position: "relative",
+                          width: "100%",
+                          display: "grid",
+                          gridTemplateColumns: "48px 1fr",
+                          gap: 16,
+                          textAlign: "left",
+                          padding: "10px 18px 10px 0",
+                          background: "transparent",
+                          border: 0,
+                          cursor: "pointer",
                         }}
                       >
-                        {s.title}
-                      </span>
-                      <AnimatePresence initial={false}>
-                        {on && (
-                          <motion.span
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.22, ease: "easeOut" }}
-                            style={{ display: "block", overflow: "hidden" }}
-                          >
-                            <span
-                              style={{
-                                display: "block",
-                                marginTop: 8,
-                                font: "400 14px/1.55 Geist",
-                                color: "#525B66",
-                              }}
-                            >
-                              {s.desc}
-                            </span>
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                      {on && inView && !paused && (
                         <span
-                          aria-hidden
+                          style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 16,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            background: on ? V2.blue : "#fff",
+                            color: on ? "#fff" : V2.blue,
+                            border: on ? "1px solid transparent" : "1px solid rgba(15,20,26,0.10)",
+                            boxShadow: on
+                              ? "0 12px 24px -12px rgba(0,102,178,0.55)"
+                              : "0 1px 2px rgba(15,20,26,0.04)",
+                            transition: "background .2s, color .2s, box-shadow .2s",
+                            zIndex: 1,
+                          }}
+                        >
+                          <Icon size={20} />
+                        </span>
+                        <span
                           style={{
                             display: "block",
-                            height: 3,
-                            marginTop: 14,
-                            borderRadius: 99,
-                            background: "rgba(0,102,178,0.12)",
+                            padding: "12px 16px 14px",
+                            borderRadius: 16,
+                            background: on ? "#fff" : "transparent",
+                            border: on ? "1px solid rgba(0,102,178,0.16)" : "1px solid transparent",
+                            boxShadow: on ? "0 16px 40px -28px rgba(0,102,178,0.45)" : "none",
+                            transition: "background .2s, border-color .2s, box-shadow .2s",
                             overflow: "hidden",
                           }}
                         >
-                          <span className="hiw-progress" />
+                          <span
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              gap: 10,
+                            }}
+                          >
+                            <span style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
+                              STEP {s.n}
+                            </span>
+                            <span style={{ font: "500 11px/1 Geist", color: "#8B95A1" }}>{s.meta}</span>
+                          </span>
+                          <span
+                            style={{
+                              display: "block",
+                              marginTop: 6,
+                              font: "700 18px/1.25 Geist",
+                              color: V2.ink,
+                              letterSpacing: "-0.02em",
+                            }}
+                          >
+                            {s.title}
+                          </span>
+                          <AnimatePresence initial={false}>
+                            {on && (
+                              <motion.span
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22, ease: "easeOut" }}
+                                style={{ display: "block", overflow: "hidden" }}
+                              >
+                                <span
+                                  style={{
+                                    display: "block",
+                                    marginTop: 8,
+                                    font: "400 14px/1.55 Geist",
+                                    color: "#525B66",
+                                  }}
+                                >
+                                  {s.desc}
+                                </span>
+                              </motion.span>
+                            )}
+                          </AnimatePresence>
+                          {on && (
+                            <span
+                              aria-hidden
+                              style={{
+                                display: "block",
+                                height: 3,
+                                marginTop: 14,
+                                borderRadius: 99,
+                                background: "rgba(0,102,178,0.12)",
+                                overflow: "hidden",
+                              }}
+                            >
+                              <span
+                                style={{
+                                  display: "block",
+                                  height: "100%",
+                                  width: `${Math.max(8, fill * 100)}%`,
+                                  background: "linear-gradient(90deg, #0066B2, #1C83D3)",
+                                  borderRadius: 99,
+                                }}
+                              />
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-          <div className="lg:col-span-7">
-            <div
-              id="hiw-panel"
-              role="tabpanel"
-              className="lg:sticky lg:top-28"
-              style={{
-                background: "#fff",
-                border: "1px solid rgba(15,20,26,0.08)",
-                borderRadius: 28,
-                boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 28px 60px -36px rgba(0,102,178,0.45)",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "12px 16px",
-                  borderBottom: "1px solid rgba(15,20,26,0.06)",
-                  background: V2.cream,
-                }}
-              >
-                <span style={{ display: "flex", gap: 6 }}>
-                  {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
-                    <span key={c} style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
-                  ))}
-                </span>
-                <span
+              <div className="lg:col-span-7">
+                <div
+                  id="hiw-panel"
+                  role="tabpanel"
                   style={{
-                    marginLeft: 8,
-                    flex: 1,
-                    height: 28,
-                    borderRadius: 8,
                     background: "#fff",
                     border: "1px solid rgba(15,20,26,0.08)",
-                    display: "flex",
-                    alignItems: "center",
-                    padding: "0 12px",
-                    font: "500 12px/1 Geist",
-                    color: "#8B95A1",
+                    borderRadius: 28,
+                    boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 28px 60px -36px rgba(0,102,178,0.45)",
+                    overflow: "hidden",
                   }}
                 >
-                  app.linkassist.ai · {step.title}
-                </span>
-              </div>
-
-              <div
-                className="h-[300px] sm:h-[360px] lg:h-[420px]"
-                style={{
-                  position: "relative",
-                  background:
-                    "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
-                }}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step.n}
-                    initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.99 }}
-                    transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ position: "absolute", inset: 0 }}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "12px 16px",
+                      borderBottom: "1px solid rgba(15,20,26,0.06)",
+                      background: V2.cream,
+                    }}
                   >
-                    <StepVisual step={step} />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                    <span style={{ display: "flex", gap: 6 }}>
+                      {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
+                        <span key={c} style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
+                      ))}
+                    </span>
+                    <span
+                      style={{
+                        marginLeft: 8,
+                        flex: 1,
+                        height: 28,
+                        borderRadius: 8,
+                        background: "#fff",
+                        border: "1px solid rgba(15,20,26,0.08)",
+                        display: "flex",
+                        alignItems: "center",
+                        padding: "0 12px",
+                        font: "500 12px/1 Geist",
+                        color: "#8B95A1",
+                      }}
+                    >
+                      app.linkassist.ai · {step.title}
+                    </span>
+                    <span style={{ font: "600 12px/1 Geist", color: V2.blue, paddingRight: 4 }}>
+                      {step.n} / 05
+                    </span>
+                  </div>
 
-              <div className="lg:hidden" style={{ padding: "18px 20px 20px" }}>
-                <div style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
-                  STEP {step.n} · {step.meta}
+                  <div
+                    className="h-[220px] sm:h-[280px] lg:h-[min(380px,42svh)]"
+                    style={{
+                      position: "relative",
+                      background:
+                        "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
+                    }}
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={step.n}
+                        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ position: "absolute", inset: 0 }}
+                      >
+                        <StepVisual step={step} />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  <div className="lg:hidden" style={{ padding: "18px 20px 20px" }}>
+                    <div style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
+                      STEP {step.n} · {step.meta}
+                    </div>
+                    <h3 style={{ marginTop: 8, font: "700 20px/1.25 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>
+                      {step.title}
+                    </h3>
+                    <p style={{ marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66" }}>{step.desc}</p>
+                  </div>
                 </div>
-                <h3 style={{ marginTop: 8, font: "700 20px/1.25 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>
-                  {step.title}
-                </h3>
-                <p style={{ marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66" }}>{step.desc}</p>
               </div>
             </div>
           </div>
-        </div>
-
-        <div
-          className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <button
-            type="button"
-            onClick={() => startFreeTrial("HowItWorks")}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 10,
-              background: V2.blueGrad,
-              color: "#fff",
-              border: 0,
-              padding: "13px 22px",
-              borderRadius: 9999,
-              cursor: "pointer",
-              font: "600 15px/1 Geist",
-              boxShadow: "0 10px 24px -10px rgba(0,102,178,0.55)",
-            }}
-          >
-            Start free for 7 days
-            <ArrowRight size={16} />
-          </button>
-          <span style={{ font: "400 13px/1.4 Geist", color: "#5C6670" }}>
-            No credit card · First post in under 10 minutes
-          </span>
         </div>
       </div>
 
-      <style>{`
-        .hiw-progress {
-          display: block;
-          height: 100%;
-          width: 100%;
-          transform-origin: left center;
-          background: linear-gradient(90deg, #0066B2, #1C83D3);
-          animation: hiwFill ${AUTOPLAY_MS}ms linear forwards;
-        }
-        @keyframes hiwFill {
-          from { transform: scaleX(0); }
-          to { transform: scaleX(1); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hiw-progress { animation: none; transform: scaleX(1); }
-        }
-      `}</style>
+      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 pb-16 md:pb-24 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => startFreeTrial("HowItWorks")}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+            background: V2.blueGrad,
+            color: "#fff",
+            border: 0,
+            padding: "13px 22px",
+            borderRadius: 9999,
+            cursor: "pointer",
+            font: "600 15px/1 Geist",
+            boxShadow: "0 10px 24px -10px rgba(0,102,178,0.55)",
+          }}
+        >
+          Start free for 7 days
+          <ArrowRight size={16} />
+        </button>
+        <span style={{ font: "400 13px/1.4 Geist", color: "#5C6670" }}>
+          No credit card · First post in under 10 minutes
+        </span>
+      </div>
     </section>
   );
 }

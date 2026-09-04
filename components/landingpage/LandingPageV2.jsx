@@ -22,54 +22,58 @@ export default function LandingPageV2() {
   );
 
   return (
-    <div className="overflow-x-clip w-full relative" data-screen-label="LinkAssist · Marketing site (v2 redesign)">
+    <div className="w-full relative" data-screen-label="LinkAssist · Marketing site (v2 redesign)">
       <NavV2 />
 
-      <FramerScroll animation="fade-up">
-        <HeroV2
-          headline={t.headline}
-          headlineAccent={t.headlineAccent}
-          typePairing={t.typePairing}
-          variant={t.heroVariant}
-          density={t.density}
-        />
-      </FramerScroll>
+      <div className="overflow-x-clip">
+        <FramerScroll animation="fade-up">
+          <HeroV2
+            headline={t.headline}
+            headlineAccent={t.headlineAccent}
+            typePairing={t.typePairing}
+            variant={t.heroVariant}
+            density={t.density}
+          />
+        </FramerScroll>
 
-      <FramerScroll animation="scale-in">
-        <LogoMarquee />
-      </FramerScroll>
+        <FramerScroll animation="scale-in">
+          <LogoMarquee />
+        </FramerScroll>
 
-      <FramerScroll animation="fade-up">
-        <FeaturesV2 density={t.density} />
-      </FramerScroll>
+        <FramerScroll animation="fade-up">
+          <FeaturesV2 density={t.density} />
+        </FramerScroll>
+      </div>
 
       <HowItWorksV2 density={t.density} />
 
-      <FramerScroll animation="reveal-card">
-        <SchedulingDemoV2 density={t.density} />
-      </FramerScroll>
+      <div className="overflow-x-clip">
+        <FramerScroll animation="reveal-card">
+          <SchedulingDemoV2 density={t.density} />
+        </FramerScroll>
 
-      <FramerScroll animation="fade-up">
-        <AnalyticsV2 density={t.density} />
-      </FramerScroll>
+        <FramerScroll animation="fade-up">
+          <AnalyticsV2 density={t.density} />
+        </FramerScroll>
 
-      <FramerScroll animation="scale-in">
-        <BeforeAfterV2 density={t.density} />
-      </FramerScroll>
+        <FramerScroll animation="scale-in">
+          <BeforeAfterV2 density={t.density} />
+        </FramerScroll>
 
-      <FramerScroll animation="fade-up">
-        <TestimonialsV2 density={t.density} />
-      </FramerScroll>
+        <FramerScroll animation="fade-up">
+          <TestimonialsV2 density={t.density} />
+        </FramerScroll>
 
-      <FramerScroll animation="reveal-card">
-        <FAQV2 density={t.density} />
-      </FramerScroll>
+        <FramerScroll animation="reveal-card">
+          <FAQV2 density={t.density} />
+        </FramerScroll>
 
-      <FramerScroll animation="scale-in">
-        <CTAV2 />
-      </FramerScroll>
+        <FramerScroll animation="scale-in">
+          <CTAV2 />
+        </FramerScroll>
 
-      <FooterV2 />
+        <FooterV2 />
+      </div>
 
       <FloatingScrollDock />
 

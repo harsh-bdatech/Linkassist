@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function GuidesPage() {
-  redirect("/blog");
+  redirect("https://help.linkassist.ai/docs");
 }
