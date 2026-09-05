@@ -39,15 +39,18 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
     { default: Category },
     { default: Settings },
     { getCachedData },
+    { projectFilter, BLOG_PROJECT_ID },
   ] = await Promise.all([
     import("@/lib/db"),
     import("@/lib/models/Post"),
     import("@/lib/models/Category"),
     import("@/lib/models/Settings"),
     import("@/lib/cache/redis"),
+    import("@/lib/blogProject"),
   ]);
 
-  const cacheKey = `blog:posts:p${page}:l${limit}:${categorySlug || "all"}`;
+  // The CMS is shared with other projects, so the id is part of the cache key.
+  const cacheKey = `blog:posts:${BLOG_PROJECT_ID || "all"}:p${page}:l${limit}:${categorySlug || "all"}`;
 
   return await getCachedData(
     cacheKey,
@@ -57,18 +60,24 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
       const start = Date.now();
       const skip = (page - 1) * limit;
 
+      const scope = projectFilter();
+
       // Resolve category filter id if provided
       let categoryId = null;
       if (categorySlug) {
-        const category = await Category.findOne({ slug: categorySlug }).select(
-          "_id"
-        );
+        const category = await Category.findOne({
+          slug: categorySlug,
+          ...scope,
+        }).select("_id");
         if (category) categoryId = category._id;
       }
 
       // Build base match
-      const baseMatch = { status: "published" };
+      const baseMatch = { status: "published", ...scope };
       if (categoryId) baseMatch.category = categoryId;
+
+      // The other facets must carry the scope too — they do not use baseMatch.
+      const publishedInProject = { status: "published", ...scope };
 
       // Use a single aggregation with facets to reduce round-trips
       const facetResult = await Post.aggregate([
@@ -117,12 +126,13 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
                   "category.slug": 1,
                   "author.name": 1,
                   "author.email": 1,
+                  content: 1,
                 },
               },
             ],
             total: [{ $match: baseMatch }, { $count: "count" }],
             featuredPosts: [
-              { $match: { status: "published" } },
+              { $match: publishedInProject },
               { $sort: { views: -1 } },
               { $limit: 6 },
               {
@@ -163,11 +173,12 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
                   "category.slug": 1,
                   "author.name": 1,
                   "author.email": 1,
+                  content: 1,
                 },
               },
             ],
             heroFeaturedPost: [
-              { $match: { status: "published", featured: true } },
+              { $match: { ...publishedInProject, featured: true } },
               { $limit: 1 },
               {
                 $lookup: {
@@ -212,7 +223,7 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
               },
             ],
             categoryCounts: [
-              { $match: { status: "published" } },
+              { $match: publishedInProject },
               { $group: { _id: "$category", count: { $sum: 1 } } },
             ],
           },
@@ -221,15 +232,24 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
 
       const facet = facetResult[0] || {};
 
-      const posts = facet.posts || [];
+      // Reading time needs the body, the cache does not. Measure, then drop it,
+      // so Redis holds card-sized documents instead of whole articles.
+      const measure = (p) => {
+        if (!p) return p;
+        const { content, ...rest } = p;
+        return { ...rest, readingTime: readingTimeFromHtml(content) };
+      };
+
+      const posts = (facet.posts || []).map(measure);
       const total =
         (facet.total && facet.total[0] && facet.total[0].count) || 0;
-      const featuredPosts = facet.featuredPosts || [];
-      const heroFeaturedPost =
-        (facet.heroFeaturedPost && facet.heroFeaturedPost[0]) || null;
+      const featuredPosts = (facet.featuredPosts || []).map(measure);
+      const heroFeaturedPost = measure(
+        (facet.heroFeaturedPost && facet.heroFeaturedPost[0]) || null,
+      );
       const categoryCounts = facet.categoryCounts || [];
 
-      const categories = await Category.find()
+      const categories = await Category.find(scope)
         .select("name slug")
         .sort({ name: 1 })
         .lean();
@@ -263,7 +283,7 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
         totalPages: Math.ceil(total / limit),
         categories: JSON.parse(JSON.stringify(categoriesWithCounts)),
         featuredPosts: JSON.parse(JSON.stringify(featuredPosts)),
-        totalPublished: await Post.countDocuments({ status: "published" }),
+        totalPublished: await Post.countDocuments(publishedInProject),
         heroFeaturedPost: heroFeaturedPost
           ? JSON.parse(JSON.stringify(heroFeaturedPost))
           : null,
@@ -276,13 +296,12 @@ async function getPosts(page = 1, limit = 12, categorySlug = null) {
   );
 }
 
-// Calculate reading time
-function calculateReadingTime(content) {
-  if (!content) return 5;
-  const text = content.replace(/<[^>]*>/g, "");
-  const wordCount = text.trim().split(/\s+/).length;
-  const readingTime = Math.ceil(wordCount / 200);
-  return readingTime < 1 ? 1 : readingTime;
+// Words, not characters: the markup-to-text ratio swings 2-3x between posts,
+// so any character-count estimate is wrong by a multiple.
+function readingTimeFromHtml(html) {
+  if (!html) return 1;
+  const words = html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
 }
 
 function formatViews(n) {
@@ -296,6 +315,8 @@ function mapPost(p, featured = false) {
     slug: p.slug,
     title: p.title,
     excerpt: p.excerpt || "",
+    image: p.featuredImage?.url || null,
+    imageAlt: p.featuredImage?.alt || p.title,
     date: p.publishedAt
       ? new Date(p.publishedAt).toLocaleDateString("en-US", {
           month: "short",
@@ -304,7 +325,7 @@ function mapPost(p, featured = false) {
         })
       : "",
     category: p.category?.name || "Strategy",
-    read: `${calculateReadingTime(p.content)} min`,
+    read: `${Math.max(1, p.readingTime || 1)} min`,
     views: formatViews(p.views),
     author: {
       name: p.author?.name || "LinkAssist",

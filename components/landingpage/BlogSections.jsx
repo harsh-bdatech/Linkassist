@@ -158,7 +158,7 @@ export function FeaturedPost({ post }) {
             e.currentTarget.style.boxShadow = "none";
             e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
           }}>
-            {/* Editorial visual — bold ink slab + coral underline of the hook */}
+            {/* Editorial visual — the cover photo when there is one, coral slab when there isn't */}
             <div style={{
               position: "relative",
               background: V2.coral, color: "#fff",
@@ -166,9 +166,18 @@ export function FeaturedPost({ post }) {
               minHeight: 360,
               display: "flex", flexDirection: "column", justifyContent: "space-between",
             }}>
+              {post.image && (
+                <img src={post.image} alt={post.imageAlt || ""} aria-hidden
+                     style={{
+                       position: "absolute", inset: 0, width: "100%", height: "100%",
+                       objectFit: "cover", opacity: 0.28,
+                     }} />
+              )}
               <div aria-hidden style={{
                 position: "absolute", inset: 0, pointerEvents: "none",
-                background: "radial-gradient(800px 320px at 110% -10%, rgba(255,255,255,0.16), transparent 60%)",
+                background: post.image
+                  ? "linear-gradient(180deg, rgba(10,102,194,0.45) 0%, rgba(10,102,194,0.88) 100%)"
+                  : "radial-gradient(800px 320px at 110% -10%, rgba(255,255,255,0.16), transparent 60%)",
               }}/>
               <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8,
                               background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",
@@ -269,6 +278,18 @@ export function PostCard({ post, i }) {
         e.currentTarget.style.boxShadow = "none";
         if (!dark) e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
       }}>
+        {post.image && (
+          <div style={{
+            margin: "-26px -24px 20px",
+            aspectRatio: "16 / 9",
+            overflow: "hidden",
+            background: dark ? "rgba(255,255,255,0.08)" : V2.creamDeep,
+          }}>
+            <img src={post.image} alt={post.imageAlt || ""} loading="lazy"
+                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          </div>
+        )}
+
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{
             padding: "5px 10px", borderRadius: 9999,
