@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque, Geist_Mono, Newsreader } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // The brand sans. Swap the loader here and the whole site follows.
-const brandSans = Geist({
+const brandSans = Bricolage_Grotesque({
   variable: "--font-sans-brand",
   subsets: ["latin"],
   display: "swap",
