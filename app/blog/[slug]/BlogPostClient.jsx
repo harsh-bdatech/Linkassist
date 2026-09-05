@@ -231,7 +231,9 @@ export default function BlogPostClient({ post, relatedPosts }) {
                           filter: "blur(8px)" }} />
           </div>
 
-          <div className="relative mx-auto max-w-[860px] px-6">
+          {/* Same 1120 container as the cover, body and related grid below, so the
+              hero shares their left edge instead of floating in a narrower column. */}
+          <div className="relative mx-auto max-w-[1120px] px-6">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2"
                  style={{ font: "500 12.5px/1 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
@@ -256,9 +258,11 @@ export default function BlogPostClient({ post, relatedPosts }) {
               </Link>
             )}
 
+            {/* Wider container, but the line length is still capped: a headline
+                running the full 1120 is not readable. */}
             <h1 style={{
-              marginTop: 22,
-              font: "800 clamp(2.1rem, 4.6vw, 3.4rem)/1.05 var(--font-sans-brand), sans-serif",
+              marginTop: 22, maxWidth: 900,
+              font: "800 clamp(2.1rem, 4.6vw, 3.5rem)/1.05 var(--font-sans-brand), sans-serif",
               color: V2.ink, letterSpacing: "-0.032em", textWrap: "balance",
             }}>
               {post.title}
@@ -266,7 +270,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
             {post.excerpt && (
               <p style={{
-                marginTop: 18, maxWidth: 640,
+                marginTop: 18, maxWidth: 680,
                 font: "400 18px/1.6 var(--font-sans-brand), sans-serif",
                 color: "#525B66", textWrap: "pretty",
               }}>

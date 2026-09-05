@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   await dbConnect();
 
   const { slug } = await params;
-  const post = await Post.findOne({ slug, status: "published" })
+  const post = await Post.findOne({ slug, status: "published", ...projectFilter() })
     .select(
       "title slug excerpt metaTitle metaDescription metaKeywords canonicalUrl ogTags twitterCards language publishedAt updatedAt featuredImage"
     )
@@ -86,7 +86,7 @@ export async function generateStaticParams() {
     await dbConnect();
 
     // Generate static pages for ALL published posts
-    const posts = await Post.find({ status: "published" })
+    const posts = await Post.find({ status: "published", ...projectFilter() })
       .select("slug")
       .lean();
 
@@ -107,7 +107,7 @@ export const dynamicParams = true; // Allow ISR for paths not in generateStaticP
 async function getPost(slug) {
   await dbConnect();
 
-  const post = await Post.findOne({ slug, status: "published" })
+  const post = await Post.findOne({ slug, status: "published", ...projectFilter() })
     .populate("category", "name slug")
     .populate("author", "name")
     .lean();
@@ -133,6 +133,7 @@ async function getRelatedPosts(post) {
     const matchConditions = [
       { _id: { $ne: post._id } },
       { status: "published" },
+      projectFilter(),
     ];
 
     const orConditions = [];
@@ -180,6 +181,7 @@ async function getRelatedPosts(post) {
     relatedPosts = await Post.find({
       _id: { $ne: post._id },
       status: "published",
+      ...projectFilter(),
     })
       .populate("category", "name slug")
       .select("title slug excerpt featuredImage publishedAt views category")
