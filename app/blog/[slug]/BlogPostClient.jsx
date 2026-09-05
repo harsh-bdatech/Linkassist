@@ -2,16 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { BLOG_AUTHOR } from "@/lib/blogAuthor";
+import { V2 } from "@/components/landingpage/Tokens";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import {
-  ArrowLeft,
   Calendar,
   Clock,
   Eye,
-  Share2,
-  Bookmark,
   Twitter,
   Linkedin,
   Facebook,
@@ -53,13 +50,75 @@ function addHeadingIds(htmlContent) {
   });
 }
 
+const metaChip = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 7,
+  font: "500 12.5px/1 var(--font-sans-brand), sans-serif",
+  color: "#525B66",
+};
+
+function ShareButton({ href, onClick, label, children }) {
+  const base = {
+    width: 38,
+    height: 38,
+    borderRadius: 9999,
+    border: "1px solid rgba(15,20,26,0.10)",
+    background: "#fff",
+    color: "#525B66",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    transition: "background .15s, color .15s, border-color .15s",
+  };
+  const hoverIn = (e) => {
+    e.currentTarget.style.background = V2.coral;
+    e.currentTarget.style.borderColor = V2.coral;
+    e.currentTarget.style.color = "#fff";
+  };
+  const hoverOut = (e) => {
+    e.currentTarget.style.background = "#fff";
+    e.currentTarget.style.borderColor = "rgba(15,20,26,0.10)";
+    e.currentTarget.style.color = "#525B66";
+  };
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} aria-label={label} style={base}
+              onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+        {children}
+      </button>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} style={base}
+       onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+      {children}
+    </a>
+  );
+}
+
 export default function BlogPostClient({ post, relatedPosts }) {
   const [readingProgress, setReadingProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [activeHeading, setActiveHeading] = useState("");
   const { toast } = useToast();
 
   const tableOfContents = extractHeadings(post.content);
   const processedContent = addHeadingIds(post.content);
+
+  const shareTargets = [
+    { key: "twitter", label: "Share on X",
+      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(post.postUrl)}`,
+      icon: Twitter },
+    { key: "linkedin", label: "Share on LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(post.postUrl)}`,
+      icon: Linkedin },
+    { key: "facebook", label: "Share on Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(post.postUrl)}`,
+      icon: Facebook },
+  ];
 
   // Track view count - non-blocking with sendBeacon
   useEffect(() => {
@@ -68,7 +127,6 @@ export default function BlogPostClient({ post, relatedPosts }) {
       try {
         const url = `/api/posts/${post.slug}/views`;
         navigator.sendBeacon(url);
-        console.log(`✅ View tracked for: ${post.slug}`);
       } catch (error) {
         console.error("Failed to track view:", error);
       }
@@ -94,7 +152,24 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [tableOfContents]);
+  }, []);
+
+  // Highlight the section being read.
+  useEffect(() => {
+    if (tableOfContents.length < 2) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActiveHeading(visible[0].target.id);
+      },
+      { rootMargin: "-96px 0px -70% 0px" },
+    );
+    tableOfContents.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [tableOfContents.length]);
 
   const copyArticleAsMarkdown = async () => {
     let markdown = `# ${post.title}\n\n`;
@@ -138,129 +213,104 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
   return (
     <>
-      {/* Reading Progress Bar - z-40 to stay below navbar */}
-      <div className="fixed top-16 left-0 right-0 z-40 h-1 bg-gray-200">
-        <div
-          className="h-full bg-linear-to-r from-brand-blue to-brand-blue-hover transition-all duration-150"
-          style={{ width: `${readingProgress}%` }}
-        />
+      {/* Reading progress — sits below the nav */}
+      <div className="fixed top-16 left-0 right-0 z-40" style={{ height: 3, background: "rgba(15,20,26,0.06)" }}>
+        <div style={{
+          height: "100%", width: `${readingProgress}%`,
+          background: V2.coral, transition: "width .15s linear",
+        }} />
       </div>
 
-      <main className="overflow-x-hidden" style={{ overflowX: "hidden" }}>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 pt-8 pb-12">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <main style={{ overflowX: "hidden" }}>
+        {/* HERO */}
+        <section className="relative overflow-hidden"
+                 style={{ background: V2.cream, paddingTop: 56, paddingBottom: 56 }}>
+          <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            <div style={{ position: "absolute", top: -140, right: -100, width: 520, height: 520,
+                          background: "radial-gradient(closest-side, rgba(10,102,194,0.16), transparent 70%)",
+                          filter: "blur(8px)" }} />
+          </div>
+
+          <div className="relative mx-auto max-w-[860px] px-6">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6">
-              <Link href="/blog" className="hover:text-brand-blue transition">
-                Blog
-              </Link>
-              <span className="text-gray-300 dark:text-gray-600">→</span>
-              <span className="text-gray-700 dark:text-gray-300">
-                {post.category?.name || "General"}
-              </span>
+            <nav className="flex items-center gap-2"
+                 style={{ font: "500 12.5px/1 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
+              <Link href="/blog" style={{ color: "#525B66", textDecoration: "none" }}>Blog</Link>
+              <span>›</span>
+              <span style={{ color: V2.coral }}>{post.category?.name || "General"}</span>
             </nav>
 
-            {/* Category Badge */}
             {post.category && (
-              <Link
-                href={`/blog?category=${post.category.slug}`}
-                className="inline-block mb-6"
-              >
-                <span className="inline-flex px-4 py-1.5 rounded-full text-sm font-semibold bg-[#0066B2] text-white hover:bg-[#004D8A] transition-colors shadow-sm">
+              <Link href={`/blog?category=${post.category.slug}`}
+                    className="inline-block" style={{ marginTop: 20, textDecoration: "none" }}>
+                <span style={{
+                  display: "inline-flex", alignItems: "center", gap: 8,
+                  padding: "6px 14px", borderRadius: 9999,
+                  background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
+                  font: "600 11.5px/1 var(--font-sans-brand), sans-serif",
+                  color: V2.coralPress, letterSpacing: ".06em", textTransform: "uppercase",
+                }}>
+                  <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
                   {post.category.name}
                 </span>
               </Link>
             )}
 
-            {/* Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8 leading-tight tracking-tight break-words">
+            <h1 style={{
+              marginTop: 22,
+              font: "800 clamp(2.1rem, 4.6vw, 3.4rem)/1.05 var(--font-sans-brand), sans-serif",
+              color: V2.ink, letterSpacing: "-0.032em", textWrap: "balance",
+            }}>
               {post.title}
             </h1>
 
-            {/* Meta Info Row */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-gray-200 dark:border-gray-700">
-              {/* Author */}
+            {post.excerpt && (
+              <p style={{
+                marginTop: 18, maxWidth: 640,
+                font: "400 18px/1.6 var(--font-sans-brand), sans-serif",
+                color: "#525B66", textWrap: "pretty",
+              }}>
+                {post.excerpt}
+              </p>
+            )}
+
+            {/* Byline + meta */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4"
+                 style={{ marginTop: 30, paddingTop: 24, borderTop: "1px solid rgba(15,20,26,0.08)" }}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10  flex items-center justify-center overflow-hidden">
-                  <Image
-                    src="/LinkAssistLogo/2.png"
-                    alt="Team LinkAssist"
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="text-left">
-                  <div className="font-semibold text-gray-900 dark:text-gray-100">
+                <span style={{
+                  width: 40, height: 40, borderRadius: 9999, flexShrink: 0,
+                  background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
+                  display: "inline-flex", alignItems: "center", justifyContent: "center",
+                }}>
+                  <Image src="/LinkAssistLogo/2.png" alt="" width={40} height={40}
+                         style={{ width: 24, height: 24, objectFit: "contain" }} />
+                </span>
+                <div>
+                  <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand), sans-serif", color: V2.ink }}>
                     {BLOG_AUTHOR}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div style={{ font: "400 12px/1.3 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
                     Author
                   </div>
                 </div>
               </div>
 
-              <div className="hidden sm:block h-6 w-px bg-gray-200 dark:bg-gray-700"></div>
-
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#0066B2]" />
-                <span>{formattedDate}</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#0066B2]" />
-                <span>{post.readingTime} min read</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[#0066B2]" />
-                <span>
-                  {post.views > 1000
-                    ? `${(post.views / 1000).toFixed(1)}K`
-                    : post.views}{" "}
-                  views
-                </span>
-              </div>
-            </div>
-
-            {/* Share Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <span className="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400">
-                Share:
+              <span style={metaChip}><Calendar className="w-4 h-4" style={{ color: V2.coral }} />{formattedDate}</span>
+              <span style={metaChip}><Clock className="w-4 h-4" style={{ color: V2.coral }} />{post.readingTime} min read</span>
+              <span style={metaChip}>
+                <Eye className="w-4 h-4" style={{ color: V2.coral }} />
+                {post.views > 1000 ? `${(post.views / 1000).toFixed(1)}K` : post.views} views
               </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                    post.title
-                  )}&url=${encodeURIComponent(post.postUrl)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
-                >
-                  <Twitter className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-                    post.postUrl
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                    post.postUrl
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <button
+
+              <div className="flex items-center gap-2" style={{ marginLeft: "auto" }}>
+                {shareTargets.map(({ key, label, href, icon: Icon }) => (
+                  <ShareButton key={key} href={href} label={label}>
+                    <Icon className="w-4 h-4" />
+                  </ShareButton>
+                ))}
+                <ShareButton
+                  label="Copy link"
                   onClick={() => {
                     navigator.clipboard.writeText(post.postUrl);
                     toast({
@@ -268,175 +318,200 @@ export default function BlogPostClient({ post, relatedPosts }) {
                       description: "Share link has been copied to clipboard.",
                     });
                   }}
-                  className="p-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#0066B2] hover:border-[#0066B2] hover:text-white text-gray-600 dark:text-gray-400 transition-all duration-200"
                 >
                   <LinkIcon className="w-4 h-4" />
-                </button>
+                </ShareButton>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Content */}
-        <section className="py-8 sm:py-12">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div>
-              {/* Main Content */}
-              <article className="prose prose-base sm:prose-lg max-w-none overflow-x-hidden">
-                {/* Featured Image */}
-                <div className="mb-6 sm:mb-8 -mx-4 sm:mx-0 relative h-48 sm:h-64 md:h-80">
-                  {post.featuredImage?.url ? (
-                    <Image
-                      src={post.featuredImage.url}
-                      alt={post.featuredImage.alt || post.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 900px"
-                      className="object-cover rounded-xl"
-                    />
-                  ) : (
-                    <div className="relative h-full bg-[#0066B2]/10 rounded-xl overflow-hidden">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-6xl font-bold text-[#0066B2]/30">
-                          {post.title.charAt(0)}
-                        </span>
-                      </div>
+        {/* BODY */}
+        <section style={{ background: "#fff", padding: "0 0 72px" }}>
+          <div className="mx-auto max-w-[1120px] px-6">
+            {/* Cover */}
+            {post.featuredImage?.url && (
+              <div style={{
+                position: "relative", marginTop: -28, marginBottom: 48,
+                borderRadius: 22, overflow: "hidden",
+                border: "1px solid rgba(15,20,26,0.08)",
+                boxShadow: "0 30px 60px -40px rgba(0,102,178,0.45)",
+                aspectRatio: "16 / 7",
+              }}>
+                <Image src={post.featuredImage.url}
+                       alt={post.featuredImage.alt || post.title}
+                       fill sizes="(max-width: 1120px) 100vw, 1120px"
+                       style={{ objectFit: "cover" }} priority />
+              </div>
+            )}
+
+            <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+              {/* Table of contents — only earns its space on a long post */}
+              {tableOfContents.length > 1 ? (
+                <aside className="hidden lg:block">
+                  <div style={{ position: "sticky", top: 104 }}>
+                    <div style={{
+                      font: "600 11px/1 var(--font-sans-brand), sans-serif", color: V2.coral,
+                      letterSpacing: ".18em", textTransform: "uppercase",
+                    }}>
+                      On this page
                     </div>
-                  )}
-                </div>
+                    <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
+                      {tableOfContents.map(({ id, text }) => {
+                        const on = activeHeading === id;
+                        return (
+                          <li key={id} style={{ marginBottom: 2 }}>
+                            <a href={`#${id}`}
+                               style={{
+                                 display: "block", padding: "7px 0 7px 14px",
+                                 borderLeft: `2px solid ${on ? V2.coral : "rgba(15,20,26,0.10)"}`,
+                                 font: `${on ? 600 : 400} 13px/1.45 var(--font-sans-brand), sans-serif`,
+                                 color: on ? V2.ink : "#8B95A1",
+                                 textDecoration: "none", transition: "color .15s, border-color .15s",
+                               }}>
+                              {text}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </aside>
+              ) : (
+                <div className="hidden lg:block" />
+              )}
 
-                {/* Post Content */}
-                <div
-                  className="prose prose-base sm:prose-lg max-w-none overflow-x-auto 
-                  prose-headings:text-gray-900 prose-headings:font-bold 
-                  prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-12 sm:prose-h2:mt-16 prose-h2:mb-4 sm:prose-h2:mb-6 prose-h2:scroll-mt-24 prose-h2:pb-3 prose-h2:border-b prose-h2:border-gray-200 
-                  prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 sm:prose-h3:mt-10 prose-h3:mb-3 sm:prose-h3:mb-4 
-                  prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
-                  prose-a:text-brand-blue prose-a:no-underline prose-a:font-medium hover:prose-a:underline 
-                  prose-strong:text-gray-900 prose-strong:font-semibold
-                  prose-ul:text-gray-700 prose-ul:leading-relaxed prose-ul:my-6
-                  prose-ol:text-gray-700 prose-ol:leading-relaxed prose-ol:my-6
-                  prose-li:marker:text-brand-blue prose-li:mb-2
-                  prose-blockquote:border-l-4 prose-blockquote:border-l-brand-blue prose-blockquote:text-gray-600 prose-blockquote:bg-gray-50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:my-8 prose-blockquote:italic
-                  prose-code:text-brand-blue prose-code:bg-gray-100 prose-code:px-1.5 sm:prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:font-normal prose-code:before:content-[''] prose-code:after:content-['']
-                  prose-pre:bg-slate-950 prose-pre:border prose-pre:border-gray-800 prose-pre:overflow-x-auto prose-pre:text-sm prose-pre:rounded-lg prose-pre:my-8 prose-pre:p-6 prose-pre:shadow-xl
-                  prose-img:rounded-xl prose-img:max-w-full prose-img:shadow-lg prose-img:my-8"
-                  dangerouslySetInnerHTML={{ __html: processedContent }}
-                />
+              <article style={{ maxWidth: 720 }}>
+                <div className="blog-v2" dangerouslySetInnerHTML={{ __html: processedContent }} />
 
-                {/* Tags */}
                 {post.tags && post.tags.length > 0 && (
-                  <div className="mt-12 pt-8 border-t border-gray-200">
+                  <div style={{ marginTop: 48, paddingTop: 28, borderTop: "1px solid rgba(15,20,26,0.08)" }}>
                     <div className="flex flex-wrap gap-2">
                       {post.tags.map((tag, index) => (
-                        <span
-                          key={index}
-                          className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full hover:bg-gray-200 transition-colors cursor-pointer"
-                        >
+                        <span key={index} style={{
+                          padding: "6px 12px", borderRadius: 9999,
+                          background: V2.coralTint, color: V2.coralPress,
+                          font: "500 12.5px/1 var(--font-sans-brand), sans-serif",
+                        }}>
                           #{tag}
                         </span>
                       ))}
                     </div>
                   </div>
                 )}
+
+                {/* Footer actions */}
+                <div className="flex flex-wrap items-center justify-between gap-4"
+                     style={{ marginTop: 40, paddingTop: 28, borderTop: "1px solid rgba(15,20,26,0.08)" }}>
+                  <p style={{ font: "500 14px/1.5 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
+                    Enjoyed this article? Share it.
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={copyArticleAsMarkdown}
+                            style={{
+                              display: "inline-flex", alignItems: "center", gap: 8,
+                              padding: "9px 16px", borderRadius: 9999, cursor: "pointer",
+                              background: "#fff", border: "1px solid rgba(15,20,26,0.12)",
+                              font: "600 12.5px/1 var(--font-sans-brand), sans-serif",
+                              color: copied ? V2.coral : V2.ink,
+                            }}>
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      {copied ? "Copied" : "Copy as Markdown"}
+                    </button>
+                    {shareTargets.map(({ key, label, href, icon: Icon }) => (
+                      <ShareButton key={key} href={href} label={label}>
+                        <Icon className="w-4 h-4" />
+                      </ShareButton>
+                    ))}
+                  </div>
+                </div>
               </article>
             </div>
           </div>
         </section>
 
-        {/* Bottom Social Share */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12 pt-6 sm:pt-8 border-t border-gray-200">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-gray-600">Enjoyed this article? Share it!</p>
-            <div className="flex items-center gap-3">
-              <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                  post.title
-                )}&url=${encodeURIComponent(post.postUrl)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
-              >
-                <Twitter className="w-4 h-4 text-gray-600" />
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-                  post.postUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
-              >
-                <Linkedin className="w-4 h-4 text-gray-600" />
-              </a>
-              <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                  post.postUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full border border-gray-200 hover:bg-[#0066B2]/10 hover:border-[#0066B2] transition"
-              >
-                <Facebook className="w-4 h-4 text-gray-600" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Related Posts */}
+        {/* RELATED */}
         {relatedPosts.length > 0 && (
-          <section className="bg-white border-t border-gray-200 py-10 sm:py-16">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
-                Related Articles
+          <section style={{ background: V2.cream, padding: "72px 0 88px" }}>
+            <div className="mx-auto max-w-[1120px] px-6">
+              <div style={{
+                font: "600 11px/1 var(--font-sans-brand), sans-serif", color: V2.coral,
+                letterSpacing: ".18em", textTransform: "uppercase",
+              }}>
+                Keep reading
+              </div>
+              <h2 style={{
+                marginTop: 12,
+                font: "700 clamp(1.5rem,2.4vw,2rem)/1.15 var(--font-sans-brand), sans-serif",
+                color: V2.ink, letterSpacing: "-0.02em",
+              }}>
+                Related articles
               </h2>
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ marginTop: 32 }}>
                 {relatedPosts.map((relatedPost) => (
-                  <Link
-                    key={relatedPost._id}
-                    href={`/blog/${relatedPost.slug}`}
-                    className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#0066B2] hover:shadow-lg hover:shadow-[#0066B2]/10 transition"
-                  >
-                    <div className="relative h-40 overflow-hidden">
+                  <Link key={relatedPost._id} href={`/blog/${relatedPost.slug}`}
+                        className="group"
+                        style={{
+                          display: "block", textDecoration: "none",
+                          background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
+                          borderRadius: 18, overflow: "hidden",
+                          transition: "transform .2s, box-shadow .2s, border-color .2s",
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.transform = "translateY(-3px)";
+                          e.currentTarget.style.boxShadow = "0 24px 50px -30px rgba(10,102,194,0.4)";
+                          e.currentTarget.style.borderColor = "rgba(10,102,194,0.28)";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = "none";
+                          e.currentTarget.style.boxShadow = "none";
+                          e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
+                        }}>
+                    <div style={{ position: "relative", aspectRatio: "16 / 9", background: V2.creamDeep }}>
                       {relatedPost.featuredImage?.url ? (
-                        <Image
-                          src={relatedPost.featuredImage.url}
-                          alt={
-                            relatedPost.featuredImage.alt || relatedPost.title
-                          }
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
+                        <Image src={relatedPost.featuredImage.url}
+                               alt={relatedPost.featuredImage.alt || relatedPost.title}
+                               fill sizes="(max-width: 768px) 100vw, 33vw"
+                               style={{ objectFit: "cover" }} />
                       ) : (
-                        <div className="w-full h-full bg-[#0066B2]/5 flex items-center justify-center">
-                          <span className="text-4xl font-bold text-[#0066B2]/30">
+                        <div className="w-full h-full flex items-center justify-center">
+                          <span style={{
+                            font: "800 40px/1 var(--font-sans-brand), sans-serif",
+                            color: "rgba(10,102,194,0.25)",
+                          }}>
                             {relatedPost.title.charAt(0)}
                           </span>
                         </div>
                       )}
                       {relatedPost.category && (
-                        <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-[#0066B2] text-white">
+                        <span style={{
+                          position: "absolute", bottom: 12, left: 12,
+                          padding: "5px 11px", borderRadius: 9999,
+                          background: V2.coral, color: "#fff",
+                          font: "600 11px/1 var(--font-sans-brand), sans-serif",
+                        }}>
                           {relatedPost.category.name}
                         </span>
                       )}
                     </div>
-                    <div className="p-5">
-                      <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-[#0066B2] transition">
+
+                    <div style={{ padding: "20px 20px 18px" }}>
+                      <h3 className="line-clamp-2" style={{
+                        font: "700 15.5px/1.35 var(--font-sans-brand), sans-serif",
+                        color: V2.ink, letterSpacing: "-0.012em",
+                      }}>
                         {relatedPost.title}
                       </h3>
-                      <div className="flex items-center justify-between text-xs text-gray-500">
-                        <span>
-                          {new Date(relatedPost.publishedAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            }
-                          )}
+                      <div className="flex items-center justify-between" style={{ marginTop: 14 }}>
+                        <span style={{ font: "400 12px/1 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
+                          {new Date(relatedPost.publishedAt).toLocaleDateString("en-US", {
+                            month: "short", day: "numeric", year: "numeric",
+                          })}
                         </span>
-                        <span className="text-[#0066B2] font-semibold flex items-center gap-1">
-                          Read <ArrowRight className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1"
+                              style={{ font: "600 12.5px/1 var(--font-sans-brand), sans-serif", color: V2.coral }}>
+                          Read <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
                     </div>

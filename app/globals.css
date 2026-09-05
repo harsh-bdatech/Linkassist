@@ -145,6 +145,120 @@
   --ring: #0A66C2;
 }
 
+/* Article typography for blog posts. The page used Tailwind `prose-*` classes,
+   but @tailwindcss/typography is not installed, so none of them ever applied. */
+.blog-v2 {
+  font: 400 17.5px/1.75 var(--font-sans-brand), sans-serif;
+  color: #3D4753;
+  overflow-wrap: break-word;
+}
+
+.blog-v2 > * + * { margin-top: 1.35em; }
+
+.blog-v2 h2 {
+  margin: 2.2em 0 0.7em;
+  font: 800 clamp(1.5rem, 2.6vw, 1.95rem)/1.2 var(--font-sans-brand), sans-serif;
+  color: #0F141A;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  scroll-margin-top: 96px;
+}
+
+.blog-v2 h3 {
+  margin: 1.9em 0 0.6em;
+  font: 700 clamp(1.15rem, 1.9vw, 1.4rem)/1.3 var(--font-sans-brand), sans-serif;
+  color: #0F141A;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 96px;
+}
+
+.blog-v2 h4 {
+  margin: 1.6em 0 0.5em;
+  font: 700 1.05rem/1.35 var(--font-sans-brand), sans-serif;
+  color: #0F141A;
+}
+
+.blog-v2 p { margin: 0 0 1.35em; }
+.blog-v2 > :last-child { margin-bottom: 0; }
+
+.blog-v2 a {
+  color: #0A66C2;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 102, 194, 0.35);
+  text-underline-offset: 3px;
+}
+.blog-v2 a:hover { text-decoration-color: #0A66C2; }
+
+.blog-v2 strong { color: #0F141A; font-weight: 650; }
+
+.blog-v2 ul,
+.blog-v2 ol { margin: 1.35em 0; padding-left: 1.4em; }
+.blog-v2 li { margin-bottom: 0.6em; padding-left: 0.2em; }
+.blog-v2 ul > li::marker { color: #0A66C2; }
+.blog-v2 ol > li::marker { color: #0A66C2; font-weight: 600; }
+
+.blog-v2 blockquote {
+  margin: 2em 0;
+  padding: 20px 24px;
+  border-left: 3px solid #0A66C2;
+  border-radius: 0 16px 16px 0;
+  background: #F8FBFF;
+  color: #0F141A;
+  font-size: 1.05em;
+  font-style: normal;
+}
+.blog-v2 blockquote p:last-child { margin-bottom: 0; }
+
+.blog-v2 code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #EDF6FF;
+  color: #003060;
+  font: 500 0.88em/1.5 var(--font-mono), monospace;
+}
+
+.blog-v2 pre {
+  margin: 2em 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #0F141A;
+  overflow-x: auto;
+}
+.blog-v2 pre code {
+  padding: 0;
+  background: none;
+  color: #E7EDF5;
+  font-size: 0.86em;
+}
+
+.blog-v2 img {
+  margin: 2em 0;
+  border-radius: 18px;
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-v2 hr {
+  margin: 2.6em 0;
+  border: 0;
+  border-top: 1px solid rgba(15, 20, 26, 0.10);
+}
+
+.blog-v2 table {
+  width: 100%;
+  margin: 2em 0;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+.blog-v2 th,
+.blog-v2 td {
+  padding: 10px 14px;
+  border: 1px solid rgba(15, 20, 26, 0.10);
+  text-align: left;
+}
+.blog-v2 th { background: #F8FBFF; color: #0F141A; font-weight: 650; }
+
 /* V2 tool-page primitives: panels, fields, buttons, chips, stats, segmented control */
 .tools-v2-theme .tv2-panel {
   background: #fff;
