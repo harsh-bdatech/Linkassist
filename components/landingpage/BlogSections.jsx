@@ -352,19 +352,6 @@ export function BlogGrid({ posts }) {
             No posts in this category yet — try a different one.
           </div>
         )}
-
-        <div style={{ marginTop: 56, display: "flex", justifyContent: "center" }}>
-          <button style={{
-            background: V2.coral, color: "#fff", border: 0,
-            padding: "13px 22px", borderRadius: 9999, cursor: "pointer",
-            font: "600 14px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
-            transition: "background .15s, transform .15s",
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = V2.coral; }}>
-            Load older posts →
-          </button>
-        </div>
       </div>
     </section>
   );

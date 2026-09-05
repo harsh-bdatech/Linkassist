@@ -32,7 +32,12 @@ export async function generateMetadata({ searchParams }) {
   };
 }
 
-async function getPosts(page = 1, limit = 12, categorySlug = null) {
+// The index renders every post: category tabs and search filter client-side over
+// what was loaded, so a page limit would silently narrow the search too.
+// The cap is a runaway guard, not pagination.
+const MAX_POSTS = 500;
+
+async function getPosts(page = 1, limit = MAX_POSTS, categorySlug = null) {
   const [
     { default: dbConnect },
     { default: Post },
@@ -344,7 +349,7 @@ export default async function BlogPage({ searchParams }) {
 
   if (process.env.MONGODB_URI) {
     try {
-      const data = await getPosts(page, 12, categorySlug);
+      const data = await getPosts(page, MAX_POSTS, categorySlug);
       const hero =
         data.heroFeaturedPost ||
         (data.featuredPosts?.length > 0 ? data.featuredPosts[0] : data.posts[0]);
