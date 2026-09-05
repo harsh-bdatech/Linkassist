@@ -1,4 +1,5 @@
 import BlogIndexV2 from "@/components/landingpage/BlogIndexV2";
+import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 
 // Enable ISR - revalidate every 5 minutes
 export const revalidate = 300;
@@ -333,7 +334,7 @@ function mapPost(p, featured = false) {
     read: `${Math.max(1, p.readingTime || 1)} min`,
     views: formatViews(p.views),
     author: {
-      name: p.author?.name || "LinkAssist",
+      name: BLOG_AUTHOR,
       avatar: "/assets/logo-icon.png",
     },
     featured,
@@ -361,7 +362,8 @@ export default async function BlogPage({ searchParams }) {
       }
       categories = (data.categories || []).map((c) => c.name).filter(Boolean);
     } catch (error) {
-      console.error("Blog index using static v2 posts:", error?.message);
+      // No sample fallback any more: the index renders empty rather than inventing posts.
+      console.error("Blog index failed to load posts, rendering empty:", error?.message);
     }
   }
 

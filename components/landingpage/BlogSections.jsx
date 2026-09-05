@@ -6,45 +6,6 @@ import React, { useState } from 'react';
 import { V2, Accent } from './Tokens';
 import { Search, ArrowRight, CheckCircle } from './Icons';
 
-export const BLOG_POSTS = [
-  { slug: "linkedin-hooks-2026",
-    title: "The 7 LinkedIn hooks that got me 2M impressions last month",
-    excerpt: "Forget clever — go specific. The patterns that consistently stop the scroll, with real examples and word-by-word breakdowns.",
-    date: "May 12, 2026", category: "Hooks", read: "6 min", views: "12.4k",
-    author: { name: "Aanya Verma", avatar: "/assets/testimonials/shweta.png" },
-    featured: true },
-  { slug: "scheduling-windows",
-    title: "When should you actually post on LinkedIn in 2026?",
-    excerpt: "A data look at 50,000 posts across industries. The peak times most guides get wrong — and what works in India vs. the US.",
-    date: "May 08, 2026", category: "Strategy", read: "8 min", views: "6.2k",
-    author: { name: "Rohan Mehta", avatar: "/assets/testimonials/raj-shekhar.png" }},
-  { slug: "founders-comment-engine",
-    title: "Why founders should comment before they post",
-    excerpt: "The 20-minute morning routine that quietly compounds your reach for months. Try it for a week and see what happens.",
-    date: "May 02, 2026", category: "Playbook", read: "5 min", views: "0.9k",
-    author: { name: "Pranav Prathi", avatar: "/assets/testimonials/pranav-prathi.png" }},
-  { slug: "ai-content-honesty",
-    title: "AI content without the slop: a framework",
-    excerpt: "Three rules we use internally so AI-assisted posts still sound like you. With do's and don'ts pulled from 4M shipped posts.",
-    date: "Apr 26, 2026", category: "AI", read: "7 min", views: "0.5k",
-    author: { name: "Atul Kumar", avatar: "/assets/testimonials/atul-gupta.png" }},
-  { slug: "carousel-pdf-trick",
-    title: "The carousel PDF trick that boosted engagement 4x",
-    excerpt: "LinkedIn rewards multi-page posts. Here's the simplest way to ship one a week without a designer.",
-    date: "Apr 19, 2026", category: "Tactics", read: "4 min", views: "2.1k",
-    author: { name: "Debasisa Pattanaik", avatar: "/assets/testimonials/debasisa-pattanaik.png" }},
-  { slug: "dm-templates",
-    title: "The 3 DM openers that don't make you sound like a bot",
-    excerpt: "Lift these word-for-word. Plus the one mistake that gets your messages flagged within the first 48 hours.",
-    date: "Apr 14, 2026", category: "Outreach", read: "3 min", views: "1.4k",
-    author: { name: "Durgesh Tiwary", avatar: "/assets/testimonials/durgesh-tiwary.png" }},
-  { slug: "weekly-cadence",
-    title: "Why a 3-post week beats a 5-post week (almost always)",
-    excerpt: "Less, repeated. The math behind a calm posting cadence — and why most founders quit at week three of a five-a-week sprint.",
-    date: "Apr 08, 2026", category: "Strategy", read: "6 min", views: "3.3k",
-    author: { name: "Prashum Lucky", avatar: "/assets/testimonials/prashum-lucky.png" }},
-];
-
 export function BlogHeroV2({ query, setQuery }) {
   return (
     <section className="relative overflow-hidden"

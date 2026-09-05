@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -97,7 +98,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
   const copyArticleAsMarkdown = async () => {
     let markdown = `# ${post.title}\n\n`;
-    markdown += `**Author:** ${post.author?.name || "LinkAssist Team"}\n`;
+    markdown += `**Author:** ${BLOG_AUTHOR}\n`;
     markdown += `**Date:** ${new Date(post.publishedAt).toLocaleDateString(
       "en-US",
       {
@@ -192,7 +193,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 </div>
                 <div className="text-left">
                   <div className="font-semibold text-gray-900 dark:text-gray-100">
-                    {"LinkAssist Team"}
+                    {BLOG_AUTHOR}
                   </div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">
                     Author

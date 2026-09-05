@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import NavV2 from "./NavV2";
 import {
-  BLOG_POSTS,
   BlogHeroV2,
   CategoryRail,
   FeaturedPost,
@@ -12,14 +11,14 @@ import {
 } from "./BlogSections";
 import { CTAV2, FooterV2 } from "./SectionsD";
 
-const FALLBACK_CATS = ["All", "Strategy", "Hooks", "Tactics", "Playbook", "AI", "Outreach"];
-
+// Posts and categories come from the CMS only. There is deliberately no sample
+// fallback: inventing articles under the brand is worse than an empty page.
 export default function BlogIndexV2({ posts = [], categories = [] }) {
   const [cat, setCat] = useState("All");
   const [query, setQuery] = useState("");
 
-  const source = posts.length > 0 ? posts : BLOG_POSTS;
-  const cats = categories.length > 0 ? ["All", ...categories] : FALLBACK_CATS;
+  const source = posts;
+  const cats = categories.length > 0 ? ["All", ...categories] : [];
   const featured = source.find((p) => p.featured);
   const rest = source.filter((p) => !p.featured);
 
@@ -39,7 +38,9 @@ export default function BlogIndexV2({ posts = [], categories = [] }) {
     <div data-screen-label="LinkAssist · Blog">
       <NavV2 />
       <BlogHeroV2 query={query} setQuery={setQuery} />
-      <CategoryRail cats={cats} active={cat} onSelect={setCat} />
+      {cats.length > 1 && (
+        <CategoryRail cats={cats} active={cat} onSelect={setCat} />
+      )}
       {cat === "All" && !query && featured && <FeaturedPost post={featured} />}
       <BlogGrid posts={filtered} />
       <NewsletterCard />

@@ -2,6 +2,7 @@ import dbConnect from "@/lib/db";
 import Post from "@/lib/models/Post";
 import Settings from "@/lib/models/Settings";
 import { projectFilter } from "@/lib/blogProject";
+import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { notFound } from "next/navigation";
 import MarketingShell from "@/components/landingpage/MarketingShell";
 import BlogPostClient from "./BlogPostClient";
@@ -215,7 +216,7 @@ export default async function BlogPostPage({ params }) {
     dateModified: post.updatedAt,
     author: {
       "@type": "Person",
-      name: post.author?.name || "LinkAssist Team",
+      name: BLOG_AUTHOR,
     },
     publisher: {
       "@type": "Organization",
@@ -244,7 +245,7 @@ export default async function BlogPostPage({ params }) {
     excerpt: post.excerpt,
     content: post.content,
     category: post.category,
-    author: post.author || { name: "LinkAssist Team" },
+    author: { ...(post.author || {}), name: BLOG_AUTHOR },
     publishedAt: post.publishedAt,
     views: post.views || 0,
     featuredImage: post.featuredImage,
