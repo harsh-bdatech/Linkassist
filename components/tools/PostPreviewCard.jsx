@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Check, ThumbsUp, MessageCircle, Repeat2, Send, MoreHorizontal, Globe, ChevronUp, X, Heart, Lightbulb } from "lucide-react";
+import { APP_URL } from "@/lib/redirect";
 
 export default function PostPreviewCard({
   text,
@@ -187,7 +188,7 @@ export default function PostPreviewCard({
           )}
         </button>
         <a
-          href="https://linkassist.ai"
+          href={APP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0A66C2] hover:bg-[#004182] text-white rounded-full text-sm font-semibold transition-colors shadow-sm w-full sm:w-auto"

@@ -3,7 +3,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { V2 } from './Tokens';
+import { V2, Accent } from './Tokens';
 import { Search, ArrowRight, CheckCircle } from './Icons';
 
 export const BLOG_POSTS = [
@@ -72,9 +72,7 @@ export function BlogHeroV2({ query, setQuery }) {
           color: V2.ink, letterSpacing: "-0.035em",
           textWrap: "balance", maxWidth: 980,
         }}>
-          Field notes from twelve thousand <span style={{ color: V2.coral,
-            fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: "italic",
-            fontWeight: 400, letterSpacing: "-0.01em" }}>consistent feeds.</span>
+          Field notes from twelve thousand <Accent>consistent feeds.</Accent>
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 620,

@@ -3,7 +3,7 @@
 "use client";
 
 import React from 'react';
-import { V2 } from './Tokens';
+import { V2, Accent } from './Tokens';
 import { PageSectionHead } from './PageNav';
 import LogoLoop from './LogoLoop';
 
@@ -37,9 +37,7 @@ export function AboutHero() {
           color: V2.ink, letterSpacing: "-0.035em",
           textWrap: "balance", maxWidth: 1040,
         }}>
-          Built by founders who got <span style={{ color: V2.coral,
-            fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: "italic",
-            fontWeight: 400, letterSpacing: "-0.01em" }}>tired of opening LinkedIn</span>.
+          Built by founders who got <Accent>tired of opening LinkedIn</Accent>.
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 660,

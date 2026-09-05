@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { APP_URL } from "@/lib/redirect";
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.linkassist.ai";
 
 export function NewsletterCTA() {
   return (

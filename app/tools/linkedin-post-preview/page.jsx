@@ -135,31 +135,41 @@ export default function PostPreviewPage() {
         />
 
         <section className="max-w-6xl mx-auto px-4 py-12">
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-6">
             {/* Input Section */}
             <div className="space-y-6">
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-foreground mb-4">
-                  Your Post
-                </h3>
+              <div className="tv2-panel">
+                <div className="tv2-eyebrow">Compose</div>
+                <h3 className="tv2-title mt-2">Your post</h3>
 
                 <textarea
                   value={postText}
                   onChange={(e) => setPostText(e.target.value)}
                   placeholder={"Write or paste your LinkedIn post here...\n\nTips for a great post:\n• Start with a hook that grabs attention\n• Use short paragraphs and line breaks\n• Include 2-5 relevant hashtags\n• End with a question or call-to-action"}
                   rows={12}
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                  className="tv2-textarea mt-5"
                   maxLength={3000}
                 />
 
-                <div className="flex items-center justify-between mt-2 text-sm">
-                  <span className={`${postText.length > 3000 ? "text-destructive" : "text-muted-foreground"}`}>
+                <div className="flex items-center justify-between mt-3">
+                  <span
+                    style={{
+                      font: "500 12.5px/1 Geist, sans-serif",
+                      color: postText.length > 3000 ? "#B3261E" : "#525B66",
+                    }}
+                  >
                     {postText.length}/3000 characters
                   </span>
                   {postText.length > 0 && (
                     <button
                       onClick={() => setPostText("")}
-                      className="text-muted-foreground hover:text-foreground"
+                      style={{
+                        background: "none",
+                        border: 0,
+                        cursor: "pointer",
+                        font: "600 12.5px/1 Geist, sans-serif",
+                        color: "#0A66C2",
+                      }}
                     >
                       Clear
                     </button>
@@ -168,33 +178,28 @@ export default function PostPreviewPage() {
               </div>
 
               {/* Profile Customization */}
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-foreground mb-4">
-                  Preview Profile (Optional)
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4">
+              <div className="tv2-panel">
+                <div className="tv2-eyebrow">Optional</div>
+                <h3 className="tv2-title mt-2">Preview profile</h3>
+                <div className="grid md:grid-cols-2 gap-4 mt-5">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Your Name
-                    </label>
+                    <label className="tv2-label">Your name</label>
                     <input
                       type="text"
                       value={userName}
                       onChange={(e) => setUserName(e.target.value)}
                       placeholder="LinkAssist"
-                      className="w-full px-3 py-2 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground"
+                      className="tv2-input"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Your Headline
-                    </label>
+                    <label className="tv2-label">Your headline</label>
                     <input
                       type="text"
                       value={userHeadline}
                       onChange={(e) => setUserHeadline(e.target.value)}
                       placeholder="linkassist.ai"
-                      className="w-full px-3 py-2 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground"
+                      className="tv2-input"
                     />
                   </div>
                 </div>
@@ -206,28 +211,25 @@ export default function PostPreviewPage() {
 
             {/* Preview Section */}
             <div className="space-y-6">
-              <div className="bg-muted/30 border border-border rounded-xl p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-semibold text-foreground">
-                    Live Preview
-                  </h3>
-                  <div className="flex items-center gap-1 bg-muted rounded-lg p-1">
+              <div className="tv2-panel-soft">
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <div className="tv2-eyebrow">Live preview</div>
+                    <h3 className="tv2-title mt-2">As it lands on the feed</h3>
+                  </div>
+                  <div className="tv2-seg">
                     <button
                       onClick={() => setViewMode("desktop")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === "desktop"
-                        ? "bg-background text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      className="tv2-seg-item"
+                      data-active={viewMode === "desktop"}
                     >
                       <Monitor className="w-4 h-4" />
                       Desktop
                     </button>
                     <button
                       onClick={() => setViewMode("mobile")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === "mobile"
-                        ? "bg-background text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      className="tv2-seg-item"
+                      data-active={viewMode === "mobile"}
                     >
                       <Smartphone className="w-4 h-4" />
                       Mobile
@@ -235,47 +237,67 @@ export default function PostPreviewPage() {
                   </div>
                 </div>
 
-                {postText.trim() ? (
-                  <PostPreviewCard
-                    text={postText}
-                    userName={userName}
-                    userHeadline={userHeadline}
-                    viewMode={viewMode}
-                  />
-                ) : (
-                  <div className="text-center py-16 text-muted-foreground">
-                    <p className="text-lg mb-2">Start typing to see your preview</p>
-                    <p className="text-sm">Your post will appear here as you type</p>
-                  </div>
-                )}
+                <div className="mt-6">
+                  {postText.trim() ? (
+                    <PostPreviewCard
+                      text={postText}
+                      userName={userName}
+                      userHeadline={userHeadline}
+                      viewMode={viewMode}
+                    />
+                  ) : (
+                    <div
+                      className="text-center"
+                      style={{
+                        background: "#fff",
+                        border: "1px dashed rgba(15,20,26,0.18)",
+                        borderRadius: 16,
+                        padding: "64px 24px",
+                      }}
+                    >
+                      <p style={{ font: "600 15px/1.3 Geist, sans-serif", color: "#0F141A" }}>
+                        Start typing to see your preview
+                      </p>
+                      <p className="tv2-sub mt-2">Your post will appear here as you type.</p>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Quick Tips */}
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-foreground mb-4">
-                  LinkedIn Post Best Practices
-                </h3>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#0066B2] font-bold">1.</span>
-                    <span><strong className="text-foreground">Hook in first line</strong> -Only 3 lines show before &quot;see more&quot;</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#0066B2] font-bold">2.</span>
-                    <span><strong className="text-foreground">Use white space</strong> -Short paragraphs, 1-3 lines each</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#0066B2] font-bold">3.</span>
-                    <span><strong className="text-foreground">3-5 hashtags</strong> -Place at the end, mix popular + niche</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#0066B2] font-bold">4.</span>
-                    <span><strong className="text-foreground">End with CTA</strong> -Ask a question to drive comments</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#0066B2] font-bold">5.</span>
-                    <span><strong className="text-foreground">Optimal length</strong> -150-300 words for best engagement</span>
-                  </li>
+              <div className="tv2-panel">
+                <div className="tv2-eyebrow">Cheat sheet</div>
+                <h3 className="tv2-title mt-2">LinkedIn post best practices</h3>
+                <ul className="space-y-3 mt-5" style={{ listStyle: "none", padding: 0 }}>
+                  {[
+                    ["Hook in first line", "Only 3 lines show before “see more”"],
+                    ["Use white space", "Short paragraphs, 1-3 lines each"],
+                    ["3-5 hashtags", "Place at the end, mix popular + niche"],
+                    ["End with CTA", "Ask a question to drive comments"],
+                    ["Optimal length", "150-300 words for best engagement"],
+                  ].map(([label, detail], i) => (
+                    <li key={label} className="flex items-start gap-3">
+                      <span
+                        style={{
+                          flexShrink: 0,
+                          width: 22,
+                          height: 22,
+                          borderRadius: 9999,
+                          background: "#E5F1FB",
+                          color: "#003060",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          font: "700 11px/1 Geist, sans-serif",
+                        }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span style={{ font: "400 13.5px/1.5 Geist, sans-serif", color: "#525B66" }}>
+                        <strong style={{ color: "#0F141A", fontWeight: 600 }}>{label}</strong> — {detail}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>

@@ -13,8 +13,6 @@ import RelatedTools from '@/components/tools/RelatedTools';
 import { applyBold, applyItalic, applyStrikethrough } from '@/lib/utils/textFormatting';
 import { applyLayout } from '@/lib/utils/linkedinLayouts';
 import { Copy, Check, Monitor, Smartphone } from 'lucide-react';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Button } from '@/components/ui/button';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -182,7 +180,15 @@ export default function LinkedInPostEditor() {
                     <div className="grid lg:grid-cols-2 gap-8 mb-12">
                         {/* Left: Editor Panel */}
                         <div className="flex flex-col gap-4">
-                            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden flex flex-col shadow-sm min-h-[500px]">
+                            <div
+                                className="overflow-hidden flex flex-col min-h-[500px]"
+                                style={{
+                                    background: "#fff",
+                                    border: "1px solid rgba(15,20,26,0.08)",
+                                    borderRadius: 20,
+                                    boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
+                                }}
+                            >
                                 <EditorToolbar
                                     onFormat={handleFormat}
                                     onInsertEmoji={handleInsertEmoji}
@@ -204,23 +210,32 @@ export default function LinkedInPostEditor() {
 
                         {/* Right: Preview Panel */}
                         <div className="flex flex-col gap-4">
-                            <div className="bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-6 h-full">
-                                <div className="flex items-center justify-between mb-6">
-                                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                                        Live Preview
-                                    </h3>
-                                    <Tabs value={viewMode} onValueChange={setViewMode} className="w-[200px]">
-                                        <TabsList className="grid w-full grid-cols-2">
-                                            <TabsTrigger value="desktop" className="flex items-center gap-2">
-                                                <Monitor className="w-4 h-4" />
-                                                <span className="hidden sm:inline">Desktop</span>
-                                            </TabsTrigger>
-                                            <TabsTrigger value="mobile" className="flex items-center gap-2">
-                                                <Smartphone className="w-4 h-4" />
-                                                <span className="hidden sm:inline">Mobile</span>
-                                            </TabsTrigger>
-                                        </TabsList>
-                                    </Tabs>
+                            <div className="tv2-panel-soft h-full">
+                                <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+                                    <div>
+                                        <div className="tv2-eyebrow">Live preview</div>
+                                        <h3 className="tv2-title mt-2">As it lands on the feed</h3>
+                                    </div>
+                                    <div className="tv2-seg">
+                                        <button
+                                            type="button"
+                                            onClick={() => setViewMode("desktop")}
+                                            className="tv2-seg-item"
+                                            data-active={viewMode === "desktop"}
+                                        >
+                                            <Monitor className="w-4 h-4" />
+                                            <span className="hidden sm:inline">Desktop</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setViewMode("mobile")}
+                                            className="tv2-seg-item"
+                                            data-active={viewMode === "mobile"}
+                                        >
+                                            <Smartphone className="w-4 h-4" />
+                                            <span className="hidden sm:inline">Mobile</span>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 {text.trim() ? (
@@ -231,16 +246,40 @@ export default function LinkedInPostEditor() {
                                         viewMode={viewMode}
                                     />
                                 ) : (
-                                    <div className="flex flex-col items-center justify-center h-64 text-center text-gray-500 dark:text-gray-400">
-                                        <p className="mb-2 text-lg font-medium">Your preview will appear here</p>
-                                        <p className="text-sm">Start writing in the editor to see it come to life!</p>
+                                    <div
+                                        className="flex flex-col items-center justify-center text-center"
+                                        style={{
+                                            background: "#fff",
+                                            border: "1px dashed rgba(15,20,26,0.18)",
+                                            borderRadius: 16,
+                                            padding: "64px 24px",
+                                        }}
+                                    >
+                                        <p style={{ font: "600 15px/1.3 Geist, sans-serif", color: "#0F141A" }}>
+                                            Your preview will appear here
+                                        </p>
+                                        <p className="tv2-sub mt-2">
+                                            Start writing in the editor to see it come to life.
+                                        </p>
                                     </div>
                                 )}
                             </div>
 
-                            <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-lg p-4">
-                                <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">💡 Why format your posts?</h4>
-                                <p className="text-sm text-blue-800 dark:text-blue-200">
+                            <div
+                                style={{
+                                    background: "#E5F1FB",
+                                    border: "1px solid rgba(10,102,194,0.18)",
+                                    borderRadius: 16,
+                                    padding: "18px 20px",
+                                }}
+                            >
+                                <h4 style={{ font: "700 13.5px/1.3 Geist, sans-serif", color: "#003060" }}>
+                                    Why format your posts?
+                                </h4>
+                                <p
+                                    className="mt-2"
+                                    style={{ font: "400 13px/1.55 Geist, sans-serif", color: "#0F141A" }}
+                                >
                                     Formatted posts with <strong>bold text</strong> and bullet points stop the scroll and are easier to read.
                                     They typically get 2-3x more engagement than plain text blocks.
                                 </p>

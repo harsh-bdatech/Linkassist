@@ -1,23 +1,65 @@
 "use client";
 
+import { V2 } from "@/components/landingpage/Tokens";
+
 export default function ToolsHero({ title, description, badge }) {
   return (
-    <section className="bg-linear-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:via-blue-900 dark:to-indigo-900 pt-28 pb-16 px-4">
-      <div className="max-w-4xl mx-auto text-center">
+    <section
+      className="relative overflow-hidden"
+      style={{ background: V2.cream, paddingTop: 120, paddingBottom: 64 }}
+    >
+      <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <div
+          style={{
+            position: "absolute", top: -120, right: -80, width: 520, height: 520,
+            background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
+            filter: "blur(8px)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute", bottom: -160, left: -80, width: 420, height: 420,
+            background: "radial-gradient(closest-side, rgba(10,102,194,0.12), transparent 70%)",
+            filter: "blur(8px)",
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-4xl mx-auto px-4 text-center">
         {badge && (
-          <div className="inline-flex items-center gap-2 bg-[#0066B2]/10 text-[#0066B2] dark:bg-[#0066B2]/20 dark:text-blue-300 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <span className="w-2 h-2 bg-[#0066B2] rounded-full animate-pulse"></span>
+          <div
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 8,
+              padding: "6px 14px", borderRadius: 9999,
+              background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
+              font: "500 12.5px/1 Geist", color: "#525B66",
+            }}
+          >
+            <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
             {badge}
           </div>
         )}
 
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6">
+        <h1
+          style={{
+            marginTop: 22,
+            font: "800 clamp(2.2rem, 5vw, 3.6rem)/1.05 Geist",
+            color: V2.ink, letterSpacing: "-0.03em", textWrap: "balance",
+          }}
+        >
           {title}
         </h1>
 
-        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          {description}
-        </p>
+        {description && (
+          <p
+            style={{
+              marginTop: 16, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
+              font: "400 17px/1.55 Geist", color: "#525B66", textWrap: "pretty",
+            }}
+          >
+            {description}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -52,32 +52,83 @@ export default function RelatedTools({ currentTool }) {
   const relatedTools = allTools.filter((tool) => tool.slug !== currentTool);
 
   return (
-    <section className="mt-16 pt-12 border-t border-border">
-      <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
-        Try Our Other Free Tools
-      </h2>
+    <section className="mt-16 pt-14" style={{ borderTop: "1px solid rgba(15,20,26,0.08)" }}>
+      <div className="text-center">
+        <div className="tv2-eyebrow">More free tools</div>
+        <h2
+          className="mt-3"
+          style={{
+            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 Geist, sans-serif",
+            color: "#0F141A",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Every tool a tiny lever.
+        </h2>
+      </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-4 mt-10">
         {relatedTools.map((tool) => (
           <Link
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="group flex items-center gap-4 bg-card border border-border rounded-xl p-4 hover:border-[#0066B2]/50 hover:shadow-md transition-all"
+            className="group flex items-center gap-4"
+            style={{
+              background: "#fff",
+              border: "1px solid rgba(15,20,26,0.08)",
+              borderRadius: 16,
+              padding: "16px 18px",
+              transition: "border-color .2s, box-shadow .2s, transform .2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "rgba(10,102,194,0.32)";
+              e.currentTarget.style.boxShadow = "0 20px 44px -30px rgba(10,102,194,0.45)";
+              e.currentTarget.style.transform = "translateY(-2px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
+              e.currentTarget.style.boxShadow = "none";
+              e.currentTarget.style.transform = "none";
+            }}
           >
-            <div className="w-10 h-10 bg-[#0066B2]/10 text-[#0066B2] rounded-lg flex items-center justify-center flex-shrink-0">
+            <div
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 12,
+                background: "#E5F1FB",
+                color: "#003060",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
               <tool.icon className="w-5 h-5" />
             </div>
 
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-foreground group-hover:text-[#0066B2] transition-colors">
+              <h3
+                style={{
+                  font: "700 14.5px/1.3 Geist, sans-serif",
+                  color: "#0F141A",
+                  letterSpacing: "-0.01em",
+                }}
+              >
                 {tool.title}
               </h3>
-              <p className="text-sm text-muted-foreground truncate">
+              <p
+                className="truncate"
+                style={{ font: "400 13px/1.45 Geist, sans-serif", color: "#525B66", marginTop: 3 }}
+              >
                 {tool.description}
               </p>
             </div>
 
-            <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-[#0066B2] group-hover:translate-x-1 transition-all flex-shrink-0" />
+            <ArrowRight
+              className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1"
+              style={{ color: "#0A66C2" }}
+            />
           </Link>
         ))}
       </div>

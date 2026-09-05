@@ -7,7 +7,6 @@ import ToolsHero from "@/components/tools/ToolsHero";
 import ScoreCard from "@/components/tools/ScoreCard";
 import HowItWorks from "@/components/tools/HowItWorks";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { Button } from "@/components/ui/button";
 import { Search, Loader2, ChevronDown, ChevronUp, AlertTriangle, CheckCircle, Lightbulb } from "lucide-react";
 import Link from "next/link";
 
@@ -73,11 +72,11 @@ export default function ProfileOptimizerPage() {
     { step: 3, title: "Get Insights", description: "Receive personalized optimization tips" },
   ];
 
-  const getSectionColor = (score) => {
-    if (score >= 80) return "border-green-500 bg-green-50 dark:bg-green-900/20";
-    if (score >= 60) return "border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20";
-    if (score >= 40) return "border-orange-500 bg-orange-50 dark:bg-orange-900/20";
-    return "border-red-500 bg-red-50 dark:bg-red-900/20";
+  const sectionTone = (score) => {
+    if (score >= 80) return "#1B7F4B";
+    if (score >= 60) return "#96650B";
+    if (score >= 40) return "#A8500F";
+    return "#B3261E";
   };
 
   return (
@@ -93,44 +92,43 @@ export default function ProfileOptimizerPage() {
 
         <section className="max-w-4xl mx-auto px-4 py-12">
           {/* Input Form */}
-          <div className="bg-card border border-border rounded-xl p-6 shadow-sm mb-8">
-            <form onSubmit={analyzeProfile} className="space-y-6">
+          <div className="tv2-panel mb-8">
+            <div className="tv2-eyebrow">Your profile</div>
+            <h3 className="tv2-title mt-2">Paste what you have today</h3>
+
+            <form onSubmit={analyzeProfile} className="space-y-6 mt-6">
               {/* Headline */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Your Current Headline
-                </label>
+                <label className="tv2-label">Your current headline</label>
                 <input
                   type="text"
                   name="headline"
                   value={formData.headline}
                   onChange={handleChange}
                   placeholder="e.g., Senior Product Manager | Building the future of AI"
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                  className="tv2-input"
                   maxLength={220}
                   disabled={loading}
                 />
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="tv2-sub mt-2" style={{ fontSize: 12 }}>
                   {formData.headline.length}/220 characters
                 </p>
               </div>
 
               {/* About Section */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Your About Section
-                </label>
+                <label className="tv2-label">Your About section</label>
                 <textarea
                   name="about"
                   value={formData.about}
                   onChange={handleChange}
                   placeholder="Paste your current LinkedIn About section here..."
                   rows={6}
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                  className="tv2-textarea"
                   maxLength={2600}
                   disabled={loading}
                 />
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="tv2-sub mt-2" style={{ fontSize: 12 }}>
                   {formData.about.length}/2600 characters
                 </p>
               </div>
@@ -140,10 +138,17 @@ export default function ProfileOptimizerPage() {
                 <button
                   type="button"
                   onClick={() => setShowExperience(!showExperience)}
-                  className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                  className="flex items-center gap-2"
+                  style={{
+                    background: "none",
+                    border: 0,
+                    cursor: "pointer",
+                    font: "600 12.5px/1 Geist, sans-serif",
+                    color: "#0A66C2",
+                  }}
                 >
                   {showExperience ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  Add Experience (Optional)
+                  Add experience (optional)
                 </button>
                 {showExperience && (
                   <textarea
@@ -152,7 +157,7 @@ export default function ProfileOptimizerPage() {
                     onChange={handleChange}
                     placeholder="Paste your most recent job experience..."
                     rows={4}
-                    className="w-full mt-2 px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                    className="tv2-textarea mt-3"
                     disabled={loading}
                   />
                 )}
@@ -160,68 +165,82 @@ export default function ProfileOptimizerPage() {
 
               {/* Goal Selection */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  What&apos;s your goal?
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  {goals.map((goal) => (
-                    <button
-                      key={goal.value}
-                      type="button"
-                      onClick={() => setFormData((prev) => ({ ...prev, goal: goal.value }))}
-                      className={`p-3 text-left border rounded-lg transition-all ${
-                        formData.goal === goal.value
-                          ? "border-[#0066B2] bg-[#0066B2]/10 text-foreground"
-                          : "border-input hover:border-muted-foreground text-muted-foreground"
-                      }`}
-                      disabled={loading}
-                    >
-                      <span className="text-sm font-medium">{goal.label}</span>
-                    </button>
-                  ))}
+                <label className="tv2-label">What&apos;s your goal?</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {goals.map((goal) => {
+                    const active = formData.goal === goal.value;
+                    return (
+                      <button
+                        key={goal.value}
+                        type="button"
+                        onClick={() => setFormData((prev) => ({ ...prev, goal: goal.value }))}
+                        disabled={loading}
+                        style={{
+                          textAlign: "left",
+                          padding: "14px 16px",
+                          borderRadius: 14,
+                          cursor: "pointer",
+                          background: active ? "#E5F1FB" : "#fff",
+                          border: active
+                            ? "1px solid rgba(10,102,194,0.45)"
+                            : "1px solid rgba(15,20,26,0.10)",
+                          color: active ? "#003060" : "#525B66",
+                          font: "500 13.5px/1.4 Geist, sans-serif",
+                          transition: "background .15s, border-color .15s, color .15s",
+                        }}
+                      >
+                        {goal.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Target Industry & Role */}
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Target Industry
-                  </label>
+                  <label className="tv2-label">Target industry</label>
                   <input
                     type="text"
                     name="targetIndustry"
                     value={formData.targetIndustry}
                     onChange={handleChange}
                     placeholder="e.g., SaaS, Healthcare, FinTech"
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                    className="tv2-input"
                     required
                     disabled={loading}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Target Role (Optional)
-                  </label>
+                  <label className="tv2-label">Target role (optional)</label>
                   <input
                     type="text"
                     name="targetRole"
                     value={formData.targetRole}
                     onChange={handleChange}
                     placeholder="e.g., Product Manager, CTO"
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                    className="tv2-input"
                     disabled={loading}
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg text-sm">
+                <div
+                  style={{
+                    background: "#FDECEC",
+                    border: "1px solid rgba(179,38,30,0.18)",
+                    color: "#B3261E",
+                    borderRadius: 14,
+                    padding: "12px 14px",
+                    font: "500 13px/1.5 Geist, sans-serif",
+                  }}
+                >
                   {error}
                 </div>
               )}
 
-              <Button
+              <button
                 type="submit"
                 disabled={
                   loading ||
@@ -229,21 +248,20 @@ export default function ProfileOptimizerPage() {
                   !formData.goal ||
                   !formData.targetIndustry
                 }
-                className="w-full bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white py-3"
-                size="lg"
+                className="tv2-btn tv2-btn-primary w-full"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Analyzing Profile...
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Analyzing profile...
                   </>
                 ) : (
                   <>
-                    <Search className="w-5 h-5" />
-                    Analyze My Profile
+                    <Search className="w-4 h-4" />
+                    Analyze my profile
                   </>
                 )}
-              </Button>
+              </button>
             </form>
           </div>
 
@@ -251,14 +269,23 @@ export default function ProfileOptimizerPage() {
           {analysis && (
             <div className="space-y-6 mb-8 animate-fadeIn">
               {/* Overall Score */}
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+              <div className="tv2-panel">
                 <div className="flex flex-col md:flex-row items-center gap-6">
                   <ScoreCard score={analysis.overallScore} label="Overall Score" size="lg" />
                   <div className="flex-1 text-center md:text-left">
-                    <h3 className="text-xl font-semibold text-foreground mb-2">
+                    <div className="tv2-eyebrow">Top priority</div>
+                    <h3
+                      className="mt-2"
+                      style={{
+                        font: "700 20px/1.25 Geist, sans-serif",
+                        color: "#0F141A",
+                        letterSpacing: "-0.02em",
+                        textWrap: "balance",
+                      }}
+                    >
                       {analysis.topPriority}
                     </h3>
-                    <p className="text-muted-foreground">
+                    <p className="tv2-sub mt-2">
                       This is the most important thing to improve on your profile.
                     </p>
                   </div>
@@ -267,110 +294,168 @@ export default function ProfileOptimizerPage() {
 
               {/* Section Scores */}
               <div className="grid md:grid-cols-2 gap-4">
-                {Object.entries(analysis.sections).map(([key, section]) => (
-                  <div
-                    key={key}
-                    className={`border-l-4 rounded-lg p-4 ${getSectionColor(section.score)}`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-semibold text-foreground capitalize">{key}</h4>
-                      <span className="text-lg font-bold text-foreground">{section.score}/100</span>
+                {Object.entries(analysis.sections).map(([key, section]) => {
+                  const tone = sectionTone(section.score);
+                  return (
+                    <div
+                      key={key}
+                      style={{
+                        background: "#fff",
+                        border: "1px solid rgba(15,20,26,0.08)",
+                        borderLeft: `4px solid ${tone}`,
+                        borderRadius: 16,
+                        padding: "18px 20px",
+                      }}
+                    >
+                      <div className="flex items-center justify-between mb-4">
+                        <h4
+                          className="capitalize"
+                          style={{ font: "700 15px/1.2 Geist, sans-serif", color: "#0F141A" }}
+                        >
+                          {key}
+                        </h4>
+                        <span style={{ font: "800 16px/1 Geist, sans-serif", color: tone }}>
+                          {section.score}
+                          <span style={{ font: "600 11px/1 Geist, sans-serif", opacity: 0.6 }}>/100</span>
+                        </span>
+                      </div>
+
+                      {section.issues?.length > 0 && (
+                        <div className="mb-4">
+                          <div className="tv2-label" style={{ marginBottom: 6 }}>Issues</div>
+                          <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
+                            {section.issues.map((issue, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-2"
+                                style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#0F141A" }}
+                              >
+                                <AlertTriangle
+                                  className="w-4 h-4 shrink-0 mt-0.5"
+                                  style={{ color: "#A8500F" }}
+                                />
+                                {issue}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {section.suggestions?.length > 0 && (
+                        <div>
+                          <div className="tv2-label" style={{ marginBottom: 6 }}>Suggestions</div>
+                          <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
+                            {section.suggestions.map((suggestion, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-2"
+                                style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#0F141A" }}
+                              >
+                                <Lightbulb
+                                  className="w-4 h-4 shrink-0 mt-0.5"
+                                  style={{ color: "#0A66C2" }}
+                                />
+                                {suggestion}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
-
-                    {section.issues?.length > 0 && (
-                      <div className="mb-3">
-                        <p className="text-xs font-medium text-muted-foreground mb-1">Issues:</p>
-                        <ul className="space-y-1">
-                          {section.issues.map((issue, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                              <AlertTriangle className="w-4 h-4 text-orange-500 flex-shrink-0 mt-0.5" />
-                              {issue}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {section.suggestions?.length > 0 && (
-                      <div>
-                        <p className="text-xs font-medium text-muted-foreground mb-1">Suggestions:</p>
-                        <ul className="space-y-1">
-                          {section.suggestions.map((suggestion, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                              <Lightbulb className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
-                              {suggestion}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Keywords */}
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-                <h4 className="font-semibold text-foreground mb-4">Keyword Analysis</h4>
-                <div className="grid md:grid-cols-3 gap-4">
-                  <div>
-                    <p className="text-sm font-medium text-red-600 mb-2">Missing Keywords</p>
-                    <div className="flex flex-wrap gap-2">
-                      {analysis.keywords.missing?.map((kw, i) => (
-                        <span key={i} className="px-2 py-1 bg-red-100 text-red-700 rounded text-sm">
-                          {kw}
-                        </span>
-                      ))}
+              <div className="tv2-panel">
+                <div className="tv2-eyebrow">Keywords</div>
+                <h4 className="tv2-title mt-2">What recruiters search for</h4>
+                <div className="grid md:grid-cols-3 gap-6 mt-6">
+                  {[
+                    { label: "Missing", list: analysis.keywords.missing, bg: "#FDECEC", fg: "#B3261E" },
+                    { label: "Weak", list: analysis.keywords.weak, bg: "#FFF6E3", fg: "#96650B" },
+                    { label: "Strong", list: analysis.keywords.strong, bg: "#E8F6EE", fg: "#1B7F4B" },
+                  ].map((group) => (
+                    <div key={group.label}>
+                      <div className="tv2-label" style={{ color: group.fg }}>
+                        {group.label} keywords
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {group.list?.map((kw, i) => (
+                          <span
+                            key={i}
+                            className="tv2-chip"
+                            style={{ background: group.bg, color: group.fg }}
+                          >
+                            {kw}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-yellow-600 mb-2">Weak Keywords</p>
-                    <div className="flex flex-wrap gap-2">
-                      {analysis.keywords.weak?.map((kw, i) => (
-                        <span key={i} className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-sm">
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-green-600 mb-2">Strong Keywords</p>
-                    <div className="flex flex-wrap gap-2">
-                      {analysis.keywords.strong?.map((kw, i) => (
-                        <span key={i} className="px-2 py-1 bg-green-100 text-green-700 rounded text-sm">
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
               {/* Quick Wins */}
-              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-                <h4 className="font-semibold text-foreground mb-4">Quick Wins</h4>
-                <ul className="space-y-2">
+              <div className="tv2-panel">
+                <div className="tv2-eyebrow">Do these first</div>
+                <h4 className="tv2-title mt-2">Quick wins</h4>
+                <ul className="space-y-3 mt-5" style={{ listStyle: "none", padding: 0 }}>
                   {analysis.quickWins?.map((win, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-foreground">{win}</span>
+                    <li key={i} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#1B7F4B" }} />
+                      <span style={{ font: "400 14px/1.55 Geist, sans-serif", color: "#0F141A" }}>
+                        {win}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               {/* CTA */}
-              <div className="bg-[#0066B2]/5 border border-[#0066B2]/20 rounded-xl p-6 text-center">
-                <h4 className="font-semibold text-foreground mb-2">
+              <div
+                className="text-center"
+                style={{
+                  background: "#0A66C2",
+                  borderRadius: 20,
+                  padding: "34px 28px",
+                  color: "#fff",
+                }}
+              >
+                <h4
+                  style={{
+                    font: "700 clamp(1.25rem,2vw,1.6rem)/1.2 Geist, sans-serif",
+                    letterSpacing: "-0.02em",
+                    textWrap: "balance",
+                  }}
+                >
                   Need help rewriting your About section?
                 </h4>
-                <p className="text-muted-foreground mb-4">
-                  Use our Summary Generator to create a compelling About section based on this analysis.
+                <p
+                  className="mt-3"
+                  style={{
+                    font: "400 14.5px/1.55 Geist, sans-serif",
+                    color: "rgba(255,255,255,0.75)",
+                    maxWidth: 460,
+                    margin: "12px auto 0",
+                    textWrap: "pretty",
+                  }}
+                >
+                  Use the Summary Generator to turn this analysis into a compelling About section.
                 </p>
                 <Link
                   href="/tools/linkedin-summary-generator"
-                  className="inline-flex items-center gap-2 bg-[#0066B2] hover:bg-[#004D8A] text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                  className="inline-flex items-center gap-2 mt-6"
+                  style={{
+                    background: "#fff",
+                    color: "#0A66C2",
+                    padding: "12px 22px",
+                    borderRadius: 9999,
+                    font: "600 13.5px/1 Geist, sans-serif",
+                    boxShadow: "0 14px 30px -12px rgba(0,0,0,0.25)",
+                  }}
                 >
-                  Generate New Summary
+                  Generate new summary →
                 </Link>
               </div>
             </div>

@@ -7,7 +7,6 @@ import ToolsHero from "@/components/tools/ToolsHero";
 import OutputDisplay from "@/components/tools/OutputDisplay";
 import HowItWorks from "@/components/tools/HowItWorks";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { Button } from "@/components/ui/button";
 import { Sparkles, Loader2 } from "lucide-react";
 
 export default function HookGeneratorPage() {
@@ -73,52 +72,62 @@ export default function HookGeneratorPage() {
         />
 
         <section className="max-w-4xl mx-auto px-4 py-12">
-          <div className="bg-card border border-border rounded-xl p-6 shadow-sm mb-8">
-            <form onSubmit={generateHooks} className="space-y-4">
+          <div className="tv2-panel mb-8">
+            <div className="tv2-eyebrow">Your topic</div>
+            <h3 className="tv2-title mt-2">What is the post about?</h3>
+
+            <form onSubmit={generateHooks} className="mt-5">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  What&apos;s your post topic?
-                </label>
+                <label className="tv2-label">Topic</label>
                 <input
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="e.g., AI in product management, Remote work productivity, Career growth tips"
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                  className="tv2-input"
                   required
                   minLength={3}
                   maxLength={500}
                   disabled={loading}
                 />
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="tv2-sub mt-2" style={{ fontSize: 12.5 }}>
                   Be specific for better results. Example: &quot;Why most startups fail in their first year&quot;
                 </p>
               </div>
 
               {error && (
-                <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg text-sm">
+                <div
+                  className="mt-4"
+                  style={{
+                    background: "#FDECEC",
+                    border: "1px solid rgba(179,38,30,0.18)",
+                    color: "#B3261E",
+                    borderRadius: 14,
+                    padding: "12px 14px",
+                    font: "500 13px/1.5 Geist, sans-serif",
+                  }}
+                >
                   {error}
                 </div>
               )}
 
-              <Button
+              <button
                 type="submit"
                 disabled={loading || !topic.trim()}
-                className="w-full bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white py-3"
-                size="lg"
+                className="tv2-btn tv2-btn-primary w-full mt-5"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                     Generating...
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-5 h-5" />
-                    Generate Hooks
+                    <Sparkles className="w-4 h-4" />
+                    Generate hooks
                   </>
                 )}
-              </Button>
+              </button>
             </form>
           </div>
 

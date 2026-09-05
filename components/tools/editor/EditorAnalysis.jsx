@@ -2,20 +2,16 @@
 'use client';
 
 import { AlertCircle, CheckCircle, AlertTriangle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
 
 export default function EditorAnalysis({ text }) {
     const analysis = analyzePost(text);
 
     return (
-        <Card className="mt-4 bg-muted/50">
-            <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Post Analysis</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        <div className="tv2-panel mt-4">
+            <div className="tv2-eyebrow">Analysis</div>
+            <h3 className="tv2-title mt-2 mb-5">Post analysis</h3>
+            <div className="space-y-4">
                 {/* Character count status */}
                 <AnalysisItem
                     status={analysis.charCount < 2800 ? 'success' : 'warning'}
@@ -52,9 +48,13 @@ export default function EditorAnalysis({ text }) {
                 )}
 
                 <div className="space-y-2 pt-2">
-                    <div className="flex justify-between text-sm">
-                        <span>Readability Score</span>
-                        <span className="font-medium">{analysis.readabilityScore}/100</span>
+                    <div className="flex justify-between">
+                        <span style={{ font: "500 12.5px/1 Geist, sans-serif", color: "#525B66" }}>
+                            Readability score
+                        </span>
+                        <span style={{ font: "700 12.5px/1 Geist, sans-serif", color: "#0A66C2" }}>
+                            {analysis.readabilityScore}/100
+                        </span>
                     </div>
                     <Progress value={analysis.readabilityScore} className="h-2" />
                 </div>
@@ -62,20 +62,24 @@ export default function EditorAnalysis({ text }) {
                 {/* Suggestions */}
                 {analysis.suggestions.length > 0 && (
                     <div className="pt-2">
-                        <Separator className="my-3" />
-                        <h4 className="text-sm font-semibold mb-2">Suggestions:</h4>
-                        <ul className="space-y-1">
+                        <div style={{ borderTop: "1px solid rgba(15,20,26,0.08)", margin: "12px 0" }} />
+                        <div className="tv2-label">Suggestions</div>
+                        <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
                             {analysis.suggestions.map((suggestion, i) => (
-                                <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                                    <span className="text-primary mt-0.5">→</span>
+                                <li
+                                    key={i}
+                                    className="flex items-start gap-2"
+                                    style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#525B66" }}
+                                >
+                                    <span style={{ color: "#0A66C2", marginTop: 1 }}>→</span>
                                     {suggestion}
                                 </li>
                             ))}
                         </ul>
                     </div>
                 )}
-            </CardContent>
-        </Card>
+            </div>
+        </div>
     );
 }
 
@@ -97,9 +101,9 @@ function AnalysisItem({ status, text }) {
     };
 
     return (
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2">
             {icons[status] || icons.info}
-            <span className="text-foreground">{text}</span>
+            <span style={{ font: "400 13.5px/1.4 Geist, sans-serif", color: "#0F141A" }}>{text}</span>
         </div>
     );
 }

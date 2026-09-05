@@ -2,9 +2,9 @@
 
 import { Linkedin, Mail } from "lucide-react";
 import Logo from "@/components/ui/logo";
+import { APP_URL } from "@/lib/redirect";
 
 // Pricing lives on the app now — link straight there in a new tab.
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.linkassist.ai";
 
 const footerSections = [
   {

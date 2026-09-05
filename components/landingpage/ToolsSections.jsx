@@ -3,7 +3,7 @@
 "use client";
 
 import React from 'react';
-import { V2 } from './Tokens';
+import { V2, Accent } from './Tokens';
 import { PageSectionHead } from './PageNav';
 import { Sparkles, Eye, Search, FileText, Type, AlignLeft, RefreshCw, ArrowRight } from './Icons';
 import { useRouter } from "next/navigation";
@@ -74,9 +74,7 @@ export function ToolsHeroV2() {
             color: V2.ink, letterSpacing: "-0.035em",
             textWrap: "balance", maxWidth: 880,
           }}>
-            Six tiny levers. One <span style={{ color: V2.coral,
-              fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: "italic",
-              fontWeight: 400, letterSpacing: "-0.01em" }}>bigger</span> account.
+            Six tiny levers. One <Accent>bigger</Accent> account.
           </h1>
 
           <p style={{ marginTop: 22, maxWidth: 580,
@@ -156,9 +154,7 @@ export function FeaturedTool() {
                 font: "800 clamp(2rem,3.6vw,2.8rem)/1.05 Geist",
                 letterSpacing: "-0.03em", textWrap: "balance",
               }}>
-                The hook generator your <span style={{ color: "#8ED0FF",
-                  fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: "italic",
-                  fontWeight: 400 }}>scroll-stoppers</span> came from.
+                The hook generator your <Accent color="#8ED0FF">scroll-stoppers</Accent> came from.
               </h2>
               <p style={{ marginTop: 16, font: "400 16px/1.55 Geist",
                             color: "rgba(255,255,255,0.7)", maxWidth: 480, textWrap: "pretty" }}>
@@ -359,9 +355,9 @@ export function ComingSoon() {
             onClick={() => router.push("/contact")}
             style={{
             background: V2.coral, color: "#fff", border: 0,
-            padding: "12px 18px", borderRadius: 9999, cursor: "pointer",
-            font: "600 13.5px/1 Geist", letterSpacing: "-0.005em",
-            whiteSpace: "nowrap",
+            padding: "8px 14px", borderRadius: 9999, cursor: "pointer",
+            font: "600 12px/1 Geist", letterSpacing: "-0.005em",
+            whiteSpace: "nowrap", width: "fit-content",
             transition: "background .15s",
           }}
           onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}

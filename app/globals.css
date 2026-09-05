@@ -10,7 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
+  --font-serif: var(--font-serif-accent);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -122,6 +122,203 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Scoped V2 palette for /tools — leaves the sitewide gray shadcn theme alone */
+.tools-v2-theme {
+  --background: #F8FBFF;
+  --foreground: #0F141A;
+  --card: #FFFFFF;
+  --card-foreground: #0F141A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F141A;
+  --primary: #0A66C2;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E5F1FB;
+  --secondary-foreground: #0F141A;
+  --muted: #EDF6FF;
+  --muted-foreground: #525B66;
+  --accent: #E5F1FB;
+  --accent-foreground: #0A66C2;
+  --border: rgba(15, 20, 26, 0.08);
+  --input: rgba(15, 20, 26, 0.08);
+  --ring: #0A66C2;
+}
+
+/* V2 tool-page primitives: panels, fields, buttons, chips, stats, segmented control */
+.tools-v2-theme .tv2-panel {
+  background: #fff;
+  border: 1px solid rgba(15, 20, 26, 0.08);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 18px 50px -36px rgba(0, 102, 178, 0.35);
+}
+
+.tools-v2-theme .tv2-panel-soft {
+  background: #EDF6FF;
+  border: 1px solid rgba(10, 102, 194, 0.14);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.tools-v2-theme .tv2-eyebrow {
+  font: 600 11px/1 Geist, sans-serif;
+  color: #0A66C2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tools-v2-theme .tv2-title {
+  font: 700 19px/1.22 Geist, sans-serif;
+  color: #0F141A;
+  letter-spacing: -0.015em;
+}
+
+.tools-v2-theme .tv2-sub {
+  font: 400 14px/1.55 Geist, sans-serif;
+  color: #525B66;
+  text-wrap: pretty;
+}
+
+.tools-v2-theme .tv2-label {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 12.5px/1 Geist, sans-serif;
+  color: #525B66;
+}
+
+.tools-v2-theme .tv2-input,
+.tools-v2-theme .tv2-textarea {
+  width: 100%;
+  background: #F8FBFF;
+  border: 1px solid rgba(15, 20, 26, 0.10);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: 400 14.5px/1.55 Geist, sans-serif;
+  color: #0F141A;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.tools-v2-theme .tv2-textarea {
+  resize: none;
+}
+
+.tools-v2-theme .tv2-input::placeholder,
+.tools-v2-theme .tv2-textarea::placeholder {
+  color: #93A0AD;
+}
+
+.tools-v2-theme .tv2-input:focus,
+.tools-v2-theme .tv2-textarea:focus {
+  background: #fff;
+  border-color: rgba(10, 102, 194, 0.55);
+  box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.12);
+}
+
+.tools-v2-theme .tv2-input:disabled,
+.tools-v2-theme .tv2-textarea:disabled {
+  opacity: 0.6;
+}
+
+.tools-v2-theme .tv2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  font: 600 13.5px/1 Geist, sans-serif;
+  letter-spacing: -0.005em;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+
+.tools-v2-theme .tv2-btn-primary {
+  background: #0A66C2;
+  color: #fff;
+  box-shadow: 0 14px 30px -14px rgba(10, 102, 194, 0.65);
+}
+
+.tools-v2-theme .tv2-btn-primary:hover:not(:disabled) {
+  background: #1C83D3;
+}
+
+.tools-v2-theme .tv2-btn-ghost {
+  background: #fff;
+  color: #0F141A;
+  border: 1px solid rgba(15, 20, 26, 0.12);
+}
+
+.tools-v2-theme .tv2-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(10, 102, 194, 0.40);
+  color: #0A66C2;
+}
+
+.tools-v2-theme .tv2-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.tools-v2-theme .tv2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #E5F1FB;
+  color: #003060;
+  font: 600 12px/1 Geist, sans-serif;
+}
+
+.tools-v2-theme .tv2-stat {
+  background: #F8FBFF;
+  border: 1px solid rgba(15, 20, 26, 0.06);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.tools-v2-theme .tv2-stat-v {
+  font: 800 22px/1 Geist, sans-serif;
+  color: #0A66C2;
+  letter-spacing: -0.02em;
+}
+
+.tools-v2-theme .tv2-stat-l {
+  margin-top: 6px;
+  font: 400 11.5px/1.35 Geist, sans-serif;
+  color: #525B66;
+}
+
+.tools-v2-theme .tv2-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #EDF6FF;
+}
+
+.tools-v2-theme .tv2-seg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #525B66;
+  cursor: pointer;
+  font: 600 12.5px/1 Geist, sans-serif;
+  transition: background .15s, color .15s;
+}
+
+.tools-v2-theme .tv2-seg-item[data-active="true"] {
+  background: #fff;
+  color: #0A66C2;
+  box-shadow: 0 6px 16px -10px rgba(10, 102, 194, 0.5);
 }
 
 @keyframes scroll {

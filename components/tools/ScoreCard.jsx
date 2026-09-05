@@ -25,10 +25,10 @@ export default function ScoreCard({ score, label, size = "lg" }) {
   }, [score]);
 
   const getScoreColor = (s) => {
-    if (s >= 80) return { ring: "stroke-green-500", text: "text-green-600", bg: "bg-green-50" };
-    if (s >= 60) return { ring: "stroke-yellow-500", text: "text-yellow-600", bg: "bg-yellow-50" };
-    if (s >= 40) return { ring: "stroke-orange-500", text: "text-orange-600", bg: "bg-orange-50" };
-    return { ring: "stroke-red-500", text: "text-red-600", bg: "bg-red-50" };
+    if (s >= 80) return { stroke: "#1B7F4B", text: "#1B7F4B", bg: "#E8F6EE" };
+    if (s >= 60) return { stroke: "#96650B", text: "#96650B", bg: "#FFF6E3" };
+    if (s >= 40) return { stroke: "#A8500F", text: "#A8500F", bg: "#FFEFE4" };
+    return { stroke: "#B3261E", text: "#B3261E", bg: "#FDECEC" };
   };
 
   const getScoreLabel = (s) => {
@@ -59,9 +59,8 @@ export default function ScoreCard({ score, label, size = "lg" }) {
             cy="50"
             r="45"
             fill="none"
-            stroke="currentColor"
+            stroke="#E5F1FB"
             strokeWidth="8"
-            className="text-muted/30"
           />
           <circle
             cx="50"
@@ -70,7 +69,7 @@ export default function ScoreCard({ score, label, size = "lg" }) {
             fill="none"
             strokeWidth="8"
             strokeLinecap="round"
-            className={colors.ring}
+            stroke={colors.stroke}
             style={{
               strokeDasharray: circumference,
               strokeDashoffset,
@@ -79,21 +78,43 @@ export default function ScoreCard({ score, label, size = "lg" }) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className={`font-bold ${sizeClass.text} ${colors.text}`}>
+          <span
+            className={sizeClass.text}
+            style={{
+              fontFamily: "Geist, sans-serif",
+              fontWeight: 800,
+              color: colors.text,
+              letterSpacing: "-0.02em",
+            }}
+          >
             {animatedScore}
           </span>
           {size === "lg" && (
-            <span className="text-xs text-muted-foreground">/100</span>
+            <span style={{ font: "500 11px/1 Geist, sans-serif", color: "#525B66", marginTop: 2 }}>
+              /100
+            </span>
           )}
         </div>
       </div>
       {label && (
-        <p className={`mt-2 font-medium text-foreground ${sizeClass.label}`}>
+        <p
+          className="mt-3"
+          style={{ font: "600 12.5px/1 Geist, sans-serif", color: "#0F141A" }}
+        >
           {label}
         </p>
       )}
       {size === "lg" && (
-        <span className={`mt-1 text-xs font-medium px-2 py-0.5 rounded-full ${colors.bg} ${colors.text}`}>
+        <span
+          className="mt-2"
+          style={{
+            background: colors.bg,
+            color: colors.text,
+            padding: "5px 12px",
+            borderRadius: 9999,
+            font: "600 11.5px/1 Geist, sans-serif",
+          }}
+        >
           {getScoreLabel(animatedScore)}
         </span>
       )}

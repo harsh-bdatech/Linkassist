@@ -21,5 +21,5 @@ export const metadata = {
 };
 
 export default function ToolsLayout({ children }) {
-  return children;
+  return <div className="tools-v2-theme">{children}</div>;
 }

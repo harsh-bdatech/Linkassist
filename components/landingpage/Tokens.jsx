@@ -21,3 +21,15 @@ export const V2 = {
   warmGrad:    "linear-gradient(135deg, #0066B2 0%, #1C83D3 55%, #64C3FF 100%)",
   warmGradSoft:"linear-gradient(135deg, rgba(0,102,178,0.05) 0%, rgba(100,195,255,0.15) 100%)",
 };
+
+// The italic serif word inside a headline. Family comes from the loader in app/layout.jsx.
+export const serifAccent = {
+  fontFamily: "var(--font-serif-accent), Georgia, serif",
+  fontStyle: "italic",
+  fontWeight: 400,
+  letterSpacing: "-0.005em",
+};
+
+export function Accent({ children, color = V2.coral, style }) {
+  return <span style={{ ...serifAccent, color, ...style }}>{children}</span>;
+}

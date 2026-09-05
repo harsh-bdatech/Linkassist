@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { openAppInNewTab } from '@/lib/redirect';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -70,7 +71,14 @@ export default function EditorToolbar({
     ];
 
     return (
-        <div className="border-b border-border bg-card p-2 rounded-t-lg flex items-center gap-1 flex-wrap text-foreground">
+        <div
+            className="p-2 flex items-center gap-1 flex-wrap"
+            style={{
+                borderBottom: "1px solid rgba(15,20,26,0.08)",
+                background: "#F8FBFF",
+                color: "#0F141A",
+            }}
+        >
             <TooltipProvider>
                 {formatButtons.map((btn) => (
                     <Tooltip key={btn.action}>
@@ -102,7 +110,7 @@ export default function EditorToolbar({
 
             <Select onValueChange={(value) => {
                 if (value === 'premium') {
-                    window.open('https://linkassist.ai', '_blank');
+                    openAppInNewTab();
                 } else {
                     onFormat('layout', value);
                 }
@@ -118,7 +126,7 @@ export default function EditorToolbar({
                     <SelectItem value="before-after">Before/After Transformation</SelectItem>
                     <div className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 my-1 border-t pt-2">
                         <button
-                            onClick={() => window.open('https://linkassist.ai', '_blank')}
+                            onClick={() => openAppInNewTab()}
                             className="flex items-center gap-2 w-full text-left text-primary font-medium"
                         >
                             <Sparkles className="w-4 h-4" />

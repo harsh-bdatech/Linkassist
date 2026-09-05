@@ -52,7 +52,7 @@ export default function CTASection() {
           <Button
             size="lg"
             variant="outline"
-            className="border-white text-black hover:bg-white hover:text-[#0066B2]"
+            className="border-white text-white hover:bg-white hover:text-[#0066B2]"
             onClick={handleWatchDemo}
             suppressHydrationWarning
           >

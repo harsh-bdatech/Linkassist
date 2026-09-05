@@ -8,9 +8,9 @@ export default function UsageLimitBanner({ remaining, resetAt, toolName }) {
     const resetTime = resetAt ? new Date(resetAt).toLocaleTimeString() : "midnight";
 
     return (
-      <div className="bg-[#0066B2]/5 border border-[#0066B2]/20 rounded-lg p-4 mb-6">
+      <div className="bg-[#0A66C2]/5 border border-[#0A66C2]/20 rounded-lg p-4 mb-6">
         <div className="flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-[#0066B2] mt-0.5 flex-shrink-0" />
+          <AlertCircle className="w-5 h-5 text-[#0A66C2] mt-0.5 flex-shrink-0" />
           <div className="flex-1">
             <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
               Daily Limit Reached
@@ -20,7 +20,7 @@ export default function UsageLimitBanner({ remaining, resetAt, toolName }) {
             </p>
             <Link
               href="https://app.linkassist.in"
-              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white px-4 py-2 rounded-lg text-sm font-medium transition-all"
+              className="inline-flex items-center gap-2 bg-linear-to-r from-[#0A66C2] to-[#1C83D3] hover:from-[#1C83D3] hover:to-[#003060] text-white px-4 py-2 rounded-lg text-sm font-medium transition-all"
             >
               <Sparkles className="w-4 h-4" />
               Get Unlimited Access

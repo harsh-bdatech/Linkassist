@@ -7,7 +7,6 @@ import ToolsHero from "@/components/tools/ToolsHero";
 import SummaryVariations from "@/components/tools/SummaryVariations";
 import HowItWorks from "@/components/tools/HowItWorks";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { Button } from "@/components/ui/button";
 import { FileText, Loader2, Plus, X } from "lucide-react";
 
 const tones = [
@@ -110,17 +109,29 @@ export default function SummaryGeneratorPage() {
       {[1, 2, 3].map((s) => (
         <div key={s} className="flex items-center">
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= s
-                ? "bg-[#0066B2] text-white"
-                : "bg-muted text-muted-foreground"
-              }`}
+            className="flex items-center justify-center"
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 9999,
+              background: step >= s ? "#0A66C2" : "#EDF6FF",
+              color: step >= s ? "#fff" : "#525B66",
+              font: "700 13px/1 Geist, sans-serif",
+              transition: "background .2s, color .2s",
+            }}
           >
             {s}
           </div>
           {s < 3 && (
             <div
-              className={`w-12 h-1 mx-1 rounded ${step > s ? "bg-[#0066B2]" : "bg-muted"
-                }`}
+              style={{
+                width: 48,
+                height: 3,
+                margin: "0 6px",
+                borderRadius: 9999,
+                background: step > s ? "#0A66C2" : "#EDF6FF",
+                transition: "background .2s",
+              }}
             />
           )}
         </div>
@@ -144,46 +155,39 @@ export default function SummaryGeneratorPage() {
 
           {/* Step 1: Background */}
           {step === 1 && (
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm animate-fadeIn">
-              <h2 className="text-xl font-semibold text-foreground mb-6">
-                Step 1: Your Background
-              </h2>
+            <div className="tv2-panel animate-fadeIn">
+              <div className="tv2-eyebrow">Step 1 of 3</div>
+              <h2 className="tv2-title mt-2">Your background</h2>
 
-              <div className="space-y-6">
+              <div className="space-y-6 mt-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Current Role *
-                    </label>
+                    <label className="tv2-label">Current role *</label>
                     <input
                       type="text"
                       name="currentRole"
                       value={formData.currentRole}
                       onChange={handleChange}
                       placeholder="e.g., Senior Product Manager"
-                      className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                      className="tv2-input"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Company (Optional)
-                    </label>
+                    <label className="tv2-label">Company (optional)</label>
                     <input
                       type="text"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
                       placeholder="e.g., Google, Startup, Freelance"
-                      className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                      className="tv2-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Key Achievements *
-                  </label>
-                  <p className="text-xs text-muted-foreground mb-3">
+                  <label className="tv2-label" style={{ marginBottom: 4 }}>Key achievements *</label>
+                  <p className="tv2-sub mb-3" style={{ fontSize: 12.5 }}>
                     Add 1-5 achievements that showcase your impact
                   </p>
                   <div className="space-y-3">
@@ -194,15 +198,27 @@ export default function SummaryGeneratorPage() {
                           value={achievement}
                           onChange={(e) => handleAchievementChange(index, e.target.value)}
                           placeholder={`Achievement ${index + 1}: e.g., Increased revenue by 40%`}
-                          className="flex-1 px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                          className="tv2-input flex-1"
                         />
                         {formData.achievements.length > 1 && (
                           <button
                             type="button"
                             onClick={() => removeAchievement(index)}
-                            className="p-2 text-muted-foreground hover:text-destructive rounded-lg hover:bg-muted"
+                            style={{
+                              flexShrink: 0,
+                              width: 38,
+                              height: 38,
+                              borderRadius: 9999,
+                              border: "1px solid rgba(15,20,26,0.10)",
+                              background: "#fff",
+                              color: "#525B66",
+                              cursor: "pointer",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
                           >
-                            <X className="w-5 h-5" />
+                            <X className="w-4 h-4" />
                           </button>
                         )}
                       </div>
@@ -211,7 +227,14 @@ export default function SummaryGeneratorPage() {
                       <button
                         type="button"
                         onClick={addAchievement}
-                        className="flex items-center gap-2 text-sm text-[#0066B2] hover:text-[#004D8A] font-medium"
+                        className="flex items-center gap-2"
+                        style={{
+                          background: "none",
+                          border: 0,
+                          cursor: "pointer",
+                          font: "600 12.5px/1 Geist, sans-serif",
+                          color: "#0A66C2",
+                        }}
                       >
                         <Plus className="w-4 h-4" />
                         Add another achievement
@@ -220,85 +243,74 @@ export default function SummaryGeneratorPage() {
                   </div>
                 </div>
 
-                <Button
+                <button
                   onClick={() => setStep(2)}
                   disabled={!canProceedStep1}
-                  className="w-full bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white py-3"
-                  size="lg"
+                  className="tv2-btn tv2-btn-primary w-full"
                 >
-                  Continue to Step 2
-                </Button>
+                  Continue to step 2 →
+                </button>
               </div>
             </div>
           )}
 
           {/* Step 2: Goals & Value */}
           {step === 2 && (
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm animate-fadeIn">
-              <h2 className="text-xl font-semibold text-foreground mb-6">
-                Step 2: Your Goals & Value
-              </h2>
+            <div className="tv2-panel animate-fadeIn">
+              <div className="tv2-eyebrow">Step 2 of 3</div>
+              <h2 className="tv2-title mt-2">Your goals & value</h2>
 
-              <div className="space-y-6">
+              <div className="space-y-6 mt-6">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Career Goal *
-                  </label>
+                  <label className="tv2-label">Career goal *</label>
                   <textarea
                     name="careerGoal"
                     value={formData.careerGoal}
                     onChange={handleChange}
                     placeholder="What are you working towards? e.g., Building AI products that make healthcare accessible"
                     rows={3}
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                    className="tv2-textarea"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Unique Value Proposition *
-                  </label>
+                  <label className="tv2-label">Unique value proposition *</label>
                   <textarea
                     name="uniqueValue"
                     value={formData.uniqueValue}
                     onChange={handleChange}
                     placeholder="What makes you different? e.g., I combine engineering expertise with design thinking to ship products 2x faster"
                     rows={3}
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                    className="tv2-textarea"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Target Audience (Optional)
-                  </label>
+                  <label className="tv2-label">Target audience (optional)</label>
                   <input
                     type="text"
                     name="targetAudience"
                     value={formData.targetAudience}
                     onChange={handleChange}
                     placeholder="e.g., Startup founders, Tech recruiters, Product teams"
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground"
+                    className="tv2-input"
                   />
                 </div>
 
                 <div className="flex gap-3">
-                  <Button
+                  <button
                     onClick={() => setStep(1)}
-                    variant="outline"
-                    className="flex-1"
-                    size="lg"
+                    className="tv2-btn tv2-btn-ghost flex-1"
                   >
                     Back
-                  </Button>
-                  <Button
+                  </button>
+                  <button
                     onClick={() => setStep(3)}
                     disabled={!canProceedStep2}
-                    className="flex-1 bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white"
-                    size="lg"
+                    className="tv2-btn tv2-btn-primary flex-1"
                   >
-                    Continue to Step 3
-                  </Button>
+                    Continue to step 3 →
+                  </button>
                 </div>
               </div>
             </div>
@@ -306,33 +318,53 @@ export default function SummaryGeneratorPage() {
 
           {/* Step 3: Style Preferences */}
           {step === 3 && (
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm animate-fadeIn">
-              <h2 className="text-xl font-semibold text-foreground mb-6">
-                Step 3: Style Preferences
-              </h2>
+            <div className="tv2-panel animate-fadeIn">
+              <div className="tv2-eyebrow">Step 3 of 3</div>
+              <h2 className="tv2-title mt-2">Style preferences</h2>
 
-              <div className="space-y-6">
+              <div className="space-y-6 mt-6">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-3">
-                    Preferred Tone
-                  </label>
+                  <label className="tv2-label">Preferred tone</label>
                   <div className="grid gap-3">
-                    {tones.map((tone) => (
-                      <button
-                        key={tone.value}
-                        type="button"
-                        onClick={() => setFormData((prev) => ({ ...prev, tone: tone.value }))}
-                        className={`p-4 text-left border rounded-lg transition-all ${formData.tone === tone.value
-                            ? "border-[#0066B2] bg-[#0066B2]/10"
-                            : "border-input hover:border-muted-foreground"
-                          }`}
-                      >
-                        <span className="font-medium text-foreground">{tone.label}</span>
-                        <span className="text-sm text-muted-foreground ml-2">
-                          -{tone.description}
-                        </span>
-                      </button>
-                    ))}
+                    {tones.map((tone) => {
+                      const active = formData.tone === tone.value;
+                      return (
+                        <button
+                          key={tone.value}
+                          type="button"
+                          onClick={() => setFormData((prev) => ({ ...prev, tone: tone.value }))}
+                          style={{
+                            textAlign: "left",
+                            padding: "16px 18px",
+                            borderRadius: 14,
+                            cursor: "pointer",
+                            background: active ? "#E5F1FB" : "#fff",
+                            border: active
+                              ? "1px solid rgba(10,102,194,0.45)"
+                              : "1px solid rgba(15,20,26,0.10)",
+                            transition: "background .15s, border-color .15s",
+                          }}
+                        >
+                          <span
+                            style={{
+                              font: "600 14px/1.3 Geist, sans-serif",
+                              color: active ? "#003060" : "#0F141A",
+                            }}
+                          >
+                            {tone.label}
+                          </span>
+                          <span
+                            style={{
+                              font: "400 13px/1.4 Geist, sans-serif",
+                              color: "#525B66",
+                              marginLeft: 8,
+                            }}
+                          >
+                            — {tone.description}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -344,46 +376,55 @@ export default function SummaryGeneratorPage() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, includeCallToAction: e.target.checked }))
                     }
-                    className="w-4 h-4 rounded border-input text-[#0066B2] focus:ring-[#0066B2]"
+                    style={{ width: 16, height: 16, accentColor: "#0A66C2" }}
                   />
-                  <label htmlFor="includeCallToAction" className="text-sm text-foreground">
+                  <label
+                    htmlFor="includeCallToAction"
+                    style={{ font: "400 13.5px/1.4 Geist, sans-serif", color: "#0F141A" }}
+                  >
                     Include a call-to-action (e.g., &quot;Let&apos;s connect!&quot;)
                   </label>
                 </div>
 
                 {error && (
-                  <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg text-sm">
+                  <div
+                    style={{
+                      background: "#FDECEC",
+                      border: "1px solid rgba(179,38,30,0.18)",
+                      color: "#B3261E",
+                      borderRadius: 14,
+                      padding: "12px 14px",
+                      font: "500 13px/1.5 Geist, sans-serif",
+                    }}
+                  >
                     {error}
                   </div>
                 )}
 
                 <div className="flex gap-3">
-                  <Button
+                  <button
                     onClick={() => setStep(2)}
-                    variant="outline"
-                    className="flex-1"
-                    size="lg"
+                    className="tv2-btn tv2-btn-ghost flex-1"
                   >
                     Back
-                  </Button>
-                  <Button
+                  </button>
+                  <button
                     onClick={generateSummary}
                     disabled={!canProceedStep3 || loading}
-                    className="flex-1 bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white"
-                    size="lg"
+                    className="tv2-btn tv2-btn-primary flex-1"
                   >
                     {loading ? (
                       <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         Generating...
                       </>
                     ) : (
                       <>
-                        <FileText className="w-5 h-5" />
-                        Generate Summaries
+                        <FileText className="w-4 h-4" />
+                        Generate summaries
                       </>
                     )}
-                  </Button>
+                  </button>
                 </div>
               </div>
             </div>
@@ -392,20 +433,21 @@ export default function SummaryGeneratorPage() {
           {/* Step 4: Results */}
           {step === 4 && variations && (
             <div className="animate-fadeIn">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-semibold text-foreground">
-                  Your LinkedIn Summaries
-                </h2>
-                <Button
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <div>
+                  <div className="tv2-eyebrow">Ready</div>
+                  <h2 className="tv2-title mt-2">Your LinkedIn summaries</h2>
+                </div>
+                <button
                   onClick={() => {
                     setStep(1);
                     setVariations(null);
                   }}
-                  variant="outline"
-                  size="sm"
+                  className="tv2-btn tv2-btn-ghost"
+                  style={{ padding: "9px 16px", font: "600 12.5px/1 Geist, sans-serif" }}
                 >
-                  Start Over
-                </Button>
+                  Start over
+                </button>
               </div>
 
               <SummaryVariations variations={variations} />

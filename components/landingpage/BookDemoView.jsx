@@ -2,7 +2,7 @@
 
 import { Calendar, CheckCircle, Clock, Video } from "./Icons";
 import { startFreeTrial } from "@/lib/landingCta";
-import { V2 } from "./Tokens";
+import { V2, Accent } from "./Tokens";
 
 const CHIPS = [
   { icon: Clock, label: "20 minutes" },
@@ -65,16 +65,7 @@ export default function BookDemoView() {
             }}
           >
             Pick a time. We’ll show you{" "}
-            <span
-              style={{
-                color: V2.coral,
-                fontFamily: '"Instrument Serif", Georgia, serif',
-                fontStyle: "italic",
-                fontWeight: 400,
-              }}
-            >
-              the week shipping.
-            </span>
+            <Accent>the week shipping.</Accent>
           </h1>
 
           <p

@@ -2,7 +2,7 @@
 
 import NavV2 from "./NavV2";
 import { FooterV2 } from "./SectionsD";
-import { V2 } from "./Tokens";
+import { V2, Accent } from "./Tokens";
 
 export default function MarketingShell({ children, label }) {
   return (
@@ -78,16 +78,7 @@ export function PageHero({ eyebrow, title, accent, sub }) {
           {accent && (
             <>
               {" "}
-              <span
-                style={{
-                  color: V2.coral,
-                  fontFamily: '"Instrument Serif", Georgia, serif',
-                  fontStyle: "italic",
-                  fontWeight: 400,
-                }}
-              >
-                {accent}
-              </span>
+              <Accent>{accent}</Accent>
             </>
           )}
         </h1>

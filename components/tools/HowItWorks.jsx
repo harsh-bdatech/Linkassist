@@ -22,19 +22,58 @@ export default function HowItWorks({ steps }) {
   const displaySteps = steps || defaultSteps;
 
   return (
-    <div className="mt-12 bg-linear-to-b from-muted/50 to-background border border-border rounded-xl p-8">
-      <h2 className="text-2xl font-bold text-foreground mb-8 text-center">
-        How It Works
-      </h2>
+    <div className="tv2-panel-soft mt-14">
+      <div className="text-center">
+        <div className="tv2-eyebrow">How it works</div>
+        <h2
+          className="mt-3"
+          style={{
+            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 Geist, sans-serif",
+            color: "#0F141A",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Three steps, under a minute.
+        </h2>
+      </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-6 mt-10">
         {displaySteps.map((item) => (
-          <div key={item.step} className="text-center">
-            <div className="w-12 h-12 bg-[#0066B2]/10 text-[#0066B2] rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
+          <div
+            key={item.step}
+            style={{
+              background: "#fff",
+              border: "1px solid rgba(15,20,26,0.08)",
+              borderRadius: 16,
+              padding: "22px 20px",
+            }}
+          >
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 9999,
+                background: "#E5F1FB",
+                color: "#003060",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                font: "700 13px/1 Geist, sans-serif",
+              }}
+            >
               {item.step}
             </div>
-            <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
-            <p className="text-sm text-muted-foreground">{item.description}</p>
+            <h3
+              className="mt-4"
+              style={{
+                font: "700 15.5px/1.25 Geist, sans-serif",
+                color: "#0F141A",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {item.title}
+            </h3>
+            <p className="tv2-sub mt-2">{item.description}</p>
           </div>
         ))}
       </div>

@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { V2 } from './Tokens';
+import { V2, Accent } from './Tokens';
 import MiniPost from './MiniPost';
 import { TypewriterWords } from './SectionsA';
 import { startFreeTrial } from "@/lib/landingCta";
@@ -76,13 +76,9 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
           }}>
             {before}
             {accent && (typePairing === "sans+serif" ? (
-              <span style={{
-                color: V2.coral,
-                fontFamily: '"Instrument Serif", "DM Serif Display", Georgia, serif',
-                fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em"
-              }}>
+              <Accent>
                 <TypewriterWords text={accent} color={V2.coral} />
-              </span>
+              </Accent>
             ) : (
               <TypewriterWords text={accent} color={V2.coral} />
             ))}

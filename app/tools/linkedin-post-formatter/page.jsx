@@ -6,7 +6,6 @@ import { FooterV2 } from "@/components/landingpage/SectionsD";
 import ToolsHero from "@/components/tools/ToolsHero";
 import HowItWorks from "@/components/tools/HowItWorks";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { Button } from "@/components/ui/button";
 import { AlignLeft, Loader2, Copy, Check } from "lucide-react";
 
 export default function PostFormatterPage() {
@@ -83,16 +82,16 @@ export default function PostFormatterPage() {
         <section className="max-w-4xl mx-auto px-4 py-12">
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {/* Input */}
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-              <form onSubmit={formatPost} className="h-full flex flex-col">
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Your Raw Post
-                </label>
+            <div className="tv2-panel">
+              <div className="tv2-eyebrow">Before</div>
+              <h3 className="tv2-title mt-2">Your raw post</h3>
+
+              <form onSubmit={formatPost} className="h-full flex flex-col mt-5">
                 <textarea
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="Paste your LinkedIn post here...&#10;&#10;The formatter will add proper line breaks, bullet points, and spacing for maximum readability."
-                  className="flex-1 min-h-[250px] w-full px-4 py-3 bg-background border border-input rounded-lg focus:ring-2 focus:ring-[#0066B2] focus:border-transparent text-foreground placeholder:text-muted-foreground resize-none"
+                  className="tv2-textarea flex-1 min-h-[250px]"
                   required
                   minLength={10}
                   maxLength={5000}
@@ -100,47 +99,58 @@ export default function PostFormatterPage() {
                 />
 
                 {error && (
-                  <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg text-sm mt-4">
+                  <div
+                    className="mt-4"
+                    style={{
+                      background: "#FDECEC",
+                      border: "1px solid rgba(179,38,30,0.18)",
+                      color: "#B3261E",
+                      borderRadius: 14,
+                      padding: "12px 14px",
+                      font: "500 13px/1.5 Geist, sans-serif",
+                    }}
+                  >
                     {error}
                   </div>
                 )}
 
-                <Button
+                <button
                   type="submit"
                   disabled={loading || inputText.trim().length < 10}
-                  className="w-full bg-linear-to-r from-[#0066B2] to-[#004D8A] hover:from-[#004D8A] hover:to-[#003A70] text-white py-3 mt-4"
-                  size="lg"
+                  className="tv2-btn tv2-btn-primary w-full mt-4"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       Formatting...
                     </>
                   ) : (
                     <>
-                      <AlignLeft className="w-5 h-5" />
-                      Format Post
+                      <AlignLeft className="w-4 h-4" />
+                      Format post
                     </>
                   )}
-                </Button>
+                </button>
               </form>
             </div>
 
             {/* Output */}
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-sm font-medium text-foreground">
-                  Formatted Post
-                </label>
+            <div className="tv2-panel">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="tv2-eyebrow">After</div>
+                  <h3 className="tv2-title mt-2">Formatted post</h3>
+                </div>
                 {formattedText && (
                   <button
                     onClick={copyToClipboard}
-                    className="flex items-center gap-1 text-sm text-[#0066B2] hover:text-[#004D8A] transition-colors"
+                    className="tv2-btn tv2-btn-ghost"
+                    style={{ padding: "8px 14px", font: "600 12.5px/1 Geist, sans-serif" }}
                   >
                     {copied ? (
                       <>
                         <Check className="w-4 h-4" />
-                        Copied!
+                        Copied
                       </>
                     ) : (
                       <>
@@ -152,37 +162,42 @@ export default function PostFormatterPage() {
                 )}
               </div>
 
-              <div className="min-h-[250px] w-full px-4 py-3 bg-muted/50 border border-input rounded-lg text-foreground">
+              <div
+                className="min-h-[250px] mt-5"
+                style={{
+                  background: "#F8FBFF",
+                  border: formattedText
+                    ? "1px solid rgba(15,20,26,0.08)"
+                    : "1px dashed rgba(15,20,26,0.18)",
+                  borderRadius: 14,
+                  padding: "14px 16px",
+                }}
+              >
                 {formattedText ? (
-                  <pre className="whitespace-pre-wrap font-sans text-sm">
+                  <pre
+                    className="whitespace-pre-wrap"
+                    style={{ font: "400 14px/1.6 Geist, sans-serif", color: "#0F141A" }}
+                  >
                     {formattedText}
                   </pre>
                 ) : (
-                  <p className="text-muted-foreground text-sm">
-                    Your formatted post will appear here...
-                  </p>
+                  <p className="tv2-sub">Your formatted post will appear here...</p>
                 )}
               </div>
 
               {stats && (
-                <div className="flex gap-4 mt-4 pt-4 border-t border-border">
-                  <div className="text-center">
-                    <p className="text-lg font-semibold text-foreground">
-                      {stats.characters}
-                    </p>
-                    <p className="text-xs text-muted-foreground">Characters</p>
+                <div className="grid grid-cols-3 gap-3 mt-4">
+                  <div className="tv2-stat">
+                    <div className="tv2-stat-v">{stats.characters}</div>
+                    <div className="tv2-stat-l">Characters</div>
                   </div>
-                  <div className="text-center">
-                    <p className="text-lg font-semibold text-foreground">
-                      {stats.words}
-                    </p>
-                    <p className="text-xs text-muted-foreground">Words</p>
+                  <div className="tv2-stat">
+                    <div className="tv2-stat-v">{stats.words}</div>
+                    <div className="tv2-stat-l">Words</div>
                   </div>
-                  <div className="text-center">
-                    <p className="text-lg font-semibold text-foreground">
-                      {stats.readTime}
-                    </p>
-                    <p className="text-xs text-muted-foreground">Read Time</p>
+                  <div className="tv2-stat">
+                    <div className="tv2-stat-v">{stats.readTime}</div>
+                    <div className="tv2-stat-l">Read time</div>
                   </div>
                 </div>
               )}
