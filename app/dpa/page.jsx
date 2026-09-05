@@ -27,13 +27,13 @@ export default function DpaPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {POINTS.map((p) => (
           <WhitePanel key={p.t}>
-            <div style={{ font: "700 18px/1.3 Geist", color: V2.ink }}>{p.t}</div>
-            <p style={{ marginTop: 8, font: "400 14.5px/1.55 Geist", color: "#525B66" }}>{p.d}</p>
+            <div style={{ font: "700 18px/1.3 var(--font-sans-brand)", color: V2.ink }}>{p.t}</div>
+            <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{p.d}</p>
           </WhitePanel>
         ))}
       </div>
       <WhitePanel>
-        <p style={{ font: "400 14px/1.6 Geist", color: "#525B66" }}>
+        <p style={{ font: "400 14px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
           Effective with the Privacy Policy dated January 1, 2026. This summary is for convenience — the signed DPA controls if one is in place.
         </p>
         <PillLink href="/privacy">Read the Privacy Policy</PillLink>

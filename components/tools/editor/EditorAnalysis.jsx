@@ -49,10 +49,10 @@ export default function EditorAnalysis({ text }) {
 
                 <div className="space-y-2 pt-2">
                     <div className="flex justify-between">
-                        <span style={{ font: "500 12.5px/1 Geist, sans-serif", color: "#525B66" }}>
+                        <span style={{ font: "500 12.5px/1 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
                             Readability score
                         </span>
-                        <span style={{ font: "700 12.5px/1 Geist, sans-serif", color: "#0A66C2" }}>
+                        <span style={{ font: "700 12.5px/1 var(--font-sans-brand), sans-serif", color: "#0A66C2" }}>
                             {analysis.readabilityScore}/100
                         </span>
                     </div>
@@ -69,7 +69,7 @@ export default function EditorAnalysis({ text }) {
                                 <li
                                     key={i}
                                     className="flex items-start gap-2"
-                                    style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#525B66" }}
+                                    style={{ font: "400 13px/1.5 var(--font-sans-brand), sans-serif", color: "#525B66" }}
                                 >
                                     <span style={{ color: "#0A66C2", marginTop: 1 }}>→</span>
                                     {suggestion}
@@ -103,7 +103,7 @@ function AnalysisItem({ status, text }) {
     return (
         <div className="flex items-center gap-2">
             {icons[status] || icons.info}
-            <span style={{ font: "400 13.5px/1.4 Geist, sans-serif", color: "#0F141A" }}>{text}</span>
+            <span style={{ font: "400 13.5px/1.4 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>{text}</span>
         </div>
     );
 }

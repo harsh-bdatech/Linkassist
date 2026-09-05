@@ -29,17 +29,17 @@ export default function IntegrationsPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <WhitePanel>
-          <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>AVAILABLE NOW</div>
+          <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>AVAILABLE NOW</div>
           <ul style={{ marginTop: 18, padding: 0, listStyle: "none", display: "grid", gap: 18 }}>
             {NOW.map((i, idx) => (
               <li key={i.t} style={{ display: "grid", gridTemplateColumns: "40px 1fr", gap: 12 }}>
                 <span style={{
                   width: 40, height: 40, borderRadius: 12, background: V2.coralTint, color: V2.blue,
-                  display: "flex", alignItems: "center", justifyContent: "center", font: "700 12px/1 Geist",
+                  display: "flex", alignItems: "center", justifyContent: "center", font: "700 12px/1 var(--font-sans-brand)",
                 }}>{String(idx + 1).padStart(2, "0")}</span>
                 <span>
-                  <span style={{ display: "block", font: "700 16px/1.3 Geist", color: V2.ink }}>{i.t}</span>
-                  <span style={{ display: "block", marginTop: 4, font: "400 14px/1.55 Geist", color: "#525B66" }}>{i.d}</span>
+                  <span style={{ display: "block", font: "700 16px/1.3 var(--font-sans-brand)", color: V2.ink }}>{i.t}</span>
+                  <span style={{ display: "block", marginTop: 4, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{i.d}</span>
                 </span>
               </li>
             ))}
@@ -47,18 +47,18 @@ export default function IntegrationsPage() {
           <TrialButton />
         </WhitePanel>
         <WhitePanel>
-          <div style={{ font: "600 11px/1 Geist", color: "#8B95A1", letterSpacing: ".14em" }}>ON THE ROADMAP</div>
+          <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: "#8B95A1", letterSpacing: ".14em" }}>ON THE ROADMAP</div>
           <ul style={{ marginTop: 18, padding: 0, listStyle: "none", display: "grid", gap: 18 }}>
             {NEXT.map((i) => (
               <li key={i.t}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ font: "700 16px/1.3 Geist", color: V2.ink }}>{i.t}</div>
+                  <div style={{ font: "700 16px/1.3 var(--font-sans-brand)", color: V2.ink }}>{i.t}</div>
                   <span style={{
-                    font: "600 10px/1 Geist", letterSpacing: ".08em", color: "#8B95A1",
+                    font: "600 10px/1 var(--font-sans-brand)", letterSpacing: ".08em", color: "#8B95A1",
                     border: "1px solid rgba(15,20,26,0.1)", padding: "4px 8px", borderRadius: 9999,
                   }}>SOON</span>
                 </div>
-                <p style={{ marginTop: 6, font: "400 14px/1.55 Geist", color: "#525B66" }}>{i.d}</p>
+                <p style={{ marginTop: 6, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{i.d}</p>
               </li>
             ))}
           </ul>

@@ -38,9 +38,9 @@ export default function ContactPage() {
                 boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
               }}
             >
-              <div style={{ font: "700 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>CHANNEL {c.n}</div>
-              <div style={{ marginTop: 12, font: "800 22px/1.15 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>{c.title}</div>
-              <p style={{ marginTop: 8, font: "400 14.5px/1.55 Geist", color: "#525B66", minHeight: 48 }}>{c.desc}</p>
+              <div style={{ font: "700 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>CHANNEL {c.n}</div>
+              <div style={{ marginTop: 12, font: "800 22px/1.15 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>{c.title}</div>
+              <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66", minHeight: 48 }}>{c.desc}</p>
               <a
                 href={`mailto:${c.email}`}
                 style={{
@@ -50,7 +50,7 @@ export default function ContactPage() {
                   borderRadius: 9999,
                   background: V2.coralTint,
                   color: V2.blue,
-                  font: "600 13px/1 Geist",
+                  font: "600 13px/1 var(--font-sans-brand)",
                   textDecoration: "none",
                 }}
               >
@@ -75,9 +75,9 @@ export default function ContactPage() {
                 padding: 24,
               }}
             >
-              <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>OFFICE</div>
-              <div style={{ marginTop: 10, font: "700 18px/1.25 Geist", color: V2.ink }}>Ghaziabad, India</div>
-              <p style={{ marginTop: 10, font: "400 14.5px/1.55 Geist", color: "#525B66" }}>
+              <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>OFFICE</div>
+              <div style={{ marginTop: 10, font: "700 18px/1.25 var(--font-sans-brand)", color: V2.ink }}>Ghaziabad, India</div>
+              <p style={{ marginTop: 10, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
                 B-233, 2nd Floor, Pacific Business Park, Sahibabad, Ghaziabad, UP- 201306
               </p>
             </div>
@@ -89,9 +89,9 @@ export default function ContactPage() {
                 padding: 24,
               }}
             >
-              <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>HOURS</div>
-              <div style={{ marginTop: 10, font: "700 18px/1.25 Geist", color: V2.ink }}>Mon–Fri</div>
-              <p style={{ marginTop: 8, font: "400 14.5px/1.55 Geist", color: "#525B66" }}>
+              <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>HOURS</div>
+              <div style={{ marginTop: 10, font: "700 18px/1.25 var(--font-sans-brand)", color: V2.ink }}>Mon–Fri</div>
+              <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
                 9:00–18:00 IST. We don’t do weekend ticket theatre — if it’s urgent, say so in the subject.
               </p>
             </div>

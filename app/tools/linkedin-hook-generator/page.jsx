@@ -104,7 +104,7 @@ export default function HookGeneratorPage() {
                     color: "#B3261E",
                     borderRadius: 14,
                     padding: "12px 14px",
-                    font: "500 13px/1.5 Geist, sans-serif",
+                    font: "500 13px/1.5 var(--font-sans-brand), sans-serif",
                   }}
                 >
                   {error}

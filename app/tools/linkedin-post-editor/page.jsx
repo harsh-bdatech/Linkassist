@@ -255,7 +255,7 @@ export default function LinkedInPostEditor() {
                                             padding: "64px 24px",
                                         }}
                                     >
-                                        <p style={{ font: "600 15px/1.3 Geist, sans-serif", color: "#0F141A" }}>
+                                        <p style={{ font: "600 15px/1.3 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>
                                             Your preview will appear here
                                         </p>
                                         <p className="tv2-sub mt-2">
@@ -273,12 +273,12 @@ export default function LinkedInPostEditor() {
                                     padding: "18px 20px",
                                 }}
                             >
-                                <h4 style={{ font: "700 13.5px/1.3 Geist, sans-serif", color: "#003060" }}>
+                                <h4 style={{ font: "700 13.5px/1.3 var(--font-sans-brand), sans-serif", color: "#003060" }}>
                                     Why format your posts?
                                 </h4>
                                 <p
                                     className="mt-2"
-                                    style={{ font: "400 13px/1.55 Geist, sans-serif", color: "#0F141A" }}
+                                    style={{ font: "400 13px/1.55 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                                 >
                                     Formatted posts with <strong>bold text</strong> and bullet points stop the scroll and are easier to read.
                                     They typically get 2-3x more engagement than plain text blocks.

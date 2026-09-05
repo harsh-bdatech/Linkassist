@@ -44,7 +44,7 @@ export function TweaksPanel({ t, setTweak, onClose }) {
         position: "fixed", top: 80, right: 20, width: 320, zIndex: 100,
         background: "#fff", border: "1px solid #E5E7EB", borderRadius: 16,
         boxShadow: "0 20px 60px -20px rgba(0,0,0,0.25)",
-        fontFamily: "Geist, system-ui, sans-serif",
+        fontFamily: "var(--font-sans-brand), system-ui, sans-serif",
         overflow: "hidden",
       }}>
       <div style={{ padding: "14px 16px", borderBottom: "1px solid #F3F4F6",
@@ -100,7 +100,7 @@ export function TweaksPanel({ t, setTweak, onClose }) {
 
 const input = {
   width: "100%", padding: "8px 10px", border: "1px solid #E5E7EB", borderRadius: 8,
-  font: "400 13px/1.4 Geist, system-ui", color: "#111827", background: "#fff",
+  font: "400 13px/1.4 var(--font-sans-brand), system-ui", color: "#111827", background: "#fff",
   outline: "none",
 };
 const muted = { fontSize: 11, color: "#6B7280" };
@@ -128,7 +128,7 @@ function Segmented({ value, onChange, options, cols = 0 }) {
                 border: on ? `1px solid ${V2.blue}` : "1px solid #E5E7EB",
                 background: on ? V2.blue : "#fff",
                 color: on ? "#fff" : "#374151",
-                font: "500 12px/1 Geist, system-ui", cursor: "pointer",
+                font: "500 12px/1 var(--font-sans-brand), system-ui", cursor: "pointer",
               }}>{o.label}</button>
           );
         })}
@@ -146,7 +146,7 @@ function Segmented({ value, onChange, options, cols = 0 }) {
               background: on ? "#fff" : "transparent",
               boxShadow: on ? "0 1px 3px rgba(0,0,0,0.06)" : "none",
               color: on ? "#111827" : "#6B7280", cursor: "pointer",
-              font: "500 12px/1 Geist, system-ui",
+              font: "500 12px/1 var(--font-sans-brand), system-ui",
             }}>{o.label}</button>
         );
       })}

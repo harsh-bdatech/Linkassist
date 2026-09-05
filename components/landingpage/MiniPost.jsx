@@ -25,7 +25,7 @@ export default function MiniPost({
         borderRadius: 16,
         boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 10px 30px -16px rgba(15,20,26,0.18)",
         overflow: "hidden",
-        fontFamily: "Geist, system-ui, sans-serif",
+        fontFamily: "var(--font-sans-brand), system-ui, sans-serif",
       }}>
       <div style={{ padding: "12px 14px 6px", display: "flex", alignItems: "flex-start", gap: 10 }}>
         <img src={avatar} alt=""
@@ -35,12 +35,12 @@ export default function MiniPost({
           }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ font: "600 13.5px/1.2 Geist", color: V2.ink }}>{name}</span>
-            <span style={{ font: "400 12px/1.2 Geist", color: "#8B95A1" }}>· 1st</span>
+            <span style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>{name}</span>
+            <span style={{ font: "400 12px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>· 1st</span>
           </div>
-          <div style={{ font: "400 11.5px/1.3 Geist", color: "#8B95A1", marginTop: 1 }}>{role}</div>
+          <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 1 }}>{role}</div>
           <div style={{
-            font: "400 11px/1.2 Geist", color: "#8B95A1", marginTop: 2,
+            font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1", marginTop: 2,
             display: "flex", alignItems: "center", gap: 4
           }}>
             <span>{time}</span><span>·</span>
@@ -50,13 +50,13 @@ export default function MiniPost({
         </div>
         {pinned && (
           <span style={{
-            font: "600 10px/1 Geist", color: V2.coral, background: V2.coralTint,
+            font: "600 10px/1 var(--font-sans-brand)", color: V2.coral, background: V2.coralTint,
             padding: "4px 8px", borderRadius: 9999, letterSpacing: ".04em"
           }}>SCHEDULED</span>
         )}
       </div>
 
-      <div style={{ padding: "4px 14px 12px", font: "400 13px/1.55 Geist", color: V2.ink, whiteSpace: "pre-wrap" }}>
+      <div style={{ padding: "4px 14px 12px", font: "400 13px/1.55 var(--font-sans-brand)", color: V2.ink, whiteSpace: "pre-wrap" }}>
         {body}
       </div>
 
@@ -66,7 +66,7 @@ export default function MiniPost({
 
       <div style={{
         padding: "8px 14px", display: "flex", alignItems: "center", justifycontent: "space-between",
-        borderTop: "1px solid rgba(15,20,26,0.06)", font: "400 11.5px/1 Geist", color: "#8B95A1"
+        borderTop: "1px solid rgba(15,20,26,0.06)", font: "400 11.5px/1 var(--font-sans-brand)", color: "#8B95A1"
       }}
         className="flex justify-between items-center w-full">
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>

@@ -38,7 +38,7 @@ export function PageNav({ active = "" }) {
             style={{ textDecoration: "none" }}
           >
             <img src="/assets/logo-icon.png" alt="" style={{ width: 28, height: 28, borderRadius: 7 }} />
-            <span style={{ font: "700 16px/1 Geist", color: V2.ink, letterSpacing: "-0.01em" }}>LinkAssist</span>
+            <span style={{ font: "700 16px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em" }}>LinkAssist</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
@@ -47,7 +47,7 @@ export function PageNav({ active = "" }) {
               return (
                 <Link key={item.key} href={item.href}
                   style={{
-                    font: "500 13.5px/1 Geist",
+                    font: "500 13.5px/1 var(--font-sans-brand)",
                     color: on ? V2.coral : "#525B66",
                     padding: "8px 12px", textDecoration: "none",
                     transition: "color .15s",
@@ -66,14 +66,14 @@ export function PageNav({ active = "" }) {
               type="button"
               onClick={() => signInToApp("page_nav")}
               style={{
-                font: "500 13.5px/1 Geist", color: "#525B66",
+                font: "500 13.5px/1 var(--font-sans-brand)", color: "#525B66",
                 padding: "8px 10px", border: 0, background: "transparent", cursor: "pointer",
               }}>Sign in</button>
             <button
               type="button"
               onClick={() => startFreeTrial("Page nav")}
               style={{
-                font: "600 13.5px/1 Geist", color: "#fff",
+                font: "600 13.5px/1 var(--font-sans-brand)", color: "#fff",
                 padding: "9px 16px", borderRadius: 9999, border: 0, cursor: "pointer",
                 background: V2.coral, letterSpacing: "-0.005em",
                 transition: "transform .15s, background .15s",
@@ -136,7 +136,7 @@ export function PageNav({ active = "" }) {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 style={{
-                  font: "500 15px Geist",
+                  font: "500 15px var(--font-sans-brand)",
                   color: on ? V2.coral : "#525B66",
                   padding: "10px 0",
                   textDecoration: "none",
@@ -159,7 +159,7 @@ export function PageNav({ active = "" }) {
                 signInToApp("page_nav_mobile");
               }}
               style={{
-                font: "500 15px Geist", color: "#525B66",
+                font: "500 15px var(--font-sans-brand)", color: "#525B66",
                 padding: "8px 0", border: 0, background: "transparent", cursor: "pointer",
                 textAlign: "left",
               }}>
@@ -172,7 +172,7 @@ export function PageNav({ active = "" }) {
                 startFreeTrial("Page nav mobile");
               }}
               style={{
-                font: "600 15px Geist", color: "#fff",
+                font: "600 15px var(--font-sans-brand)", color: "#fff",
                 padding: "12px 20px", borderRadius: 9999, border: 0, cursor: "pointer",
                 background: V2.coral, letterSpacing: "-0.005em",
                 textAlign: "center",
@@ -199,18 +199,18 @@ export function PageSectionHead({ eyebrow, title, sub, center = false, light = f
       marginLeft: center ? "auto" : 0, marginRight: center ? "auto" : 0
     }}>
       <div style={{
-        font: "600 11px/1 Geist", color: light ? "rgba(255,255,255,0.55)" : V2.coral,
+        font: "600 11px/1 var(--font-sans-brand)", color: light ? "rgba(255,255,255,0.55)" : V2.coral,
         letterSpacing: ".18em", textTransform: "uppercase",
       }}>{eyebrow}</div>
       <h2 style={{
         marginTop: 14,
-        font: "800 clamp(1.85rem, 3.5vw, 2.6rem)/1.05 Geist",
+        font: "800 clamp(1.85rem, 3.5vw, 2.6rem)/1.05 var(--font-sans-brand)",
         color: light ? "#fff" : V2.ink,
         letterSpacing: "-0.025em",
         textWrap: "balance",
       }}>{title}</h2>
       {sub && <p style={{
-        marginTop: 14, font: "400 17px/1.5 Geist",
+        marginTop: 14, font: "400 17px/1.5 var(--font-sans-brand)",
         color: light ? "rgba(255,255,255,0.7)" : "#525B66",
         maxWidth: 640, textWrap: "pretty",
         marginLeft: center ? "auto" : 0, marginRight: center ? "auto" : 0,

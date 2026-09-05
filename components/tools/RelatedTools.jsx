@@ -58,7 +58,7 @@ export default function RelatedTools({ currentTool }) {
         <h2
           className="mt-3"
           style={{
-            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 Geist, sans-serif",
+            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 var(--font-sans-brand), sans-serif",
             color: "#0F141A",
             letterSpacing: "-0.02em",
           }}
@@ -110,7 +110,7 @@ export default function RelatedTools({ currentTool }) {
             <div className="flex-1 min-w-0">
               <h3
                 style={{
-                  font: "700 14.5px/1.3 Geist, sans-serif",
+                  font: "700 14.5px/1.3 var(--font-sans-brand), sans-serif",
                   color: "#0F141A",
                   letterSpacing: "-0.01em",
                 }}
@@ -119,7 +119,7 @@ export default function RelatedTools({ currentTool }) {
               </h3>
               <p
                 className="truncate"
-                style={{ font: "400 13px/1.45 Geist, sans-serif", color: "#525B66", marginTop: 3 }}
+                style={{ font: "400 13px/1.45 var(--font-sans-brand), sans-serif", color: "#525B66", marginTop: 3 }}
               >
                 {tool.description}
               </p>

@@ -224,7 +224,7 @@ export default function NavV2() {
               style={{ width: 28, height: 28, borderRadius: 7 }}
             />
             <span
-              style={{ font: "700 17px/1 Geist", color: V2.ink, letterSpacing: "-0.015em" }}
+              style={{ font: "700 17px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.015em" }}
             >
               LinkAssist
             </span>
@@ -239,7 +239,7 @@ export default function NavV2() {
                   key={item.href}
                   onClick={() => go(item.href)}
                   style={{
-                    font: "600 13.5px/1 Geist",
+                    font: "600 13.5px/1 var(--font-sans-brand)",
                     color: on ? V2.coral : "#4B5563",
                     padding: "8px 14px",
                     border: 0,
@@ -273,7 +273,7 @@ export default function NavV2() {
             <button
               onClick={() => startFreeTrial("Navigation")}
               style={{
-                font: "600 13px/1 Geist",
+                font: "600 13px/1 var(--font-sans-brand)",
                 color: "#fff",
                 padding: "9px 18px",
                 borderRadius: 9999,
@@ -348,7 +348,7 @@ export default function NavV2() {
                     go(item.href);
                   }}
                   style={{
-                    font: "600 14.5px Geist",
+                    font: "600 14.5px var(--font-sans-brand)",
                     color: on ? V2.coral : "#374151",
                     padding: "10px 14px",
                     borderRadius: "12px",
@@ -372,7 +372,7 @@ export default function NavV2() {
                   startFreeTrial("Navigation mobile");
                 }}
                 style={{
-                  font: "600 14px/1 Geist",
+                  font: "600 14px/1 var(--font-sans-brand)",
                   color: "#fff",
                   padding: "12px 20px",
                   borderRadius: 9999,

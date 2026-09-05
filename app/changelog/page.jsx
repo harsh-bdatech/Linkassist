@@ -38,9 +38,9 @@ export default function ChangelogPage() {
                 position: "absolute", left: 0, top: 24, width: 16, height: 16, borderRadius: 99,
                 background: "#fff", border: `3px solid ${V2.blue}`,
               }} />
-              <div style={{ font: "600 12px/1 Geist", color: V2.coral, letterSpacing: ".08em" }}>{e.date}</div>
-              <div style={{ marginTop: 8, font: "800 20px/1.25 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>{e.t}</div>
-              <p style={{ marginTop: 6, font: "400 15px/1.55 Geist", color: "#525B66" }}>{e.d}</p>
+              <div style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".08em" }}>{e.date}</div>
+              <div style={{ marginTop: 8, font: "800 20px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>{e.t}</div>
+              <p style={{ marginTop: 6, font: "400 15px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{e.d}</p>
             </li>
           ))}
         </ul>

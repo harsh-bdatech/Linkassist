@@ -25,7 +25,7 @@ export function AboutHero() {
           display: "inline-flex", alignItems: "center", gap: 8,
           padding: "6px 14px", borderRadius: 9999,
           background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-          font: "500 12.5px/1 Geist", color: "#525B66",
+          font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
         }}>
           <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
           About LinkAssist · Est. 2024
@@ -33,7 +33,7 @@ export function AboutHero() {
 
         <h1 style={{
           marginTop: 22,
-          font: "800 clamp(2.5rem, 6vw, 4.6rem)/0.97 Geist",
+          font: "800 clamp(2.5rem, 6vw, 4.6rem)/0.97 var(--font-sans-brand)",
           color: V2.ink, letterSpacing: "-0.035em",
           textWrap: "balance", maxWidth: 1040,
         }}>
@@ -41,7 +41,7 @@ export function AboutHero() {
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 660,
-                     font: "400 19px/1.55 Geist", color: "#374151", textWrap: "pretty" }}>
+                     font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
           We started LinkAssist after the third year of half-finished drafts and
           "I'll post Monday" calendar blocks. One quiet assistant that plans, writes,
           and ships your week — built so daily showup stops being a job.
@@ -57,7 +57,7 @@ export function AboutHero() {
             <span key={w} style={{
               padding: "8px 16px", borderRadius: 9999,
               background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-              font: "600 13.5px/1 Geist", color: c, letterSpacing: "-0.01em",
+              font: "600 13.5px/1 var(--font-sans-brand)", color: c, letterSpacing: "-0.01em",
             }}>{w}.</span>
           ))}
         </div>
@@ -79,7 +79,7 @@ export function Manifesto() {
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
-            <p style={{ font: "500 22px/1.45 Geist", color: V2.ink, letterSpacing: "-0.012em",
+            <p style={{ font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.012em",
                           textWrap: "pretty" }}>
               We don't want to be a "marketing tool." We want to be the quiet line
               between Sunday-night intent and Monday-morning shipped — for
@@ -89,8 +89,8 @@ export function Manifesto() {
             <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 12 }}>
               <div style={{ width: 36, height: 36, borderRadius: 9999, background: V2.coral }} />
               <div>
-                <div style={{ font: "600 14px/1.2 Geist", color: V2.ink }}>Aanya Verma & Rohan Mehta</div>
-                <div style={{ font: "400 13px/1.3 Geist", color: "#8B95A1" }}>Co-founders, LinkAssist</div>
+                <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Aanya Verma & Rohan Mehta</div>
+                <div style={{ font: "400 13px/1.3 var(--font-sans-brand)", color: "#8B95A1" }}>Co-founders, LinkAssist</div>
               </div>
             </div>
           </div>
@@ -100,9 +100,9 @@ export function Manifesto() {
               background: V2.cream, borderRadius: 20, padding: 28,
               border: "1px solid rgba(15,20,26,0.06)",
             }}>
-              <div style={{ font: "600 11px/1 Geist", letterSpacing: ".16em",
+              <div style={{ font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".16em",
                               textTransform: "uppercase", color: V2.coral }}>The mission</div>
-              <h3 style={{ marginTop: 12, font: "700 22px/1.2 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>
+              <h3 style={{ marginTop: 12, font: "700 22px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
                 Make daily showup the cheapest thing you do.
               </h3>
               <ul style={{ marginTop: 18, padding: 0, listStyle: "none", display: "flex",
@@ -113,7 +113,7 @@ export function Manifesto() {
                   "Stay 100% inside LinkedIn's rules. Always.",
                 ].map((p) => (
                   <li key={p} style={{ display: "flex", gap: 10, alignItems: "flex-start",
-                                          font: "400 14.5px/1.55 Geist", color: "#374151" }}>
+                                          font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#374151" }}>
                     <span style={{ marginTop: 5, width: 6, height: 6, borderRadius: 9999,
                                     background: V2.coral, flexShrink: 0 }} />
                     {p}
@@ -143,10 +143,10 @@ export function NumbersStrip() {
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4 gap-10">
         {stats.map((s, i) => (
           <div key={s.l}>
-            <div style={{ font: "800 clamp(2.2rem,3.2vw,3rem)/1 Geist",
+            <div style={{ font: "800 clamp(2.2rem,3.2vw,3rem)/1 var(--font-sans-brand)",
                             letterSpacing: "-0.03em",
                             color: i % 2 === 0 ? V2.ink : V2.coral }}>{s.v}</div>
-            <div style={{ marginTop: 10, font: "400 13.5px/1.45 Geist", color: "#525B66",
+            <div style={{ marginTop: 10, font: "400 13.5px/1.45 var(--font-sans-brand)", color: "#525B66",
                             maxWidth: 200 }}>{s.l}</div>
           </div>
         ))}
@@ -186,14 +186,14 @@ export function StoryTimeline() {
                   width: 44, height: 44, borderRadius: 9999, background: "#fff",
                   border: `2px solid ${V2.coral}`, color: V2.coral,
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  font: "700 13px/1 Geist", letterSpacing: "-0.01em",
+                  font: "700 13px/1 var(--font-sans-brand)", letterSpacing: "-0.01em",
                   boxShadow: "0 0 0 6px " + V2.cream,
                 }}>{e.y.slice(-2)}</div>
-                <div style={{ marginTop: 24, font: "600 12px/1 Geist", color: V2.coral,
+                <div style={{ marginTop: 24, font: "600 12px/1 var(--font-sans-brand)", color: V2.coral,
                                 letterSpacing: ".14em", textTransform: "uppercase" }}>{e.y}</div>
-                <h3 style={{ marginTop: 8, font: "700 19px/1.25 Geist", color: V2.ink,
+                <h3 style={{ marginTop: 8, font: "700 19px/1.25 var(--font-sans-brand)", color: V2.ink,
                                 letterSpacing: "-0.015em" }}>{e.t}</h3>
-                <p style={{ marginTop: 10, font: "400 14px/1.55 Geist", color: "#525B66",
+                <p style={{ marginTop: 10, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66",
                               textWrap: "pretty" }}>{e.d}</p>
               </div>
             ))}
@@ -244,11 +244,11 @@ export function Principles() {
                 e.currentTarget.style.borderColor = "rgba(15,20,26,0.06)";
               }}>
               <div style={{
-                font: "700 11px/1 Geist", color: V2.coral, letterSpacing: ".14em",
+                font: "700 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em",
               }}>RULE {p.n}</div>
-              <h3 style={{ marginTop: 16, font: "700 22px/1.25 Geist", color: V2.ink,
+              <h3 style={{ marginTop: 16, font: "700 22px/1.25 var(--font-sans-brand)", color: V2.ink,
                               letterSpacing: "-0.02em" }}>{p.t}</h3>
-              <p style={{ marginTop: 10, font: "400 15px/1.6 Geist", color: "#525B66",
+              <p style={{ marginTop: 10, font: "400 15px/1.6 var(--font-sans-brand)", color: "#525B66",
                             textWrap: "pretty" }}>{p.d}</p>
             </article>
           ))}
@@ -307,17 +307,17 @@ export function Team() {
                 <span style={{
                   position: "absolute", top: 12, left: 12,
                   background: "rgba(255,255,255,0.92)", color: V2.ink,
-                  font: "700 10px/1 Geist", letterSpacing: ".08em",
+                  font: "700 10px/1 var(--font-sans-brand)", letterSpacing: ".08em",
                   padding: "6px 8px", borderRadius: 9999,
                 }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
               <div style={{ padding: "16px 6px 8px", flex: 1, display: "flex", flexDirection: "column" }}>
-                <div style={{ font: "700 17px/1.2 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>{m.name}</div>
-                <div style={{ marginTop: 4, font: "600 13px/1.3 Geist", color: V2.coral }}>{m.role}</div>
-                <div style={{ marginTop: 4, font: "400 12px/1 Geist", color: "#8B95A1" }}>{m.loc}</div>
-                <p style={{ marginTop: 12, font: "400 13.5px/1.5 Geist", color: "#525B66", textWrap: "pretty", flex: 1 }}>{m.bio}</p>
+                <div style={{ font: "700 17px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>{m.name}</div>
+                <div style={{ marginTop: 4, font: "600 13px/1.3 var(--font-sans-brand)", color: V2.coral }}>{m.role}</div>
+                <div style={{ marginTop: 4, font: "400 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{m.loc}</div>
+                <p style={{ marginTop: 12, font: "400 13.5px/1.5 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty", flex: 1 }}>{m.bio}</p>
               </div>
             </article>
           ))}
@@ -343,17 +343,17 @@ export function Team() {
               <div>
                 <div style={{
                   display: "inline-flex", padding: "6px 10px", borderRadius: 9999,
-                  background: "rgba(255,255,255,0.16)", font: "600 11px/1 Geist", letterSpacing: ".12em",
+                  background: "rgba(255,255,255,0.16)", font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".12em",
                   textTransform: "uppercase",
                 }}>We’re hiring</div>
-                <h3 style={{ marginTop: 18, font: "800 26px/1.15 Geist", letterSpacing: "-0.03em" }}>
+                <h3 style={{ marginTop: 18, font: "800 26px/1.15 var(--font-sans-brand)", letterSpacing: "-0.03em" }}>
                   Founding designer
                 </h3>
-                <p style={{ marginTop: 10, font: "400 14.5px/1.55 Geist", color: "rgba(255,255,255,0.82)" }}>
+                <p style={{ marginTop: 10, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "rgba(255,255,255,0.82)" }}>
                   Bengaluru or remote. You own marketing, the app, and the quiet in-between.
                 </p>
               </div>
-              <div style={{ font: "600 14px/1 Geist", display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <div style={{ font: "600 14px/1 var(--font-sans-brand)", display: "inline-flex", alignItems: "center", gap: 8 }}>
                 See open roles
                 <span aria-hidden>→</span>
               </div>
@@ -382,7 +382,7 @@ export function Press() {
     }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <div style={{
-          font: "500 12px/1 Geist", color: "#8B7355", letterSpacing: ".18em",
+          font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18,
         }}>
           As featured in

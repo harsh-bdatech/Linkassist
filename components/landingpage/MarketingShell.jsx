@@ -56,7 +56,7 @@ export function PageHero({ eyebrow, title, accent, sub }) {
               borderRadius: 9999,
               background: "#fff",
               border: "1px solid rgba(15,20,26,0.08)",
-              font: "500 12.5px/1 Geist",
+              font: "500 12.5px/1 var(--font-sans-brand)",
               color: "#525B66",
             }}
           >
@@ -67,7 +67,7 @@ export function PageHero({ eyebrow, title, accent, sub }) {
         <h1
           style={{
             marginTop: 22,
-            font: "800 clamp(2.4rem, 5.5vw, 4.2rem)/0.98 Geist",
+            font: "800 clamp(2.4rem, 5.5vw, 4.2rem)/0.98 var(--font-sans-brand)",
             maxWidth: 920,
             color: V2.ink,
             letterSpacing: "-0.035em",
@@ -86,7 +86,7 @@ export function PageHero({ eyebrow, title, accent, sub }) {
           <p
             style={{
               marginTop: 16,
-              font: "400 17px/1.55 Geist",
+              font: "400 17px/1.55 var(--font-sans-brand)",
               color: "#525B66",
               textWrap: "pretty",
               maxWidth: 640,

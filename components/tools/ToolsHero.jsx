@@ -32,7 +32,7 @@ export default function ToolsHero({ title, description, badge }) {
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "6px 14px", borderRadius: 9999,
               background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-              font: "500 12.5px/1 Geist", color: "#525B66",
+              font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
             }}
           >
             <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
@@ -43,7 +43,7 @@ export default function ToolsHero({ title, description, badge }) {
         <h1
           style={{
             marginTop: 22,
-            font: "800 clamp(2.2rem, 5vw, 3.6rem)/1.05 Geist",
+            font: "800 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--font-sans-brand)",
             color: V2.ink, letterSpacing: "-0.03em", textWrap: "balance",
           }}
         >
@@ -54,7 +54,7 @@ export default function ToolsHero({ title, description, badge }) {
           <p
             style={{
               marginTop: 16, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
-              font: "400 17px/1.55 Geist", color: "#525B66", textWrap: "pretty",
+              font: "400 17px/1.55 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty",
             }}
           >
             {description}

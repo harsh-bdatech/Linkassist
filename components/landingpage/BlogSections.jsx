@@ -60,7 +60,7 @@ export function BlogHeroV2({ query, setQuery }) {
           display: "inline-flex", alignItems: "center", gap: 8,
           padding: "6px 14px", borderRadius: 9999, background: "#fff",
           border: "1px solid rgba(15,20,26,0.08)",
-          font: "500 12.5px/1 Geist", color: "#525B66",
+          font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
         }}>
           <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
           From the team · Updated weekly
@@ -68,7 +68,7 @@ export function BlogHeroV2({ query, setQuery }) {
 
         <h1 style={{
           marginTop: 22,
-          font: "800 clamp(2.5rem, 6vw, 4.6rem)/0.97 Geist",
+          font: "800 clamp(2.5rem, 6vw, 4.6rem)/0.97 var(--font-sans-brand)",
           color: V2.ink, letterSpacing: "-0.035em",
           textWrap: "balance", maxWidth: 980,
         }}>
@@ -76,7 +76,7 @@ export function BlogHeroV2({ query, setQuery }) {
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 620,
-                     font: "400 19px/1.55 Geist", color: "#374151", textWrap: "pretty" }}>
+                     font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
           Playbooks, scroll-stopping hooks, scheduling timings, and the things
           we learned shipping 4.1M posts. Short reads, no fluff, no list-bait.
         </p>
@@ -94,7 +94,7 @@ export function BlogHeroV2({ query, setQuery }) {
             style={{
               width: "100%", padding: "14px 18px 14px 46px",
               borderRadius: 9999, border: "1px solid rgba(15,20,26,0.1)",
-              background: "#fff", font: "400 14.5px/1 Geist",
+              background: "#fff", font: "400 14.5px/1 var(--font-sans-brand)",
               color: V2.ink, outline: "none",
               boxShadow: "0 1px 2px rgba(15,20,26,0.04)",
             }}
@@ -118,7 +118,7 @@ export function CategoryRail({ cats, active, onSelect }) {
                 border: on ? "1px solid transparent" : "1px solid rgba(15,20,26,0.1)",
                 background: on ? V2.coral : "#fff",
                 color: on ? "#fff" : V2.ink,
-                font: "500 13px/1 Geist", letterSpacing: "-0.005em",
+                font: "500 13px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
                 transition: "background .15s, color .15s, transform .15s",
               }}
               onMouseEnter={(e) => { if (!on) { e.currentTarget.style.background = V2.coralTint; e.currentTarget.style.color = V2.coralPress; } }}
@@ -127,7 +127,7 @@ export function CategoryRail({ cats, active, onSelect }) {
             </button>
           );
         })}
-        <span style={{ marginLeft: "auto", font: "400 12.5px/1 Geist", color: "#8B95A1" }}>
+        <span style={{ marginLeft: "auto", font: "400 12.5px/1 var(--font-sans-brand)", color: "#8B95A1" }}>
           Sort: <span style={{ color: V2.ink, fontWeight: 500 }}>Latest</span>
         </span>
       </div>
@@ -173,20 +173,20 @@ export function FeaturedPost({ post }) {
               <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8,
                               background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",
                               padding: "6px 12px", borderRadius: 9999, alignSelf: "flex-start",
-                              font: "500 11.5px/1 Geist", letterSpacing: ".06em", textTransform: "uppercase" }}>
+                              font: "500 11.5px/1 var(--font-sans-brand)", letterSpacing: ".06em", textTransform: "uppercase" }}>
                 <span style={{ width: 6, height: 6, borderRadius: 9999, background: "#fff" }} />
                 Featured post
               </div>
               <div style={{ position: "relative", marginTop: 24 }}>
-                <div style={{ font: "500 12px/1 Geist", color: "rgba(255,255,255,0.85)", letterSpacing: ".14em",
+                <div style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.85)", letterSpacing: ".14em",
                                 textTransform: "uppercase" }}>{post.category} · {post.date}</div>
                 <h2 style={{
                   marginTop: 14, color: "#fff",
-                  font: "800 clamp(1.9rem,3.4vw,2.6rem)/1.05 Geist",
+                  font: "800 clamp(1.9rem,3.4vw,2.6rem)/1.05 var(--font-sans-brand)",
                   letterSpacing: "-0.025em", textWrap: "balance",
                 }}>{post.title}</h2>
                 <p style={{
-                  marginTop: 14, font: "400 15.5px/1.55 Geist",
+                  marginTop: 14, font: "400 15.5px/1.55 var(--font-sans-brand)",
                   color: "rgba(255,255,255,0.7)", textWrap: "pretty", maxWidth: 480,
                 }}>{post.excerpt}</p>
                 <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 10 }}>
@@ -194,8 +194,8 @@ export function FeaturedPost({ post }) {
                        style={{ width: 36, height: 36, borderRadius: 9999, objectFit: "cover",
                                   border: "2px solid rgba(255,255,255,0.18)" }}/>
                   <div>
-                    <div style={{ font: "600 13.5px/1.2 Geist", color: "#fff" }}>{post.author.name}</div>
-                    <div style={{ font: "400 12.5px/1.3 Geist", color: "rgba(255,255,255,0.55)" }}>
+                    <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: "#fff" }}>{post.author.name}</div>
+                    <div style={{ font: "400 12.5px/1.3 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
                       {post.read} · {post.views} reads
                     </div>
                   </div>
@@ -206,9 +206,9 @@ export function FeaturedPost({ post }) {
             {/* Right column — typographic "page" preview, paper-feel */}
             <div style={{ position: "relative", background: V2.cream, padding: "44px 40px",
                             display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".18em",
+              <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
                               textTransform: "uppercase" }}>Hook example #4</div>
-              <p style={{ marginTop: 16, font: "500 22px/1.45 Geist", color: V2.ink,
+              <p style={{ marginTop: 16, font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink,
                             letterSpacing: "-0.012em", textWrap: "pretty" }}>
                 "I closed ₹40L of pipeline from a single Wednesday post.
                 Here's the line that did the work — and the three I tried before it."
@@ -220,7 +220,7 @@ export function FeaturedPost({ post }) {
                   { ok: true,  t: "I closed ₹40L of pipeline from a single Wednesday post." },
                 ].map((line, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10,
-                                          font: "400 13.5px/1.45 Geist",
+                                          font: "400 13.5px/1.45 var(--font-sans-brand)",
                                           color: line.ok ? V2.ink : "#8B95A1",
                                           textDecoration: line.ok ? "none" : "line-through" }}>
                     <span style={{
@@ -233,7 +233,7 @@ export function FeaturedPost({ post }) {
                 ))}
               </div>
               <div style={{ marginTop: 28, display: "inline-flex", alignItems: "center", gap: 8,
-                              font: "600 13.5px/1 Geist", color: V2.coral, alignSelf: "flex-start" }}>
+                              font: "600 13.5px/1 var(--font-sans-brand)", color: V2.coral, alignSelf: "flex-start" }}>
                 Read the full breakdown <ArrowRight size={16}/>
               </div>
             </div>
@@ -274,23 +274,23 @@ export function PostCard({ post, i }) {
             padding: "5px 10px", borderRadius: 9999,
             background: dark ? "rgba(255,255,255,0.2)" : V2.coralTint,
             color: dark ? "#fff" : V2.coralPress,
-            font: "600 11px/1 Geist", letterSpacing: ".04em",
+            font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".04em",
           }}>{post.category}</span>
           <span style={{
-            font: "400 11.5px/1 Geist",
+            font: "400 11.5px/1 var(--font-sans-brand)",
             color: dark ? "rgba(255,255,255,0.5)" : "#8B95A1",
           }}>{post.date}</span>
         </div>
 
         <h3 style={{
           marginTop: 16,
-          font: "700 19px/1.25 Geist",
+          font: "700 19px/1.25 var(--font-sans-brand)",
           color: dark ? "#fff" : V2.ink, letterSpacing: "-0.015em",
           textWrap: "balance",
         }}>{post.title}</h3>
 
         <p style={{
-          marginTop: 10, font: "400 14px/1.55 Geist",
+          marginTop: 10, font: "400 14px/1.55 var(--font-sans-brand)",
           color: dark ? "rgba(255,255,255,0.7)" : "#525B66",
           textWrap: "pretty",
         }}>{post.excerpt}</p>
@@ -301,11 +301,11 @@ export function PostCard({ post, i }) {
             <img src={post.author.avatar} alt=""
                  style={{ width: 26, height: 26, borderRadius: 9999, objectFit: "cover",
                             border: dark ? "1px solid rgba(255,255,255,0.18)" : "1px solid rgba(15,20,26,0.08)" }}/>
-            <span style={{ font: "500 12.5px/1 Geist",
+            <span style={{ font: "500 12.5px/1 var(--font-sans-brand)",
                               color: dark ? "rgba(255,255,255,0.8)" : V2.ink }}>{post.author.name}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10,
-                          font: "400 11.5px/1 Geist",
+                          font: "400 11.5px/1 var(--font-sans-brand)",
                           color: dark ? "rgba(255,255,255,0.45)" : "#8B95A1" }}>
             <span>{post.read}</span>
             <span style={{ width: 3, height: 3, borderRadius: 9999,
@@ -327,7 +327,7 @@ export function BlogGrid({ posts }) {
         </div>
         {posts.length === 0 && (
           <div style={{ padding: "64px 0", textAlign: "center",
-                          font: "500 16px/1.4 Geist", color: "#8B95A1" }}>
+                          font: "500 16px/1.4 var(--font-sans-brand)", color: "#8B95A1" }}>
             No posts in this category yet — try a different one.
           </div>
         )}
@@ -336,7 +336,7 @@ export function BlogGrid({ posts }) {
           <button style={{
             background: V2.coral, color: "#fff", border: 0,
             padding: "13px 22px", borderRadius: 9999, cursor: "pointer",
-            font: "600 14px/1 Geist", letterSpacing: "-0.005em",
+            font: "600 14px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
             transition: "background .15s, transform .15s",
           }}
           onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
@@ -368,15 +368,15 @@ export function NewsletterCard() {
           }}/>
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div style={{ font: "600 11px/1 Geist", color: V2.coral,
+              <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral,
                               letterSpacing: ".18em", textTransform: "uppercase" }}>
                 The weekly · 1 email · Friday 10am IST
               </div>
-              <h3 style={{ marginTop: 14, font: "800 clamp(1.7rem,2.8vw,2.2rem)/1.1 Geist",
+              <h3 style={{ marginTop: 14, font: "800 clamp(1.7rem,2.8vw,2.2rem)/1.1 var(--font-sans-brand)",
                               color: V2.ink, letterSpacing: "-0.025em" }}>
                 One quiet email. Three hooks. Zero list-bait.
               </h3>
-              <p style={{ marginTop: 12, font: "400 15.5px/1.55 Geist", color: "#525B66",
+              <p style={{ marginTop: 12, font: "400 15.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                             maxWidth: 460, textWrap: "pretty" }}>
                 Subscribe and we'll send you the three hooks that performed best
                 across our network this week — plus the one we deleted.
@@ -388,18 +388,18 @@ export function NewsletterCard() {
                             background: V2.cream, border: "1px solid rgba(15,20,26,0.08)" }}>
                 <input type="email" placeholder="you@yourcompany.com"
                   style={{ flex: 1, padding: "12px 16px", border: 0, background: "transparent",
-                              outline: "none", font: "400 14px/1 Geist", color: V2.ink }}/>
+                              outline: "none", font: "400 14px/1 var(--font-sans-brand)", color: V2.ink }}/>
                 <button type="submit"
                   style={{ background: V2.coral, color: "#fff", border: 0,
                               padding: "12px 18px", borderRadius: 9999, cursor: "pointer",
-                              font: "600 13.5px/1 Geist", letterSpacing: "-0.005em",
+                              font: "600 13.5px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
                               transition: "background .15s" }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = V2.coral; }}>
                   Subscribe →
                 </button>
               </form>
-              <div style={{ marginTop: 12, font: "400 12.5px/1 Geist", color: "#8B95A1",
+              <div style={{ marginTop: 12, font: "400 12.5px/1 var(--font-sans-brand)", color: "#8B95A1",
                               display: "flex", alignItems: "center", gap: 8 }}>
                 <CheckCircle size={14}/> 12,000+ readers · unsubscribe in one click
               </div>

@@ -103,14 +103,14 @@ function BigStatCounter({ rawVal, label }) {
         viewport={{ once: true }}
         transition={{ duration: 0.4, ease: "easeOut" }}
         style={{
-          font: "800 clamp(56px, 6vw, 84px)/0.9 Geist",
+          font: "800 clamp(56px, 6vw, 84px)/0.9 var(--font-sans-brand)",
           color: V2.coral,
           letterSpacing: "-0.04em",
         }}
       >
         {currentNum}{suffix}
       </motion.div>
-      <div style={{ marginTop: 8, font: "500 15px/1.4 Geist", color: V2.ink }}>{label}</div>
+      <div style={{ marginTop: 8, font: "500 15px/1.4 var(--font-sans-brand)", color: V2.ink }}>{label}</div>
     </div>
   );
 }
@@ -255,14 +255,14 @@ export function BeforeAfterV2({ density }) {
               style={{ display: "flex", alignItems: "center", gap: 10 }}
             >
               <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#9CA3AF" }} />
-              <span style={{ font: "500 12px/1 Geist", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Before</span>
+              <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Before</span>
             </motion.div>
             <motion.h3
               initial={{ x: -8, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              style={{ marginTop: 14, font: "700 26px/1.15 Geist", color: V2.ink, letterSpacing: "-0.018em" }}
+              style={{ marginTop: 14, font: "700 26px/1.15 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.018em" }}
             >
               Doing LinkedIn alone, in spare hours.
             </motion.h3>
@@ -276,7 +276,7 @@ export function BeforeAfterV2({ density }) {
                   transition={{ duration: 0.22, delay: i * 0.035, ease: "easeOut" }}
                   style={{
                     display: "flex", alignItems: "flex-start", gap: 12,
-                    font: "400 15px/1.5 Geist", color: "#525B66"
+                    font: "400 15px/1.5 var(--font-sans-brand)", color: "#525B66"
                   }}
                 >
                   <span style={{ flexShrink: 0, marginTop: 6, width: 10, height: 2, background: "#B8C2CC", borderRadius: 2 }} />
@@ -292,7 +292,7 @@ export function BeforeAfterV2({ density }) {
               style={{
                 marginTop: 22, padding: "12px 14px", borderRadius: 10, background: "#fff",
                 border: "1px solid rgba(15,20,26,0.06)",
-                font: "500 13px/1.4 Geist", color: "#525B66",
+                font: "500 13px/1.4 var(--font-sans-brand)", color: "#525B66",
                 display: "inline-flex", alignItems: "center", gap: 8
               }}
             >
@@ -379,14 +379,14 @@ export function BeforeAfterV2({ density }) {
                   width: 10, height: 10, borderRadius: 9999, background: "#fff",
                   boxShadow: `0 0 0 4px rgba(255,255,255,0.25)`
                 }} />
-                <span style={{ font: "500 12px/1 Geist", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>After</span>
+                <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>After</span>
               </motion.div>
               <motion.h3
                 initial={{ x: 8, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                style={{ marginTop: 14, font: "700 26px/1.15 Geist", color: "#fff", letterSpacing: "-0.018em" }}
+                style={{ marginTop: 14, font: "700 26px/1.15 var(--font-sans-brand)", color: "#fff", letterSpacing: "-0.018em" }}
               >
                 Doing LinkedIn with a quiet co-pilot.
               </motion.h3>
@@ -400,7 +400,7 @@ export function BeforeAfterV2({ density }) {
                     transition={{ duration: 0.22, delay: i * 0.035, ease: "easeOut" }}
                     style={{
                       display: "flex", alignItems: "flex-start", gap: 12,
-                      font: "400 15px/1.5 Geist", color: "rgba(255,255,255,0.85)"
+                      font: "400 15px/1.5 var(--font-sans-brand)", color: "rgba(255,255,255,0.85)"
                     }}
                   >
                     <motion.span
@@ -434,7 +434,7 @@ export function BeforeAfterV2({ density }) {
                   border: "1px solid rgba(255, 255, 255, 0.24)",
                   backdropFilter: "blur(10px)",
                   WebkitBackdropFilter: "blur(10px)",
-                  font: "500 13px/1.4 Geist", color: "rgba(255, 255, 255, 0.9)",
+                  font: "500 13px/1.4 var(--font-sans-brand)", color: "rgba(255, 255, 255, 0.9)",
                   display: "inline-flex", alignItems: "center", gap: 8,
                   boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1)",
                 }}
@@ -612,24 +612,24 @@ function PricingTierCard({ t, yearly, index }) {
                   position: "absolute", top: 22, right: 22,
                   background: "#fff", color: V2.coral,
                   padding: "5px 12px", borderRadius: 9999,
-                  font: "600 10px/1 Geist", letterSpacing: ".08em",
+                  font: "600 10px/1 var(--font-sans-brand)", letterSpacing: ".08em",
                   boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
                 }}>MOST POPULAR</span>
               )}
               <div style={{
-                font: "600 13px/1 Geist", letterSpacing: ".08em", textTransform: "uppercase",
+                font: "600 13px/1 var(--font-sans-brand)", letterSpacing: ".08em", textTransform: "uppercase",
                 color: t.popular ? "#fff" : V2.coralPress
               }}>{t.name}</div>
               <div style={{
-                marginTop: 14, font: "400 14px/1.5 Geist",
+                marginTop: 14, font: "400 14px/1.5 var(--font-sans-brand)",
                 color: t.popular ? "rgba(255,255,255,0.85)" : "#525B66",
                 minHeight: 42
               }}>{t.desc}</div>
               <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 6 }}>
-                <span style={{ font: "800 44px/1 Geist", letterSpacing: "-0.03em" }}>{t.price}</span>
-                {!t.enterprise && <span style={{ font: "500 13px/1 Geist", color: t.popular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>/ {yearly ? "year" : "month"}</span>}
+                <span style={{ font: "800 44px/1 var(--font-sans-brand)", letterSpacing: "-0.03em" }}>{t.price}</span>
+                {!t.enterprise && <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: t.popular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>/ {yearly ? "year" : "month"}</span>}
               </div>
-              <div style={{ font: "400 12px/1.3 Geist", color: t.popular ? "rgba(255,255,255,0.5)" : "#8B95A1", marginTop: 6 }}>{t.sub}</div>
+              <div style={{ font: "400 12px/1.3 var(--font-sans-brand)", color: t.popular ? "rgba(255,255,255,0.5)" : "#8B95A1", marginTop: 6 }}>{t.sub}</div>
 
               <motion.button
                 whileHover="hover"
@@ -663,7 +663,7 @@ function PricingTierCard({ t, yearly, index }) {
                   padding: "14px 24px",
                   borderRadius: 9999,
                   cursor: "pointer",
-                  font: "600 15px/1 Geist",
+                  font: "600 15px/1 var(--font-sans-brand)",
                   letterSpacing: "-0.005em",
                 }}
               >
@@ -708,7 +708,7 @@ function PricingTierCard({ t, yearly, index }) {
                 {t.features.map((f) => (
                   <li key={f} style={{
                     display: "flex", gap: 10, alignItems: "flex-start",
-                    font: "400 13.5px/1.5 Geist",
+                    font: "400 13.5px/1.5 var(--font-sans-brand)",
                     color: t.popular ? "rgba(255,255,255,0.85)" : "#374151"
                   }}>
                     <span style={{

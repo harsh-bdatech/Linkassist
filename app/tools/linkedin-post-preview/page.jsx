@@ -154,7 +154,7 @@ export default function PostPreviewPage() {
                 <div className="flex items-center justify-between mt-3">
                   <span
                     style={{
-                      font: "500 12.5px/1 Geist, sans-serif",
+                      font: "500 12.5px/1 var(--font-sans-brand), sans-serif",
                       color: postText.length > 3000 ? "#B3261E" : "#525B66",
                     }}
                   >
@@ -167,7 +167,7 @@ export default function PostPreviewPage() {
                         background: "none",
                         border: 0,
                         cursor: "pointer",
-                        font: "600 12.5px/1 Geist, sans-serif",
+                        font: "600 12.5px/1 var(--font-sans-brand), sans-serif",
                         color: "#0A66C2",
                       }}
                     >
@@ -255,7 +255,7 @@ export default function PostPreviewPage() {
                         padding: "64px 24px",
                       }}
                     >
-                      <p style={{ font: "600 15px/1.3 Geist, sans-serif", color: "#0F141A" }}>
+                      <p style={{ font: "600 15px/1.3 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>
                         Start typing to see your preview
                       </p>
                       <p className="tv2-sub mt-2">Your post will appear here as you type.</p>
@@ -288,12 +288,12 @@ export default function PostPreviewPage() {
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          font: "700 11px/1 Geist, sans-serif",
+                          font: "700 11px/1 var(--font-sans-brand), sans-serif",
                         }}
                       >
                         {i + 1}
                       </span>
-                      <span style={{ font: "400 13.5px/1.5 Geist, sans-serif", color: "#525B66" }}>
+                      <span style={{ font: "400 13.5px/1.5 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
                         <strong style={{ color: "#0F141A", fontWeight: 600 }}>{label}</strong> — {detail}
                       </span>
                     </li>

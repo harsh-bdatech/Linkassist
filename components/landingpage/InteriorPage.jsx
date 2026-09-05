@@ -61,7 +61,7 @@ export function PillLink({ href, children }) {
         borderRadius: 9999,
         background: V2.blueGrad,
         color: "#fff",
-        font: "600 14px/1 Geist",
+        font: "600 14px/1 var(--font-sans-brand)",
         textDecoration: "none",
         boxShadow: "0 10px 22px -12px rgba(0,102,178,0.55)",
       }}
@@ -85,7 +85,7 @@ export function TrialButton({ children = "Start free for 7 days" }) {
         borderRadius: 9999,
         background: V2.blueGrad,
         color: "#fff",
-        font: "600 14px/1 Geist",
+        font: "600 14px/1 var(--font-sans-brand)",
         border: 0,
         cursor: "pointer",
       }}

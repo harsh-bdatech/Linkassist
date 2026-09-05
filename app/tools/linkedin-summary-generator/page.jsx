@@ -116,7 +116,7 @@ export default function SummaryGeneratorPage() {
               borderRadius: 9999,
               background: step >= s ? "#0A66C2" : "#EDF6FF",
               color: step >= s ? "#fff" : "#525B66",
-              font: "700 13px/1 Geist, sans-serif",
+              font: "700 13px/1 var(--font-sans-brand), sans-serif",
               transition: "background .2s, color .2s",
             }}
           >
@@ -232,7 +232,7 @@ export default function SummaryGeneratorPage() {
                           background: "none",
                           border: 0,
                           cursor: "pointer",
-                          font: "600 12.5px/1 Geist, sans-serif",
+                          font: "600 12.5px/1 var(--font-sans-brand), sans-serif",
                           color: "#0A66C2",
                         }}
                       >
@@ -347,7 +347,7 @@ export default function SummaryGeneratorPage() {
                         >
                           <span
                             style={{
-                              font: "600 14px/1.3 Geist, sans-serif",
+                              font: "600 14px/1.3 var(--font-sans-brand), sans-serif",
                               color: active ? "#003060" : "#0F141A",
                             }}
                           >
@@ -355,7 +355,7 @@ export default function SummaryGeneratorPage() {
                           </span>
                           <span
                             style={{
-                              font: "400 13px/1.4 Geist, sans-serif",
+                              font: "400 13px/1.4 var(--font-sans-brand), sans-serif",
                               color: "#525B66",
                               marginLeft: 8,
                             }}
@@ -380,7 +380,7 @@ export default function SummaryGeneratorPage() {
                   />
                   <label
                     htmlFor="includeCallToAction"
-                    style={{ font: "400 13.5px/1.4 Geist, sans-serif", color: "#0F141A" }}
+                    style={{ font: "400 13.5px/1.4 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                   >
                     Include a call-to-action (e.g., &quot;Let&apos;s connect!&quot;)
                   </label>
@@ -394,7 +394,7 @@ export default function SummaryGeneratorPage() {
                       color: "#B3261E",
                       borderRadius: 14,
                       padding: "12px 14px",
-                      font: "500 13px/1.5 Geist, sans-serif",
+                      font: "500 13px/1.5 var(--font-sans-brand), sans-serif",
                     }}
                   >
                     {error}
@@ -444,7 +444,7 @@ export default function SummaryGeneratorPage() {
                     setVariations(null);
                   }}
                   className="tv2-btn tv2-btn-ghost"
-                  style={{ padding: "9px 16px", font: "600 12.5px/1 Geist, sans-serif" }}
+                  style={{ padding: "9px 16px", font: "600 12.5px/1 var(--font-sans-brand), sans-serif" }}
                 >
                   Start over
                 </button>

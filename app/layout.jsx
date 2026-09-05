@@ -5,8 +5,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// The brand sans. Swap the loader here and the whole site follows.
+const brandSans = Geist({
+  variable: "--font-sans-brand",
   subsets: ["latin"],
   display: "swap",
 });
@@ -39,7 +40,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${serifAccentFont.variable}`}
+      className={`${brandSans.variable} ${geistMono.variable} ${serifAccentFont.variable}`}
     >
       <GoogleTagManager gtmId={gtmId} />
       <body className="antialiased" suppressHydrationWarning>

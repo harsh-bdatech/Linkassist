@@ -107,7 +107,7 @@ export default function PostFormatterPage() {
                       color: "#B3261E",
                       borderRadius: 14,
                       padding: "12px 14px",
-                      font: "500 13px/1.5 Geist, sans-serif",
+                      font: "500 13px/1.5 var(--font-sans-brand), sans-serif",
                     }}
                   >
                     {error}
@@ -145,7 +145,7 @@ export default function PostFormatterPage() {
                   <button
                     onClick={copyToClipboard}
                     className="tv2-btn tv2-btn-ghost"
-                    style={{ padding: "8px 14px", font: "600 12.5px/1 Geist, sans-serif" }}
+                    style={{ padding: "8px 14px", font: "600 12.5px/1 var(--font-sans-brand), sans-serif" }}
                   >
                     {copied ? (
                       <>
@@ -176,7 +176,7 @@ export default function PostFormatterPage() {
                 {formattedText ? (
                   <pre
                     className="whitespace-pre-wrap"
-                    style={{ font: "400 14px/1.6 Geist, sans-serif", color: "#0F141A" }}
+                    style={{ font: "400 14px/1.6 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                   >
                     {formattedText}
                   </pre>

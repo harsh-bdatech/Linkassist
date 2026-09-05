@@ -353,7 +353,7 @@ export function PricingHero() {
           display: "inline-flex", alignItems: "center", gap: 8,
           padding: "6px 14px", borderRadius: 9999,
           background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-          font: "500 12.5px/1 Geist", color: "#525B66",
+          font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
         }}>
           <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
           Simple, transparent pricing
@@ -361,14 +361,14 @@ export function PricingHero() {
 
         <h1 style={{
           marginTop: 22,
-          font: "800 clamp(2.2rem, 5vw, 3.6rem)/1.05 Geist",
+          font: "800 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--font-sans-brand)",
           color: V2.ink, letterSpacing: "-0.03em",
           textWrap: "balance", maxWidth: 760, marginLeft: "auto", marginRight: "auto",
         }}>
           One plan that pays for itself in <span style={{ color: V2.coral }}>one client.</span>
         </h1>
         <p style={{
-          marginTop: 16, font: "400 17px/1.55 Geist", color: "#525B66",
+          marginTop: 16, font: "400 17px/1.55 var(--font-sans-brand)", color: "#525B66",
           maxWidth: 560, marginLeft: "auto", marginRight: "auto", textWrap: "pretty",
         }}>
           Grow your LinkedIn presence on autopilot. Pay monthly, quarterly, or save more with a yearly plan — cancel anytime.
@@ -452,25 +452,25 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
                 position: "absolute", top: 20, right: 20,
                 background: "#fff", color: V2.coral,
                 padding: "5px 12px", borderRadius: 9999,
-                font: "600 10px/1 Geist", letterSpacing: ".08em",
+                font: "600 10px/1 var(--font-sans-brand)", letterSpacing: ".08em",
                 boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
               }}>MOST POPULAR</span>
             )}
             <div style={{
-              font: "600 13px/1 Geist", letterSpacing: ".08em", textTransform: "uppercase",
+              font: "600 13px/1 var(--font-sans-brand)", letterSpacing: ".08em", textTransform: "uppercase",
               color: isPopular ? "#fff" : V2.coralPress
             }}>{p.name}</div>
             <div style={{
-              marginTop: 12, font: "400 13.5px/1.45 Geist",
+              marginTop: 12, font: "400 13.5px/1.45 var(--font-sans-brand)",
               color: isPopular ? "rgba(255,255,255,0.85)" : "#525B66",
               minHeight: 38
             }}>{p.desc}</div>
 
             <div style={{ marginTop: 16, display: "flex", alignItems: "baseline", gap: 6 }}>
-              <span style={{ font: "800 42px/1 Geist", letterSpacing: "-0.03em" }}>{price}</span>
-              {!p.enterprise && <span style={{ font: "500 12.5px/1 Geist", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>/ mo excl. GST</span>}
+              <span style={{ font: "800 42px/1 var(--font-sans-brand)", letterSpacing: "-0.03em" }}>{price}</span>
+              {!p.enterprise && <span style={{ font: "500 12.5px/1 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>/ mo excl. GST</span>}
             </div>
-            <div style={{ font: "400 11.5px/1.3 Geist", color: isPopular ? "rgba(255,255,255,0.5)" : "#8B95A1", marginTop: 5 }}>
+            <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.5)" : "#8B95A1", marginTop: 5 }}>
               {p.enterprise ? "Custom pricing" :
                 billing === "monthly" ? "billed monthly" :
                   billing === "quarterly" ? `${fmtINR(p.pricing.quarterly)} billed every 3 months` :
@@ -512,7 +512,7 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
                 padding: "13px 22px",
                 borderRadius: 9999,
                 cursor: "pointer",
-                font: "600 14.5px/1 Geist",
+                font: "600 14.5px/1 var(--font-sans-brand)",
                 letterSpacing: "-0.005em",
               }}
             >
@@ -553,7 +553,7 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
               </motion.span>
             </motion.button>
             {p.trial && (
-              <p style={{ marginTop: 7, textAlign: "center", font: "400 11.5px/1 Geist", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>
+              <p style={{ marginTop: 7, textAlign: "center", font: "400 11.5px/1 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>
                 {p.trial}
               </p>
             )}
@@ -562,7 +562,7 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
               {p.features.map((f) => (
                 <li key={f} style={{
                   display: "flex", gap: 9, alignItems: "flex-start",
-                  font: "400 13px/1.45 Geist",
+                  font: "400 13px/1.45 var(--font-sans-brand)",
                   color: isPopular ? "rgba(255,255,255,0.85)" : "#374151"
                 }}>
                   <span style={{

@@ -39,12 +39,12 @@ export default function PartnersPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {PROGRAMS.map((p) => (
           <WhitePanel key={p.n}>
-            <div style={{ font: "700 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>PROGRAM {p.n}</div>
-            <div style={{ marginTop: 12, font: "800 22px/1.2 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>{p.t}</div>
-            <p style={{ marginTop: 10, font: "400 14.5px/1.55 Geist", color: "#525B66" }}>{p.d}</p>
+            <div style={{ font: "700 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>PROGRAM {p.n}</div>
+            <div style={{ marginTop: 12, font: "800 22px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>{p.t}</div>
+            <p style={{ marginTop: 10, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{p.d}</p>
             <ul style={{ marginTop: 16, padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
               {p.points.map((x) => (
-                <li key={x} style={{ display: "flex", gap: 8, font: "500 13.5px/1.4 Geist", color: V2.ink }}>
+                <li key={x} style={{ display: "flex", gap: 8, font: "500 13.5px/1.4 var(--font-sans-brand)", color: V2.ink }}>
                   <span style={{ color: V2.blue, flexShrink: 0 }}>→</span>
                   {x}
                 </li>
@@ -56,8 +56,8 @@ export default function PartnersPage() {
       <WhitePanel>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div style={{ font: "700 22px/1.25 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>Start a conversation</div>
-            <p style={{ marginTop: 8, font: "400 15px/1.55 Geist", color: "#525B66", maxWidth: 520 }}>
+            <div style={{ font: "700 22px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>Start a conversation</div>
+            <p style={{ marginTop: 8, font: "400 15px/1.55 var(--font-sans-brand)", color: "#525B66", maxWidth: 520 }}>
               Tell us who you serve and how you work. We reply from support@linkassist.ai — usually within two business days.
             </p>
           </div>

@@ -21,10 +21,10 @@ export default function NotFound() {
         }}
       >
         <div style={{ maxWidth: 480 }}>
-          <h1 style={{ font: "800 32px/1.15 Geist", color: V2.ink, letterSpacing: "-0.03em" }}>
+          <h1 style={{ font: "800 32px/1.15 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.03em" }}>
             Post not found
           </h1>
-          <p style={{ marginTop: 12, font: "400 16px/1.55 Geist", color: "#525B66" }}>
+          <p style={{ marginTop: 12, font: "400 16px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
             That article isn’t here. Browse the latest notes from the team.
           </p>
           <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
@@ -35,7 +35,7 @@ export default function NotFound() {
                 borderRadius: 9999,
                 background: V2.blueGrad,
                 color: "#fff",
-                font: "600 14px/1 Geist",
+                font: "600 14px/1 var(--font-sans-brand)",
                 textDecoration: "none",
               }}
             >
@@ -48,7 +48,7 @@ export default function NotFound() {
                 borderRadius: 9999,
                 border: "1px solid rgba(15,20,26,0.12)",
                 color: V2.ink,
-                font: "600 14px/1 Geist",
+                font: "600 14px/1 var(--font-sans-brand)",
                 textDecoration: "none",
                 background: "#fff",
               }}

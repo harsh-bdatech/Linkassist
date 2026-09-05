@@ -139,7 +139,7 @@ function Card({ t, i }) {
         ))}
       </div>
       <p style={{
-        marginTop: 12, font: "500 15.5px/1.5 Geist",
+        marginTop: 12, font: "500 15.5px/1.5 var(--font-sans-brand)",
         color: isBlue ? "rgba(255,255,255,0.95)" : V2.ink,
         textWrap: "pretty"
       }}>
@@ -156,9 +156,9 @@ function Card({ t, i }) {
           style={{ width: 36, height: 36, borderRadius: 9999, objectFit: "cover", border: "2px solid rgba(255,255,255,0.18)" }}
         />
         <div>
-          <div style={{ font: "600 13.5px/1.2 Geist" }}>{t.name}</div>
+          <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand)" }}>{t.name}</div>
           <div style={{
-            font: "400 12px/1.3 Geist",
+            font: "400 12px/1.3 var(--font-sans-brand)",
             color: isBlue ? "rgba(255,255,255,0.6)" : "#8B95A1"
           }}>{t.role}</div>
         </div>
@@ -229,7 +229,7 @@ export function FAQV2({ density }) {
                     style={{
                       width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
                       padding: "18px 22px", border: 0, background: "transparent", cursor: "pointer",
-                      font: "600 16px/1.3 Geist", color: V2.ink, textAlign: "left",
+                      font: "600 16px/1.3 var(--font-sans-brand)", color: V2.ink, textAlign: "left",
                     }}>
                     <span>{it.q}</span>
                     <span style={{
@@ -252,7 +252,7 @@ export function FAQV2({ density }) {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         style={{ overflow: "hidden" }}
                       >
-                        <div style={{ padding: "0 22px 22px 22px", font: "400 14.5px/1.6 Geist", color: "#525B66" }}>
+                        <div style={{ padding: "0 22px 22px 22px", font: "400 14.5px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
                           {it.a}
                         </div>
                       </motion.div>
@@ -284,7 +284,7 @@ export function CTAV2() {
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",
-          padding: "6px 14px", borderRadius: 9999, font: "500 12px/1 Geist"
+          padding: "6px 14px", borderRadius: 9999, font: "500 12px/1 var(--font-sans-brand)"
         }}>
           <span style={{
             width: 6, height: 6, borderRadius: 9999, background: "#fff",
@@ -294,7 +294,7 @@ export function CTAV2() {
         </div>
 
         <h2 style={{
-          marginTop: 22, font: "800 clamp(2.25rem, 5vw, 3.75rem)/1 Geist",
+          marginTop: 22, font: "800 clamp(2.25rem, 5vw, 3.75rem)/1 var(--font-sans-brand)",
           letterSpacing: "-0.035em", textWrap: "balance"
         }}>
           Show up on LinkedIn this week.<br />
@@ -302,7 +302,7 @@ export function CTAV2() {
         </h2>
         <p style={{
           marginTop: 18, maxWidth: 540, marginLeft: "auto", marginRight: "auto",
-          font: "400 17px/1.55 Geist", color: "rgba(255,255,255,0.75)"
+          font: "400 17px/1.55 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
         }}>
           7-day Pro trial. No card. Cancel inline. Five-minute setup.
         </p>
@@ -318,7 +318,7 @@ export function CTAV2() {
               background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff",
               border: "1px solid rgba(255, 255, 255, 0.4)",
               padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
-              font: "600 15px/1 Geist", letterSpacing: "-0.005em",
+              font: "600 15px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
               boxShadow: "0 10px 28px -6px rgba(0, 0, 0, 0.4)",
             }}
             className="w-full sm:w-auto text-center flex justify-center"
@@ -355,7 +355,7 @@ export function CTAV2() {
               display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
               background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)",
               padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
-              font: "500 15px/1 Geist",
+              font: "500 15px/1 var(--font-sans-brand)",
               overflow: "hidden",
               transition: "transform 0.15s ease, background 0.15s ease",
             }}
@@ -408,7 +408,7 @@ export function CTAV2() {
             return (
               <span key={i} style={{
                 display: "inline-flex", alignItems: "center", gap: 18,
-                padding: "16px 26px", font: "700 22px/1 Geist", letterSpacing: "-0.02em",
+                padding: "16px 26px", font: "700 22px/1 var(--font-sans-brand)", letterSpacing: "-0.02em",
                 color: i % 3 === 1 ? "#8ED0FF" : "#fff",
               }}>
                 {w}
@@ -476,9 +476,9 @@ export function FooterV2() {
                   style={{ width: 36, height: 36, borderRadius: 9 }}
                   alt=""
                 />
-                <span style={{ font: "700 20px/1 Geist", color: "#263b5e", letterSpacing: "-0.015em" }}>LinkAssist</span>
+                <span style={{ font: "700 20px/1 var(--font-sans-brand)", color: "#263b5e", letterSpacing: "-0.015em" }}>LinkAssist</span>
               </div>
-              <p style={{ marginTop: 16, font: "300 15px/1.6 Geist", color: "#6a7695", maxWidth: 320 }}>
+              <p style={{ marginTop: 16, font: "300 15px/1.6 var(--font-sans-brand)", color: "#6a7695", maxWidth: 320 }}>
                 Grow your LinkedIn. Without the burnout. One quiet assistant that plans, writes, and ships your week.
               </p>
               <div style={{ marginTop: 18, display: "flex", gap: 8 }}>
@@ -489,7 +489,7 @@ export function FooterV2() {
 
             {sections.map((s) => (
               <div key={s.title}>
-                <div style={{ font: "600 13px/1 Geist", color: "#263b5e", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>{s.title}</div>
+                <div style={{ font: "600 13px/1 var(--font-sans-brand)", color: "#263b5e", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>{s.title}</div>
                 <ul style={{ padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                   {s.links.map((l) => (
                     <li key={l.l}>
@@ -499,7 +499,7 @@ export function FooterV2() {
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
                         style={{
-                        font: "400 14px/1 Geist", color: "#6a7695",
+                        font: "400 14px/1 var(--font-sans-brand)", color: "#6a7695",
                         textDecoration: "none", transition: "color .2s ease"
                       }}
                         className="hover:text-[#0066B2]">

@@ -8,7 +8,7 @@
   --color-brand-blue-hover: #004D8A;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans-brand);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-serif-accent);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -162,20 +162,20 @@
 }
 
 .tools-v2-theme .tv2-eyebrow {
-  font: 600 11px/1 Geist, sans-serif;
+  font: 600 11px/1 var(--font-sans-brand), sans-serif;
   color: #0A66C2;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .tools-v2-theme .tv2-title {
-  font: 700 19px/1.22 Geist, sans-serif;
+  font: 700 19px/1.22 var(--font-sans-brand), sans-serif;
   color: #0F141A;
   letter-spacing: -0.015em;
 }
 
 .tools-v2-theme .tv2-sub {
-  font: 400 14px/1.55 Geist, sans-serif;
+  font: 400 14px/1.55 var(--font-sans-brand), sans-serif;
   color: #525B66;
   text-wrap: pretty;
 }
@@ -183,7 +183,7 @@
 .tools-v2-theme .tv2-label {
   display: block;
   margin-bottom: 8px;
-  font: 500 12.5px/1 Geist, sans-serif;
+  font: 500 12.5px/1 var(--font-sans-brand), sans-serif;
   color: #525B66;
 }
 
@@ -194,7 +194,7 @@
   border: 1px solid rgba(15, 20, 26, 0.10);
   border-radius: 14px;
   padding: 12px 14px;
-  font: 400 14.5px/1.55 Geist, sans-serif;
+  font: 400 14.5px/1.55 var(--font-sans-brand), sans-serif;
   color: #0F141A;
   outline: none;
   transition: border-color .15s, box-shadow .15s, background .15s;
@@ -230,7 +230,7 @@
   border: 0;
   border-radius: 9999px;
   cursor: pointer;
-  font: 600 13.5px/1 Geist, sans-serif;
+  font: 600 13.5px/1 var(--font-sans-brand), sans-serif;
   letter-spacing: -0.005em;
   transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
 }
@@ -270,7 +270,7 @@
   border-radius: 9999px;
   background: #E5F1FB;
   color: #003060;
-  font: 600 12px/1 Geist, sans-serif;
+  font: 600 12px/1 var(--font-sans-brand), sans-serif;
 }
 
 .tools-v2-theme .tv2-stat {
@@ -282,14 +282,14 @@
 }
 
 .tools-v2-theme .tv2-stat-v {
-  font: 800 22px/1 Geist, sans-serif;
+  font: 800 22px/1 var(--font-sans-brand), sans-serif;
   color: #0A66C2;
   letter-spacing: -0.02em;
 }
 
 .tools-v2-theme .tv2-stat-l {
   margin-top: 6px;
-  font: 400 11.5px/1.35 Geist, sans-serif;
+  font: 400 11.5px/1.35 var(--font-sans-brand), sans-serif;
   color: #525B66;
 }
 
@@ -311,7 +311,7 @@
   background: transparent;
   color: #525B66;
   cursor: pointer;
-  font: 600 12.5px/1 Geist, sans-serif;
+  font: 600 12.5px/1 var(--font-sans-brand), sans-serif;
   transition: background .15s, color .15s;
 }
 

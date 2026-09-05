@@ -41,7 +41,7 @@ export default function SummaryVariations({ variations }) {
               background: activeTab === index ? "#F8FBFF" : "#fff",
               color: activeTab === index ? "#0A66C2" : "#525B66",
               borderBottom: activeTab === index ? "2px solid #0A66C2" : "2px solid transparent",
-              font: "600 13px/1 Geist, sans-serif",
+              font: "600 13px/1 var(--font-sans-brand), sans-serif",
               transition: "background .15s, color .15s",
             }}
           >
@@ -53,13 +53,13 @@ export default function SummaryVariations({ variations }) {
       {/* Content */}
       <div style={{ padding: 26 }}>
         <div className="flex items-center justify-between gap-4">
-          <span style={{ font: "500 12.5px/1 Geist, sans-serif", color: "#525B66" }}>
+          <span style={{ font: "500 12.5px/1 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
             {active.characterCount || active.text.length} characters
           </span>
           <button
             onClick={() => copyToClipboard(active.text, activeTab)}
             className="tv2-btn tv2-btn-primary"
-            style={{ padding: "9px 16px", font: "600 12.5px/1 Geist, sans-serif" }}
+            style={{ padding: "9px 16px", font: "600 12.5px/1 var(--font-sans-brand), sans-serif" }}
           >
             {copiedIndex === activeTab ? (
               <>
@@ -86,15 +86,15 @@ export default function SummaryVariations({ variations }) {
         >
           <p
             className="whitespace-pre-wrap"
-            style={{ font: "400 14.5px/1.65 Geist, sans-serif", color: "#0F141A", textWrap: "pretty" }}
+            style={{ font: "400 14.5px/1.65 var(--font-sans-brand), sans-serif", color: "#0F141A", textWrap: "pretty" }}
           >
             {active.text}
           </p>
         </div>
 
         <div className="flex items-center gap-2 mt-4">
-          <span style={{ font: "600 12.5px/1 Geist, sans-serif", color: "#0F141A" }}>Best for:</span>
-          <span style={{ font: "400 12.5px/1.4 Geist, sans-serif", color: "#525B66" }}>
+          <span style={{ font: "600 12.5px/1 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>Best for:</span>
+          <span style={{ font: "400 12.5px/1.4 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
             {active.bestFor}
           </span>
         </div>
@@ -106,7 +106,7 @@ export default function SummaryVariations({ variations }) {
           style={{
             padding: "14px 26px",
             cursor: "pointer",
-            font: "600 12.5px/1 Geist, sans-serif",
+            font: "600 12.5px/1 var(--font-sans-brand), sans-serif",
             color: "#0A66C2",
           }}
         >
@@ -124,7 +124,7 @@ export default function SummaryVariations({ variations }) {
               }}
             >
               <div className="flex items-center justify-between mb-2">
-                <h4 style={{ font: "700 13.5px/1.2 Geist, sans-serif", color: "#0F141A" }}>
+                <h4 style={{ font: "700 13.5px/1.2 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>
                   {variation.style}
                 </h4>
                 <button
@@ -150,7 +150,7 @@ export default function SummaryVariations({ variations }) {
               </div>
               <p
                 className="line-clamp-6 whitespace-pre-wrap"
-                style={{ font: "400 12.5px/1.55 Geist, sans-serif", color: "#525B66" }}
+                style={{ font: "400 12.5px/1.55 var(--font-sans-brand), sans-serif", color: "#525B66" }}
               >
                 {variation.text}
               </p>

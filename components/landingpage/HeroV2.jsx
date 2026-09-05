@@ -54,13 +54,13 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "4px 10px 4px 4px", borderRadius: 9999,
             background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-            font: "500 11px/1 Geist", color: "#374151",
+            font: "500 11px/1 var(--font-sans-brand)", color: "#374151",
             boxShadow: "0 1px 2px rgba(15,20,26,0.04)"
           }}>
             <span style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "3px 8px", borderRadius: 9999, background: V2.coralTint,
-              color: V2.coralPress, font: "600 9px/1 Geist", letterSpacing: ".02em"
+              color: V2.coralPress, font: "600 9px/1 var(--font-sans-brand)", letterSpacing: ".02em"
             }}>
               NEW
             </span>
@@ -69,7 +69,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
 
           <h1 style={{
             marginTop: 24,
-            font: `800 ${density === "compact" ? "clamp(2.25rem, 5vw, 3.75rem)" : "clamp(2.5rem, 5.5vw, 4.5rem)"}/0.95 Geist`,
+            font: `800 ${density === "compact" ? "clamp(2.25rem, 5vw, 3.75rem)" : "clamp(2.5rem, 5.5vw, 4.5rem)"}/0.95 var(--font-sans-brand)`,
             color: V2.ink,
             letterSpacing: "-0.035em",
             textWrap: "balance",
@@ -87,7 +87,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
 
           <p style={{
             marginTop: 22, maxWidth: 560,
-            font: "400 19px/1.55 Geist", color: "#374151", textWrap: "pretty"
+            font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty"
           }}>
             One quiet assistant that plans, writes, and schedules your LinkedIn
             week — so you show up every day without ever opening the app.
@@ -113,7 +113,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
                 display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10,
                 background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff", border: 0,
                 padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
-                font: "600 15px/1 Geist", letterSpacing: "-0.005em",
+                font: "600 15px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
               }}
               className="w-full sm:w-auto text-center flex justify-center"
             >
@@ -152,7 +152,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
               display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
               background: "transparent", color: V2.ink,
               padding: "13px 18px", borderRadius: 9999, cursor: "pointer",
-              font: "500 15px/1 Geist", border: "1px solid rgba(15,20,26,0.16)",
+              font: "500 15px/1 var(--font-sans-brand)", border: "1px solid rgba(15,20,26,0.16)",
             }}
               className="w-full sm:w-auto text-center flex justify-center"
             >
@@ -168,7 +168,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
 
           <div style={{
             marginTop: 28, display: "flex", flexWrap: "wrap", gap: 20,
-            font: "400 13px/1.4 Geist", color: "#525B66"
+            font: "400 13px/1.4 var(--font-sans-brand)", color: "#525B66"
           }}>
             {[
               "No credit card",
@@ -271,7 +271,7 @@ export function HeroPostStack() {
               <div style={{
                 position: "absolute", top: -14, right: -14, padding: "6px 12px",
                 borderRadius: 9999, background: V2.coral, color: "#fff",
-                font: "600 11px/1 Geist", letterSpacing: ".02em",
+                font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
                 boxShadow: "0 10px 24px -8px rgba(10,102,194,0.5)",
                 display: "inline-flex", alignItems: "center", gap: 6
               }}>
@@ -319,7 +319,7 @@ export function HeroPostStack() {
             <div style={{
               position: "absolute", top: -14, right: -10, padding: "6px 12px",
               borderRadius: 9999, background: V2.coral, color: "#fff",
-              font: "600 11px/1 Geist", letterSpacing: ".02em",
+              font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
               boxShadow: "0 10px 24px -8px rgba(10,102,194,0.5)",
               display: "inline-flex", alignItems: "center", gap: 6
             }}>
@@ -376,10 +376,10 @@ export function HeroDashboard() {
           <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#FF5F57" }} />
           <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#FEBC2E" }} />
           <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#28C840" }} />
-          <span style={{ font: "500 11px/1 Geist", color: "#525B66", marginLeft: 10 }}>linkassist.ai / dashboard</span>
+          <span style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#525B66", marginLeft: 10 }}>linkassist.ai / dashboard</span>
         </div>
         <div style={{ padding: 18 }}>
-          <div style={{ font: "600 13px/1.2 Geist", color: V2.ink }}>This week</div>
+          <div style={{ font: "600 13px/1.2 var(--font-sans-brand)", color: V2.ink }}>This week</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, marginTop: 10 }}>
             {[
               { k: "Impressions", v: "184.2k", d: "+22%" },
@@ -390,9 +390,9 @@ export function HeroDashboard() {
                 background: V2.cream, border: "1px solid rgba(15,20,26,0.06)",
                 borderRadius: 12, padding: "10px 12px"
               }}>
-                <div style={{ font: "500 10px/1 Geist", color: "#8B95A1", textTransform: "uppercase", letterSpacing: ".04em" }}>{s.k}</div>
-                <div style={{ font: "700 18px/1 Geist", color: V2.ink, marginTop: 8 }}>{s.v}</div>
-                <div style={{ font: "500 10px/1 Geist", color: V2.coral, marginTop: 6 }}>{s.d}</div>
+                <div style={{ font: "500 10px/1 var(--font-sans-brand)", color: "#8B95A1", textTransform: "uppercase", letterSpacing: ".04em" }}>{s.k}</div>
+                <div style={{ font: "700 18px/1 var(--font-sans-brand)", color: V2.ink, marginTop: 8 }}>{s.v}</div>
+                <div style={{ font: "500 10px/1 var(--font-sans-brand)", color: V2.coral, marginTop: 6 }}>{s.d}</div>
               </div>
             ))}
           </div>
@@ -419,9 +419,9 @@ export function HeroDashboard() {
           <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <img src="/assets/logo-icon.png" width={24} height={24} decoding="async" style={{ width: 24, height: 24, borderRadius: 6 }} alt="" />
-              <span style={{ font: "500 12px/1.3 Geist", color: "#525B66" }}>Top post · "I quit posting…"</span>
+              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · "I quit posting…"</span>
             </div>
-            <span style={{ font: "600 12px/1 Geist", color: V2.coral }}>+3.4K likes</span>
+            <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.coral }}>+3.4K likes</span>
           </div>
         </div>
       </div>
@@ -453,7 +453,7 @@ export function HeroCalendar() {
           padding: 16, display: "flex", alignItems: "center", justifyContent: "space-between",
           borderBottom: "1px solid rgba(15,20,26,0.06)"
         }}>
-          <div style={{ font: "600 14px/1.2 Geist", color: V2.ink }}>Week of May 13</div>
+          <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Week of May 13</div>
           <div style={{ display: "flex", gap: 6 }}>
             <button style={chevBtn}>‹</button>
             <button style={chevBtn}>›</button>
@@ -464,7 +464,7 @@ export function HeroCalendar() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6, marginTop: 12 }} className="min-w-[440px] lg:min-w-0">
               {days.map((d, i) => (
                 <div key={d}>
-                  <div style={{ font: "500 11px/1 Geist", color: "#8B95A1", textAlign: "center", padding: "4px 0" }}>{d}</div>
+                  <div style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center", padding: "4px 0" }}>{d}</div>
                   <div style={{
                     height: 180, background: V2.cream, borderRadius: 10,
                     border: "1px dashed rgba(15,20,26,0.08)", padding: 6,
@@ -476,8 +476,8 @@ export function HeroCalendar() {
                         padding: "6px 8px", borderRadius: 6,
                         boxShadow: "0 1px 2px rgba(15,20,26,0.06)"
                       }}>
-                        <div style={{ font: "600 9.5px/1 Geist", color: V2.ink }}>{s.h}</div>
-                        <div style={{ font: "500 10px/1.2 Geist", color: "#525B66", marginTop: 2 }}>{s.t}</div>
+                        <div style={{ font: "600 9.5px/1 var(--font-sans-brand)", color: V2.ink }}>{s.h}</div>
+                        <div style={{ font: "500 10px/1.2 var(--font-sans-brand)", color: "#525B66", marginTop: 2 }}>{s.t}</div>
                       </div>
                     ))}
                   </div>
@@ -492,7 +492,7 @@ export function HeroCalendar() {
 }
 const chevBtn = {
   width: 28, height: 28, borderRadius: 8, background: "#F4F6F8",
-  border: 0, cursor: "pointer", color: "#374151", font: "500 14px/1 Geist",
+  border: 0, cursor: "pointer", color: "#374151", font: "500 14px/1 var(--font-sans-brand)",
 };
 
 // --- Variant 4: poster numbers
@@ -516,10 +516,10 @@ export function HeroNumbers() {
           boxShadow: "0 12px 32px -22px rgba(15,20,26,0.25)",
         }}>
           <span style={{
-            font: "800 clamp(56px, 8vw, 84px)/0.9 Geist",
+            font: "800 clamp(56px, 8vw, 84px)/0.9 var(--font-sans-brand)",
             letterSpacing: "-0.04em", color: s.c
           }}>{s.n}</span>
-          <span style={{ font: "500 16px/1.3 Geist", color: "#374151", textAlign: "right" }}>{s.l}</span>
+          <span style={{ font: "500 16px/1.3 var(--font-sans-brand)", color: "#374151", textAlign: "right" }}>{s.l}</span>
         </div>
       ))}
     </div>

@@ -62,7 +62,7 @@ export function ToolsHeroV2() {
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "6px 14px", borderRadius: 9999, background: "#fff",
             border: "1px solid rgba(15,20,26,0.08)",
-            font: "500 12.5px/1 Geist", color: "#525B66",
+            font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
           }}>
             <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
             Six free tools · No login · No credit card
@@ -70,7 +70,7 @@ export function ToolsHeroV2() {
 
           <h1 style={{
             marginTop: 22,
-            font: "800 clamp(2.5rem, 5.8vw, 4.4rem)/0.97 Geist",
+            font: "800 clamp(2.5rem, 5.8vw, 4.4rem)/0.97 var(--font-sans-brand)",
             color: V2.ink, letterSpacing: "-0.035em",
             textWrap: "balance", maxWidth: 880,
           }}>
@@ -78,7 +78,7 @@ export function ToolsHeroV2() {
           </h1>
 
           <p style={{ marginTop: 22, maxWidth: 580,
-                       font: "400 19px/1.55 Geist", color: "#374151", textWrap: "pretty" }}>
+                       font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
             Free, unlimited, no-signup utilities. Use them once or daily — they're
             the same engines that ship 4.1M posts a year inside LinkAssist.
           </p>
@@ -98,10 +98,10 @@ export function ToolsHeroV2() {
                 background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
                 borderRadius: 16, padding: "16px 18px",
               }}>
-                <div style={{ font: "800 22px/1 Geist", color: V2.coral, letterSpacing: "-0.02em" }}>
+                <div style={{ font: "800 22px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: "-0.02em" }}>
                   {s.v}
                 </div>
-                <div style={{ marginTop: 6, font: "400 12.5px/1.3 Geist", color: "#525B66" }}>
+                <div style={{ marginTop: 6, font: "400 12.5px/1.3 var(--font-sans-brand)", color: "#525B66" }}>
                   {s.l}
                 </div>
               </div>
@@ -144,19 +144,19 @@ export function FeaturedTool() {
                               background: "rgba(255,255,255,0.12)",
                               border: "1px solid rgba(255,255,255,0.22)",
                               padding: "6px 12px", borderRadius: 9999,
-                              font: "500 11.5px/1 Geist", letterSpacing: ".06em",
+                              font: "500 11.5px/1 var(--font-sans-brand)", letterSpacing: ".06em",
                               textTransform: "uppercase" }}>
                 <span style={{ width: 6, height: 6, borderRadius: 9999, background: "#fff" }} />
                 Featured · most popular
               </div>
               <h2 style={{
                 marginTop: 22,
-                font: "800 clamp(2rem,3.6vw,2.8rem)/1.05 Geist",
+                font: "800 clamp(2rem,3.6vw,2.8rem)/1.05 var(--font-sans-brand)",
                 letterSpacing: "-0.03em", textWrap: "balance",
               }}>
                 The hook generator your <Accent color="#8ED0FF">scroll-stoppers</Accent> came from.
               </h2>
-              <p style={{ marginTop: 16, font: "400 16px/1.55 Geist",
+              <p style={{ marginTop: 16, font: "400 16px/1.55 var(--font-sans-brand)",
                             color: "rgba(255,255,255,0.7)", maxWidth: 480, textWrap: "pretty" }}>
                 Drop a topic. Get five first lines that sound like a human who
                 already shipped 200 of them. Pick one, preview as a real post.
@@ -169,7 +169,7 @@ export function FeaturedTool() {
                   "One-click preview as a real LinkedIn post",
                 ].map((b) => (
                   <li key={b} style={{ display: "flex", gap: 10, alignItems: "flex-start",
-                                          font: "400 14.5px/1.5 Geist",
+                                          font: "400 14.5px/1.5 var(--font-sans-brand)",
                                           color: "rgba(255,255,255,0.85)" }}>
                     <span style={{ marginTop: 5, width: 6, height: 6, borderRadius: 9999,
                                     background: "#fff", flexShrink: 0 }} />{b}
@@ -183,7 +183,7 @@ export function FeaturedTool() {
                   style={{
                   background: "#fff", color: V2.coral, border: 0,
                   padding: "13px 22px", borderRadius: 9999, cursor: "pointer",
-                  font: "600 14.5px/1 Geist", letterSpacing: "-0.005em",
+                  font: "600 14.5px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
                   boxShadow: "0 14px 30px -10px rgba(0,0,0,0.2)",
                 }}>Try the hook generator →</button>
                 <button
@@ -193,7 +193,7 @@ export function FeaturedTool() {
                   background: "rgba(255,255,255,0.08)", color: "#fff",
                   border: "1px solid rgba(255,255,255,0.2)",
                   padding: "12px 18px", borderRadius: 9999, cursor: "pointer",
-                  font: "500 14px/1 Geist",
+                  font: "500 14px/1 var(--font-sans-brand)",
                 }}>See an example</button>
               </div>
             </div>
@@ -203,7 +203,7 @@ export function FeaturedTool() {
           <div style={{ position: "relative", padding: "44px 40px",
                           background: "rgba(255,255,255,0.04)",
                           borderLeft: "1px solid rgba(255,255,255,0.06)" }}>
-            <div style={{ font: "600 11px/1 Geist", color: "rgba(255,255,255,0.85)",
+            <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.85)",
                             letterSpacing: ".18em", textTransform: "uppercase" }}>
               Topic · "How founders should think about LinkedIn"
             </div>
@@ -215,7 +215,7 @@ export function FeaturedTool() {
                   borderRadius: 14, padding: "14px 16px",
                   border: i === 0 ? "1px solid rgba(10,102,194,0.4)" : "1px solid rgba(255,255,255,0.06)",
                   display: "flex", gap: 10, alignItems: "flex-start",
-                  font: "500 14px/1.4 Geist", letterSpacing: "-0.005em",
+                  font: "500 14px/1.4 var(--font-sans-brand)", letterSpacing: "-0.005em",
                   boxShadow: i === 0 ? "0 12px 28px -16px rgba(10,102,194,0.55)" : "none",
                 }}>
                   <span style={{
@@ -224,14 +224,14 @@ export function FeaturedTool() {
                     background: i === 0 ? "#fff" : "rgba(255,255,255,0.1)",
                     color: i === 0 ? V2.coral : "rgba(255,255,255,0.7)",
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    font: "600 11px/1 Geist",
+                    font: "600 11px/1 var(--font-sans-brand)",
                   }}>{i + 1}</span>
                   <span style={{ textWrap: "pretty" }}>{h}</span>
                 </div>
               ))}
             </div>
             <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 8,
-                            font: "500 12.5px/1 Geist", color: "rgba(255,255,255,0.55)" }}>
+                            font: "500 12.5px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
               <RefreshCw size={14} /> Regenerate · ⌘ + ⏎
             </div>
           </div>
@@ -285,16 +285,16 @@ export function ToolsGrid() {
                 }}>
                   <tool.icon size={22} />
                 </div>
-                <span style={{ font: "600 11px/1 Geist", color: "#B8C2CC", letterSpacing: ".08em" }}>
+                <span style={{ font: "600 11px/1 var(--font-sans-brand)", color: "#B8C2CC", letterSpacing: ".08em" }}>
                   {tool.n}
                 </span>
               </div>
 
-              <h3 style={{ marginTop: 22, font: "700 19px/1.22 Geist",
+              <h3 style={{ marginTop: 22, font: "700 19px/1.22 var(--font-sans-brand)",
                               color: V2.ink, letterSpacing: "-0.015em" }}>
                 {tool.title}
               </h3>
-              <p style={{ marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66",
+              <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66",
                             textWrap: "pretty", flex: 1 }}>
                 {tool.desc}
               </p>
@@ -306,11 +306,11 @@ export function ToolsGrid() {
                     padding: "5px 10px", borderRadius: 9999,
                     background: tool.featured ? V2.coral : V2.coralTint,
                     color: tool.featured ? "#fff" : V2.coralPress,
-                    font: "600 11px/1 Geist", letterSpacing: ".04em",
+                    font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".04em",
                   }}>{tool.badge}</span>
                 ) : <span />}
                 <a href={tool.href} style={{
-                  font: "600 13.5px/1 Geist", color: V2.ink, textDecoration: "none",
+                  font: "600 13.5px/1 var(--font-sans-brand)", color: V2.ink, textDecoration: "none",
                   display: "inline-flex", alignItems: "center", gap: 6,
                   transition: "color .15s",
                 }}
@@ -338,13 +338,13 @@ export function ComingSoon() {
                         alignItems: "center" }}
              className="grid lg:grid-cols-[1fr_auto]">
           <div>
-            <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".18em",
+            <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
                             textTransform: "uppercase" }}>Shipping next quarter</div>
-            <h3 style={{ marginTop: 12, font: "700 clamp(1.5rem,2.4vw,2rem)/1.15 Geist",
+            <h3 style={{ marginTop: 12, font: "700 clamp(1.5rem,2.4vw,2rem)/1.15 var(--font-sans-brand)",
                             color: V2.ink, letterSpacing: "-0.02em", textWrap: "balance" }}>
               Five more tools in the queue.
             </h3>
-            <p style={{ marginTop: 8, font: "400 14.5px/1.55 Geist", color: "#525B66",
+            <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                           maxWidth: 540, textWrap: "pretty" }}>
               The next batch — voted on by the people already using them.
               Got one you wish existed? Tell us, we'll ship it.
@@ -356,7 +356,7 @@ export function ComingSoon() {
             style={{
             background: V2.coral, color: "#fff", border: 0,
             padding: "8px 14px", borderRadius: 9999, cursor: "pointer",
-            font: "600 12px/1 Geist", letterSpacing: "-0.005em",
+            font: "600 12px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
             whiteSpace: "nowrap", width: "fit-content",
             transition: "background .15s",
           }}
@@ -371,7 +371,7 @@ export function ComingSoon() {
             <span key={t} style={{
               padding: "10px 16px", borderRadius: 9999,
               background: "#fff", border: "1px dashed rgba(15,20,26,0.18)",
-              font: "500 13px/1 Geist", color: V2.ink,
+              font: "500 13px/1 var(--font-sans-brand)", color: V2.ink,
               display: "inline-flex", alignItems: "center", gap: 8,
             }}>
               <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral,

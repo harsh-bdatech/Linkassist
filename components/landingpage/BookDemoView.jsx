@@ -47,7 +47,7 @@ export default function BookDemoView() {
               borderRadius: 9999,
               background: "#fff",
               border: "1px solid rgba(15,20,26,0.08)",
-              font: "500 12.5px/1 Geist",
+              font: "500 12.5px/1 var(--font-sans-brand)",
               color: "#525B66",
             }}
           >
@@ -58,7 +58,7 @@ export default function BookDemoView() {
           <h1
             style={{
               marginTop: 18,
-              font: "800 clamp(2rem, 4.6vw, 3.25rem)/1.05 Geist",
+              font: "800 clamp(2rem, 4.6vw, 3.25rem)/1.05 var(--font-sans-brand)",
               color: V2.ink,
               letterSpacing: "-0.035em",
               textWrap: "balance",
@@ -72,7 +72,7 @@ export default function BookDemoView() {
             style={{
               margin: "14px auto 0",
               maxWidth: 520,
-              font: "400 16.5px/1.55 Geist",
+              font: "400 16.5px/1.55 var(--font-sans-brand)",
               color: "#525B66",
               textWrap: "pretty",
             }}
@@ -95,7 +95,7 @@ export default function BookDemoView() {
                   borderRadius: 9999,
                   background: "#fff",
                   border: "1px solid rgba(15,20,26,0.08)",
-                  font: "500 13px/1 Geist",
+                  font: "500 13px/1 var(--font-sans-brand)",
                   color: V2.ink,
                 }}
               >
@@ -135,11 +135,11 @@ export default function BookDemoView() {
                   <span key={c} style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
                 ))}
               </span>
-              <span style={{ font: "600 13.5px/1 Geist", color: V2.ink }}>
+              <span style={{ font: "600 13.5px/1 var(--font-sans-brand)", color: V2.ink }}>
                 Choose a date and time
               </span>
             </div>
-            <span style={{ font: "500 12.5px/1 Geist", color: "#8B95A1" }}>
+            <span style={{ font: "500 12.5px/1 var(--font-sans-brand)", color: "#8B95A1" }}>
               Times in your timezone
             </span>
           </div>
@@ -167,13 +167,13 @@ export default function BookDemoView() {
           >
             {ON_CALL.map((item) => (
               <div key={item.n} style={{ padding: "18px 20px" }}>
-                <div style={{ font: "700 11px/1 Geist", color: V2.coral, letterSpacing: ".12em" }}>
+                <div style={{ font: "700 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".12em" }}>
                   {item.n}
                 </div>
-                <div style={{ marginTop: 8, font: "700 15px/1.25 Geist", color: V2.ink }}>
+                <div style={{ marginTop: 8, font: "700 15px/1.25 var(--font-sans-brand)", color: V2.ink }}>
                   {item.t}
                 </div>
-                <p style={{ marginTop: 6, font: "400 13.5px/1.45 Geist", color: "#525B66" }}>
+                <p style={{ marginTop: 6, font: "400 13.5px/1.45 var(--font-sans-brand)", color: "#525B66" }}>
                   {item.d}
                 </p>
               </div>
@@ -184,7 +184,7 @@ export default function BookDemoView() {
             style={{
               marginTop: 28,
               textAlign: "center",
-              font: "400 14.5px/1.5 Geist",
+              font: "400 14.5px/1.5 var(--font-sans-brand)",
               color: "#5C6670",
             }}
           >
@@ -197,7 +197,7 @@ export default function BookDemoView() {
                 border: 0,
                 padding: 0,
                 color: V2.blue,
-                font: "600 14.5px/1.5 Geist",
+                font: "600 14.5px/1.5 var(--font-sans-brand)",
                 cursor: "pointer",
                 textDecoration: "underline",
                 textUnderlineOffset: 3,

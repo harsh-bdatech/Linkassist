@@ -143,7 +143,7 @@ export default function ProfileOptimizerPage() {
                     background: "none",
                     border: 0,
                     cursor: "pointer",
-                    font: "600 12.5px/1 Geist, sans-serif",
+                    font: "600 12.5px/1 var(--font-sans-brand), sans-serif",
                     color: "#0A66C2",
                   }}
                 >
@@ -185,7 +185,7 @@ export default function ProfileOptimizerPage() {
                             ? "1px solid rgba(10,102,194,0.45)"
                             : "1px solid rgba(15,20,26,0.10)",
                           color: active ? "#003060" : "#525B66",
-                          font: "500 13.5px/1.4 Geist, sans-serif",
+                          font: "500 13.5px/1.4 var(--font-sans-brand), sans-serif",
                           transition: "background .15s, border-color .15s, color .15s",
                         }}
                       >
@@ -233,7 +233,7 @@ export default function ProfileOptimizerPage() {
                     color: "#B3261E",
                     borderRadius: 14,
                     padding: "12px 14px",
-                    font: "500 13px/1.5 Geist, sans-serif",
+                    font: "500 13px/1.5 var(--font-sans-brand), sans-serif",
                   }}
                 >
                   {error}
@@ -277,7 +277,7 @@ export default function ProfileOptimizerPage() {
                     <h3
                       className="mt-2"
                       style={{
-                        font: "700 20px/1.25 Geist, sans-serif",
+                        font: "700 20px/1.25 var(--font-sans-brand), sans-serif",
                         color: "#0F141A",
                         letterSpacing: "-0.02em",
                         textWrap: "balance",
@@ -310,13 +310,13 @@ export default function ProfileOptimizerPage() {
                       <div className="flex items-center justify-between mb-4">
                         <h4
                           className="capitalize"
-                          style={{ font: "700 15px/1.2 Geist, sans-serif", color: "#0F141A" }}
+                          style={{ font: "700 15px/1.2 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                         >
                           {key}
                         </h4>
-                        <span style={{ font: "800 16px/1 Geist, sans-serif", color: tone }}>
+                        <span style={{ font: "800 16px/1 var(--font-sans-brand), sans-serif", color: tone }}>
                           {section.score}
-                          <span style={{ font: "600 11px/1 Geist, sans-serif", opacity: 0.6 }}>/100</span>
+                          <span style={{ font: "600 11px/1 var(--font-sans-brand), sans-serif", opacity: 0.6 }}>/100</span>
                         </span>
                       </div>
 
@@ -328,7 +328,7 @@ export default function ProfileOptimizerPage() {
                               <li
                                 key={i}
                                 className="flex items-start gap-2"
-                                style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#0F141A" }}
+                                style={{ font: "400 13px/1.5 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                               >
                                 <AlertTriangle
                                   className="w-4 h-4 shrink-0 mt-0.5"
@@ -349,7 +349,7 @@ export default function ProfileOptimizerPage() {
                               <li
                                 key={i}
                                 className="flex items-start gap-2"
-                                style={{ font: "400 13px/1.5 Geist, sans-serif", color: "#0F141A" }}
+                                style={{ font: "400 13px/1.5 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                               >
                                 <Lightbulb
                                   className="w-4 h-4 shrink-0 mt-0.5"
@@ -404,7 +404,7 @@ export default function ProfileOptimizerPage() {
                   {analysis.quickWins?.map((win, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#1B7F4B" }} />
-                      <span style={{ font: "400 14px/1.55 Geist, sans-serif", color: "#0F141A" }}>
+                      <span style={{ font: "400 14px/1.55 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>
                         {win}
                       </span>
                     </li>
@@ -424,7 +424,7 @@ export default function ProfileOptimizerPage() {
               >
                 <h4
                   style={{
-                    font: "700 clamp(1.25rem,2vw,1.6rem)/1.2 Geist, sans-serif",
+                    font: "700 clamp(1.25rem,2vw,1.6rem)/1.2 var(--font-sans-brand), sans-serif",
                     letterSpacing: "-0.02em",
                     textWrap: "balance",
                   }}
@@ -434,7 +434,7 @@ export default function ProfileOptimizerPage() {
                 <p
                   className="mt-3"
                   style={{
-                    font: "400 14.5px/1.55 Geist, sans-serif",
+                    font: "400 14.5px/1.55 var(--font-sans-brand), sans-serif",
                     color: "rgba(255,255,255,0.75)",
                     maxWidth: 460,
                     margin: "12px auto 0",
@@ -451,7 +451,7 @@ export default function ProfileOptimizerPage() {
                     color: "#0A66C2",
                     padding: "12px 22px",
                     borderRadius: 9999,
-                    font: "600 13.5px/1 Geist, sans-serif",
+                    font: "600 13.5px/1 var(--font-sans-brand), sans-serif",
                     boxShadow: "0 14px 30px -12px rgba(0,0,0,0.25)",
                   }}
                 >

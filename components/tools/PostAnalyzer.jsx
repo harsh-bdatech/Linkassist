@@ -70,12 +70,12 @@ export default function PostAnalyzer({ analysis }) {
             color: tone.fg,
             borderRadius: 16,
             padding: "12px 18px",
-            font: "800 24px/1 Geist, sans-serif",
+            font: "800 24px/1 var(--font-sans-brand), sans-serif",
             letterSpacing: "-0.02em",
           }}
         >
           {score}
-          <span style={{ font: "600 13px/1 Geist, sans-serif", opacity: 0.7 }}>/100</span>
+          <span style={{ font: "600 13px/1 var(--font-sans-brand), sans-serif", opacity: 0.7 }}>/100</span>
         </div>
         <p className="tv2-sub flex-1">
           Optimization score, measured against LinkedIn best practices.
@@ -136,7 +136,7 @@ export default function PostAnalyzer({ analysis }) {
                 }}
               >
                 {getSuggestionIcon(suggestion.type)}
-                <p style={{ font: "400 13.5px/1.5 Geist, sans-serif", color: "#0F141A" }}>
+                <p style={{ font: "400 13.5px/1.5 var(--font-sans-brand), sans-serif", color: "#0F141A" }}>
                   {suggestion.message}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export default function PostAnalyzer({ analysis }) {
           style={{ background: "#E8F6EE", borderRadius: 14, padding: "12px 14px" }}
         >
           <CheckCircle className="w-5 h-5" style={{ color: "#1B7F4B" }} />
-          <p style={{ font: "500 13.5px/1.5 Geist, sans-serif", color: "#1B7F4B" }}>
+          <p style={{ font: "500 13.5px/1.5 var(--font-sans-brand), sans-serif", color: "#1B7F4B" }}>
             Your post looks great. Ready to publish.
           </p>
         </div>

@@ -31,22 +31,22 @@ export default function BrandKitPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <WhitePanel>
-          <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>LOCKUP</div>
+          <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>LOCKUP</div>
           <div style={{
             marginTop: 18, display: "flex", alignItems: "center", justifyContent: "center", gap: 16,
             minHeight: 160, borderRadius: 18, background: V2.cream, border: "1px solid rgba(15,20,26,0.06)",
           }}>
             <img src="/assets/logo-icon.png" alt="LinkAssist icon" width={72} height={72} style={{ borderRadius: 18 }} />
-            <span style={{ font: "800 28px/1 Geist", color: V2.ink, letterSpacing: "-0.03em" }}>LinkAssist</span>
+            <span style={{ font: "800 28px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.03em" }}>LinkAssist</span>
           </div>
           <div style={{
             marginTop: 12, display: "flex", alignItems: "center", justifyContent: "center", gap: 16,
             minHeight: 120, borderRadius: 18, background: V2.blue,
           }}>
             <img src="/assets/logo-icon.png" alt="" width={56} height={56} style={{ borderRadius: 14, background: "#fff", padding: 6 }} />
-            <span style={{ font: "800 24px/1 Geist", color: "#fff", letterSpacing: "-0.03em" }}>LinkAssist</span>
+            <span style={{ font: "800 24px/1 var(--font-sans-brand)", color: "#fff", letterSpacing: "-0.03em" }}>LinkAssist</span>
           </div>
-          <p style={{ marginTop: 16, font: "400 14px/1.55 Geist", color: "#525B66" }}>
+          <p style={{ marginTop: 16, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
             Download{" "}
             <a href="/assets/logo-icon.png" style={{ color: V2.blue }}>icon</a>
             {" · "}
@@ -54,15 +54,15 @@ export default function BrandKitPage() {
           </p>
         </WhitePanel>
         <WhitePanel>
-          <div style={{ font: "600 11px/1 Geist", color: V2.coral, letterSpacing: ".14em" }}>COLOUR</div>
+          <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>COLOUR</div>
           <ul style={{ marginTop: 18, padding: 0, listStyle: "none", display: "grid", gap: 10 }}>
             {TOKENS.map((t) => (
               <li key={t.name} style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <span style={{ width: 56, height: 56, borderRadius: 14, background: t.value, border: "1px solid rgba(15,20,26,0.08)", flexShrink: 0 }} />
                 <span>
-                  <span style={{ display: "block", font: "700 15px/1.2 Geist", color: V2.ink }}>{t.name}</span>
-                  <span style={{ display: "block", marginTop: 3, font: "500 13px/1 Geist", color: "#8B95A1" }}>{t.value}</span>
-                  <span style={{ display: "block", marginTop: 4, font: "400 13px/1.4 Geist", color: "#525B66" }}>{t.use}</span>
+                  <span style={{ display: "block", font: "700 15px/1.2 var(--font-sans-brand)", color: V2.ink }}>{t.name}</span>
+                  <span style={{ display: "block", marginTop: 3, font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{t.value}</span>
+                  <span style={{ display: "block", marginTop: 4, font: "400 13px/1.4 var(--font-sans-brand)", color: "#525B66" }}>{t.use}</span>
                 </span>
               </li>
             ))}
@@ -72,11 +72,11 @@ export default function BrandKitPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {RULES.map((r) => (
           <WhitePanel key={r.t}>
-            <div style={{ font: "700 11px/1 Geist", color: r.ok ? V2.blue : "#B45309", letterSpacing: ".12em" }}>
+            <div style={{ font: "700 11px/1 var(--font-sans-brand)", color: r.ok ? V2.blue : "#B45309", letterSpacing: ".12em" }}>
               {r.ok ? "DO" : "DON’T"}
             </div>
-            <div style={{ marginTop: 10, font: "700 18px/1.25 Geist", color: V2.ink }}>{r.t}</div>
-            <p style={{ marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66" }}>{r.d}</p>
+            <div style={{ marginTop: 10, font: "700 18px/1.25 var(--font-sans-brand)", color: V2.ink }}>{r.t}</div>
+            <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{r.d}</p>
           </WhitePanel>
         ))}
       </div>

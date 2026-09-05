@@ -43,7 +43,7 @@ export default function OutputDisplay({ items, title = "Results" }) {
             <div className="flex items-start justify-between gap-4">
               <p
                 className="flex-1 whitespace-pre-wrap"
-                style={{ font: "400 14.5px/1.6 Geist, sans-serif", color: "#0F141A", textWrap: "pretty" }}
+                style={{ font: "400 14.5px/1.6 var(--font-sans-brand), sans-serif", color: "#0F141A", textWrap: "pretty" }}
               >
                 {item}
               </p>

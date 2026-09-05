@@ -25,7 +25,7 @@ export function LogoMarquee() {
     }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <div style={{
-          font: "500 12px/1 Geist", color: "#8B7355", letterSpacing: ".18em",
+          font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18
         }}>
           Built for founders at companies like
@@ -178,7 +178,7 @@ function FeatureCard({ f }) {
           position: "absolute",
           top: 18,
           right: 22,
-          font: "600 11px/1 Geist",
+          font: "600 11px/1 var(--font-sans-brand)",
           color: isHovered ? V2.blue : "#B8C2CC",
           letterSpacing: ".08em",
           transition: "color .2s ease",
@@ -208,10 +208,10 @@ function FeatureCard({ f }) {
         <f.icon size={22} />
       </motion.div>
 
-      <h3 style={{ position: "relative", zIndex: 2, marginTop: 24, font: "600 19px/1.2 Geist", color: V2.ink, letterSpacing: "-0.012em" }}>
+      <h3 style={{ position: "relative", zIndex: 2, marginTop: 24, font: "600 19px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.012em" }}>
         {f.t}
       </h3>
-      <p style={{ position: "relative", zIndex: 2, marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66" }}>
+      <p style={{ position: "relative", zIndex: 2, marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
         {f.d}
       </p>
 
@@ -306,18 +306,18 @@ export function SectionHead({ eyebrow, title, sub, center = false }) {
   return (
     <div style={{ maxWidth: 760, margin: center ? "0 auto" : 0, textAlign: center ? "center" : "left" }}>
       <div style={{
-        font: "500 11px/1 Geist", color: V2.coral, letterSpacing: ".14em",
+        font: "500 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em",
         textTransform: "uppercase"
       }}>{eyebrow}</div>
       <h2 style={{
-        marginTop: 6, font: "800 clamp(1.3rem, 3.2vw, 2.875rem)/1.08 Geist",
+        marginTop: 6, font: "800 clamp(1.3rem, 3.2vw, 2.875rem)/1.08 var(--font-sans-brand)",
         color: V2.ink, letterSpacing: "-0.028em", textWrap: "balance"
       }}>
         {title}
       </h2>
       {sub && (
         <p style={{
-          marginTop: 6, font: "400 clamp(12.5px, 2vw, 17px)/1.45 Geist", color: "#525B66",
+          marginTop: 6, font: "400 clamp(12.5px, 2vw, 17px)/1.45 var(--font-sans-brand)", color: "#525B66",
           maxWidth: 600, textWrap: "pretty",
           marginLeft: center ? "auto" : 0, marginRight: center ? "auto" : 0
         }}>

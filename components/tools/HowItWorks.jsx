@@ -28,7 +28,7 @@ export default function HowItWorks({ steps }) {
         <h2
           className="mt-3"
           style={{
-            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 Geist, sans-serif",
+            font: "700 clamp(1.4rem,2.2vw,1.85rem)/1.15 var(--font-sans-brand), sans-serif",
             color: "#0F141A",
             letterSpacing: "-0.02em",
           }}
@@ -58,7 +58,7 @@ export default function HowItWorks({ steps }) {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                font: "700 13px/1 Geist, sans-serif",
+                font: "700 13px/1 var(--font-sans-brand), sans-serif",
               }}
             >
               {item.step}
@@ -66,7 +66,7 @@ export default function HowItWorks({ steps }) {
             <h3
               className="mt-4"
               style={{
-                font: "700 15.5px/1.25 Geist, sans-serif",
+                font: "700 15.5px/1.25 var(--font-sans-brand), sans-serif",
                 color: "#0F141A",
                 letterSpacing: "-0.01em",
               }}

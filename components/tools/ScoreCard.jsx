@@ -81,7 +81,7 @@ export default function ScoreCard({ score, label, size = "lg" }) {
           <span
             className={sizeClass.text}
             style={{
-              fontFamily: "Geist, sans-serif",
+              fontFamily: "var(--font-sans-brand), sans-serif",
               fontWeight: 800,
               color: colors.text,
               letterSpacing: "-0.02em",
@@ -90,7 +90,7 @@ export default function ScoreCard({ score, label, size = "lg" }) {
             {animatedScore}
           </span>
           {size === "lg" && (
-            <span style={{ font: "500 11px/1 Geist, sans-serif", color: "#525B66", marginTop: 2 }}>
+            <span style={{ font: "500 11px/1 var(--font-sans-brand), sans-serif", color: "#525B66", marginTop: 2 }}>
               /100
             </span>
           )}
@@ -99,7 +99,7 @@ export default function ScoreCard({ score, label, size = "lg" }) {
       {label && (
         <p
           className="mt-3"
-          style={{ font: "600 12.5px/1 Geist, sans-serif", color: "#0F141A" }}
+          style={{ font: "600 12.5px/1 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
         >
           {label}
         </p>
@@ -112,7 +112,7 @@ export default function ScoreCard({ score, label, size = "lg" }) {
             color: colors.text,
             padding: "5px 12px",
             borderRadius: 9999,
-            font: "600 11.5px/1 Geist, sans-serif",
+            font: "600 11.5px/1 var(--font-sans-brand), sans-serif",
           }}
         >
           {getScoreLabel(animatedScore)}

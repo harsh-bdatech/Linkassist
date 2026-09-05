@@ -48,8 +48,8 @@ export default function CareersPage() {
               padding: 18,
             }}
           >
-            <div style={{ font: "700 15px/1.2 Geist", color: V2.ink }}>{v.t}</div>
-            <p style={{ marginTop: 8, font: "400 13px/1.5 Geist", color: "#525B66" }}>{v.d}</p>
+            <div style={{ font: "700 15px/1.2 var(--font-sans-brand)", color: V2.ink }}>{v.t}</div>
+            <p style={{ marginTop: 8, font: "400 13px/1.5 var(--font-sans-brand)", color: "#525B66" }}>{v.d}</p>
           </div>
         ))}
       </div>
@@ -60,13 +60,13 @@ export default function CareersPage() {
               <div style={{ maxWidth: 640 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                   <span style={{
-                    font: "600 11px/1 Geist", color: V2.blue, background: V2.coralTint,
+                    font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, background: V2.coralTint,
                     padding: "6px 10px", borderRadius: 9999, letterSpacing: ".06em",
                   }}>{r.tag}</span>
-                  <span style={{ font: "500 13px/1 Geist", color: "#8B95A1" }}>{r.loc}</span>
+                  <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{r.loc}</span>
                 </div>
-                <div style={{ marginTop: 12, font: "800 24px/1.2 Geist", color: V2.ink, letterSpacing: "-0.025em" }}>{r.t}</div>
-                <p style={{ marginTop: 10, font: "400 15px/1.55 Geist", color: "#525B66" }}>{r.d}</p>
+                <div style={{ marginTop: 12, font: "800 24px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.025em" }}>{r.t}</div>
+                <p style={{ marginTop: 10, font: "400 15px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{r.d}</p>
               </div>
               <PillLink href="/contact">Apply</PillLink>
             </div>

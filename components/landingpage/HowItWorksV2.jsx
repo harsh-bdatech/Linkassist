@@ -180,7 +180,7 @@ export function HowItWorksV2() {
                         border: active === i ? "1px solid rgba(0,102,178,0.35)" : "1px solid rgba(15,20,26,0.10)",
                         background: active === i ? "#fff" : "transparent",
                         color: active === i ? V2.blue : "#5C6670",
-                        font: "600 13px/1 Geist",
+                        font: "600 13px/1 var(--font-sans-brand)",
                         cursor: "pointer",
                         boxShadow: active === i ? "0 8px 20px -12px rgba(0,102,178,0.35)" : "none",
                       }}
@@ -195,7 +195,7 @@ export function HowItWorksV2() {
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          font: "700 10px/1 Geist",
+                          font: "700 10px/1 var(--font-sans-brand)",
                         }}
                       >
                         {s.n}
@@ -282,16 +282,16 @@ export function HowItWorksV2() {
                               gap: 10,
                             }}
                           >
-                            <span style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
+                            <span style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
                               STEP {s.n}
                             </span>
-                            <span style={{ font: "500 11px/1 Geist", color: "#8B95A1" }}>{s.meta}</span>
+                            <span style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{s.meta}</span>
                           </span>
                           <span
                             style={{
                               display: "block",
                               marginTop: 6,
-                              font: "700 18px/1.25 Geist",
+                              font: "700 18px/1.25 var(--font-sans-brand)",
                               color: V2.ink,
                               letterSpacing: "-0.02em",
                             }}
@@ -311,7 +311,7 @@ export function HowItWorksV2() {
                                   style={{
                                     display: "block",
                                     marginTop: 8,
-                                    font: "400 14px/1.55 Geist",
+                                    font: "400 14px/1.55 var(--font-sans-brand)",
                                     color: "#525B66",
                                   }}
                                 >
@@ -388,13 +388,13 @@ export function HowItWorksV2() {
                         display: "flex",
                         alignItems: "center",
                         padding: "0 12px",
-                        font: "500 12px/1 Geist",
+                        font: "500 12px/1 var(--font-sans-brand)",
                         color: "#8B95A1",
                       }}
                     >
                       app.linkassist.ai · {step.title}
                     </span>
-                    <span style={{ font: "600 12px/1 Geist", color: V2.blue, paddingRight: 4 }}>
+                    <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.blue, paddingRight: 4 }}>
                       {step.n} / 05
                     </span>
                   </div>
@@ -422,13 +422,13 @@ export function HowItWorksV2() {
                   </div>
 
                   <div className="lg:hidden" style={{ padding: "18px 20px 20px" }}>
-                    <div style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".12em" }}>
+                    <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
                       STEP {step.n} · {step.meta}
                     </div>
-                    <h3 style={{ marginTop: 8, font: "700 20px/1.25 Geist", color: V2.ink, letterSpacing: "-0.02em" }}>
+                    <h3 style={{ marginTop: 8, font: "700 20px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
                       {step.title}
                     </h3>
-                    <p style={{ marginTop: 8, font: "400 14px/1.55 Geist", color: "#525B66" }}>{step.desc}</p>
+                    <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{step.desc}</p>
                   </div>
                 </div>
               </div>
@@ -451,14 +451,14 @@ export function HowItWorksV2() {
             padding: "13px 22px",
             borderRadius: 9999,
             cursor: "pointer",
-            font: "600 15px/1 Geist",
+            font: "600 15px/1 var(--font-sans-brand)",
             boxShadow: "0 10px 24px -10px rgba(0,102,178,0.55)",
           }}
         >
           Start free for 7 days
           <ArrowRight size={16} />
         </button>
-        <span style={{ font: "400 13px/1.4 Geist", color: "#5C6670" }}>
+        <span style={{ font: "400 13px/1.4 var(--font-sans-brand)", color: "#5C6670" }}>
           No credit card · First post in under 10 minutes
         </span>
       </div>
@@ -487,7 +487,7 @@ function StepVisual({ step }) {
           />
         </div>
         {step.caption && (
-          <div style={{ marginTop: 12, font: "500 12px/1.4 Geist", color: "#5C6670", textAlign: "center" }}>
+          <div style={{ marginTop: 12, font: "500 12px/1.4 var(--font-sans-brand)", color: "#5C6670", textAlign: "center" }}>
             {step.caption}
           </div>
         )}
@@ -503,7 +503,7 @@ function StepVisual({ step }) {
     ];
     return (
       <div style={{ height: "100%", padding: "28px 24px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <div style={{ font: "600 11px/1 Geist", color: V2.blue, letterSpacing: ".14em", textTransform: "uppercase", marginBottom: 14 }}>
+        <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".14em", textTransform: "uppercase", marginBottom: 14 }}>
           Today’s ideas
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -526,7 +526,7 @@ function StepVisual({ step }) {
             >
               <span
                 style={{
-                  font: "700 11px/1 Geist",
+                  font: "700 11px/1 var(--font-sans-brand)",
                   color: V2.blue,
                   background: V2.coralTint,
                   padding: "6px 8px",
@@ -538,8 +538,8 @@ function StepVisual({ step }) {
                 {idea.tag}
               </span>
               <span style={{ flex: 1 }}>
-                <span style={{ display: "block", font: "600 14px/1.4 Geist", color: V2.ink }}>{idea.t}</span>
-                <span style={{ display: "block", marginTop: 4, font: "400 12px/1 Geist", color: "#8B95A1" }}>{idea.tone}</span>
+                <span style={{ display: "block", font: "600 14px/1.4 var(--font-sans-brand)", color: V2.ink }}>{idea.t}</span>
+                <span style={{ display: "block", marginTop: 4, font: "400 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{idea.tone}</span>
               </span>
             </motion.div>
           ))}
@@ -573,7 +573,7 @@ function StepVisual({ step }) {
               bottom: -12,
               background: V2.ink,
               color: "#fff",
-              font: "600 11px/1 Geist",
+              font: "600 11px/1 var(--font-sans-brand)",
               padding: "8px 12px",
               borderRadius: 9999,
               boxShadow: "0 10px 20px -10px rgba(15,20,26,0.5)",
@@ -595,8 +595,8 @@ function StepVisual({ step }) {
   return (
     <div style={{ height: "100%", padding: "24px 20px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14, padding: "0 4px" }}>
-        <span style={{ font: "700 14px/1 Geist", color: V2.ink }}>Swipe library</span>
-        <span style={{ font: "500 12px/1 Geist", color: "#8B95A1" }}>24 saved</span>
+        <span style={{ font: "700 14px/1 var(--font-sans-brand)", color: V2.ink }}>Swipe library</span>
+        <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>24 saved</span>
       </div>
       <div style={{ display: "grid", gap: 10 }}>
         {saved.map((p, i) => (
@@ -626,14 +626,14 @@ function StepVisual({ step }) {
               }}
             />
             <span style={{ flex: 1 }}>
-              <span style={{ display: "block", font: "600 13px/1.4 Geist", color: V2.ink }}>{p.body}</span>
-              <span style={{ display: "block", marginTop: 4, font: "400 11px/1 Geist", color: "#8B95A1" }}>
+              <span style={{ display: "block", font: "600 13px/1.4 var(--font-sans-brand)", color: V2.ink }}>{p.body}</span>
+              <span style={{ display: "block", marginTop: 4, font: "400 11px/1 var(--font-sans-brand)", color: "#8B95A1" }}>
                 {p.name} · {p.likes} reactions
               </span>
             </span>
             <span
               style={{
-                font: "600 10px/1 Geist",
+                font: "600 10px/1 var(--font-sans-brand)",
                 color: V2.blue,
                 background: V2.coralTint,
                 padding: "5px 8px",
