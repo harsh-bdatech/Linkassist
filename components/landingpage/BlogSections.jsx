@@ -127,17 +127,19 @@ export function FeaturedPost({ post }) {
               minHeight: 360,
               display: "flex", flexDirection: "column", justifyContent: "space-between",
             }}>
+              {/* Covers are often screenshots of pages that carry their own headline,
+                  so the wash sits far back and blurred: texture, not a second title. */}
               {post.image && (
-                <img src={post.image} alt={post.imageAlt || ""} aria-hidden
+                <img src={post.image} alt="" aria-hidden
                      style={{
                        position: "absolute", inset: 0, width: "100%", height: "100%",
-                       objectFit: "cover", opacity: 0.28,
+                       objectFit: "cover", opacity: 0.16, filter: "blur(2px)",
                      }} />
               )}
               <div aria-hidden style={{
                 position: "absolute", inset: 0, pointerEvents: "none",
                 background: post.image
-                  ? "linear-gradient(180deg, rgba(10,102,194,0.45) 0%, rgba(10,102,194,0.88) 100%)"
+                  ? "linear-gradient(180deg, rgba(10,102,194,0.82) 0%, rgba(10,102,194,0.95) 100%)"
                   : "radial-gradient(800px 320px at 110% -10%, rgba(255,255,255,0.16), transparent 60%)",
               }}/>
               <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8,
@@ -160,9 +162,16 @@ export function FeaturedPost({ post }) {
                   color: "rgba(255,255,255,0.7)", textWrap: "pretty", maxWidth: 480,
                 }}>{post.excerpt}</p>
                 <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 10 }}>
-                  <img src={post.author.avatar} alt=""
-                       style={{ width: 36, height: 36, borderRadius: 9999, objectFit: "cover",
-                                  border: "2px solid rgba(255,255,255,0.18)" }}/>
+                  {/* White plate: the mark is LinkedIn blue and vanishes on the blue panel. */}
+                  <span style={{
+                    width: 36, height: 36, borderRadius: 9999, flexShrink: 0,
+                    background: "#fff",
+                    display: "inline-flex", alignItems: "center", justifyContent: "center",
+                    boxShadow: "0 2px 10px rgba(15,20,26,0.18)",
+                  }}>
+                    <img src={post.author.avatar} alt=""
+                         style={{ width: 22, height: 22, objectFit: "contain" }}/>
+                  </span>
                   <div>
                     <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: "#fff" }}>{post.author.name}</div>
                     <div style={{ font: "400 12.5px/1.3 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
@@ -280,9 +289,15 @@ export function PostCard({ post, i }) {
         <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifycontent: "space-between" }}
              className="flex justify-between items-center w-full">
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <img src={post.author.avatar} alt=""
-                 style={{ width: 26, height: 26, borderRadius: 9999, objectFit: "cover",
-                            border: dark ? "1px solid rgba(255,255,255,0.18)" : "1px solid rgba(15,20,26,0.08)" }}/>
+            <span style={{
+              width: 26, height: 26, borderRadius: 9999, flexShrink: 0,
+              background: "#fff",
+              display: "inline-flex", alignItems: "center", justifyContent: "center",
+              border: dark ? "1px solid rgba(255,255,255,0.25)" : "1px solid rgba(15,20,26,0.08)",
+            }}>
+              <img src={post.author.avatar} alt=""
+                   style={{ width: 16, height: 16, objectFit: "contain" }}/>
+            </span>
             <span style={{ font: "500 12.5px/1 var(--font-sans-brand)",
                               color: dark ? "rgba(255,255,255,0.8)" : V2.ink }}>{post.author.name}</span>
           </div>
