@@ -520,14 +520,21 @@ export function FooterV2() {
           left: 0,
           right: 0,
           height: 340,
-          background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigB8iI5tb8WSVBuVUGc9UjjB8O0708X7Fdic_4O1LT4CmLHoiwhanLXiRhe82yw0R7LgACQ2IhZaTY0hhmGi0gYp_Ynb49CVzfmXtYHUVKgXXpWvJ_oYT8cB4vzsnJLe3iCwuzj-w6PeYq_JaHmy_CoGoa6nw0FBo-2xLdOPvsLTh_fmYH2xhkaZ-OGQ/s16000/footer_bg.png") no-repeat scroll center top',
-          backgroundSize: "cover",
           width: "100%",
           pointerEvents: "none",
-          opacity: 0.88,
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
-          maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
         }}>
+          {/* The skyline art ships lavender. Rotate it onto LinkedIn blue here and
+              not on the parent, which also holds the brand-blue pin and the car. */}
+          <div aria-hidden style={{
+            position: "absolute",
+            inset: 0,
+            background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigB8iI5tb8WSVBuVUGc9UjjB8O0708X7Fdic_4O1LT4CmLHoiwhanLXiRhe82yw0R7LgACQ2IhZaTY0hhmGi0gYp_Ynb49CVzfmXtYHUVKgXXpWvJ_oYT8cB4vzsnJLe3iCwuzj-w6PeYq_JaHmy_CoGoa6nw0FBo-2xLdOPvsLTh_fmYH2xhkaZ-OGQ/s16000/footer_bg.png") no-repeat scroll center top',
+            backgroundSize: "cover",
+            opacity: 0.88,
+            filter: "hue-rotate(310deg) saturate(1.1)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
+          }} />
           <div className="footer-car" style={{
             background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia0PYPxwT5ifToyP3SNZeQWfJEWrUENYA5IXM6sN5vLwAKvaJS1pQVu8mOFFUa_ET4JuHNTFAxKURFerJYHDUWXLXl1vDofYXuij45JZelYOjEFoCOn7E6Vxu0fwV7ACPzArcno1rYuVxGB7JY6G7__e4_KZW4lTYIaHSLVaVLzklZBLZnQw047oq5-Q/s16000/volks.gif") no-repeat center center',
             backgroundSize: "100%",
@@ -578,7 +585,7 @@ export function FooterV2() {
             zIndex: 1,
             pointerEvents: "none"
           }}>
-            <path d="M27 95 L27 60 L33 60 L33 95 Z" fill="#2b0f78ff" />
+            <path d="M27 95 L27 60 L33 60 L33 95 Z" fill="#6B4A2F" />
             <g className="tree-leaves" style={{ transformOrigin: "30px 60px" }}>
               <circle cx="30" cy="38" r="22" fill="#15803d" />
               <circle cx="18" cy="44" r="15" fill="#16a34a" />
