@@ -12,6 +12,7 @@ import FramerScroll from './FramerScroll';
 import { ShootingStars } from './ShootingStars';
 import { StarsBackground } from './StarsBackground';
 import { startFreeTrial } from "@/lib/landingCta";
+import { FAQ, FAQ_SECTION, FINAL_CTA, FOOTER_TAGLINE, TESTIMONIALS } from "@/lib/landingCopy";
 import { useRouter } from "next/navigation";
 
 
@@ -74,9 +75,9 @@ export function TestimonialsV2({ density }) {
       }} />
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 06 · The receipts"
-          title={<>Quiet results, <TypewriterWords text="loud about it." color={V2.coral} /></>}
-          sub="Founders, leaders, and creators using LinkAssist to show up daily — without burning out, hiring a ghostwriter, or learning a new tool every quarter." />
+        <SectionHead eyebrow={TESTIMONIALS.eyebrow}
+          title={<>{TESTIMONIALS.title} <TypewriterWords text={TESTIMONIALS.titleAccent} color={V2.coral} /></>}
+          sub={TESTIMONIALS.sub} />
 
         <div style={{ marginTop: 38 }}>
           <Row items={rowA} direction="forward" />
@@ -173,67 +174,46 @@ function Card({ t, i }) {
 export function FAQV2({ density }) {
   const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
 
-  const qs = [
-    {
-      q: "How long until my first post goes live?",
-      a: "Less than 15 minutes from signup. Connect your LinkedIn, drop in five reference posts, pick a tone — and the first draft is queued."
-    },
-    {
-      q: "Will posts sound like AI?",
-      a: "We train on five posts you've actually written or liked. The model is biased toward your phrasing, your sentence length, even your emoji habits. Most users say their first three drafts feel uncanny."
-    },
-    {
-      q: "Is this safe? Will my LinkedIn get banned?",
-      a: "We use LinkedIn's official authentication and human-like delays. No browser automation, no scraping. Your account stays inside LinkedIn's terms — that's a hard rule, not a marketing line."
-    },
-    {
-      q: "Can I edit posts before they go live?",
-      a: "Always. Every scheduled post sits in your queue, editable up to the minute it posts. You can also approve-on-send if you want a checkpoint."
-    },
-    {
-      q: "Do you offer refunds?",
-      a: "Yes — 30-day money-back on annual plans, no questions. Monthly plans cancel inline, no email loops."
-    },
-    {
-      q: "What LinkedIn accounts work?",
-      a: "Personal, Premium, Sales Navigator, Recruiter. Different plans allow different numbers of connected accounts (1 on Free, 3 on Pro, 10+ on Enterprise)."
-    },
-    {
-      q: "Do you handle DMs and connection requests?",
-      a: "Yes — Pro includes intelligent engagement (smart connects, conversation prompts, objection handling). All actions stay inside LinkedIn's compliant rates."
-    },
-  ];
+  const qs = FAQ;
+
   const [open, setOpen] = useState(0);
 
   return (
     <section className={padY} style={{ background: V2.cream }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 07 · The basics"
-          title={<>Quick answers to the <TypewriterWords text="fair questions." color={V2.coral} /></>}
-          sub="The honest ones, with honest answers."
+        <SectionHead eyebrow={FAQ_SECTION.eyebrow}
+          title={<>{FAQ_SECTION.title} <TypewriterWords text={FAQ_SECTION.titleAccent} color={V2.coral} /></>}
+          sub={FAQ_SECTION.sub}
           center />
 
-        <div style={{ marginTop: 36, maxWidth: 800, marginLeft: "auto", marginRight: "auto" }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4" style={{ marginTop: 36, maxWidth: 980, marginLeft: "auto", marginRight: "auto" }}>
           {qs.map((it, i) => {
             const on = open === i;
             return (
-              <FramerScroll key={i} animation="fade-up" delay={i * 0.1}>
+              <FramerScroll key={i} animation="fade-up" delay={i * 0.06}>
                 <div style={{
                   background: "#fff",
                   borderRadius: 14,
-                  marginBottom: 10,
                   border: "1px solid rgba(15,20,26,0.06)",
                   overflow: "hidden",
+                  height: "100%",
                 }}>
                   <button onClick={() => setOpen(on ? -1 : i)}
+                    aria-expanded={on}
+                    aria-controls={`faq-answer-${i}`}
                     style={{
                       width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-                      padding: "18px 22px", border: 0, background: "transparent", cursor: "pointer",
-                      font: "600 16px/1.3 var(--font-sans-brand)", color: V2.ink, textAlign: "left",
+                      gap: 14, padding: "18px 18px", border: 0, background: "transparent", cursor: "pointer",
+                      font: "600 15px/1.35 var(--font-sans-brand)", color: V2.ink, textAlign: "left",
                     }}>
-                    <span>{it.q}</span>
+                    <span style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                      <span aria-hidden style={{ flexShrink: 0, color: on ? V2.coral : "#A4ADB7", font: "700 11px/1.5 var(--font-sans-brand)", letterSpacing: ".08em" }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span>{it.q}</span>
+                    </span>
                     <span style={{
-                      flexShrink: 0, marginLeft: 16, width: 28, height: 28, borderRadius: 9999,
+                      flexShrink: 0, width: 28, height: 28, borderRadius: 9999,
                       background: on ? V2.coral : V2.cream, color: on ? "#fff" : V2.ink,
                       display: "inline-flex", alignItems: "center", justifyContent: "center",
                       transition: "background .2s, transform .2s",
@@ -246,13 +226,14 @@ export function FAQV2({ density }) {
                   <AnimatePresence initial={false}>
                     {on && (
                       <motion.div
+                        id={`faq-answer-${i}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         style={{ overflow: "hidden" }}
                       >
-                        <div style={{ padding: "0 22px 22px 22px", font: "400 14.5px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
+                        <div style={{ padding: "0 18px 20px 50px", font: "400 14px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
                           {it.a}
                         </div>
                       </motion.div>
@@ -290,27 +271,27 @@ export function CTAV2() {
             width: 6, height: 6, borderRadius: 9999, background: "#fff",
             boxShadow: `0 0 0 4px rgba(255,255,255,0.3)`
           }} />
-          12,000+ founders are already shipping their week
+          {FINAL_CTA.eyebrow}
         </div>
 
         <h2 style={{
           marginTop: 22, font: "800 clamp(2.25rem, 5vw, 3.75rem)/1 var(--font-sans-brand)",
           letterSpacing: "-0.035em", textWrap: "balance"
         }}>
-          Show up on LinkedIn this week.<br />
-          <span style={{ color: "#8ED0FF" }}>Without ever opening it.</span>
+          {FINAL_CTA.title}<br />
+          <span style={{ color: "#8ED0FF" }}>{FINAL_CTA.titleAccent}</span>
         </h2>
         <p style={{
-          marginTop: 18, maxWidth: 540, marginLeft: "auto", marginRight: "auto",
-          font: "400 17px/1.55 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
+          marginTop: 18, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
+          font: "400 16.5px/1.6 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
         }}>
-          7-day Pro trial. No card. Cancel inline. Five-minute setup.
+          {FINAL_CTA.lead}
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md mx-auto">
           <motion.button
             type="button"
-            onClick={() => startFreeTrial("CTA Section")}
+            onClick={() => startFreeTrial("CTA Section", FINAL_CTA.cta)}
             style={{
               position: "relative",
               overflow: "hidden",
@@ -335,7 +316,7 @@ export function CTAV2() {
                 pointerEvents: "none",
               }}
             />
-            <span style={{ position: "relative", zIndex: 1 }}>Start free for 7 days</span>
+            <span style={{ position: "relative", zIndex: 1 }}>{FINAL_CTA.cta}</span>
             <span
               style={{
                 position: "relative", zIndex: 1,
@@ -388,6 +369,20 @@ export function CTAV2() {
     }
   `}</style>
           </button>
+        </div>
+
+        <div style={{
+          marginTop: 26, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20,
+          font: "400 13px/1.4 var(--font-sans-brand)", color: "rgba(255,255,255,0.72)"
+        }}>
+          {FINAL_CTA.reassure.map((t) => (
+            <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ED0FF"
+                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-7" /></svg>
+              {t}
+            </span>
+          ))}
         </div>
       </div>
 
@@ -479,7 +474,7 @@ export function FooterV2() {
                 <span style={{ font: "700 20px/1 var(--font-sans-brand)", color: "#263b5e", letterSpacing: "-0.015em" }}>LinkAssist</span>
               </div>
               <p style={{ marginTop: 16, font: "300 15px/1.6 var(--font-sans-brand)", color: "#6a7695", maxWidth: 320 }}>
-                Grow your LinkedIn. Without the burnout. One quiet assistant that plans, writes, and ships your week.
+                {FOOTER_TAGLINE}
               </p>
               <div style={{ marginTop: 18, display: "flex", gap: 8 }}>
                 <a href="#" style={socialBtn} className="social-icon-hover"><Linkedin size={18} /></a>

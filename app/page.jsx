@@ -1,9 +1,9 @@
 import LandingPageV2 from "@/components/landingpage/LandingPageV2";
 
 export const metadata = {
-  title: "LinkAssist — Grow your LinkedIn. Without the burnout.",
+  title: "LinkAssist — Your LinkedIn Team. Inside One Software.",
   description:
-    "One quiet assistant that plans, writes, and ships your LinkedIn week. 12,000+ founders already showing up daily.",
+    "LinkAssist replaces the work of a LinkedIn strategist, researcher, writer, editor and engagement manager with one platform — so founders build authority, stay consistent and attract inbound clients.",
 };
 
 export default function LandingPage() {

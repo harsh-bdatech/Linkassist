@@ -230,7 +230,7 @@ export default function FloatingScrollDock() {
                           window.scrollTo({ top: y, behavior: "smooth" });
                         }
                       }}
-                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#FF6B50] shrink-0"
+                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#0066B2] shrink-0"
                       style={{ textShadow: "0 1px 2px rgba(255,255,255,0.5)" }}
                     >
                       Features
@@ -257,7 +257,7 @@ export default function FloatingScrollDock() {
                           window.scrollTo({ top: y, behavior: "smooth" });
                         }
                       }}
-                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#FF6B50] shrink-0"
+                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#0066B2] shrink-0"
                       style={{ textShadow: "0 1px 2px rgba(255,255,255,0.5)" }}
                     >
                       How it works

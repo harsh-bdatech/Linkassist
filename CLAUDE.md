@@ -115,6 +115,29 @@ and the blog. The `tv2-*` classes (`tv2-panel`, `tv2-input`, `tv2-btn`,
 
 ---
 
+### Landing copy is approved text — edit `lib/landingCopy.js`, not JSX
+
+The landing page runs the founder/SEO team's signed-off copy. It lives in one
+module (`HERO`, `PROBLEM`, `COST`, `DIAGNOSIS`, `ALTERNATIVES`, `PRODUCT`,
+`HOW`, `FEATURES`, `COMPARE`, `OUTCOMES`, `AUDIENCE`, `TESTIMONIALS`, `FAQ`,
+`FINAL_CTA`) so a revision is one edit rather than nine files, and so the
+`Chapter 01…07` labels renumber in one place.
+
+Sections read from it; they never hold their own strings. `SectionsE.jsx` holds
+the narrative spine (cost, diagnosis, alternatives, product, comparison,
+outcomes, audience) and composes `SectionHead` + `FramerScroll` + `FeatureCard`
+rather than introducing new card or heading styles.
+
+**Two claims are load-bearing and must not drift back in:**
+
+- **Never "no credit card".** The trial is Chargebee card-on-file — a new user
+  is locked at status `new` until checkout. Say "7-day free trial". The one
+  legitimate use is `/tools`, which really is card-free.
+- **No unverified performance stats.** "12,000+ founders", "300% reach",
+  "10 hrs/week" were removed. Numbers inside a product mock are fine (they
+  read as sample data); numbers in a headline are a claim. `/about`, `/blog`
+  and `/tools` still carry some — see the note below.
+
 ## Conventions
 
 - **One source per constant.** `APP_URL` (`lib/redirect.js`) and `BLOG_AUTHOR`
@@ -159,6 +182,12 @@ and the blog. The `tv2-*` classes (`tv2-panel`, `tv2-input`, `tv2-btn`,
 
 ## Known dead code
 
+- `AnalyticsV2` (`SectionsB.jsx`) is exported but **unmounted** — it left the
+  landing page with the approved-copy rewrite and has no home until a
+  `/features` route exists. Intentionally kept, not dead.
+- Unverified stats still live on `/about` (`NumbersStrip`), `/blog` and
+  `/tools` ("4.1M posts", "12,000+ readers", "96% renew"). The landing page was
+  cleared; these were left because removing them changes page structure.
 - `components/tools/ToolCard.jsx` and `components/tools/UsageLimitBanner.jsx` —
   imported nowhere.
 - `components/ClientLayout.jsx` — superseded by `MarketingShell` /

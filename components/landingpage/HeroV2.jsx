@@ -14,10 +14,9 @@ import { V2, Accent } from './Tokens';
 import MiniPost from './MiniPost';
 import { TypewriterWords } from './SectionsA';
 import { startFreeTrial } from "@/lib/landingCta";
-import { useRouter } from "next/navigation";
+import { HERO } from "@/lib/landingCopy";
 
 export default function HeroV2({ headline, headlineAccent, typePairing, variant, density }) {
-  const router = useRouter();
   const accent = headlineAccent || "";
   const before = accent && headline.includes(accent)
     ? headline.slice(0, headline.indexOf(accent))
@@ -64,7 +63,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             }}>
               NEW
             </span>
-            Style-matched AI now lives inside every post.
+            {HERO.badge}
           </div>
 
           <h1 style={{
@@ -86,17 +85,24 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
           </h1>
 
           <p style={{
-            marginTop: 22, maxWidth: 560,
-            font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty"
+            marginTop: 20, maxWidth: 560,
+            font: "600 clamp(17px, 1.9vw, 21px)/1.4 var(--font-sans-brand)", color: "#1C2A3D",
+            letterSpacing: "-0.01em", textWrap: "pretty"
           }}>
-            One quiet assistant that plans, writes, and schedules your LinkedIn
-            week — so you show up every day without ever opening the app.
+            {HERO.subhead}
+          </p>
+
+          <p style={{
+            marginTop: 14, maxWidth: 560,
+            font: "400 17px/1.6 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty"
+          }}>
+            {HERO.lead}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto" style={{ marginTop: 28 }}>
             <motion.button
               type="button"
-              onClick={() => startFreeTrial("Hero")}
+              onClick={() => startFreeTrial("Hero", HERO.ctaPrimary)}
               whileHover="hover"
               whileTap={{ scale: 0.96 }}
               animate={{
@@ -129,7 +135,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
                   pointerEvents: "none",
                 }}
               />
-              <span style={{ position: "relative", zIndex: 1 }}>Start free for 7 days</span>
+              <span style={{ position: "relative", zIndex: 1 }}>{HERO.ctaPrimary}</span>
               <motion.span
                 variants={{
                   hover: { x: 4 }
@@ -145,9 +151,8 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
                   strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </motion.span>
             </motion.button>
-            <button
-              type="button"
-              onClick={() => router.push("/book-a-demo")}
+            <a
+              href="#how-it-works"
               style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
               background: "transparent", color: V2.ink,
@@ -162,19 +167,15 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
               }}>
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20" /></svg>
               </span>
-              Watch 90-second demo
-            </button>
+              {HERO.ctaSecondary}
+            </a>
           </div>
 
           <div style={{
             marginTop: 28, display: "flex", flexWrap: "wrap", gap: 20,
             font: "400 13px/1.4 var(--font-sans-brand)", color: "#525B66"
           }}>
-            {[
-              "No credit card",
-              "Cancel anytime",
-              "Compliant with LinkedIn",
-            ].map((t) => (
+            {HERO.reassure.map((t) => (
               <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={V2.coral}
                   strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -205,20 +206,30 @@ export function HeroPostStack() {
 
   const [typed, setTyped] = useState("");
   useEffect(() => {
+    let cancelled = false;
+    let timerId;
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setTyped(fullA);
-      return;
+      timerId = setTimeout(() => {
+        if (!cancelled) setTyped(fullA);
+      }, 0);
+      return () => {
+        cancelled = true;
+        if (timerId) clearTimeout(timerId);
+      };
     }
-    let i = 0; let cancelled = false;
+    let i = 0;
     const tick = () => {
       if (cancelled) return;
       i = (i + 1) % (fullA.length + 30); // hold then loop
       setTyped(fullA.slice(0, Math.min(i, fullA.length)));
-      const delay = i >= fullA.length ? 1800 : 24 + Math.random() * 30;
-      setTimeout(tick, delay);
+      const delay = i >= fullA.length ? 1800 : 24 + ((i * 17) % 30);
+      timerId = setTimeout(tick, delay);
     };
-    tick();
-    return () => { cancelled = true; };
+    timerId = setTimeout(tick, 24);
+    return () => {
+      cancelled = true;
+      if (timerId) clearTimeout(timerId);
+    };
   }, []);
 
   return (
@@ -419,7 +430,7 @@ export function HeroDashboard() {
           <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <img src="/assets/logo-icon.png" width={24} height={24} decoding="async" style={{ width: 24, height: 24, borderRadius: 6 }} alt="" />
-              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · "I quit posting…"</span>
+              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · &ldquo;I quit posting&hellip;&rdquo;</span>
             </div>
             <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.coral }}>+3.4K likes</span>
           </div>

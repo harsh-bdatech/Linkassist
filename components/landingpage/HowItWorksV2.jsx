@@ -3,57 +3,27 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { V2 } from "./Tokens";
-import { ArrowRight, Bot, Search, Star, TrendUp, Users } from "./Icons";
+import { ArrowRight, Bot, MessageSq, Search, Star, TrendUp, Users } from "./Icons";
 import MiniPost from "./MiniPost";
 import { SectionHead, TypewriterWords } from "./SectionsA";
 import { startFreeTrial } from "@/lib/landingCta";
+import { HOW } from "@/lib/landingCopy";
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Build your User DNA",
-    desc: "Answer a few questions. Your positioning, voice, and goals are captured once — then used in every post.",
-    meta: "2 min setup",
-    icon: Users,
-    kind: "shot",
-    image: "/assets/illustrations/launch-campaign.png",
-    caption: "Voice, topics, and goals — captured once.",
-  },
-  {
-    n: "02",
-    title: "Never run out of ideas",
-    desc: "Fresh angles from your industry, audience, and competitors land every day — before you sit down to write.",
-    meta: "Daily",
-    icon: Search,
-    kind: "ideas",
-  },
-  {
-    n: "03",
-    title: "Write in your voice",
-    desc: "Turn any idea into a LinkedIn post in minutes. It sounds like you, not generic AI copy.",
-    meta: "Minutes",
-    icon: Bot,
-    kind: "write",
-  },
-  {
-    n: "04",
-    title: "Keep a swipe library",
-    desc: "Save the posts that work, organise them, and model the winners. Nothing good gets lost.",
-    meta: "Yours forever",
-    icon: Star,
-    kind: "library",
-  },
-  {
-    n: "05",
-    title: "Stay consistent",
-    desc: "Show up, engage, and let authority compound — until inbound finds you.",
-    meta: "Every week",
-    icon: TrendUp,
-    kind: "shot",
-    image: "/assets/illustrations/monthly-analytics.png",
-    caption: "Watch the flywheel in your analytics.",
-  },
+// Copy is approved and lives in lib/landingCopy; only the visuals belong here.
+const STEP_VISUALS = [
+  { meta: "2 min setup", icon: Users, kind: "shot", image: "/assets/illustrations/launch-campaign.png", caption: "Voice, topics, and goals — captured once." },
+  { meta: "Daily", icon: Search, kind: "ideas" },
+  { meta: "Minutes", icon: Bot, kind: "write" },
+  { meta: "Yours forever", icon: Star, kind: "library" },
+  { meta: "Every day", icon: MessageSq, kind: "engage" },
+  { meta: "Every week", icon: TrendUp, kind: "shot", image: "/assets/illustrations/monthly-analytics.png", caption: "Watch the flywheel in your analytics." },
 ];
+
+const STEPS = HOW.steps.map((s, i) => ({
+  ...s,
+  ...STEP_VISUALS[i],
+  n: String(i + 1).padStart(2, "0"),
+}));
 
 export function HowItWorksV2() {
   const [active, setActive] = useState(0);
@@ -111,9 +81,11 @@ export function HowItWorksV2() {
       className="scroll-mt-24 lg:scroll-mt-32"
       style={{ background: V2.creamDeep, position: "relative" }}
     >
+      {/* Pin height must track STEPS.length — the scroll maths divides by it. */}
       <div
         ref={pinRef}
-        className="relative h-[calc(5*100svh)]"
+        className="relative"
+        style={{ height: `calc(${STEPS.length} * 100svh)` }}
       >
         <div
         className="sticky top-0 flex items-center h-svh overflow-hidden"
@@ -145,14 +117,14 @@ export function HowItWorksV2() {
           <div className="relative w-full max-w-[1240px] mx-auto px-6 lg:px-10">
             <SectionHead
               center
-              eyebrow="How It Works"
+              eyebrow={HOW.eyebrow}
               title={
                 <>
-                  Your LinkedIn growth.{" "}
-                  <TypewriterWords text="Five steps." color={V2.coral} />
+                  {HOW.title}{" "}
+                  <TypewriterWords text={HOW.titleAccent} color={V2.coral} />
                 </>
               }
-              sub="Scroll to walk through each step — or click one."
+              sub={HOW.sub}
             />
 
             <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
@@ -581,6 +553,59 @@ function StepVisual({ step }) {
           >
             Sounds like you ✓
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (step.kind === "engage") {
+    const replies = [
+      { tone: "Agree + add", t: "The hiring bar point lands. We saw the same thing when we stopped over-indexing on years of experience." },
+      { tone: "Ask", t: "Curious how you handle this with a team that's already remote-first?" },
+      { tone: "Story", t: "We tried exactly this last quarter. The first month was ugly, the third changed everything." },
+    ];
+    return (
+      <div style={{ height: "100%", padding: "24px 20px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div style={{
+          background: "#fff", border: "1px solid rgba(15,20,26,0.08)", borderRadius: 14,
+          padding: "12px 14px", marginBottom: 12,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ width: 30, height: 30, borderRadius: 9999, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)", flexShrink: 0 }} />
+            <span>
+              <span style={{ display: "block", font: "600 12.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>Marc Bowen</span>
+              <span style={{ display: "block", font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Partner · posted 2h ago</span>
+            </span>
+          </div>
+          <p style={{ margin: "10px 0 0", font: "400 12.5px/1.5 var(--font-sans-brand)", color: "#374151" }}>
+            Most hiring problems are actually positioning problems in disguise.
+          </p>
+        </div>
+
+        <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: "#8B95A1", letterSpacing: ".1em", textTransform: "uppercase", margin: "0 4px 10px" }}>
+          Suggested replies
+        </div>
+        <div style={{ display: "grid", gap: 10 }}>
+          {replies.map((r, i) => (
+            <motion.div
+              key={r.tone}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.07 * i }}
+              style={{
+                background: "#fff", border: `1px solid ${i === 0 ? "rgba(10,102,194,0.35)" : "rgba(15,20,26,0.08)"}`,
+                borderRadius: 14, padding: "11px 13px",
+              }}
+            >
+              <span style={{
+                font: "600 10px/1 var(--font-sans-brand)", color: V2.blue, background: V2.coralTint,
+                padding: "4px 8px", borderRadius: 9999,
+              }}>
+                {r.tone}
+              </span>
+              <p style={{ margin: "9px 0 0", font: "400 12.5px/1.45 var(--font-sans-brand)", color: "#374151" }}>{r.t}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     );

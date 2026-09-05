@@ -479,7 +479,7 @@ export function SchedulingDemoV2({ density }) {
   return (
     <section className={padY} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 03 · The queue"
+        <SectionHead eyebrow="See It Working"
           title={<>Your week of posts, <TypewriterWords text="already written." color={V2.coral} /></>}
           sub="The composer drafts on Sunday. The queue fills the week. You glance, edit, or ignore — and they ship at peak time." />
 
@@ -633,7 +633,7 @@ export function AnalyticsV2({ density }) {
                   >
                     <g transform="translate(490 24)">
                       <rect x="0" y="0" width="160" height="34" rx="8" fill={V2.ink} />
-                      <text x="14" y="22" fill="#fff" style={{ font: "500 12px var(--font-sans-brand)" }}>"Hooks that worked" · 18.4k</text>
+                      <text x="14" y="22" fill="#fff" style={{ font: "500 12px var(--font-sans-brand)" }}>&ldquo;Hooks that worked&rdquo; · 18.4k</text>
                     </g>
                     <line x1="580" y1="60" x2="580" y2="34" stroke={V2.ink} strokeWidth="1.5" />
                   </motion.g>
@@ -686,7 +686,7 @@ export function AnalyticsV2({ density }) {
                 <div style={{ position: "relative", zIndex: 1 }}>
                   <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Top post this week</div>
                   <p style={{ marginTop: 10, font: "400 13.5px/1.5 var(--font-sans-brand)", color: V2.ink }}>
-                    "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓"
+                    &ldquo;I quit posting on LinkedIn for 6 months. Here&apos;s what nobody warned me about &darr;&rdquo;
                   </p>
                   <div style={{ marginTop: 12, display: "flex", gap: 16, font: "500 11.5px/1 var(--font-sans-brand)", color: "#525B66" }}>
                     <span><strong style={{ color: V2.ink }}>3.4K</strong> reactions</span>

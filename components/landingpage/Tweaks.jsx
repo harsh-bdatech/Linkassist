@@ -6,10 +6,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { V2 } from './Tokens';
+import { HERO } from '@/lib/landingCopy';
 
 export const TWEAK_DEFAULTS = {
-  "headline": "Grow your LinkedIn. Without the burnout.",
-  "headlineAccent": "Without the burnout.",
+  "headline": HERO.headline,
+  "headlineAccent": HERO.headlineAccent,
   "typePairing": "sans-serif",
   "heroVariant": "post-stack",
   "density": "airy"

@@ -5,9 +5,12 @@ import NavV2 from "./NavV2";
 import HeroV2 from "./HeroV2";
 import { LogoMarquee, FeaturesV2 } from "./SectionsA";
 import { HowItWorksV2 } from "./HowItWorksV2";
-import { SchedulingDemoV2, AnalyticsV2 } from "./SectionsB";
+import { SchedulingDemoV2 } from "./SectionsB";
 import { BeforeAfterV2 } from "./SectionsC";
 import { TestimonialsV2, FAQV2, CTAV2, FooterV2 } from "./SectionsD";
+import {
+  AlternativesV2, AudienceV2, CompareRowsV2, CostV2, DiagnosisV2, OutcomesV2, ProductV2,
+} from "./SectionsE";
 import { useTweaks, TweaksPanel, useEditModeAvailability } from "./Tweaks";
 import FramerScroll from "./FramerScroll";
 import FloatingScrollDock from "./FloatingScrollDock";
@@ -40,24 +43,49 @@ export default function LandingPageV2() {
           <LogoMarquee />
         </FramerScroll>
 
+        {/* Ch 01 — the problem, before any product talk. */}
+        <FramerScroll animation="scale-in">
+          <BeforeAfterV2 density={t.density} />
+        </FramerScroll>
+
         <FramerScroll animation="fade-up">
-          <FeaturesV2 density={t.density} />
+          <CostV2 />
+        </FramerScroll>
+
+        <FramerScroll animation="fade-up">
+          <DiagnosisV2 />
+        </FramerScroll>
+
+        <FramerScroll animation="fade-up">
+          <AlternativesV2 />
+        </FramerScroll>
+
+        <FramerScroll animation="fade-up">
+          <ProductV2 />
         </FramerScroll>
       </div>
 
       <HowItWorksV2 density={t.density} />
 
       <div className="overflow-x-clip">
+        <FramerScroll animation="fade-up">
+          <FeaturesV2 density={t.density} />
+        </FramerScroll>
+
         <FramerScroll animation="reveal-card">
           <SchedulingDemoV2 density={t.density} />
         </FramerScroll>
 
         <FramerScroll animation="fade-up">
-          <AnalyticsV2 density={t.density} />
+          <CompareRowsV2 />
         </FramerScroll>
 
-        <FramerScroll animation="scale-in">
-          <BeforeAfterV2 density={t.density} />
+        <FramerScroll animation="fade-up">
+          <OutcomesV2 />
+        </FramerScroll>
+
+        <FramerScroll animation="fade-up">
+          <AudienceV2 />
         </FramerScroll>
 
         <FramerScroll animation="fade-up">
