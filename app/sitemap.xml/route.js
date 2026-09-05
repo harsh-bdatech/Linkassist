@@ -2,12 +2,13 @@ import dbConnect from "@/lib/db";
 import Post from "@/lib/models/Post";
 import Category from "@/lib/models/Category";
 import Settings from "@/lib/models/Settings";
+import { projectFilter } from "@/lib/blogProject";
 
 export async function GET() {
   await dbConnect();
 
   // Get settings for sitemap configuration
-  const settings = await Settings.findOne();
+  const settings = await Settings.findOne(projectFilter());
 
   const sitemapIncludePosts = settings?.sitemapIncludePosts !== false;
   const sitemapIncludeCategories = settings?.sitemapIncludeCategories !== false;

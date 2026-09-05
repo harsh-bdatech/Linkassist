@@ -1,10 +1,11 @@
 import dbConnect from "@/lib/db";
 import Settings from "@/lib/models/Settings";
+import { projectFilter } from "@/lib/blogProject";
 
 export async function GET() {
   await dbConnect();
 
-  const settings = await Settings.findOne();
+  const settings = await Settings.findOne(projectFilter());
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
 
   // Use custom robots.txt from settings or default

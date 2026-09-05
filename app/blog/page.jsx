@@ -272,7 +272,7 @@ async function getPosts(page = 1, limit = MAX_POSTS, categorySlug = null) {
       const { unstable_cache } = await import("next/cache");
       const getSettings = unstable_cache(
         async () => {
-          const settings = await Settings.findOne()
+          const settings = await Settings.findOne(scope)
             .select("trendingThreshold")
             .lean();
           return settings?.trendingThreshold || 500;

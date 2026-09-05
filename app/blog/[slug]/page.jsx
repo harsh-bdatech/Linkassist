@@ -1,6 +1,7 @@
 import dbConnect from "@/lib/db";
 import Post from "@/lib/models/Post";
 import Settings from "@/lib/models/Settings";
+import { projectFilter } from "@/lib/blogProject";
 import { notFound } from "next/navigation";
 import MarketingShell from "@/components/landingpage/MarketingShell";
 import BlogPostClient from "./BlogPostClient";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const settings = await Settings.findOne();
+  const settings = await Settings.findOne(projectFilter());
   const separator = settings?.titleSeparator || "|";
   const siteName = settings?.siteName || "LinkAssist";
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
