@@ -1,119 +1,13 @@
-// SectionsC — BeforeAfterV2 and PricingV2.
+// SectionsC - BeforeAfterV2 and PricingV2.
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useMotionTemplate, animate, useTransform } from 'framer-motion';
 import { V2 } from './Tokens';
-import { Clock, ArrowRight } from './Icons';
+import { ArrowRight } from './Icons';
 import { SectionHead, TypewriterWords } from './SectionsA';
 import { GlassCircleButton } from './GlassCircleButton';
-
-// Reusable hook: fires a new "replayKey" every time the observed element
-// enters the viewport — including re-entering after scrolling away and back
-// UP or DOWN.
-function useScrollReplay(threshold = 0.3) {
-  const ref = useRef(null);
-  const [replayKey, setReplayKey] = useState(0);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    let wasVisible = false;
-
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !wasVisible) {
-          wasVisible = true;
-          setReplayKey((k) => k + 1);
-        } else if (!entry.isIntersecting) {
-          wasVisible = false;
-        }
-      },
-      { threshold }
-    );
-
-    obs.observe(node);
-    return () => obs.disconnect();
-  }, [threshold]);
-
-  return [ref, replayKey];
-}
-
-// Big Stat Counter component for 10x, 95%, 300%
-function BigStatCounter({ rawVal, label }) {
-  const suffix = rawVal.replace(/[0-9]/g, "");
-  const targetNum = parseInt(rawVal, 10);
-  const [currentNum, setCurrentNum] = useState(0);
-  const containerRef = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const node = containerRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !hasAnimated) {
-        setHasAnimated(true);
-        let start = 0;
-        const duration = 1000;
-        const stepTime = 16;
-        const steps = duration / stepTime;
-        const increment = targetNum / steps;
-        let curr = start;
-
-        const timer = setInterval(() => {
-          curr += increment;
-          if (curr >= targetNum) {
-            setCurrentNum(targetNum);
-            clearInterval(timer);
-          } else {
-            setCurrentNum(Math.floor(curr));
-          }
-        }, stepTime);
-
-        return () => clearInterval(timer);
-      }
-    }, { threshold: 0.1 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [targetNum, hasAnimated]);
-
-  return (
-    <div ref={containerRef} style={{ position: "relative", padding: "22px 4px" }}>
-      {/* Animated Expanding Top Accent Line */}
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: "2px",
-          background: "#2240c4ff",
-          transformOrigin: "left",
-        }}
-      />
-      <motion.div
-        initial={{ y: 12, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        style={{
-          font: "800 clamp(56px, 6vw, 84px)/0.9 var(--font-sans-brand)",
-          color: V2.coral,
-          letterSpacing: "-0.04em",
-        }}
-      >
-        {currentNum}{suffix}
-      </motion.div>
-      <div style={{ marginTop: 8, font: "500 15px/1.4 var(--font-sans-brand)", color: V2.ink }}>{label}</div>
-    </div>
-  );
-}
+import { PROBLEM } from '@/lib/landingCopy';
 
 // Pure Light Blue & Deep Blue Background Gradient Animation for AFTER card
 export function BackgroundGradientAnimation() {
@@ -123,7 +17,7 @@ export function BackgroundGradientAnimation() {
       background: "linear-gradient(135deg, #0B2545 0%, #003B73 50%, #081C38 100%)",
       transform: "translateZ(0)", willChange: "transform"
     }}>
-      {/* Orb 1 — Luminous Light Blue */}
+      {/* Orb 1 - Luminous Light Blue */}
       <motion.div
         animate={{
           x: ["-25%", "25%", "-25%"],
@@ -143,7 +37,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 2 — Deep Midnight Navy Blue */}
+      {/* Orb 2 - Deep Midnight Navy Blue */}
       <motion.div
         animate={{
           x: ["30%", "-20%", "30%"],
@@ -163,7 +57,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 3 — Bright Soft Light Blue */}
+      {/* Orb 3 - Bright Soft Light Blue */}
       <motion.div
         animate={{
           rotate: [0, 360],
@@ -182,7 +76,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 4 — Deep Ocean Blue */}
+      {/* Orb 4 - Deep Ocean Blue */}
       <motion.div
         animate={{
           x: ["-15%", "30%", "-15%"],
@@ -204,30 +98,18 @@ export function BackgroundGradientAnimation() {
   );
 }
 
-// 1) Before / After — side-by-side comparison with scroll-triggered animations.
+// Chapter 01 · The Problem - stuck vs winning, side by side.
 export function BeforeAfterV2({ density }) {
-  const before = [
-    "Stare at the composer for 40 minutes",
-    "Forget to post for 2 weeks straight",
-    "Recycle the same hook everyone uses",
-    "Lose your tone the moment you 'use AI'",
-    "No idea which post actually worked",
-  ];
-  const after = [
-    "Your queue refilled before Monday",
-    "20+ posts published this month without thinking",
-    "Hooks pulled from your own playbook",
-    "AI drafts that sound, finally, like you",
-    "One number: <strong>+412 followers</strong> this week",
-  ];
+  const before = PROBLEM.stuck;
+  const after = PROBLEM.winning;
   const padY = density === "compact" ? "pt-6 pb-2 md:py-16" : "pt-8 pb-4 md:py-24";
 
   return (
     <section className={padY} style={{ background: "#fff", overflow: "visible" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 05 · The shift"
-          title={<>Two months in, your <TypewriterWords text="LinkedIn life looks different." color={V2.coral} /></>}
-          sub="Same hours in the day. New shape to the week. The thing you used to dread becomes a 10-minute review." />
+        <SectionHead eyebrow={PROBLEM.eyebrow}
+          title={<>{PROBLEM.title} <TypewriterWords text={PROBLEM.titleAccent} color={V2.coral} /></>}
+          sub={PROBLEM.sub} />
 
         <div className="mt-6 md:mt-14 grid grid-cols-1 lg:grid-cols-2 gap-0" style={{ position: "relative" }}>
 
@@ -255,7 +137,7 @@ export function BeforeAfterV2({ density }) {
               style={{ display: "flex", alignItems: "center", gap: 10 }}
             >
               <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#9CA3AF" }} />
-              <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Before</span>
+              <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Most founders</span>
             </motion.div>
             <motion.h3
               initial={{ x: -8, opacity: 0 }}
@@ -264,7 +146,7 @@ export function BeforeAfterV2({ density }) {
               transition={{ duration: 0.25, ease: "easeOut" }}
               style={{ marginTop: 14, font: "700 26px/1.15 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.018em" }}
             >
-              Doing LinkedIn alone, in spare hours.
+              {PROBLEM.stuckHeading}
             </motion.h3>
             <ul style={{ marginTop: 22, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
               {before.map((t, i) => (
@@ -280,26 +162,10 @@ export function BeforeAfterV2({ density }) {
                   }}
                 >
                   <span style={{ flexShrink: 0, marginTop: 6, width: 10, height: 2, background: "#B8C2CC", borderRadius: 2 }} />
-                  <span style={{ textDecoration: "line-through", textDecorationColor: "rgba(15,20,26,0.18)" }}>{t}</span>
+                  <span>{t}</span>
                 </motion.li>
               ))}
             </ul>
-            <motion.div
-              initial={{ y: 6, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.25, delay: 0.12, ease: "easeOut" }}
-              style={{
-                marginTop: 22, padding: "12px 14px", borderRadius: 10, background: "#fff",
-                border: "1px solid rgba(15,20,26,0.06)",
-                font: "500 13px/1.4 var(--font-sans-brand)", color: "#525B66",
-                display: "inline-flex", alignItems: "center", gap: 8
-              }}
-            >
-              <Clock size={14} style={{ color: "#9CA3AF" }} />
-              <span>≈ <strong style={{ color: V2.ink }}>10 hrs / week</strong> in spare-time scrambling</span>
-            </motion.div>
-
             {/* Mobile glass arrow */}
             <div className="lg:hidden flex"
               style={{
@@ -327,7 +193,7 @@ export function BeforeAfterV2({ density }) {
             </div>
           </motion.div>
 
-          {/* Divider strip — desktop only */}
+          {/* Divider strip - desktop only */}
           <div aria-hidden className="hidden lg:flex"
             style={{
               position: "absolute", top: 0, bottom: 0, left: "calc(50% - 22px)",
@@ -379,7 +245,7 @@ export function BeforeAfterV2({ density }) {
                   width: 10, height: 10, borderRadius: 9999, background: "#fff",
                   boxShadow: `0 0 0 4px rgba(255,255,255,0.25)`
                 }} />
-                <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>After</span>
+                <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>The ones winning</span>
               </motion.div>
               <motion.h3
                 initial={{ x: 8, opacity: 0 }}
@@ -388,7 +254,7 @@ export function BeforeAfterV2({ density }) {
                 transition={{ duration: 0.25, ease: "easeOut" }}
                 style={{ marginTop: 14, font: "700 26px/1.15 var(--font-sans-brand)", color: "#fff", letterSpacing: "-0.018em" }}
               >
-                Doing LinkedIn with a quiet co-pilot.
+                {PROBLEM.winningHeading}
               </motion.h3>
               <ul style={{ marginTop: 22, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                 {after.map((t, i) => (
@@ -419,39 +285,13 @@ export function BeforeAfterV2({ density }) {
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </motion.span>
-                    <span dangerouslySetInnerHTML={{ __html: t }} />
+                    <span>{t}</span>
                   </motion.li>
                 ))}
               </ul>
-              <motion.div
-                initial={{ y: 6, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.25, delay: 0.15, ease: "easeOut" }}
-                style={{
-                  marginTop: 22, padding: "12px 14px", borderRadius: 10,
-                  background: "rgba(255, 255, 255, 0.12)",
-                  border: "1px solid rgba(255, 255, 255, 0.24)",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
-                  font: "500 13px/1.4 var(--font-sans-brand)", color: "rgba(255, 255, 255, 0.9)",
-                  display: "inline-flex", alignItems: "center", gap: 8,
-                  boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1)",
-                }}
-              >
-                <Clock size={14} style={{ color: "#fff" }} />
-                <span>≈ <strong style={{ color: "#fff" }}>22 min / week</strong> reviewing the queue</span>
-              </motion.div>
             </div>
           </motion.div>
 
-        </div>
-
-        {/* Big coral stats below — count-up animations */}
-        <div className="mt-6 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6">
-          <BigStatCounter rawVal="10×" label="Faster content creation" />
-          <BigStatCounter rawVal="95%" label="Less time on LinkedIn admin" />
-          <BigStatCounter rawVal="300%" label="Average reach in 90 days" />
         </div>
       </div>
     </section>
@@ -535,7 +375,7 @@ const AIGradientBorder = ({
   );
 };
 
-// Pricing tier card — mouse-tilt "wobble" + scroll-triggered entrance animation + rotating gradient AI border
+// Pricing tier card - mouse-tilt "wobble" + scroll-triggered entrance animation + rotating gradient AI border
 function PricingTierCard({ t, yearly, index }) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
@@ -731,4 +571,4 @@ function PricingTierCard({ t, yearly, index }) {
       </AIGradientBorder>
     </motion.div>
   );
-}
+}

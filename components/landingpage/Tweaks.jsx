@@ -1,4 +1,4 @@
-// Tweaks integration — exposes 4 controls for the redesign:
+// Tweaks integration - exposes 4 controls for the redesign:
 //   headline, type pairing (sans-only / sans + Instrument Serif),
 //   hero variant, density.
 // Tokens get persisted to disk via the host EDITMODE markers.
@@ -6,10 +6,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { V2 } from './Tokens';
+import { HERO } from '@/lib/landingCopy';
 
 export const TWEAK_DEFAULTS = {
-  "headline": "Grow your LinkedIn. Without the burnout.",
-  "headlineAccent": "Without the burnout.",
+  "headline": HERO.headline,
+  "headlineAccent": HERO.headlineAccent,
   "typePairing": "sans-serif",
   "heroVariant": "post-stack",
   "density": "airy"

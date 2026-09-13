@@ -1,4 +1,4 @@
-// ToolsSections — v2 free tools index: editorial hero, featured tool, six
+// ToolsSections - v2 free tools index: editorial hero, featured tool, six
 // numbered tool cards, coming-soon strip.
 "use client";
 
@@ -22,7 +22,7 @@ const TOOLS = [
     cta: "Score my profile", badge: "New",
     href: "/tools/linkedin-profile-optimizer" },
   { n: "04", icon: FileText, title: "About section writer",
-    desc: "Three versions of your About section, tuned to a goal — leads, hiring, or thought leadership.",
+    desc: "Three versions of your About section, tuned to a goal - leads, hiring, or thought leadership.",
     cta: "Write my About",
     href: "/tools/linkedin-summary-generator" },
   { n: "05", icon: Type, title: "Headline generator",
@@ -30,7 +30,7 @@ const TOOLS = [
     cta: "Generate headlines",
     href: "/tools/linkedin-headline-generator" },
   { n: "06", icon: AlignLeft, title: "Post formatter",
-    desc: "Turn a wall of text into a scannable LinkedIn post — short lines, breath, hooks.",
+    desc: "Turn a wall of text into a scannable LinkedIn post - short lines, breath, hooks.",
     cta: "Reformat a post",
     href: "/tools/linkedin-post-formatter" },
 ];
@@ -79,7 +79,7 @@ export function ToolsHeroV2() {
 
           <p style={{ marginTop: 22, maxWidth: 580,
                        font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
-            Free, unlimited, no-signup utilities. Use them once or daily — they're
+            Free, unlimited, no-signup utilities. Use them once or daily - they're
             the same engines that ship 4.1M posts a year inside LinkAssist.
           </p>
         </div>
@@ -113,7 +113,7 @@ export function ToolsHeroV2() {
   );
 }
 
-// Featured tool — big two-column card. Left: title + bullet + CTA.
+// Featured tool - big two-column card. Left: title + bullet + CTA.
 // Right: a mock "hook" stack to make the value visual.
 export function FeaturedTool() {
   const router = useRouter();
@@ -198,58 +198,21 @@ export function FeaturedTool() {
               </div>
             </div>
           </div>
-
-          {/* RIGHT — mini "hooks" preview */}
-          <div style={{ position: "relative", padding: "44px 40px",
-                          background: "rgba(255,255,255,0.04)",
-                          borderLeft: "1px solid rgba(255,255,255,0.06)" }}>
-            <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.85)",
-                            letterSpacing: ".18em", textTransform: "uppercase" }}>
-              Topic · "How founders should think about LinkedIn"
-            </div>
-            <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-              {hooks.map((h, i) => (
-                <div key={i} style={{
-                  background: i === 0 ? V2.cream : "rgba(255,255,255,0.06)",
-                  color: i === 0 ? V2.ink : "rgba(255,255,255,0.92)",
-                  borderRadius: 14, padding: "14px 16px",
-                  border: i === 0 ? "1px solid rgba(10,102,194,0.4)" : "1px solid rgba(255,255,255,0.06)",
-                  display: "flex", gap: 10, alignItems: "flex-start",
-                  font: "500 14px/1.4 var(--font-sans-brand)", letterSpacing: "-0.005em",
-                  boxShadow: i === 0 ? "0 12px 28px -16px rgba(10,102,194,0.55)" : "none",
-                }}>
-                  <span style={{
-                    flexShrink: 0,
-                    width: 22, height: 22, borderRadius: 9999,
-                    background: i === 0 ? "#fff" : "rgba(255,255,255,0.1)",
-                    color: i === 0 ? V2.coral : "rgba(255,255,255,0.7)",
-                    display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    font: "600 11px/1 var(--font-sans-brand)",
-                  }}>{i + 1}</span>
-                  <span style={{ textWrap: "pretty" }}>{h}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 8,
-                            font: "500 12.5px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
-              <RefreshCw size={14} /> Regenerate · ⌘ + ⏎
-            </div>
-          </div>
         </article>
       </div>
     </section>
   );
 }
 
-// Tools grid — six numbered editorial cards. Match the FeaturesV2 motion.
+// Tools grid - six numbered editorial cards. Match the FeaturesV2 motion.
 export function ToolsGrid() {
   return (
     <section style={{ background: "#fff", padding: "64px 0 96px" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 02 · The toolbox"
+          eyebrow="The toolbox"
           title={<>Every tool a <span style={{ color: V2.coral }}>tiny lever.</span></>}
-          sub="Each one solves a specific moment in your week — the blank composer, the long About section, the post that didn't render right."
+          sub="Each one solves a specific moment in your week - the blank composer, the long About section, the post that didn't render right."
         />
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -327,7 +290,7 @@ export function ToolsGrid() {
   );
 }
 
-// "Coming soon" — five chips, plus a "request a tool" affordance.
+// "Coming soon" - five chips, plus a "request a tool" affordance.
 export function ComingSoon() {
   const router = useRouter();
   return (
@@ -346,7 +309,7 @@ export function ComingSoon() {
             </h3>
             <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                           maxWidth: 540, textWrap: "pretty" }}>
-              The next batch — voted on by the people already using them.
+              The next batch - voted on by the people already using them.
               Got one you wish existed? Tell us, we'll ship it.
             </p>
           </div>

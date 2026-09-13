@@ -1,4 +1,4 @@
-// AboutPage — story, principles, team, timeline for the v2 redesign.
+// AboutPage - story, principles, team, timeline for the v2 redesign.
 // Uses the same warm cream + coral + ink language as the landing.
 "use client";
 
@@ -44,10 +44,10 @@ export function AboutHero() {
                      font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
           We started LinkAssist after the third year of half-finished drafts and
           "I'll post Monday" calendar blocks. One quiet assistant that plans, writes,
-          and ships your week — built so daily showup stops being a job.
+          and ships your week - built so daily showup stops being a job.
         </p>
 
-        {/* Three-word stack badge — matches the brand's signature rhythm */}
+        {/* Three-word stack badge - matches the brand's signature rhythm */}
         <div style={{ marginTop: 36, display: "flex", flexWrap: "wrap", gap: 10 }}>
           {[
             { w: "Effortless",   c: V2.ink },
@@ -72,9 +72,9 @@ export function Manifesto() {
     <section style={{ background: "#fff", padding: "96px 0" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 01 · The why"
+          eyebrow="The why"
           title={<>The most valuable real estate in B2B is a feed you <span style={{ color: V2.coral }}>actually show up on.</span></>}
-          sub="Everyone tells you to post on LinkedIn. Nobody tells you how to keep doing it for 200 days in a row. That gap — between intent and shipping — is the whole product."
+          sub="Everyone tells you to post on LinkedIn. Nobody tells you how to keep doing it for 200 days in a row. That gap - between intent and shipping - is the whole product."
         />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -82,7 +82,7 @@ export function Manifesto() {
             <p style={{ font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.012em",
                           textWrap: "pretty" }}>
               We don't want to be a "marketing tool." We want to be the quiet line
-              between Sunday-night intent and Monday-morning shipped — for
+              between Sunday-night intent and Monday-morning shipped - for
               twelve thousand founders, leaders, and creators who are too good
               at their craft to spend Tuesday afternoon staring at a composer.
             </p>
@@ -128,7 +128,7 @@ export function Manifesto() {
   );
 }
 
-// Numbers strip — bare, large, coral pop on each value.
+// Numbers strip - bare, large, coral pop on each value.
 export function NumbersStrip() {
   const stats = [
     { v: "12,000+", l: "Founders & creators shipping their week" },
@@ -155,23 +155,23 @@ export function NumbersStrip() {
   );
 }
 
-// Story — chronological pillars on a horizontal rail with a coral connector.
+// Story - chronological pillars on a horizontal rail with a coral connector.
 export function StoryTimeline() {
   const events = [
     { y: "2023", t: "The Sunday-night habit",
-      d: "Two co-founders, three failed posting habits, one shared frustration — a writing tool that ignored everything that came after the draft." },
+      d: "Two co-founders, three failed posting habits, one shared frustration - a writing tool that ignored everything that came after the draft." },
     { y: "2024", t: "First quiet customers",
       d: "Built the first calm queue for 40 founders in Bengaluru & Dubai. Most stopped opening LinkedIn after week two." },
     { y: "2025", t: "Style-matched AI ships",
-      d: "Trained on the user's actual past posts — not 'industry-best' templates. The first version that doesn't sound like the rest of the internet." },
+      d: "Trained on the user's actual past posts - not 'industry-best' templates. The first version that doesn't sound like the rest of the internet." },
     { y: "2026", t: "Twelve thousand consistent feeds",
-      d: "Today: 12,000+ accounts, 4.1M posts shipped, and a single product promise — you show up daily, without ever opening the app." },
+      d: "Today: 12,000+ accounts, 4.1M posts shipped, and a single product promise - you show up daily, without ever opening the app." },
   ];
   return (
     <section style={{ background: V2.cream, padding: "96px 0" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 02 · The story"
+          eyebrow="The story"
           title={<>Four years of quiet, daily, <span style={{ color: V2.coral }}>compounded showup.</span></>}
         />
 
@@ -204,23 +204,23 @@ export function StoryTimeline() {
   );
 }
 
-// Principles — four numbered editorial cards (same pattern as Features V2).
+// Principles - four numbered editorial cards (same pattern as Features V2).
 export function Principles() {
   const ps = [
     { n: "01", t: "Outcomes, not features",
       d: "We don't ship 'AI-powered.' We ship 'one post live by Tuesday.' Every release is judged on the user's calendar, not our changelog." },
     { n: "02", t: "Quiet over clever",
-      d: "No popups, no streaks, no gamification. The product should feel like a calm assistant — never a notifications app." },
+      d: "No popups, no streaks, no gamification. The product should feel like a calm assistant - never a notifications app." },
     { n: "03", t: "Inside LinkedIn's rules",
-      d: "Official auth. Human-like delays. No browser automation, ever. Your account stays clean — that's a hard rule, not a marketing line." },
+      d: "Official auth. Human-like delays. No browser automation, ever. Your account stays clean - that's a hard rule, not a marketing line." },
     { n: "04", t: "INR-first, globally fair",
-      d: "We price for India first because we ship for India first. ₹1,800/mo, ₹15,000/yr — same flat number whether you're in Bengaluru or Berlin." },
+      d: "We price for India first because we ship for India first. ₹1,800/mo, ₹15,000/yr - same flat number whether you're in Bengaluru or Berlin." },
   ];
   return (
     <section style={{ background: "#fff", padding: "96px 0" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 03 · The principles"
+          eyebrow="The principles"
           title={<>Four rules we won't <span style={{ color: V2.coral }}>break for growth.</span></>}
           sub="The shortest list we could agree on. Every product decision passes through it before it ships."
         />
@@ -261,7 +261,7 @@ export function Principles() {
 export function Team() {
   const team = [
     { name: "Aanya Verma", role: "Co-founder & CEO", loc: "Bengaluru", avatar: "/assets/testimonials/shweta.png", bio: "Sets the product promise. Previously ran content for two B2B SaaS teams who posted like it was a second job." },
-    { name: "Rohan Mehta", role: "Co-founder & CTO", loc: "Dubai", avatar: "/assets/testimonials/raj-shekhar.png", bio: "Builds the queue and LinkedIn auth. Obsessed with staying inside the rules — no scraping, ever." },
+    { name: "Rohan Mehta", role: "Co-founder & CTO", loc: "Dubai", avatar: "/assets/testimonials/raj-shekhar.png", bio: "Builds the queue and LinkedIn auth. Obsessed with staying inside the rules - no scraping, ever." },
     { name: "Pranav Prathi", role: "Head of Product", loc: "Bengaluru", avatar: "/assets/testimonials/pranav-prathi.png", bio: "Turns “I’ll post Monday” into a week that actually ships. Calendar first, features second." },
     { name: "Atul Kumar", role: "Engineering Lead", loc: "Remote", avatar: "/assets/testimonials/atul-gupta.png", bio: "Keeps drafts fast and the queue calm. If it adds a notification, it doesn’t ship." },
     { name: "Debasisa Pattanaik", role: "Design Lead", loc: "Remote", avatar: "/assets/testimonials/debasisa-pattanaik.png", bio: "Owns the surface you just scrolled. Quiet type, loud about spacing." },
@@ -273,8 +273,8 @@ export function Team() {
     <section style={{ background: "#fff", padding: "96px 0" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 04 · The people"
-          title={<>A small, opinionated team — and <span style={{ color: V2.coral }}>twelve thousand teachers.</span></>}
+          eyebrow="The people"
+          title={<>A small, opinionated team - and <span style={{ color: V2.coral }}>twelve thousand teachers.</span></>}
           sub="Seven people in three cities. Every release is tested with power users before it ships. If you want in, we’re hiring."
         />
 

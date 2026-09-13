@@ -1,91 +1,46 @@
 import { NextResponse } from "next/server";
 
-// Cache for redirects to avoid DB calls on every request
-let redirectsCache = null;
+// Redirects are managed in the Blog Desk CMS; cached per instance so every request does not hit it.
+const CACHE_TTL = 60_000;
+let redirectsCache = [];
 let redirectsCacheTime = 0;
-const CACHE_TTL = 60000; // 1 minute cache
 
 async function getRedirects() {
   const now = Date.now();
+  if (redirectsCacheTime && now - redirectsCacheTime < CACHE_TTL) return redirectsCache;
 
-  // Return cached redirects if still valid
-  if (redirectsCache && now - redirectsCacheTime < CACHE_TTL) {
-    return redirectsCache;
-  }
+  const base = process.env.BLOG_API_URL;
+  const key = process.env.BLOG_API_KEY;
+  if (!base || !key) return [];
 
   try {
-    // Fetch redirects from API (this runs in Edge runtime, can't use mongoose directly)
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-    const res = await fetch(`${baseUrl}/api/redirects/active`, {
+    const res = await fetch(`${base}/api/redirects/active`, {
+      headers: { Authorization: `Bearer ${key}` },
       cache: "no-store",
     });
-
     if (res.ok) {
       const data = await res.json();
       redirectsCache = data.redirects || [];
-      redirectsCacheTime = now;
-      return redirectsCache;
     }
   } catch (error) {
-    console.error("Error fetching redirects:", error);
+    console.error("Error fetching redirects:", error?.message);
   }
-
-  return [];
+  // Stamp on failure too, so a CMS outage costs one request a minute rather than one per page view.
+  redirectsCacheTime = now;
+  return redirectsCache;
 }
 
-// Next.js 16: proxy.ts replaces middleware.ts
-// The exported function must be named 'proxy'
 export default async function proxy(request) {
   const path = request.nextUrl.pathname;
-
-  // Skip API routes and static files
-  if (
-    path.startsWith("/api") ||
-    path.startsWith("/_next") ||
-    path.includes(".")
-  ) {
+  if (path.startsWith("/api") || path.startsWith("/_next") || path.includes(".")) {
     return NextResponse.next();
   }
 
-  // Check for redirects (only for non-admin routes)
-  if (!path.startsWith("/admin")) {
-    try {
-      const redirects = await getRedirects();
-      const redirect = redirects.find((r) => r.from === path);
-
-      if (redirect) {
-        const destinationUrl = redirect.to.startsWith("http")
-          ? redirect.to
-          : new URL(redirect.to, request.url).toString();
-
-        return NextResponse.redirect(destinationUrl, {
-          status: redirect.type === "301" ? 301 : 302,
-        });
-      }
-    } catch (error) {
-      console.error("Redirect check error:", error);
-    }
-  }
-
-  // Get the session token from cookies
-  const sessionToken =
-    request.cookies.get("next-auth.session-token")?.value ||
-    request.cookies.get("__Secure-next-auth.session-token")?.value;
-
-  // Protect admin routes (except login)
-  if (path.startsWith("/admin") && !path.startsWith("/admin/login")) {
-    if (!sessionToken) {
-      const loginUrl = new URL("/admin/login", request.url);
-      loginUrl.searchParams.set("callbackUrl", path);
-      return NextResponse.redirect(loginUrl);
-    }
-  }
-
-  // Redirect logged-in users away from login page
-  if (path === "/admin/login") {
-    if (sessionToken) {
-      return NextResponse.redirect(new URL("/admin/dashboard", request.url));
-    }
+  const redirect = (await getRedirects()).find((r) => r.from === path);
+  if (redirect?.to) {
+    const destination = redirect.to.startsWith("http") ? redirect.to : new URL(redirect.to, request.url);
+    const permanent = String(redirect.type ?? redirect.statusCode ?? "301") !== "302";
+    return NextResponse.redirect(destination, permanent ? 301 : 302);
   }
 
   return NextResponse.next();

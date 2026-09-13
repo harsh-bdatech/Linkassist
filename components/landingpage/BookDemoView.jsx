@@ -77,7 +77,7 @@ export default function BookDemoView() {
               textWrap: "pretty",
             }}
           >
-            A live 20-minute walkthrough — not a recording, not a sales deck.
+            A live 20-minute walkthrough - not a recording, not a sales deck.
           </p>
 
           <ul

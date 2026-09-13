@@ -8,7 +8,6 @@ import { useToast } from "@/components/ui/use-toast";
 import {
   Calendar,
   Clock,
-  Eye,
   Twitter,
   Linkedin,
   Facebook,
@@ -19,36 +18,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-// Extract headings from HTML content for TOC
-function extractHeadings(htmlContent) {
-  if (!htmlContent) return [];
+// Category is a name string in list payloads and may be an object on the enriched post.
+const categoryName = (c) => (typeof c === "string" ? c : c?.name) || null;
+const categorySlug = (c) => (typeof c === "string" ? null : c?.slug) || null;
 
-  const headings = [];
-  const regex = /<h2[^>]*(?:id="([^"]*)")?[^>]*>(.*?)<\/h2>/gi;
-  let match;
-  let index = 0;
-
-  while ((match = regex.exec(htmlContent)) !== null) {
-    const id = match[1] || `heading-${index}`;
-    const text = match[2].replace(/<[^>]*>/g, ""); // Strip nested HTML
-    headings.push({ id, text });
-    index++;
-  }
-
-  return headings;
-}
-
-// Add IDs to h2 tags in content
-function addHeadingIds(htmlContent) {
-  if (!htmlContent) return "";
-
-  let index = 0;
-  return htmlContent.replace(/<h2([^>]*)>/gi, (match, attrs) => {
-    if (attrs.includes("id=")) return match;
-    const id = `heading-${index++}`;
-    return `<h2${attrs} id="${id}">`;
-  });
-}
+const eyebrow = {
+  font: "600 11px/1 var(--font-sans-brand), sans-serif", color: V2.coral,
+  letterSpacing: ".18em", textTransform: "uppercase",
+};
 
 const metaChip = {
   display: "inline-flex",
@@ -105,40 +82,37 @@ export default function BlogPostClient({ post, relatedPosts }) {
   const [activeHeading, setActiveHeading] = useState("");
   const { toast } = useToast();
 
-  const tableOfContents = extractHeadings(post.content);
-  const processedContent = addHeadingIds(post.content);
+  const postUrl = post.canonicalUrl || post.url;
+  const authorName = post.author?.name || BLOG_AUTHOR;
+  const catName = categoryName(post.category);
+  const catSlug = categorySlug(post.category);
+  const readingTime = Math.max(1, post.readingTime || 1);
+  // Heading ids are already in post.content; the TOC must link to them, never invent its own.
+  const tableOfContents = (post.headings || []).filter((h) => h.id && (h.level === 2 || h.level === 3));
+  const faqs = (post.faqs || [])
+    .map((f) => ({ q: f.question || f.q, a: f.answer || f.a }))
+    .filter((f) => f.q && f.a);
+  const takeaways = (post.keyTakeaways || []).filter(Boolean);
 
   const shareTargets = [
     { key: "twitter", label: "Share on X",
-      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(post.postUrl)}`,
+      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(postUrl)}`,
       icon: Twitter },
     { key: "linkedin", label: "Share on LinkedIn",
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(post.postUrl)}`,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`,
       icon: Linkedin },
     { key: "facebook", label: "Share on Facebook",
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(post.postUrl)}`,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
       icon: Facebook },
   ];
 
-  // Track view count - non-blocking with sendBeacon
+  // View ping goes through our own route so the CMS key never reaches the browser.
   useEffect(() => {
-    // Use sendBeacon for reliable tracking without blocking page render
-    if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-      try {
-        const url = `/api/posts/${post.slug}/views`;
-        navigator.sendBeacon(url);
-      } catch (error) {
-        console.error("Failed to track view:", error);
-      }
-    } else {
-      // Fallback for older browsers - fire and forget with fetch
-      fetch(`/api/posts/${post.slug}/views`, {
-        method: "POST",
-        keepalive: true, // Keep connection alive even if page unloads
-      }).catch(() => {
-        // Silently fail - don't block page functionality
-      });
-    }
+    const url = `/api/blog/views/${encodeURIComponent(post.slug)}`;
+    try {
+      if (navigator.sendBeacon?.(url)) return;
+    } catch {}
+    fetch(url, { method: "POST", keepalive: true }).catch(() => {});
   }, [post.slug]);
 
   useEffect(() => {
@@ -173,7 +147,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
   const copyArticleAsMarkdown = async () => {
     let markdown = `# ${post.title}\n\n`;
-    markdown += `**Author:** ${BLOG_AUTHOR}\n`;
+    markdown += `**Author:** ${authorName}\n`;
     markdown += `**Date:** ${new Date(post.publishedAt).toLocaleDateString(
       "en-US",
       {
@@ -182,13 +156,13 @@ export default function BlogPostClient({ post, relatedPosts }) {
         year: "numeric",
       }
     )}\n`;
-    markdown += `**Category:** ${post.category?.name || "General"}\n`;
-    markdown += `**Read Time:** ${post.readingTime} min\n`;
-    markdown += `**Source:** ${post.postUrl}\n\n`;
+    markdown += `**Category:** ${catName || "General"}\n`;
+    markdown += `**Read Time:** ${readingTime} min\n`;
+    markdown += `**Source:** ${postUrl}\n\n`;
     markdown += `---\n\n`;
 
     // Strip HTML and convert to markdown-like format
-    const textContent = post.content
+    const textContent = (post.content || "")
       .replace(/<h2[^>]*>(.*?)<\/h2>/gi, "\n## $1\n\n")
       .replace(/<h3[^>]*>(.*?)<\/h3>/gi, "\n### $1\n\n")
       .replace(/<p[^>]*>(.*?)<\/p>/gi, "$1\n\n")
@@ -213,7 +187,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
   return (
     <>
-      {/* Reading progress — sits below the nav */}
+      {/* Reading progress - sits below the nav */}
       <div className="fixed top-16 left-0 right-0 z-40" style={{ height: 3, background: "rgba(15,20,26,0.06)" }}>
         <div style={{
           height: "100%", width: `${readingProgress}%`,
@@ -239,11 +213,11 @@ export default function BlogPostClient({ post, relatedPosts }) {
                  style={{ font: "500 12.5px/1 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
               <Link href="/blog" style={{ color: "#525B66", textDecoration: "none" }}>Blog</Link>
               <span>›</span>
-              <span style={{ color: V2.coral }}>{post.category?.name || "General"}</span>
+              <span style={{ color: V2.coral }}>{catName || "General"}</span>
             </nav>
 
-            {post.category && (
-              <Link href={`/blog?category=${post.category.slug}`}
+            {catName && (
+              <Link href={catSlug ? `/blog?category=${catSlug}` : "/blog"}
                     className="inline-block" style={{ marginTop: 20, textDecoration: "none" }}>
                 <span style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
@@ -253,7 +227,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                   color: V2.coralPress, letterSpacing: ".06em", textTransform: "uppercase",
                 }}>
                   <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
-                  {post.category.name}
+                  {catName}
                 </span>
               </Link>
             )}
@@ -292,7 +266,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 </span>
                 <div>
                   <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand), sans-serif", color: V2.ink }}>
-                    {BLOG_AUTHOR}
+                    {authorName}
                   </div>
                   <div style={{ font: "400 12px/1.3 var(--font-sans-brand), sans-serif", color: "#8B95A1" }}>
                     Author
@@ -301,11 +275,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
               </div>
 
               <span style={metaChip}><Calendar className="w-4 h-4" style={{ color: V2.coral }} />{formattedDate}</span>
-              <span style={metaChip}><Clock className="w-4 h-4" style={{ color: V2.coral }} />{post.readingTime} min read</span>
-              <span style={metaChip}>
-                <Eye className="w-4 h-4" style={{ color: V2.coral }} />
-                {post.views > 1000 ? `${(post.views / 1000).toFixed(1)}K` : post.views} views
-              </span>
+              <span style={metaChip}><Clock className="w-4 h-4" style={{ color: V2.coral }} />{readingTime} min read</span>
 
               <div className="flex items-center gap-2" style={{ marginLeft: "auto" }}>
                 {shareTargets.map(({ key, label, href, icon: Icon }) => (
@@ -316,7 +286,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 <ShareButton
                   label="Copy link"
                   onClick={() => {
-                    navigator.clipboard.writeText(post.postUrl);
+                    navigator.clipboard.writeText(postUrl);
                     toast({
                       title: "Link copied!",
                       description: "Share link has been copied to clipboard.",
@@ -350,7 +320,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
             )}
 
             <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
-              {/* Table of contents — only earns its space on a long post */}
+              {/* Table of contents - only earns its space on a long post */}
               {tableOfContents.length > 1 ? (
                 <aside className="hidden lg:block">
                   <div style={{ position: "sticky", top: 104 }}>
@@ -361,13 +331,13 @@ export default function BlogPostClient({ post, relatedPosts }) {
                       On this page
                     </div>
                     <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
-                      {tableOfContents.map(({ id, text }) => {
+                      {tableOfContents.map(({ id, text, level }) => {
                         const on = activeHeading === id;
                         return (
                           <li key={id} style={{ marginBottom: 2 }}>
                             <a href={`#${id}`}
                                style={{
-                                 display: "block", padding: "7px 0 7px 14px",
+                                 display: "block", padding: `7px 0 7px ${level === 3 ? 26 : 14}px`,
                                  borderLeft: `2px solid ${on ? V2.coral : "rgba(15,20,26,0.10)"}`,
                                  font: `${on ? 600 : 400} 13px/1.45 var(--font-sans-brand), sans-serif`,
                                  color: on ? V2.ink : "#8B95A1",
@@ -386,7 +356,55 @@ export default function BlogPostClient({ post, relatedPosts }) {
               )}
 
               <article style={{ maxWidth: 720 }}>
-                <div className="blog-v2" dangerouslySetInnerHTML={{ __html: processedContent }} />
+                {post.answerSummary && (
+                  <div style={{
+                    marginBottom: 32, padding: "22px 24px", borderRadius: 18,
+                    background: V2.cream, border: "1px solid rgba(15,20,26,0.08)",
+                  }}>
+                    <div style={eyebrow}>The short answer</div>
+                    <p style={{ marginTop: 12, font: "500 16.5px/1.65 var(--font-sans-brand), sans-serif", color: V2.ink }}>
+                      {post.answerSummary}
+                    </p>
+                  </div>
+                )}
+
+                {takeaways.length > 0 && (
+                  <div style={{
+                    marginBottom: 40, padding: "22px 24px", borderRadius: 18,
+                    background: "#fff", border: "1px solid rgba(15,20,26,0.10)",
+                  }}>
+                    <div style={eyebrow}>Key takeaways</div>
+                    <ul style={{ margin: "14px 0 0", paddingLeft: 20 }}>
+                      {takeaways.map((t, i) => (
+                        <li key={i} style={{ marginTop: i ? 8 : 0, font: "400 15.5px/1.6 var(--font-sans-brand), sans-serif", color: "#3D4753" }}>
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="blog-v2" dangerouslySetInnerHTML={{ __html: post.content || "" }} />
+
+                {faqs.length > 0 && (
+                  <section aria-labelledby="faq-heading" style={{ marginTop: 56 }}>
+                    <div style={eyebrow}>FAQ</div>
+                    <h2 id="faq-heading" style={{
+                      marginTop: 12, font: "800 clamp(1.4rem,2.4vw,1.8rem)/1.2 var(--font-sans-brand), sans-serif",
+                      color: V2.ink, letterSpacing: "-0.02em",
+                    }}>
+                      Frequently asked questions
+                    </h2>
+                    <div style={{ marginTop: 20 }}>
+                      {faqs.map((f, i) => (
+                        <div key={i} style={{ padding: "18px 0", borderTop: "1px solid rgba(15,20,26,0.08)" }}>
+                          <h3 style={{ font: "700 16.5px/1.4 var(--font-sans-brand), sans-serif", color: V2.ink }}>{f.q}</h3>
+                          <p style={{ marginTop: 8, font: "400 15.5px/1.65 var(--font-sans-brand), sans-serif", color: "#3D4753" }}>{f.a}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
                 {post.tags && post.tags.length > 0 && (
                   <div style={{ marginTop: 48, paddingTop: 28, borderTop: "1px solid rgba(15,20,26,0.08)" }}>
@@ -454,7 +472,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ marginTop: 32 }}>
                 {relatedPosts.map((relatedPost) => (
-                  <Link key={relatedPost._id} href={`/blog/${relatedPost.slug}`}
+                  <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`}
                         className="group"
                         style={{
                           display: "block", textDecoration: "none",
@@ -488,14 +506,14 @@ export default function BlogPostClient({ post, relatedPosts }) {
                           </span>
                         </div>
                       )}
-                      {relatedPost.category && (
+                      {categoryName(relatedPost.category) && (
                         <span style={{
                           position: "absolute", bottom: 12, left: 12,
                           padding: "5px 11px", borderRadius: 9999,
                           background: V2.coral, color: "#fff",
                           font: "600 11px/1 var(--font-sans-brand), sans-serif",
                         }}>
-                          {relatedPost.category.name}
+                          {categoryName(relatedPost.category)}
                         </span>
                       )}
                     </div>

@@ -124,7 +124,7 @@
   }
 }
 
-/* Scoped V2 palette for /tools — leaves the sitewide gray shadcn theme alone */
+/* Scoped V2 palette for /tools - leaves the sitewide gray shadcn theme alone */
 .tools-v2-theme {
   --background: #F8FBFF;
   --foreground: #0F141A;

@@ -2,12 +2,12 @@ import { InteriorPage, WhitePanel, TrialButton } from "@/components/landingpage/
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Integrations — LinkAssist",
+  title: "Integrations - LinkAssist",
   description: "LinkAssist connects through official LinkedIn authentication. See what’s available now and what’s on the roadmap.",
 };
 
 const NOW = [
-  { t: "LinkedIn (official)", d: "Personal, Premium, Sales Navigator, or Recruiter — connected with LinkedIn’s official authentication." },
+  { t: "LinkedIn (official)", d: "Personal, Premium, Sales Navigator, or Recruiter - connected with LinkedIn’s official authentication." },
   { t: "Scheduling queue", d: "Approve, edit, or skip posts up to the minute they go live. No extra calendar app." },
   { t: "Analytics", d: "Reactions, comments, and cadence in one place so you know what to write next." },
 ];

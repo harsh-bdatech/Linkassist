@@ -20,15 +20,6 @@ const nextConfig = {
         ],
       },
       {
-        source: "/api/posts/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, s-maxage=600, stale-while-revalidate=1200",
-          },
-        ],
-      },
-      {
         source: "/about",
         headers: [
           {

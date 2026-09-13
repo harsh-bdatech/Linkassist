@@ -1,4 +1,4 @@
-// PageNav — sibling of NavV2 used by the sub-pages (About / Blog / Tools).
+// PageNav - sibling of NavV2 used by the sub-pages (About / Blog / Tools).
 // Same chrome and motion as NavV2, but link targets are Next.js routes.
 // Pass `active` to highlight the current item.
 "use client";

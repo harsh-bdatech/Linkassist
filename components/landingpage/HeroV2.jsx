@@ -1,11 +1,11 @@
-// HeroV2 — two-column. Left: huge editorial headline + sub + CTAs +
+// HeroV2 - two-column. Left: huge editorial headline + sub + CTAs +
 // trust strip. Right: one of 4 product visualisations (controlled by Tweaks).
 //
 // Visualisations:
-//   "post-stack" — 3 floating LinkedIn post cards with a type-on animation
-//   "dashboard"  — tilted analytics dashboard mock
-//   "calendar"   — week grid with scheduled post chips
-//   "numbers"    — 10x / 95% / 300% poster tiles
+//   "post-stack" - 3 floating LinkedIn post cards with a type-on animation
+//   "dashboard"  - tilted analytics dashboard mock
+//   "calendar"   - week grid with scheduled post chips
+//   "numbers"    - 10x / 95% / 300% poster tiles
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -14,10 +14,9 @@ import { V2, Accent } from './Tokens';
 import MiniPost from './MiniPost';
 import { TypewriterWords } from './SectionsA';
 import { startFreeTrial } from "@/lib/landingCta";
-import { useRouter } from "next/navigation";
+import { HERO } from "@/lib/landingCopy";
 
 export default function HeroV2({ headline, headlineAccent, typePairing, variant, density }) {
-  const router = useRouter();
   const accent = headlineAccent || "";
   const before = accent && headline.includes(accent)
     ? headline.slice(0, headline.indexOf(accent))
@@ -26,7 +25,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
     ? headline.slice(headline.indexOf(accent) + accent.length)
     : "";
 
-  const pady = density === "compact" ? "pt-28 pb-8 lg:pt-36 lg:pb-16" : "pt-32 pb-12 lg:pt-40 lg:pb-28";
+  const pady = density === "compact" ? "pt-24 pb-8 lg:pt-28 lg:pb-16" : "pt-24 pb-12 lg:pt-28 lg:pb-28";
 
   return (
     <section className={`relative overflow-hidden ${pady}`}
@@ -46,10 +45,9 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
         }} />
       </div>
 
-      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        {/* LEFT — copy column */}
-        <div className="lg:col-span-6 xl:col-span-7">
+        <div className="lg:col-span-12 mx-auto flex flex-col items-center text-center" style={{ maxWidth: 1400 }}>
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "4px 10px 4px 4px", borderRadius: 9999,
@@ -64,7 +62,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             }}>
               NEW
             </span>
-            Style-matched AI now lives inside every post.
+            {HERO.badge}
           </div>
 
           <h1 style={{
@@ -86,17 +84,24 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
           </h1>
 
           <p style={{
-            marginTop: 22, maxWidth: 560,
-            font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty"
+            marginTop: 20, maxWidth: 860, marginInline: "auto",
+            font: "600 clamp(17px, 1.9vw, 21px)/1.4 var(--font-sans-brand)", color: "#1C2A3D",
+            letterSpacing: "-0.01em", textWrap: "pretty"
           }}>
-            One quiet assistant that plans, writes, and schedules your LinkedIn
-            week — so you show up every day without ever opening the app.
+            {HERO.subhead}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto" style={{ marginTop: 28 }}>
+          <p style={{
+            marginTop: 14, maxWidth: 860, marginInline: "auto",
+            font: "400 17px/1.6 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty"
+          }}>
+            {HERO.lead}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto" style={{ marginTop: 28 }}>
             <motion.button
               type="button"
-              onClick={() => startFreeTrial("Hero")}
+              onClick={() => startFreeTrial("Hero", HERO.ctaPrimary)}
               whileHover="hover"
               whileTap={{ scale: 0.96 }}
               animate={{
@@ -129,7 +134,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
                   pointerEvents: "none",
                 }}
               />
-              <span style={{ position: "relative", zIndex: 1 }}>Start free for 7 days</span>
+              <span style={{ position: "relative", zIndex: 1 }}>{HERO.ctaPrimary}</span>
               <motion.span
                 variants={{
                   hover: { x: 4 }
@@ -145,9 +150,8 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
                   strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </motion.span>
             </motion.button>
-            <button
-              type="button"
-              onClick={() => router.push("/book-a-demo")}
+            <a
+              href="#how-it-works"
               style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
               background: "transparent", color: V2.ink,
@@ -162,19 +166,15 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
               }}>
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20" /></svg>
               </span>
-              Watch 90-second demo
-            </button>
+              {HERO.ctaSecondary}
+            </a>
           </div>
 
           <div style={{
-            marginTop: 28, display: "flex", flexWrap: "wrap", gap: 20,
+            marginTop: 28, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20,
             font: "400 13px/1.4 var(--font-sans-brand)", color: "#525B66"
           }}>
-            {[
-              "No credit card",
-              "Cancel anytime",
-              "Compliant with LinkedIn",
-            ].map((t) => (
+            {HERO.reassure.map((t) => (
               <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={V2.coral}
                   strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -184,175 +184,11 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             ))}
           </div>
         </div>
-
-        {/* RIGHT — visualisation */}
-        <div className="lg:col-span-6 xl:col-span-5" style={{ position: "relative", minHeight: 460 }}>
-          {variant === "post-stack" && <HeroPostStack />}
-          {variant === "dashboard" && <HeroDashboard />}
-          {variant === "calendar" && <HeroCalendar />}
-          {variant === "numbers" && <HeroNumbers />}
-        </div>
       </div>
     </section>
   );
 }
 
-// --- Variant 1: animated stack of post cards ---
-export function HeroPostStack() {
-  const fullA = "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓";
-  const fullB = "After 3 years of consulting, I've seen one pattern in every founder who scaled past $1M ARR.";
-  const fullC = "We just shipped the messiest launch of our lives. It worked anyway. The 4 lessons:";
-
-  const [typed, setTyped] = useState("");
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setTyped(fullA);
-      return;
-    }
-    let i = 0; let cancelled = false;
-    const tick = () => {
-      if (cancelled) return;
-      i = (i + 1) % (fullA.length + 30); // hold then loop
-      setTyped(fullA.slice(0, Math.min(i, fullA.length)));
-      const delay = i >= fullA.length ? 1800 : 24 + Math.random() * 30;
-      setTimeout(tick, delay);
-    };
-    tick();
-    return () => { cancelled = true; };
-  }, []);
-
-  return (
-    <>
-      {/* Desktop view — original absolute card stack with floating bob */}
-      <div className="hidden lg:flex lg:justify-end relative" style={{ width: "100%", height: 520 }}>
-        <div className="lg:scale-65 xl:scale-100 origin-right shrink-0 lg:-mr-16 xl:-mr-20" style={{ width: 550, height: 520, position: "relative" }}>
-          {/* Back/under card (Aanya) */}
-          <div
-            className="lc-card lc-float-a"
-            style={{ position: "absolute", top: 15, left: -30, zIndex: 1, "--r": "-3deg" }}
-          >
-            <MiniPost name="Aanya Mehta" role="Solopreneur · 47k followers"
-              avatar="/assets/testimonials/prashum-lucky.png"
-              time="3h" body={fullB} likes="3.4K" comments="212" width={280} />
-          </div>
-          {/* Middle/over card (Marc) */}
-          <div
-            className="lc-card lc-float-b"
-            style={{ position: "absolute", top: 60, left: 270, opacity: 0.95, zIndex: 2, "--r": "4deg" }}
-          >
-            <MiniPost name="Marc Bowen" role="Partner, Atlas Ventures"
-              avatar="/assets/testimonials/pranav-prathi.png"
-              time="Tomorrow · 9:00 AM" pinned body={fullC} likes="—" comments="—" width={280} />
-          </div>
-          {/* Front card — animated typing (Composer) */}
-          <div
-            className="lc-card lc-float-c"
-            style={{
-              position: "absolute", top: 270, left: 60, zIndex: 3, "--r": "1deg",
-              filter: "drop-shadow(0 24px 40px rgba(15,20,26,0.18))"
-            }}
-          >
-            <div style={{ position: "relative" }}>
-              <MiniPost name="LinkAssist Composer" role="Drafting · style: 'Aanya M.'"
-                avatar="/assets/logo-icon.png"
-                time="Just now" pinned width={280}
-                body={
-                  <>
-                    {typed}
-                    <span style={{
-                      display: "inline-block", width: 2, height: 16, marginLeft: 2,
-                      background: V2.ink, verticalAlign: "text-bottom",
-                      animation: "lcBlink 1s steps(2,start) infinite"
-                    }} />
-                  </>
-                }
-                likes="—" comments="—" />
-              {/* Floating "AI is writing" chip */}
-              <div style={{
-                position: "absolute", top: -14, right: -14, padding: "6px 12px",
-                borderRadius: 9999, background: V2.coral, color: "#fff",
-                font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
-                boxShadow: "0 10px 24px -8px rgba(10,102,194,0.5)",
-                display: "inline-flex", alignItems: "center", gap: 6
-              }}>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10 z" /></svg>
-                AI is writing
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile/Tablet view — stacked cards with subtle tilt */}
-      <div className="lg:hidden flex flex-col gap-8 items-center w-full py-6">
-        {/* Card 1 (Aanya) */}
-        <div className="lc-card lc-float-a w-full max-w-[320px] filter drop-shadow-sm" style={{ "--r": "-1.5deg" }}>
-          <MiniPost name="Aanya Mehta" role="Solopreneur · 47k followers"
-            avatar="/assets/testimonials/prashum-lucky.png"
-            time="3h" body={fullB} likes="3.4K" comments="212" width="100%" />
-        </div>
-        {/* Card 2 (Marc) */}
-        <div className="lc-card lc-float-b w-full max-w-[320px] filter drop-shadow-sm" style={{ "--r": "1.5deg" }}>
-          <MiniPost name="Marc Bowen" role="Partner, Atlas Ventures"
-            avatar="/assets/testimonials/pranav-prathi.png"
-            time="Tomorrow · 9:00 AM" pinned body={fullC} likes="—" comments="—" width="100%" />
-        </div>
-        {/* Card 3 (Composer) */}
-        <div className="lc-card lc-float-c w-full max-w-[320px] relative filter drop-shadow-md" style={{ "--r": "-1deg" }}>
-          <div style={{ position: "relative" }}>
-            <MiniPost name="LinkAssist Composer" role="Drafting · style: 'Aanya M.'"
-              avatar="/assets/logo-icon.png"
-              time="Just now" pinned width="100%"
-              body={
-                <>
-                  {typed}
-                  <span style={{
-                    display: "inline-block", width: 2, height: 16, marginLeft: 2,
-                    background: V2.ink, verticalAlign: "text-bottom",
-                    animation: "lcBlink 1s steps(2,start) infinite"
-                  }} />
-                </>
-              }
-              likes="—" comments="—" />
-            {/* Floating "AI is writing" chip */}
-            <div style={{
-              position: "absolute", top: -14, right: -10, padding: "6px 12px",
-              borderRadius: 9999, background: V2.coral, color: "#fff",
-              font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
-              boxShadow: "0 10px 24px -8px rgba(10,102,194,0.5)",
-              display: "inline-flex", alignItems: "center", gap: 6
-            }}>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10 z" /></svg>
-              AI is writing
-            </div>
-          </div>
-        </div>
-      </div>
-      <style>{`
-        @keyframes lcBlink { 50% { opacity: 0 } }
-
-        /* Idle float — gentle continuous bob around each card's own tilt */
-        @keyframes lcFloat {
-          0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
-          50%      { transform: rotate(var(--r, 0deg)) translateY(-8px); }
-        }
-
-        .lc-card {
-          transform: rotate(var(--r, 0deg));
-          animation: lcFloat 4.5s ease-in-out infinite;
-          transition: box-shadow .3s ease;
-          will-change: transform;
-        }
-
-        .lc-float-a { animation-delay: 0s; }
-        .lc-float-b { animation-delay: 1.4s; }
-        .lc-float-c { animation-delay: 0.7s; }
-      `}</style>
-    </>
-  );
-}
 
 // --- Variant 2: tilted dashboard
 export function HeroDashboard() {
@@ -419,7 +255,7 @@ export function HeroDashboard() {
           <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <img src="/assets/logo-icon.png" width={24} height={24} decoding="async" style={{ width: 24, height: 24, borderRadius: 6 }} alt="" />
-              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · "I quit posting…"</span>
+              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · &ldquo;I quit posting&hellip;&rdquo;</span>
             </div>
             <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.coral }}>+3.4K likes</span>
           </div>

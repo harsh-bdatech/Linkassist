@@ -5,7 +5,7 @@ export const revalidate = 300;
 const APP_ORIGIN = process.env.APP_ORIGIN || "https://app.linkassist.ai";
 
 export const metadata = {
-  title: "Pricing — LinkAssist",
+  title: "Pricing - LinkAssist",
   description:
     "Simple, transparent LinkedIn automation pricing. Starter and Growth plans with a 7-day free trial, billed monthly, quarterly, or yearly.",
 };

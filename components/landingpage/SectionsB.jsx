@@ -1,4 +1,4 @@
-// SectionsB — SchedulingDemoV2 (live scrolling LinkedIn feed + calendar)
+// SectionsB - SchedulingDemoV2 (live scrolling LinkedIn feed + calendar)
 // and AnalyticsV2 (hand-built animated mini dashboard).
 "use client";
 
@@ -11,7 +11,7 @@ import FramerScroll from './FramerScroll';
 import GlassSurface from './GlassSurface';
 
 // Reusable hook: fires a new "replayKey" every time the observed element
-// enters the viewport — including re-entering after scrolling away and back
+// enters the viewport - including re-entering after scrolling away and back
 // UP or DOWN. Used to replay SVG line draws, bar heights, and count-up tickers.
 function useScrollReplay(threshold = 0.3) {
   const ref = useRef(null);
@@ -97,7 +97,7 @@ function CountUpStat({ value, label }) {
   );
 }
 
-// Card-scaled animated background lines — same "drawing line" technique as
+// Card-scaled animated background lines - same "drawing line" technique as
 // the BackgroundLines component, but sized/colored for a small card instead
 // of a full hero. Muted brand blue/coral tones, low stroke width, kept behind
 // content at low opacity so text on top stays fully readable.
@@ -161,7 +161,7 @@ function TopPostBackgroundLines({ replayKey }) {
   );
 }
 
-// Single engagement bar — grows in on scroll replay, then holds a continuous
+// Single engagement bar - grows in on scroll replay, then holds a continuous
 // flowing gradient fill (same moving-color technique as FollowerTicker's
 // background, adapted to a narrow vertical bar shape).
 function EngagementBar({ height, isPeak, index }) {
@@ -198,7 +198,7 @@ function EngagementBar({ height, isPeak, index }) {
   );
 }
 // ─────────────────────────────────────────────────────────────────────────────
-// Interactive Calendar Widget — Month / Week / Day views with live navigation
+// Interactive Calendar Widget - Month / Week / Day views with live navigation
 // ─────────────────────────────────────────────────────────────────────────────
 function CalendarWidget() {
   const DEMO_TODAY = new Date(2026, 6, 24); // July 24 2026
@@ -444,34 +444,34 @@ function CalendarWidget() {
   );
 }
 
-// 1) Scheduling demo — left: vertically auto-scrolling feed of post mocks.
-// Right: CalendarWidget — interactive month/week/day calendar with events.
+// 1) Scheduling demo - left: vertically auto-scrolling feed of post mocks.
+// Right: CalendarWidget - interactive month/week/day calendar with events.
 export function SchedulingDemoV2({ density }) {
   // Sample posts to scroll
   const feed = [
     {
       name: "Aanya Mehta", role: "Solopreneur · 47k followers", avatar: "/assets/testimonials/prashum-lucky.png", time: "Today · 9:00 AM", pinned: true,
-      body: "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓\n\n1/ Audience didn't 'die' — they just got quieter.\n2/ Coming back without a hook costs you 2 weeks.", likes: "3.4K", comments: "212"
+      body: "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓\n\n1/ Audience didn't 'die' - they just got quieter.\n2/ Coming back without a hook costs you 2 weeks.", likes: "3.4K", comments: "212"
     },
     {
       name: "Marc Bowen", role: "Partner, Atlas Ventures", avatar: "/assets/testimonials/pranav-prathi.png", time: "Tomorrow · 2:30 PM", pinned: true,
-      body: "After 18 years in venture, one signal still predicts most founder outcomes more than the deck: how they tell their company's story in one tweet.", likes: "—", comments: "—"
+      body: "After 18 years in venture, one signal still predicts most founder outcomes more than the deck: how they tell their company's story in one tweet.", likes: "-", comments: "-"
     },
     {
       name: "Priya Nair", role: "Founder, Linen & Co.", avatar: "/assets/testimonials/shweta.png", time: "Wed · 8:00 AM", pinned: true,
-      body: "Our 'no-AI' policy lasted exactly six weeks. Here's the honest debrief — and the three rules we now ship to.", likes: "—", comments: "—"
+      body: "Our 'no-AI' policy lasted exactly six weeks. Here's the honest debrief - and the three rules we now ship to.", likes: "-", comments: "-"
     },
     {
       name: "Karan Sehgal", role: "Engineering Lead · Series B", avatar: "/assets/testimonials/durgesh-tiwary.png", time: "Wed · 5:30 PM", pinned: true,
-      body: "How we cut our LinkedIn drafting time from 2 hours to 14 minutes — without sounding like a robot.", likes: "—", comments: "—"
+      body: "How we cut our LinkedIn drafting time from 2 hours to 14 minutes - without sounding like a robot.", likes: "-", comments: "-"
     },
     {
       name: "Riya Bose", role: "Brand designer", avatar: "/assets/testimonials/atul-gupta.png", time: "Thu · 11:00 AM", pinned: true,
-      body: "The carousel-PDF trick that's getting us 4× our normal reach. A receipt-style walkthrough.", likes: "—", comments: "—"
+      body: "The carousel-PDF trick that's getting us 4× our normal reach. A receipt-style walkthrough.", likes: "-", comments: "-"
     },
     {
       name: "Debasisa Pattanaik", role: "Team Lead · Fintech", avatar: "/assets/testimonials/debasisa-pattanaik.png", time: "Fri · 8:30 AM", pinned: true,
-      body: "Three uncomfortable truths about LinkedIn DMs nobody tells founders. Read this before you send the next one.", likes: "—", comments: "—"
+      body: "Three uncomfortable truths about LinkedIn DMs nobody tells founders. Read this before you send the next one.", likes: "-", comments: "-"
     },
   ];
   const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
@@ -479,13 +479,13 @@ export function SchedulingDemoV2({ density }) {
   return (
     <section className={padY} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 03 · The queue"
+        <SectionHead eyebrow="See It Working"
           title={<>Your week of posts, <TypewriterWords text="already written." color={V2.coral} /></>}
-          sub="The composer drafts on Sunday. The queue fills the week. You glance, edit, or ignore — and they ship at peak time." />
+          sub="The composer drafts on Sunday. The queue fills the week. You glance, edit, or ignore - and they ship at peak time." />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
 
-          {/* LEFT — auto-scrolling feed */}
+          {/* LEFT - auto-scrolling feed */}
           <div className="lg:col-span-4" style={{
             position: "relative", height: 540,
             borderRadius: 22, padding: 18,
@@ -528,7 +528,7 @@ export function SchedulingDemoV2({ density }) {
             <style>{`@keyframes lcFeed { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }`}</style>
           </div>
 
-          {/* RIGHT — interactive CalendarWidget */}
+          {/* RIGHT - interactive CalendarWidget */}
           <div className="lg:col-span-8" style={{ height: 540, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <CalendarWidget />
           </div>
@@ -541,7 +541,7 @@ const pillBtn = { font: "500 12px/1 var(--font-sans-brand)", color: "#374151", b
 const chevBtn2 = { width: 28, height: 28, borderRadius: 8, background: "#F4F6F8", border: 0, cursor: "pointer", color: "#374151", font: "500 14px/1 var(--font-sans-brand)" };
 
 
-// 2) Analytics — hand-built mini dashboard with scroll-triggered SVG draw & count-up ticker
+// 2) Analytics - hand-built mini dashboard with scroll-triggered SVG draw & count-up ticker
 export function AnalyticsV2({ density }) {
   const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
   const [chartRef, chartKey] = useScrollReplay(0.3);
@@ -551,7 +551,7 @@ export function AnalyticsV2({ density }) {
   return (
     <section className={padY} style={{ background: V2.creamDeep }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Chapter 04 · The view"
+        <SectionHead eyebrow="The view"
           title={<>One screen. Every signal that matters. <TypewriterWords text="No more guessing." color={V2.coral} /></>}
           sub="No 14-tab dashboard, no exports, no LinkedIn analytics scavenger hunt. Just the chart that tells you what to do next." />
 
@@ -575,7 +575,7 @@ export function AnalyticsV2({ density }) {
                   </div>
                 </div>
 
-                {/* SVG Reach Chart — replays drawing on scroll up & down */}
+                {/* SVG Reach Chart - replays drawing on scroll up & down */}
                 <svg key={chartKey} viewBox="0 0 700 220" style={{ width: "100%", height: 220, marginTop: 16, display: "block" }}>
                   <defs>
                     <linearGradient id="areaA" x1="0" y1="0" x2="0" y2="1">
@@ -633,7 +633,7 @@ export function AnalyticsV2({ density }) {
                   >
                     <g transform="translate(490 24)">
                       <rect x="0" y="0" width="160" height="34" rx="8" fill={V2.ink} />
-                      <text x="14" y="22" fill="#fff" style={{ font: "500 12px var(--font-sans-brand)" }}>"Hooks that worked" · 18.4k</text>
+                      <text x="14" y="22" fill="#fff" style={{ font: "500 12px var(--font-sans-brand)" }}>&ldquo;Hooks that worked&rdquo; · 18.4k</text>
                     </g>
                     <line x1="580" y1="60" x2="580" y2="34" stroke={V2.ink} strokeWidth="1.5" />
                   </motion.g>
@@ -664,7 +664,7 @@ export function AnalyticsV2({ density }) {
                   ))}
                 </div>
                 <div style={{ marginTop: 10, font: "500 12px/1.4 var(--font-sans-brand)", color: "#525B66" }}>
-                  Best window — <strong style={{ color: V2.blue }}>Fri 5–6 PM</strong>
+                  Best window - <strong style={{ color: V2.blue }}>Fri 5–6 PM</strong>
                 </div>
               </div>
             </FramerScroll>
@@ -673,7 +673,7 @@ export function AnalyticsV2({ density }) {
               <FollowerTicker />
             </FramerScroll>
 
-            {/* Top post this week — now with animated background lines */}
+            {/* Top post this week - now with animated background lines */}
             <FramerScroll animation="reveal-card" delay={0.35}>
               <div
                 ref={topPostRef}
@@ -686,7 +686,7 @@ export function AnalyticsV2({ density }) {
                 <div style={{ position: "relative", zIndex: 1 }}>
                   <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Top post this week</div>
                   <p style={{ marginTop: 10, font: "400 13.5px/1.5 var(--font-sans-brand)", color: V2.ink }}>
-                    "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓"
+                    &ldquo;I quit posting on LinkedIn for 6 months. Here&apos;s what nobody warned me about &darr;&rdquo;
                   </p>
                   <div style={{ marginTop: 12, display: "flex", gap: 16, font: "500 11.5px/1 var(--font-sans-brand)", color: "#525B66" }}>
                     <span><strong style={{ color: V2.ink }}>3.4K</strong> reactions</span>
@@ -709,7 +709,7 @@ function BackgroundGradientAnimation() {
       position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 0,
       background: "linear-gradient(135deg, #0B2545 0%, #003B73 50%, #081C38 100%)",
     }}>
-      {/* Orb 1 — Luminous Light Blue */}
+      {/* Orb 1 - Luminous Light Blue */}
       <motion.div
         animate={{ x: ["-25%", "25%", "-25%"], y: ["-15%", "15%", "-15%"], scale: [1, 1.25, 1] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
@@ -719,7 +719,7 @@ function BackgroundGradientAnimation() {
           filter: "blur(45px)",
         }}
       />
-      {/* Orb 2 — Deep Midnight Navy Blue */}
+      {/* Orb 2 - Deep Midnight Navy Blue */}
       <motion.div
         animate={{ x: ["30%", "-20%", "30%"], y: ["25%", "-25%", "25%"], scale: [1.15, 0.9, 1.15] }}
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
@@ -729,7 +729,7 @@ function BackgroundGradientAnimation() {
           filter: "blur(55px)",
         }}
       />
-      {/* Orb 3 — Bright Soft Light Blue */}
+      {/* Orb 3 - Bright Soft Light Blue */}
       <motion.div
         animate={{ rotate: [0, 360], scale: [0.95, 1.25, 0.95] }}
         transition={{ duration: 13, repeat: Infinity, ease: "linear" }}
@@ -739,7 +739,7 @@ function BackgroundGradientAnimation() {
           filter: "blur(45px)",
         }}
       />
-      {/* Orb 4 — Deep Ocean Blue */}
+      {/* Orb 4 - Deep Ocean Blue */}
       <motion.div
         animate={{ x: ["-15%", "30%", "-15%"], y: ["30%", "-10%", "30%"] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -753,7 +753,7 @@ function BackgroundGradientAnimation() {
   );
 }
 
-// FollowerTicker — live count-up on scroll up & down
+// FollowerTicker - live count-up on scroll up & down
 export function FollowerTicker() {
   const [tickerRef, tickerKey] = useScrollReplay(0.3);
   const [count, setCount] = useState(11000);
@@ -800,7 +800,7 @@ export function FollowerTicker() {
       {/* animated deep-blue gradient background */}
       <BackgroundGradientAnimation />
 
-      {/* content — must stay above the gradient */}
+      {/* content - must stay above the gradient */}
       <div style={{ position: "relative", zIndex: 1 }}>
         <div style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.7)", letterSpacing: ".06em", textTransform: "uppercase" }}>
           Followers · live

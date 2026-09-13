@@ -1,4 +1,4 @@
-// SectionsA — LogoMarquee, FeaturesV2, and shared SectionHead / TypewriterWords
+// SectionsA - LogoMarquee, FeaturesV2, and shared SectionHead / TypewriterWords
 "use client";
 
 import React, { useRef, useState } from 'react';
@@ -7,6 +7,17 @@ import { V2 } from './Tokens';
 import { Calendar, BarChart3, Bot, Users, Sparkles, Shield, Search, FileText, Star, MessageSq, TrendUp } from './Icons';
 import FramerScroll from './FramerScroll';
 import LogoLoop from './LogoLoop';
+import { FEATURES, TRUST_LABEL } from '@/lib/landingCopy';
+import { Card, CardContent } from '@/components/base-ui/card';
+import { cn } from '@/lib/utils';
+import {
+  HiLightBulb,
+  HiSearch,
+  HiPencilAlt,
+  HiBookmark,
+  HiChatAlt2,
+  HiShieldCheck,
+} from 'react-icons/hi';
 
 export function LogoMarquee() {
   const companyLogos = [
@@ -28,7 +39,7 @@ export function LogoMarquee() {
           font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18
         }}>
-          Built for founders at companies like
+          {TRUST_LABEL}
         </div>
       </div>
       <LogoLoop
@@ -62,8 +73,8 @@ function Meteors({ number = 12, className = "" }) {
     return new Array(number).fill(true).map((_, idx) => ({
       id: idx,
       left: idx * (300 / number) - 150,
-      delay: Math.random() * 1.2,
-      duration: Math.random() * 2 + 2.5,
+      delay: (idx * 0.17) % 1.2,
+      duration: 2.5 + ((idx * 0.43) % 2),
     }));
   }, [number]);
 
@@ -123,7 +134,7 @@ function Meteors({ number = 12, className = "" }) {
   );
 }
 
-function FeatureCard({ f }) {
+export function FeatureCard({ f }) {
   const cardRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -225,7 +236,7 @@ function FeatureCard({ f }) {
           left: 0,
           right: 0,
           height: "2px",
-          background: "linear-gradient(90deg, #0066B2, #FF6B50)",
+          background: "linear-gradient(90deg, #0066B2, #64C3FF)",
           transformOrigin: "left",
           zIndex: 2,
         }}
@@ -236,14 +247,16 @@ function FeatureCard({ f }) {
 
 export function TypewriterWords({ text, words, color }) {
   const list = words || (text ? text.split(" ").map(w => ({ text: w, color })) : []);
+  const wordsArray = [];
   let cumulativeCount = 0;
-  const wordsArray = list.map((item) => {
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
     const obj = typeof item === 'string' ? { text: item, color } : item;
     const chars = obj.text.split("");
     const startIndex = cumulativeCount;
     cumulativeCount += chars.length;
-    return { ...obj, chars, startIndex };
-  });
+    wordsArray.push({ ...obj, chars, startIndex });
+  }
 
   return (
     <>
@@ -271,28 +284,119 @@ export function TypewriterWords({ text, words, color }) {
   );
 }
 
-export function FeaturesV2({ density }) {
-  const features = [
-    { n: "01", icon: Users, t: "Build Your User DNA", d: "Your positioning, expertise and voice — captured once, applied everywhere." },
-    { n: "02", icon: Search, t: "Research Better Content", d: "Fresh, relevant ideas pulled from your industry, audience and competitors." },
-    { n: "03", icon: Bot, t: "Create Better LinkedIn Posts", d: "Turn any idea into a post that sounds like you — in minutes, not hours." },
-    { n: "04", icon: Star, t: "Build Your Swipe Library", d: "Save, organise and model the best posts you find. Never lose an idea." },
-    { n: "05", icon: MessageSq, t: "Stay Active Every Day", d: "Engage faster with meaningful comments that build real relationships." },
-    { n: "06", icon: TrendUp, t: "Grow With Confidence", d: "A repeatable system that compounds your authority week after week." },
-  ];
+const FEATURE_ITEMS = [
+  {
+    icon: HiLightBulb,
+    iconColor: "text-blue-600",
+    tag: "Captured once · Applied everywhere",
+  },
+  {
+    icon: HiSearch,
+    iconColor: "text-sky-500",
+    tag: "Fresh industry signals",
+  },
+  {
+    icon: HiPencilAlt,
+    iconColor: "text-amber-500",
+    tag: "Your voice · Fast generation",
+  },
+  {
+    icon: HiBookmark,
+    iconColor: "text-indigo-500",
+    tag: "1-click library save",
+  },
+  {
+    icon: HiChatAlt2,
+    iconColor: "text-pink-500",
+    tag: "High-impact engagement",
+  },
+  {
+    icon: HiShieldCheck,
+    iconColor: "text-emerald-500",
+    tag: "Repeatable authority compounding",
+    metrics: [
+      { label: "System Workflow", value: "Automated", color: "text-slate-800" },
+      { label: "Voice Retention", value: "100% On-Brand", color: "text-emerald-600" },
+      { label: "Weekly Cadence", value: "Compounding", color: "text-[#0066B2]" },
+    ],
+  },
+];
 
-  const padY = "py-10 md:py-[88px]";
+function WatermelonFeatureCard({ feature, index }) {
+  const Icon = feature.icon;
+
+  return (
+    <Card className="bg-[#F8FBFF] hover:bg-white border border-slate-200/80 hover:border-[#0066B2]/30 rounded-3xl ring-0 transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,102,178,0.12)] p-0 h-full flex flex-col justify-between">
+      <CardContent className="p-6 md:p-7 flex flex-col justify-between h-full">
+        <div>
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-slate-200/60 dark:bg-slate-800/40 size-fit rounded-xl p-0.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/90 shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.02),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_6px_0_rgba(0,0,0,0.07),0_2px_4px_0_rgba(0,0,0,0.05)]">
+                <Icon className={cn("h-5 w-5", feature.iconColor)} />
+              </div>
+            </div>
+            <span className="text-[11px] font-bold tracking-widest text-slate-400 font-mono">
+              {feature.n}
+            </span>
+          </div>
+
+          <h3 className="text-lg md:text-[19px] font-semibold text-slate-900 leading-snug">
+            {feature.t}
+          </h3>
+          <p className="text-slate-600 mt-2 text-sm leading-relaxed">
+            {feature.d}
+          </p>
+
+          {feature.metrics && (
+            <div className="space-y-2 mt-4 pt-3 border-t border-slate-200/70">
+              {feature.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="flex items-center justify-between rounded-lg bg-white/80 px-3 py-2 text-xs border border-slate-200/50"
+                >
+                  <span className="text-slate-500">{m.label}</span>
+                  <span className={cn("font-semibold", m.color || "text-slate-800")}>
+                    {m.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-5 pt-1">
+          <div className="bg-slate-200/60 inline-flex rounded-lg p-0.5">
+            <div className="text-slate-600 inline-flex items-center rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.01),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_2px_0_rgba(0,0,0,0.08),0_1px_4px_0_rgba(0,0,0,0.05)]">
+              {feature.tag}
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function FeaturesV2({ density }) {
+  const features = FEATURES.cards.map((c, i) => ({
+    ...c,
+    ...FEATURE_ITEMS[i],
+    n: String(i + 1).padStart(2, "0"),
+  }));
+
+  const padY = "py-12 md:py-[92px]";
   return (
     <section id="features" className={`scroll-mt-24 lg:scroll-mt-32 ${padY}`} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow="Everything In One Place"
-          title={<>Everything You Need To Grow On LinkedIn. <TypewriterWords text="One Platform." color={V2.coral} /></>}
-          sub="Everything works together — exactly the way LinkedIn growth should." />
+        <SectionHead
+          eyebrow={FEATURES.eyebrow}
+          title={<>{FEATURES.title} <TypewriterWords text={FEATURES.titleAccent} color={V2.coral} /></>}
+          sub={FEATURES.sub}
+        />
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-5">
+        <div className="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {features.map((f, idx) => (
             <FramerScroll key={f.n} delay={idx * 0.08} animation="fade-up">
-              <FeatureCard f={f} />
+              <WatermelonFeatureCard feature={f} index={idx} />
             </FramerScroll>
           ))}
         </div>
@@ -302,7 +406,7 @@ export function FeaturesV2({ density }) {
 }
 
 // Shared section header
-export function SectionHead({ eyebrow, title, sub, center = false }) {
+export function SectionHead({ eyebrow, title, sub, center = true }) {
   return (
     <div style={{ maxWidth: 760, margin: center ? "0 auto" : 0, textAlign: center ? "center" : "left" }}>
       <div style={{

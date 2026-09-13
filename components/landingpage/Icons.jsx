@@ -1,4 +1,4 @@
-// Lucide icons used across the marketing site, blog, and tools — inlined as
+// Lucide icons used across the marketing site, blog, and tools - inlined as
 // React components so the kit doesn't depend on a separate icon bundle.
 // All icons inherit color via `currentColor` and stroke-width 2.
 

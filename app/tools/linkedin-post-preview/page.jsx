@@ -294,7 +294,7 @@ export default function PostPreviewPage() {
                         {i + 1}
                       </span>
                       <span style={{ font: "400 13.5px/1.5 var(--font-sans-brand), sans-serif", color: "#525B66" }}>
-                        <strong style={{ color: "#0F141A", fontWeight: 600 }}>{label}</strong> — {detail}
+                        <strong style={{ color: "#0F141A", fontWeight: 600 }}>{label}</strong> - {detail}
                       </span>
                     </li>
                   ))}

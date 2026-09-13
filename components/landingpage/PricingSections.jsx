@@ -1,4 +1,4 @@
-// PricingSections — standalone /pricing page. Real plan data mirrors the
+// PricingSections - standalone /pricing page. Real plan data mirrors the
 // webapp's single source of truth (linkedin-autopilot/lib/plans.js +
 // lib/chargebeeCatalog.js) so the numbers shown here match checkout.
 "use client";
@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { redirectTo } from "@/lib/redirect";
 
 // Reusable hook: fires a new "replayKey" every time the observed element
-// enters the viewport — including re-entering after scrolling away and back UP or DOWN.
+// enters the viewport - including re-entering after scrolling away and back UP or DOWN.
 function useScrollReplay(threshold = 0.2) {
   const ref = React.useRef(null);
   const [replayKey, setReplayKey] = useState(0);
@@ -48,7 +48,7 @@ const BILLING_OPTIONS = [
 
 const BILLING_MONTHS = { monthly: 1, quarterly: 3, yearly: 12 };
 
-// Amounts in paise, tax-exclusive — mirrors ITEM_PRICE_MAP in
+// Amounts in paise, tax-exclusive - mirrors ITEM_PRICE_MAP in
 // linkedin-autopilot/lib/chargebeeCatalog.js. Update both places together.
 const PLANS = [
   {
@@ -186,7 +186,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
   const stackRotateX = useTransform(smoothProgress, [0, 1], [52, 0]);
   const stackRotateZ = useTransform(smoothProgress, [0, 1], [-34, 0]);
 
-  // ── Card 0 (STARTER) — highest Z = front-most card in isometric view ─────
+  // ── Card 0 (STARTER) - highest Z = front-most card in isometric view ─────
   // Fans out to the LEFT on scroll (X: 0 → -394px ≈ card_width + gap)
   const card0X = useTransform(smoothProgress, [0, 1], [0, -394]);
   const card0Y = useTransform(smoothProgress, [0, 1], [0, 0]);
@@ -196,14 +196,14 @@ export function PricingStack3D({ plans: livePlans = {} }) {
     ["0 36px 60px rgba(0,0,0,0.35)", "0 16px 36px -8px rgba(34,42,53,0.18), 0 6px 16px -4px rgba(0,0,0,0.08)"]
   );
 
-  // ── Card 1 (GROWTH) — middle Z = center card, stays in place ────────────
+  // ── Card 1 (GROWTH) - middle Z = center card, stays in place ────────────
   const card1Z = useTransform(smoothProgress, [0, 1], [24, 0]);
   const card1Shadow = useTransform(
     smoothProgress, [0, 1],
     ["0 36px 60px rgba(0,0,0,0.35)", "0 24px 50px -12px rgba(10,102,194,0.55), 0 8px 20px -4px rgba(0,0,0,0.15)"]
   );
 
-  // ── Card 2 (ENTERPRISE) — lowest Z = back-most card in isometric view ───
+  // ── Card 2 (ENTERPRISE) - lowest Z = back-most card in isometric view ───
   // Fans out to the RIGHT on scroll (X: 0 → +394px)
   const card2X = useTransform(smoothProgress, [0, 1], [0, 394]);
   const card2Y = useTransform(smoothProgress, [0, 1], [0, 0]);
@@ -249,7 +249,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
           className="hidden md:flex items-center justify-center"
           style={{ minHeight: 680, perspective: "1400px" }}
         >
-          {/* The rotating stack container — mirrors .scd-31__stack */}
+          {/* The rotating stack container - mirrors .scd-31__stack */}
           <motion.div
             style={{
               position: "relative",
@@ -324,10 +324,6 @@ export function PricingStack3D({ plans: livePlans = {} }) {
           {error && (
             <p className="mb-3 text-sm text-red-600">{error}</p>
           )}
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#0066B2] animate-pulse" />
-            Scroll to expand plans
-          </span>
         </div>
 
       </div>
@@ -371,7 +367,7 @@ export function PricingHero() {
           marginTop: 16, font: "400 17px/1.55 var(--font-sans-brand)", color: "#525B66",
           maxWidth: 560, marginLeft: "auto", marginRight: "auto", textWrap: "pretty",
         }}>
-          Grow your LinkedIn presence on autopilot. Pay monthly, quarterly, or save more with a yearly plan — cancel anytime.
+          Grow your LinkedIn presence on autopilot. Pay monthly, quarterly, or save more with a yearly plan - cancel anytime.
         </p>
       </div>
     </section>

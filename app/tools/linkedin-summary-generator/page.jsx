@@ -360,7 +360,7 @@ export default function SummaryGeneratorPage() {
                               marginLeft: 8,
                             }}
                           >
-                            — {tone.description}
+                            - {tone.description}
                           </span>
                         </button>
                       );

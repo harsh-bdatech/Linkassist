@@ -2,7 +2,7 @@ import { InteriorPage, WhitePanel, PillLink } from "@/components/landingpage/Int
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Data Processing Addendum — LinkAssist",
+  title: "Data Processing Addendum - LinkAssist",
   description: "How LinkAssist processes personal data on your behalf. Request a signed DPA from support.",
 };
 
@@ -10,7 +10,7 @@ const POINTS = [
   { t: "Roles", d: "LinkAssist is the processor. You remain the controller of your LinkedIn and account data." },
   { t: "Purpose", d: "We process data only to provide the service: drafting, scheduling, analytics, and support." },
   { t: "Sub-processors", d: "Infrastructure, email, and AI providers needed to run the product. We don’t sell personal data." },
-  { t: "Security", d: "Encryption in transit, access controls, and official LinkedIn authentication — no browser scraping." },
+  { t: "Security", d: "Encryption in transit, access controls, and official LinkedIn authentication - no browser scraping." },
   { t: "Deletion", d: "You can request export or deletion of account data. We’ll confirm within the timelines in our Privacy Policy." },
   { t: "Contact", d: "For DPA execution or questions, email support@linkassist.ai with the subject “DPA”." },
 ];
@@ -34,7 +34,7 @@ export default function DpaPage() {
       </div>
       <WhitePanel>
         <p style={{ font: "400 14px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
-          Effective with the Privacy Policy dated January 1, 2026. This summary is for convenience — the signed DPA controls if one is in place.
+          Effective with the Privacy Policy dated January 1, 2026. This summary is for convenience - the signed DPA controls if one is in place.
         </p>
         <PillLink href="/privacy">Read the Privacy Policy</PillLink>
       </WhitePanel>

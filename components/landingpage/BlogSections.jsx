@@ -1,5 +1,3 @@
-// BlogSections — v2 blog index: hero, featured post, category pills, grid, newsletter.
-// Same warm cream/coral/ink vocabulary as the landing.
 "use client";
 
 import React, { useState } from 'react';
@@ -119,7 +117,7 @@ export function FeaturedPost({ post }) {
             e.currentTarget.style.boxShadow = "none";
             e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
           }}>
-            {/* Editorial visual — the cover photo when there is one, coral slab when there isn't */}
+            {/* Editorial visual - the cover photo when there is one, coral slab when there isn't */}
             <div style={{
               position: "relative",
               background: V2.coral, color: "#fff",
@@ -130,7 +128,7 @@ export function FeaturedPost({ post }) {
               {/* Covers are often screenshots of pages that carry their own headline,
                   so the wash sits far back and blurred: texture, not a second title. */}
               {post.image && (
-                <img src={post.image} alt="" aria-hidden
+                <img src={post.image} alt={post.imageAlt || post.title} aria-hidden
                      style={{
                        position: "absolute", inset: 0, width: "100%", height: "100%",
                        objectFit: "cover", opacity: 0.16, filter: "blur(2px)",
@@ -175,14 +173,14 @@ export function FeaturedPost({ post }) {
                   <div>
                     <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: "#fff" }}>{post.author.name}</div>
                     <div style={{ font: "400 12.5px/1.3 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
-                      {post.read} · {post.views} reads
+                      {post.read} read
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right column — typographic "page" preview, paper-feel */}
+            {/* Right column - typographic "page" preview, paper-feel */}
             <div style={{ position: "relative", background: V2.cream, padding: "44px 40px",
                             display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
@@ -190,7 +188,7 @@ export function FeaturedPost({ post }) {
               <p style={{ marginTop: 16, font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink,
                             letterSpacing: "-0.012em", textWrap: "pretty" }}>
                 "I closed ₹40L of pipeline from a single Wednesday post.
-                Here's the line that did the work — and the three I tried before it."
+                Here's the line that did the work - and the three I tried before it."
               </p>
               <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 6 }}>
                 {[
@@ -255,7 +253,7 @@ export function PostCard({ post, i }) {
             overflow: "hidden",
             background: dark ? "rgba(255,255,255,0.08)" : V2.creamDeep,
           }}>
-            <img src={post.image} alt={post.imageAlt || ""} loading="lazy"
+            <img src={post.image} alt={post.imageAlt || post.title} loading="lazy"
                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
         )}
@@ -304,10 +302,7 @@ export function PostCard({ post, i }) {
           <div style={{ display: "flex", alignItems: "center", gap: 10,
                           font: "400 11.5px/1 var(--font-sans-brand)",
                           color: dark ? "rgba(255,255,255,0.45)" : "#8B95A1" }}>
-            <span>{post.read}</span>
-            <span style={{ width: 3, height: 3, borderRadius: 9999,
-                              background: dark ? "rgba(255,255,255,0.3)" : "#D1D5DB" }} />
-            <span>{post.views}</span>
+            <span>{post.read} read</span>
           </div>
         </div>
       </article>
@@ -325,7 +320,7 @@ export function BlogGrid({ posts }) {
         {posts.length === 0 && (
           <div style={{ padding: "64px 0", textAlign: "center",
                           font: "500 16px/1.4 var(--font-sans-brand)", color: "#8B95A1" }}>
-            No posts in this category yet — try a different one.
+            No posts here yet. Try a different category.
           </div>
         )}
       </div>
@@ -333,7 +328,28 @@ export function BlogGrid({ posts }) {
   );
 }
 
-// Newsletter — warm coral-tint card with a coral pill input. Sits before CTA.
+export function BlogPagination({ page, totalPages, hrefFor }) {
+  if (totalPages <= 1) return null;
+  const link = (enabled) => ({
+    padding: "10px 18px", borderRadius: 9999, textDecoration: "none",
+    border: "1px solid rgba(15,20,26,0.1)", background: "#fff",
+    color: enabled ? V2.ink : "#B6BEC7", pointerEvents: enabled ? "auto" : "none",
+    font: "500 13.5px/1 var(--font-sans-brand)",
+  });
+  return (
+    <nav aria-label="Blog pagination" style={{ background: "#fff", paddingBottom: 64 }}>
+      <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex items-center justify-center gap-4">
+        <a href={hrefFor(page - 1)} rel="prev" aria-disabled={page <= 1} style={link(page > 1)}>← Newer</a>
+        <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>
+          Page {page} of {totalPages}
+        </span>
+        <a href={hrefFor(page + 1)} rel="next" aria-disabled={page >= totalPages} style={link(page < totalPages)}>Older →</a>
+      </div>
+    </nav>
+  );
+}
+
+// Newsletter - warm coral-tint card with a coral pill input. Sits before CTA.
 export function NewsletterCard() {
   return (
     <section style={{ background: V2.cream, padding: "88px 0" }}>
@@ -354,7 +370,7 @@ export function NewsletterCard() {
             <div className="lg:col-span-7">
               <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral,
                               letterSpacing: ".18em", textTransform: "uppercase" }}>
-                The weekly · 1 email · Friday 10am IST
+                The weekly · 1 email
               </div>
               <h3 style={{ marginTop: 14, font: "800 clamp(1.7rem,2.8vw,2.2rem)/1.1 var(--font-sans-brand)",
                               color: V2.ink, letterSpacing: "-0.025em" }}>
@@ -363,7 +379,7 @@ export function NewsletterCard() {
               <p style={{ marginTop: 12, font: "400 15.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                             maxWidth: 460, textWrap: "pretty" }}>
                 Subscribe and we'll send you the three hooks that performed best
-                across our network this week — plus the one we deleted.
+                across our network this week - plus the one we deleted.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -385,7 +401,7 @@ export function NewsletterCard() {
               </form>
               <div style={{ marginTop: 12, font: "400 12.5px/1 var(--font-sans-brand)", color: "#8B95A1",
                               display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle size={14}/> 12,000+ readers · unsubscribe in one click
+                <CheckCircle size={14}/>unsubscribe in one click
               </div>
             </div>
           </div>
