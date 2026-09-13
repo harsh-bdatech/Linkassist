@@ -4,10 +4,10 @@ import NavV2 from "./NavV2";
 import {
   AboutHero,
   Manifesto,
-  NumbersStrip,
+  // NumbersStrip,
   StoryTimeline,
   Principles,
-  Team,
+  // Team,
   Press,
 } from "./AboutSections";
 import { CTAV2, FooterV2 } from "./SectionsD";
@@ -18,10 +18,10 @@ export default function AboutPageV2() {
       <NavV2 />
       <AboutHero />
       <Manifesto />
-      <NumbersStrip />
+      {/* <NumbersStrip /> */}
       <StoryTimeline />
       <Principles />
-      <Team />
+      {/* <Team /> */}
       <Press />
       <CTAV2 />
       <FooterV2 />

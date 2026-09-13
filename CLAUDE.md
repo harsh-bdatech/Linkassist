@@ -158,6 +158,6 @@ rather than introducing new card or heading styles.
 - `AnalyticsV2` (`SectionsB.jsx`) is exported but **unmounted** - it left the
   landing page with the approved-copy rewrite and has no home until a
   `/features` route exists. Intentionally kept, not dead.
-- Unverified stats still live on `/about` (`NumbersStrip`), `/blog` and
-  `/tools` ("4.1M posts", "12,000+ readers", "96% renew"). The landing page was
-  cleared; these were left because removing them changes page structure.
+- Unverified stats may still live on `/blog` and `/tools`. `/about` was cleared:
+  `NumbersStrip` is unmounted and the story/principles copy keeps the old
+  figures only as comments.

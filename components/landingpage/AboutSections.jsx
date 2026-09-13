@@ -86,13 +86,13 @@ export function Manifesto() {
               twelve thousand founders, leaders, and creators who are too good
               at their craft to spend Tuesday afternoon staring at a composer.
             </p>
-            <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 12 }}>
+            {/* <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 12 }}>
               <div style={{ width: 36, height: 36, borderRadius: 9999, background: V2.coral }} />
               <div>
                 <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Aanya Verma & Rohan Mehta</div>
                 <div style={{ font: "400 13px/1.3 var(--font-sans-brand)", color: "#8B95A1" }}>Co-founders, LinkAssist</div>
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div className="lg:col-span-5">
@@ -161,11 +161,14 @@ export function StoryTimeline() {
     { y: "2023", t: "The Sunday-night habit",
       d: "Two co-founders, three failed posting habits, one shared frustration - a writing tool that ignored everything that came after the draft." },
     { y: "2024", t: "First quiet customers",
-      d: "Built the first calm queue for 40 founders in Bengaluru & Dubai. Most stopped opening LinkedIn after week two." },
+      // d: "Built the first calm queue for 40 founders in Bengaluru & Dubai. Most stopped opening LinkedIn after week two." },
+      d: "Built the first calm queue for a small group of early founders. Most stopped opening LinkedIn after week two." },
     { y: "2025", t: "Style-matched AI ships",
       d: "Trained on the user's actual past posts - not 'industry-best' templates. The first version that doesn't sound like the rest of the internet." },
-    { y: "2026", t: "Twelve thousand consistent feeds",
-      d: "Today: 12,000+ accounts, 4.1M posts shipped, and a single product promise - you show up daily, without ever opening the app." },
+    // { y: "2026", t: "Twelve thousand consistent feeds",
+    //   d: "Today: 12,000+ accounts, 4.1M posts shipped, and a single product promise - you show up daily, without ever opening the app." },
+    { y: "2026", t: "Consistent feeds, every day",
+      d: "Today: a single product promise - you show up daily, without ever opening the app." },
   ];
   return (
     <section style={{ background: V2.cream, padding: "96px 0" }}>
@@ -214,7 +217,8 @@ export function Principles() {
     { n: "03", t: "Inside LinkedIn's rules",
       d: "Official auth. Human-like delays. No browser automation, ever. Your account stays clean - that's a hard rule, not a marketing line." },
     { n: "04", t: "INR-first, globally fair",
-      d: "We price for India first because we ship for India first. ₹1,800/mo, ₹15,000/yr - same flat number whether you're in Bengaluru or Berlin." },
+      // d: "We price for India first because we ship for India first. ₹1,800/mo, ₹15,000/yr — same flat number whether you're in Bengaluru or Berlin." },
+      d: "We price for India first because we ship for India first - the same flat price whether you're in Bengaluru or Berlin." },
   ];
   return (
     <section style={{ background: "#fff", padding: "96px 0" }}>
