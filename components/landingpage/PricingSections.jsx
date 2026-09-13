@@ -324,10 +324,6 @@ export function PricingStack3D({ plans: livePlans = {} }) {
           {error && (
             <p className="mb-3 text-sm text-red-600">{error}</p>
           )}
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#0066B2] animate-pulse" />
-            Scroll to expand plans
-          </span>
         </div>
 
       </div>

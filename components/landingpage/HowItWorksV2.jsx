@@ -431,7 +431,7 @@ export function HowItWorksV2() {
           <ArrowRight size={16} />
         </button>
         <span style={{ font: "400 13px/1.4 var(--font-sans-brand)", color: "#5C6670" }}>
-          No credit card · First post in under 10 minutes
+          First post in under 2 minutes
         </span>
       </div>
     </section>

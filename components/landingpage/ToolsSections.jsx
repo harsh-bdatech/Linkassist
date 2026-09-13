@@ -198,43 +198,6 @@ export function FeaturedTool() {
               </div>
             </div>
           </div>
-
-          {/* RIGHT — mini "hooks" preview */}
-          <div style={{ position: "relative", padding: "44px 40px",
-                          background: "rgba(255,255,255,0.04)",
-                          borderLeft: "1px solid rgba(255,255,255,0.06)" }}>
-            <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.85)",
-                            letterSpacing: ".18em", textTransform: "uppercase" }}>
-              Topic · "How founders should think about LinkedIn"
-            </div>
-            <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-              {hooks.map((h, i) => (
-                <div key={i} style={{
-                  background: i === 0 ? V2.cream : "rgba(255,255,255,0.06)",
-                  color: i === 0 ? V2.ink : "rgba(255,255,255,0.92)",
-                  borderRadius: 14, padding: "14px 16px",
-                  border: i === 0 ? "1px solid rgba(10,102,194,0.4)" : "1px solid rgba(255,255,255,0.06)",
-                  display: "flex", gap: 10, alignItems: "flex-start",
-                  font: "500 14px/1.4 var(--font-sans-brand)", letterSpacing: "-0.005em",
-                  boxShadow: i === 0 ? "0 12px 28px -16px rgba(10,102,194,0.55)" : "none",
-                }}>
-                  <span style={{
-                    flexShrink: 0,
-                    width: 22, height: 22, borderRadius: 9999,
-                    background: i === 0 ? "#fff" : "rgba(255,255,255,0.1)",
-                    color: i === 0 ? V2.coral : "rgba(255,255,255,0.7)",
-                    display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    font: "600 11px/1 var(--font-sans-brand)",
-                  }}>{i + 1}</span>
-                  <span style={{ textWrap: "pretty" }}>{h}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 8,
-                            font: "500 12.5px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.55)" }}>
-              <RefreshCw size={14} /> Regenerate · ⌘ + ⏎
-            </div>
-          </div>
         </article>
       </div>
     </section>
@@ -247,7 +210,7 @@ export function ToolsGrid() {
     <section style={{ background: "#fff", padding: "64px 0 96px" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
-          eyebrow="Chapter 02 · The toolbox"
+          eyebrow="The toolbox"
           title={<>Every tool a <span style={{ color: V2.coral }}>tiny lever.</span></>}
           sub="Each one solves a specific moment in your week — the blank composer, the long About section, the post that didn't render right."
         />

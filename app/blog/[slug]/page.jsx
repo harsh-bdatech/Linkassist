@@ -1,272 +1,70 @@
-import dbConnect from "@/lib/db";
-import Post from "@/lib/models/Post";
-import Settings from "@/lib/models/Settings";
-import { projectFilter } from "@/lib/blogProject";
-import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { notFound } from "next/navigation";
 import MarketingShell from "@/components/landingpage/MarketingShell";
+import { getPost, getPosts, getRelated } from "@/lib/blog";
 import BlogPostClient from "./BlogPostClient";
 
-// Calculate reading time
-function calculateReadingTime(content) {
-  if (!content) return 1;
-  const text = content.replace(/<[^>]*>/g, "");
-  const wordCount = text.trim().split(/\s+/).length;
-  const readingTime = Math.ceil(wordCount / 200);
-  return readingTime < 1 ? 1 : readingTime;
-}
+export const revalidate = 300;
+export const dynamicParams = true;
 
-// Generate metadata for SEO
+// SEO fields come from the CMS verbatim; it is the source of truth for every site it serves.
 export async function generateMetadata({ params }) {
-  await dbConnect();
-
   const { slug } = await params;
-  const post = await Post.findOne({ slug, status: "published", ...projectFilter() })
-    .select(
-      "title slug excerpt metaTitle metaDescription metaKeywords canonicalUrl ogTags twitterCards language publishedAt updatedAt featuredImage"
-    )
-    .lean();
+  const post = await getPost(slug);
+  if (!post) return { title: "Post Not Found | LinkAssist" };
 
-  if (!post) {
-    return {
-      title: "Post Not Found | LinkAssist",
-    };
-  }
-
-  const settings = await Settings.findOne(projectFilter());
-  const separator = settings?.titleSeparator || "|";
-  const siteName = settings?.siteName || "LinkAssist";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
-
+  const og = post.ogTags || {};
+  const tw = post.twitterCards || {};
   return {
-    title: `${post.metaTitle || post.title} ${separator} ${siteName}`,
-    description: post.metaDescription || post.excerpt,
-    keywords: post.metaKeywords?.join(", "),
-    alternates: {
-      canonical: post.canonicalUrl || `${siteUrl}/blog/${post.slug}`,
-    },
+    title: post.metaTitle || post.title,
+    description: post.description,
+    alternates: { canonical: post.canonicalUrl },
+    robots: post.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: post.ogTags?.title || post.title,
-      description: post.ogTags?.description || post.excerpt,
-      images:
-        post.ogTags?.image || post.featuredImage?.url
-          ? [
-            {
-              url: post.ogTags?.image || post.featuredImage?.url,
-              alt: post.featuredImage?.alt || post.title,
-            },
-          ]
-          : [],
-      type: post.ogTags?.type || "article",
-      url: `${siteUrl}/blog/${post.slug}`,
-      siteName: post.ogTags?.siteName || siteName,
-      locale: post.ogTags?.locale || post.language || "en_US",
-      publishedTime: post.publishedAt?.toISOString(),
-      modifiedTime: post.updatedAt?.toISOString(),
+      title: og.title,
+      description: og.description,
+      url: og.url,
+      siteName: og.siteName,
+      type: "article",
+      locale: og.locale,
+      images: og.image ? [og.image] : [],
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
     },
     twitter: {
-      card: post.twitterCards?.card || "summary_large_image",
-      title: post.twitterCards?.title || post.title,
-      description: post.twitterCards?.description || post.excerpt,
-      images:
-        post.twitterCards?.image || post.featuredImage?.url
-          ? [post.twitterCards?.image || post.featuredImage?.url]
-          : [],
-    },
-    robots: {
-      index: true,
-      follow: !post.nofollow,
+      card: tw.card,
+      title: tw.title,
+      description: tw.description,
+      images: tw.image ? [tw.image] : [],
     },
   };
 }
 
-// Generate static params for SSG - generate for all published posts
 export async function generateStaticParams() {
-  try {
-    await dbConnect();
-
-    // Generate static pages for ALL published posts
-    const posts = await Post.find({ status: "published", ...projectFilter() })
-      .select("slug")
-      .lean();
-
-    return posts.map((post) => ({
-      slug: post.slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    // Fallback: return empty array so ISR takes over for all routes
-    return [];
-  }
+  const data = await getPosts({ limit: 100 });
+  return (data?.posts || []).map((p) => ({ slug: p.slug }));
 }
 
-// Enable ISR with fallback blocking for on-demand page generation
-export const revalidate = 180; // Revalidate every 3 minutes
-export const dynamicParams = true; // Allow ISR for paths not in generateStaticParams
-
-async function getPost(slug) {
-  await dbConnect();
-
-  const post = await Post.findOne({ slug, status: "published", ...projectFilter() })
-    .populate("category", "name slug")
-    .populate("author", "name")
-    .lean();
-
-  if (!post) return null;
-
-  // Increment views
-  await Post.findByIdAndUpdate(post._id, { $inc: { views: 1 } });
-
-  return JSON.parse(JSON.stringify(post));
-}
-
-async function getRelatedPosts(post) {
-  await dbConnect();
-
-  // Use aggregation for better performance
-  const categoryId = post.category?._id || post.category;
-  const tags = post.tags || [];
-
-  let relatedPosts;
-
-  if (categoryId || tags.length > 0) {
-    const matchConditions = [
-      { _id: { $ne: post._id } },
-      { status: "published" },
-      projectFilter(),
-    ];
-
-    const orConditions = [];
-    if (categoryId) orConditions.push({ category: categoryId });
-    if (tags.length > 0) orConditions.push({ tags: { $in: tags } });
-
-    if (orConditions.length > 0) {
-      matchConditions.push({ $or: orConditions });
-    }
-
-    relatedPosts = await Post.aggregate([
-      { $match: { $and: matchConditions } },
-      {
-        $addFields: {
-          relevanceScore: {
-            $add: [
-              { $cond: [{ $eq: ["$category", categoryId] }, 2, 0] },
-              { $size: { $setIntersection: ["$tags", tags] } },
-            ],
-          },
-        },
-      },
-      { $sort: { relevanceScore: -1, publishedAt: -1 } },
-      { $limit: 3 },
-      {
-        $project: {
-          title: 1,
-          slug: 1,
-          excerpt: 1,
-          featuredImage: 1,
-          publishedAt: 1,
-          views: 1,
-          category: 1,
-        },
-      },
-    ]);
-
-    // Populate category after aggregation
-    await Post.populate(relatedPosts, {
-      path: "category",
-      select: "name slug",
-    });
-  } else {
-    // Fallback to recent posts if no category or tags
-    relatedPosts = await Post.find({
-      _id: { $ne: post._id },
-      status: "published",
-      ...projectFilter(),
-    })
-      .populate("category", "name slug")
-      .select("title slug excerpt featuredImage publishedAt views category")
-      .sort({ publishedAt: -1 })
-      .limit(3)
-      .lean();
-  }
-
-  return JSON.parse(JSON.stringify(relatedPosts));
+// Escape "<" so post text containing "</script>" cannot break out of the JSON-LD tag.
+function serializeJsonLd(jsonLd) {
+  return JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 }
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = await getPost(slug);
-
-  if (!post) {
-    console.warn(`📝 Post not found with slug: ${slug}`);
-    notFound();
-  }
-
-  const relatedPosts = await getRelatedPosts(post);
-  const readingTime = calculateReadingTime(post.content);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://linkassist.ai";
-  const postUrl = `${siteUrl}/blog/${post.slug}`;
-
-  // Generate JSON-LD Schema
-  const schema = post.schema || {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt || post.metaDescription,
-    image: post.featuredImage?.url,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: {
-      "@type": "Person",
-      name: BLOG_AUTHOR,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "LinkAssist",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/logo.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": postUrl,
-    },
-    wordCount:
-      post.content
-        ?.replace(/<[^>]*>/g, "")
-        .trim()
-        .split(/\s+/).length || 0,
-    timeRequired: `PT${readingTime}M`,
-  };
-
-  // Prepare post data for client component
-  const postData = {
-    title: post.title,
-    slug: post.slug,
-    excerpt: post.excerpt,
-    content: post.content,
-    category: post.category,
-    author: { ...(post.author || {}), name: BLOG_AUTHOR },
-    publishedAt: post.publishedAt,
-    views: post.views || 0,
-    featuredImage: post.featuredImage,
-    tags: post.tags || [],
-    readingTime,
-    postUrl,
-  };
+  const [post, related] = await Promise.all([getPost(slug), getRelated(slug)]);
+  if (!post) notFound();
 
   return (
     <>
-      {/* JSON-LD Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-
+      {post.jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(post.jsonLd) }}
+        />
+      )}
       <MarketingShell label="LinkAssist · Blog post">
         <div style={{ paddingTop: 24 }}>
-          <BlogPostClient post={postData} relatedPosts={relatedPosts} />
+          <BlogPostClient post={post} relatedPosts={related.slice(0, 3)} />
         </div>
       </MarketingShell>
     </>

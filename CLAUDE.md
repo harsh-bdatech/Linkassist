@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 > The public marketing site: **linkassist.ai** (landing, pricing, blog, free tools).
 > The product itself lives in `linkedin-autopilot` (app.linkassist.ai) — a **different repo and a different database**.
-> Active branch: `linkassist-ui`
+> Active branch: `landingpage-copy`
 
 This file is primary. There is deliberately no `AGENTS.md`: `next dev` writes its
 managed block to whichever of the two files exists, so keeping only this one
@@ -22,8 +22,8 @@ means it upserts here instead of re-creating a second file.
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · Tailwind v4 · shadcn/ui · MongoDB/Mongoose ·
-Upstash Redis (cache) · Cloudflare R2 (media) · NextAuth (admin only)
+Next.js 16 (App Router) · React 19 · Tailwind v4 · shadcn/ui · Upstash Redis
+(tool rate limits) · Blog Desk headless CMS (blog content, SEO, redirects)
 
 ```bash
 npm run dev      # localhost:3000
@@ -33,46 +33,26 @@ npm run lint
 
 ---
 
-## The blog is a MULTI-TENANT CMS — scope every query
+## The blog comes from Blog Desk — there is no local CMS
 
-The `posts`, `categories`, `media` and `settings` collections are **shared with
-other projects** — HireAssist and CoachAssist publish from the same database.
-Every document carries a `project` field.
+Posts, categories, redirects, sitemap, robots, RSS and llms.txt all live in the
+Blog Desk CMS (`BLOG_API_URL`, `BLOG_API_KEY`). There is no admin panel, no
+Mongo and no NextAuth in this repo any more; editing happens in Blog Desk.
 
-**An unscoped query publishes another company's content on linkassist.ai.**
-This is not hypothetical; it shipped. Before the scoping fix, the index listed
-their articles, `generateStaticParams` *pre-rendered their posts as pages on
-this domain*, `getPost` resolved their slugs, and `robots.txt` could advertise
-their sitemap.
-
-Use `projectFilter()` from `lib/blogProject.js`, driven by `BLOG_PROJECT_ID`:
-
-```js
-const scope = projectFilter();               // {} when the env var is unset
-await Post.find({ status: "published", ...scope });
-```
-
-Places that must carry the scope — all of them have been bitten:
-
-| File | Query |
-| --- | --- |
-| `app/blog/page.jsx` | `baseMatch`, **and separately** `featuredPosts`, `heroFeaturedPost`, `categoryCounts` (they do not use `baseMatch`), `Category.find`, `Settings.findOne` |
-| `app/blog/[slug]/page.jsx` | `generateMetadata`, `generateStaticParams`, `getPost`, related posts (**both** branches), `Settings.findOne` |
-| `app/sitemap.xml/route.js`, `app/robots.txt/route.js` | `Settings.findOne` |
-
-**`projectFilter()` fails OPEN.** With `BLOG_PROJECT_ID` unset it returns `{}`
-and logs a warning — the page still renders, and every leak above silently
-reopens. It must be set in every environment. It is not optional config.
-
-Two more traps:
-
-- **Bust `blog:*` in Redis after deploying** anything that changes blog output.
-  The cache is keyed and lives 10 minutes; a stale entry has already masked a
-  fix mid-debug.
-- **`.env.local` differs per repo.** This repo points at cluster
-  `clusterlinkedinpublic`; `linkedin-autopilot` points at `cluster0`. Running a
-  script from the wrong working directory silently queries the wrong database —
-  use absolute paths.
+- **`lib/blog.js` is `server-only`.** The bearer key must never reach a browser
+  bundle. The view ping goes through `app/api/blog/views/[slug]` for that reason.
+- **Never recompute SEO fields.** `canonicalUrl`, `jsonLd`, `ogTags`,
+  `twitterCards`, `description`, heading ids, `readingTime` arrive resolved; the
+  CMS is the source of truth across every site it serves.
+- **FAQs and `answerSummary` must render visibly.** FAQPage schema with no
+  matching visible text is a manual-action risk.
+- **`/sitemap.xml` is the CMS's sitemap, verbatim.** A marketing page missing
+  from it must be added in Blog Desk (custom sitemap URLs), not here.
+- **`/robots.txt` falls back instead of failing** — a 5xx robots makes Google
+  pause crawling the entire site.
+- **`proxy.js` reads redirects from the CMS directly** (it cannot import the
+  `server-only` module) and caches them for a minute, failures included.
+- **An unset key renders an empty blog, never sample posts.**
 
 ---
 
@@ -109,8 +89,7 @@ unless you also install and register the plugin.
 
 `.tools-v2-theme` (applied once in `app/tools/layout.jsx`) remaps the shadcn
 tokens — `--background`, `--card`, `--border`, `--primary` … — to the V2 palette
-for that subtree only. It is scoped because `globals.css` also serves `/admin`
-and the blog. The `tv2-*` classes (`tv2-panel`, `tv2-input`, `tv2-btn`,
+for that subtree only. It is scoped because `globals.css` also serves the blog. The `tv2-*` classes (`tv2-panel`, `tv2-input`, `tv2-btn`,
 `tv2-chip`, `tv2-stat`, `tv2-seg`) are the shared primitives.
 
 ---
@@ -130,7 +109,7 @@ rather than introducing new card or heading styles.
 
 **Two claims are load-bearing and must not drift back in:**
 
-- **Never "no credit card".** The trial is Chargebee card-on-file — a new user
+- ** The trial is Chargebee card-on-file — a new user
   is locked at status `new` until checkout. Say "7-day free trial". The one
   legitimate use is `/tools`, which really is card-free.
 - **No unverified performance stats.** "12,000+ founders", "300% reach",
@@ -143,9 +122,8 @@ rather than introducing new card or heading styles.
 - **One source per constant.** `APP_URL` (`lib/redirect.js`) and `BLOG_AUTHOR`
   (`lib/blogAuthor.js`) each had 5 copies of their value before being unified;
   a typo in any copy fails silently and keeps pointing at the old value.
-- **`lib/blogAuthor.js` imports nothing on purpose.** It is read by a client
-  component, and taking it from `lib/blogProject.js` would pull **mongoose into
-  the browser bundle**. Keep pure constants out of DB-importing modules.
+- **`lib/blogAuthor.js` imports nothing on purpose.** A client component reads it;
+  keep pure constants out of server-only modules.
 - **No sample-data fallbacks on pages that render CMS content.** The blog index
   used to fall back to seven fabricated articles with invented authors and
   engagement numbers, on slugs that 404. A DB outage would have published them
@@ -157,25 +135,20 @@ rather than introducing new card or heading styles.
 
 ## Things that will bite you
 
-1. **`projectFilter()` fails open.** Unset `BLOG_PROJECT_ID` = every project's
-   posts on this domain, with only a console warning.
-2. **The facets in `app/blog/page.jsx` do not share a match stage.** Adding a
-   filter to `baseMatch` leaves `featuredPosts`, `heroFeaturedPost` and
-   `categoryCounts` unfiltered.
+1. **Missing `BLOG_API_KEY` fails quietly.** The blog renders empty and only a
+   server log warns. Set it in every environment.
+2. **Blog data is ISR-cached for 5 minutes** (robots/sitemap/feeds for 1 hour);
+   a CMS edit takes that long to appear.
 3. **`prose` classes do nothing** — see above.
-4. **Reading time must be measured in words, not characters.** The markup-to-text
-   ratio varies 2–3x between posts, so a character estimate put a 3-minute post
-   at 12. `app/blog/page.jsx` measures the body, then strips `content` before
-   caching so Redis holds card-sized documents.
-5. **CSS `filter` inherits to children.** The footer's hue-rotate sits on an
+4. **CSS `filter` inherits to children.** The footer's hue-rotate sits on an
    isolated image layer, not the container — the container also holds the
    brand-blue map pin and a car GIF that carries its own rotation.
-6. **The footer artwork is hotlinked from `blogger.googleusercontent.com`** —
+5. **The footer artwork is hotlinked from `blogger.googleusercontent.com`** —
    skyline, car and cyclist. A third-party CDN nobody here controls.
-7. **Blog covers are often screenshots that carry their own headline.** Any
+6. **Blog covers are often screenshots that carry their own headline.** Any
    background wash strong enough to see is strong enough to compete with the
    post title. Keep it ~0.16 and blurred.
-8. **`app/api/checkout/route.js` uses `APP_ORIGIN`**, a separate env var for the
+7. **`app/api/checkout/route.js` uses `APP_ORIGIN`**, a separate env var for the
    same host as `NEXT_PUBLIC_APP_URL`. Server-vs-client boundary; not yet unified.
 
 ---
@@ -188,7 +161,3 @@ rather than introducing new card or heading styles.
 - Unverified stats still live on `/about` (`NumbersStrip`), `/blog` and
   `/tools` ("4.1M posts", "12,000+ readers", "96% renew"). The landing page was
   cleared; these were left because removing them changes page structure.
-- `components/tools/ToolCard.jsx` and `components/tools/UsageLimitBanner.jsx` —
-  imported nowhere.
-- `components/ClientLayout.jsx` — superseded by `MarketingShell` /
-  `InteriorPage`; nothing imports it.
