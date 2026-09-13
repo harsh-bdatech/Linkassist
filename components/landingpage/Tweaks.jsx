@@ -1,4 +1,4 @@
-// Tweaks integration — exposes 4 controls for the redesign:
+// Tweaks integration - exposes 4 controls for the redesign:
 //   headline, type pairing (sans-only / sans + Instrument Serif),
 //   hero variant, density.
 // Tokens get persisted to disk via the host EDITMODE markers.

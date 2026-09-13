@@ -1,4 +1,4 @@
-// SectionsA — LogoMarquee, FeaturesV2, and shared SectionHead / TypewriterWords
+// SectionsA - LogoMarquee, FeaturesV2, and shared SectionHead / TypewriterWords
 "use client";
 
 import React, { useRef, useState } from 'react';
@@ -406,7 +406,7 @@ export function FeaturesV2({ density }) {
 }
 
 // Shared section header
-export function SectionHead({ eyebrow, title, sub, center = false }) {
+export function SectionHead({ eyebrow, title, sub, center = true }) {
   return (
     <div style={{ maxWidth: 760, margin: center ? "0 auto" : 0, textAlign: center ? "center" : "left" }}>
       <div style={{

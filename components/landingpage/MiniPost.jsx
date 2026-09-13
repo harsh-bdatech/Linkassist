@@ -1,4 +1,4 @@
-// MiniPost — a compact LinkedIn-style post card used in the hero stack,
+// MiniPost - a compact LinkedIn-style post card used in the hero stack,
 // scheduling demo feed, and elsewhere. ~340px wide.
 
 import React from 'react';

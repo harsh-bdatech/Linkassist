@@ -13,7 +13,7 @@
   /* SVG displacement filter (will override baseline blur in supporting browsers) */
   backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1)) brightness(1.03);
 
-  /* Frosted white base — always visible */
+  /* Frosted white base - always visible */
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, calc(var(--glass-frost, 0.06) * 3.8)) 0%,
@@ -57,7 +57,7 @@
   z-index: 1;
 }
 
-/* ─── Mobile Fallback — Premium CSS Frosted Glass (triggered under 1024px) ─── */
+/* ─── Mobile Fallback - Premium CSS Frosted Glass (triggered under 1024px) ─── */
 @media (max-width: 1023px) {
   .glass-surface {
     /* Soft frosted glass blur, responsive saturation, WITH webkit prefix */
@@ -127,7 +127,7 @@
     z-index: 0;
   }
 
-  /* Dark mode — lower white values, more transparency on mobile */
+  /* Dark mode - lower white values, more transparency on mobile */
   @media (prefers-color-scheme: dark) {
     .glass-surface {
       backdrop-filter: blur(28px) saturate(2.4) brightness(1.18) contrast(1.01) !important;
@@ -157,7 +157,7 @@
   }
 }
 
-/* Hard fallback — if backdrop-filter itself isn't supported (rare) */
+/* Hard fallback - if backdrop-filter itself isn't supported (rare) */
 @supports not (backdrop-filter: blur(10px)) {
   @media (max-width: 1023px) {
     .glass-surface {

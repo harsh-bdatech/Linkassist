@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Contact LinkAssist — Talk to Sales or Support",
+  title: "Contact LinkAssist - Talk to Sales or Support",
   description:
     "Reach Sales, Support, or Partnerships. We'll help you evaluate LinkAssist, pricing, onboarding, and more.",
 };
@@ -22,7 +22,7 @@ export default function ContactPage() {
         eyebrow="Company · Contact"
         title="Talk to a human."
         accent="We’ll reply."
-        sub="Sales, support, or partnerships — pick a lane. We typically respond within 1–2 business days."
+        sub="Sales, support, or partnerships - pick a lane. We typically respond within 1–2 business days."
       />
 
       <section style={{ padding: "0 24px 28px" }}>
@@ -92,7 +92,7 @@ export default function ContactPage() {
               <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>HOURS</div>
               <div style={{ marginTop: 10, font: "700 18px/1.25 var(--font-sans-brand)", color: V2.ink }}>Mon–Fri</div>
               <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
-                9:00–18:00 IST. We don’t do weekend ticket theatre — if it’s urgent, say so in the subject.
+                9:00–18:00 IST. We don’t do weekend ticket theatre - if it’s urgent, say so in the subject.
               </p>
             </div>
           </aside>

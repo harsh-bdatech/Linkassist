@@ -3,7 +3,7 @@ import MarketingShell from "@/components/landingpage/MarketingShell";
 import BookDemoView from "@/components/landingpage/BookDemoView";
 
 export const metadata = {
-  title: "Book a Demo — LinkAssist",
+  title: "Book a Demo - LinkAssist",
   description:
     "Book a 20-minute walkthrough. See how LinkAssist plans, writes, and ships your LinkedIn week.",
 };

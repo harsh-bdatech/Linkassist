@@ -2,7 +2,7 @@ import { InteriorPage, WhitePanel } from "@/components/landingpage/InteriorPage"
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Brand kit — LinkAssist",
+  title: "Brand kit - LinkAssist",
   description: "Logo and colour guidance for press, partners, and anyone writing about LinkAssist.",
 };
 
@@ -27,7 +27,7 @@ export default function BrandKitPage() {
       eyebrow="Resources · Brand kit"
       title="Use the mark."
       accent="Don’t reinvent it."
-      sub="Logo, colour, and a few hard rules — for press, partners, and anyone writing about LinkAssist."
+      sub="Logo, colour, and a few hard rules - for press, partners, and anyone writing about LinkAssist."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <WhitePanel>

@@ -1,4 +1,4 @@
-// SectionsC — BeforeAfterV2 and PricingV2.
+// SectionsC - BeforeAfterV2 and PricingV2.
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -17,7 +17,7 @@ export function BackgroundGradientAnimation() {
       background: "linear-gradient(135deg, #0B2545 0%, #003B73 50%, #081C38 100%)",
       transform: "translateZ(0)", willChange: "transform"
     }}>
-      {/* Orb 1 — Luminous Light Blue */}
+      {/* Orb 1 - Luminous Light Blue */}
       <motion.div
         animate={{
           x: ["-25%", "25%", "-25%"],
@@ -37,7 +37,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 2 — Deep Midnight Navy Blue */}
+      {/* Orb 2 - Deep Midnight Navy Blue */}
       <motion.div
         animate={{
           x: ["30%", "-20%", "30%"],
@@ -57,7 +57,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 3 — Bright Soft Light Blue */}
+      {/* Orb 3 - Bright Soft Light Blue */}
       <motion.div
         animate={{
           rotate: [0, 360],
@@ -76,7 +76,7 @@ export function BackgroundGradientAnimation() {
         }}
       />
 
-      {/* Orb 4 — Deep Ocean Blue */}
+      {/* Orb 4 - Deep Ocean Blue */}
       <motion.div
         animate={{
           x: ["-15%", "30%", "-15%"],
@@ -98,7 +98,7 @@ export function BackgroundGradientAnimation() {
   );
 }
 
-// Chapter 01 · The Problem — stuck vs winning, side by side.
+// Chapter 01 · The Problem - stuck vs winning, side by side.
 export function BeforeAfterV2({ density }) {
   const before = PROBLEM.stuck;
   const after = PROBLEM.winning;
@@ -193,7 +193,7 @@ export function BeforeAfterV2({ density }) {
             </div>
           </motion.div>
 
-          {/* Divider strip — desktop only */}
+          {/* Divider strip - desktop only */}
           <div aria-hidden className="hidden lg:flex"
             style={{
               position: "absolute", top: 0, bottom: 0, left: "calc(50% - 22px)",
@@ -375,7 +375,7 @@ const AIGradientBorder = ({
   );
 };
 
-// Pricing tier card — mouse-tilt "wobble" + scroll-triggered entrance animation + rotating gradient AI border
+// Pricing tier card - mouse-tilt "wobble" + scroll-triggered entrance animation + rotating gradient AI border
 function PricingTierCard({ t, yearly, index }) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);

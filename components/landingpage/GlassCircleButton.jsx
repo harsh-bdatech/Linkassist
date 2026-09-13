@@ -26,7 +26,7 @@ export function GlassCircleButton({
                 ...style,
             }}
         >
-            {/* SVG filter — this is what creates the actual liquid distortion */}
+            {/* SVG filter - this is what creates the actual liquid distortion */}
             <svg width="0" height="0" style={{ position: "absolute" }}>
                 <filter id={`glassDistort-${filterId}`}>
                     <feTurbulence
@@ -47,7 +47,7 @@ export function GlassCircleButton({
                 </filter>
             </svg>
 
-            {/* Layer 1 — the actual glass: blurs + distorts what's behind it */}
+            {/* Layer 1 - the actual glass: blurs + distorts what's behind it */}
             <div style={{
                 position: "absolute",
                 inset: 0,
@@ -57,7 +57,7 @@ export function GlassCircleButton({
                 zIndex: 0,
             }} />
 
-            {/* Layer 2 — subtle tint so glass has some body, not fully invisible */}
+            {/* Layer 2 - subtle tint so glass has some body, not fully invisible */}
             <div style={{
                 position: "absolute",
                 inset: 0,
@@ -66,7 +66,7 @@ export function GlassCircleButton({
                 zIndex: 1,
             }} />
 
-            {/* Layer 3 — top specular highlight, the glassy sheen */}
+            {/* Layer 3 - top specular highlight, the glassy sheen */}
             <div style={{
                 position: "absolute",
                 top: "6%",
@@ -80,7 +80,7 @@ export function GlassCircleButton({
                 pointerEvents: "none",
             }} />
 
-            {/* Layer 4 — bottom rim shadow for depth/thickness illusion */}
+            {/* Layer 4 - bottom rim shadow for depth/thickness illusion */}
             <div style={{
                 position: "absolute",
                 bottom: "4%",
@@ -93,7 +93,7 @@ export function GlassCircleButton({
                 pointerEvents: "none",
             }} />
 
-            {/* Layer 5 — border, thin bright ring like real glass edge */}
+            {/* Layer 5 - border, thin bright ring like real glass edge */}
             <div style={{
                 position: "absolute",
                 inset: 0,

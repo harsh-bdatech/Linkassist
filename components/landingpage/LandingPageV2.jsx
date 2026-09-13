@@ -9,7 +9,7 @@ import { SchedulingDemoV2 } from "./SectionsB";
 import { BeforeAfterV2 } from "./SectionsC";
 import { TestimonialsV2, FAQV2, CTAV2, FooterV2 } from "./SectionsD";
 import {
-  AlternativesV2, AudienceV2, CompareRowsV2, CostV2, DiagnosisV2, OutcomesV2, ProductV2,
+  /* AlternativesV2, */ AudienceV2, CompareRowsV2, CostV2, DiagnosisV2, OutcomesV2, ProductV2,
 } from "./SectionsE";
 import { useTweaks, TweaksPanel, useEditModeAvailability } from "./Tweaks";
 import FramerScroll from "./FramerScroll";
@@ -25,7 +25,7 @@ export default function LandingPageV2() {
   );
 
   return (
-    <div className="w-full relative" data-screen-label="LinkAssist · Marketing site (v2 redesign)">
+    <div className="w-full relative" data-screen-label="LinkAssist">
       <NavV2 />
 
       <div className="overflow-x-clip">
@@ -43,7 +43,7 @@ export default function LandingPageV2() {
           <LogoMarquee />
         </FramerScroll>
 
-        {/* Ch 01 — the problem, before any product talk. */}
+        {/* Ch 01 - the problem, before any product talk. */}
         <FramerScroll animation="scale-in">
           <BeforeAfterV2 density={t.density} />
         </FramerScroll>
@@ -56,9 +56,9 @@ export default function LandingPageV2() {
           <DiagnosisV2 />
         </FramerScroll>
 
-        <FramerScroll animation="fade-up">
+        {/* <FramerScroll animation="fade-up">
           <AlternativesV2 />
-        </FramerScroll>
+        </FramerScroll> */}
 
         <FramerScroll animation="fade-up">
           <ProductV2 />

@@ -2,12 +2,12 @@ import { InteriorPage, WhitePanel } from "@/components/landingpage/InteriorPage"
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Changelog — LinkAssist",
-  description: "What shipped in LinkAssist — quietly, and in order.",
+  title: "Changelog - LinkAssist",
+  description: "What shipped in LinkAssist - quietly, and in order.",
 };
 
 const ENTRIES = [
-  { date: "Sep 2026", t: "Marketing site v2", d: "New homepage, pricing, tools, and blog — same product, calmer surface." },
+  { date: "Sep 2026", t: "Marketing site v2", d: "New homepage, pricing, tools, and blog - same product, calmer surface." },
   { date: "May 2026", t: "Style-matched drafts", d: "Posts trained on your own writing, not generic industry templates." },
   { date: "Jan 2026", t: "Official LinkedIn auth", d: "Human-like delays, no browser automation, account stays inside the rules." },
   { date: "2025", t: "Calm weekly queue", d: "Plan a week in minutes, edit until the minute it posts." },

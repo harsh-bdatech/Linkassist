@@ -7,7 +7,7 @@ export const V2 = {
   blueHover:   "#004D8A",
   bluePress:   "#003A70",
   blueGrad:    "linear-gradient(135deg, #0066B2 0%, #004D8A 100%)",
-  // Primary accent — LinkedIn blue (--linkedin-blue), replaces the old coral.
+  // Primary accent - LinkedIn blue (--linkedin-blue), replaces the old coral.
   coral:       "#0A66C2",
   coralHover:  "#1C83D3",
   coralPress:  "#003060",

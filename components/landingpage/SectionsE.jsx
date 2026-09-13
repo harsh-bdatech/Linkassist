@@ -1,4 +1,4 @@
-// SectionsE — the narrative spine from the approved copy: Problem cost,
+// SectionsE - the narrative spine from the approved copy: Problem cost,
 // diagnosis loop, alternatives, product, comparison, outcomes, audience.
 // Source-backed components & patterns adapted from Watermelon MCP.
 "use client";
@@ -148,17 +148,6 @@ function CostCard({ item, index, Icon }) {
           >
             <Icon size={20} />
           </div>
-          <span
-            style={{
-              font: "600 11px/1 var(--font-sans-brand)",
-              letterSpacing: ".08em",
-              textTransform: "uppercase",
-              color: hovered ? V2.blue : "#9CA3AF",
-              transition: "color .22s ease",
-            }}
-          >
-            Cost 0{index + 1}
-          </span>
         </div>
 
         <h3
@@ -610,7 +599,7 @@ export function ProductV2() {
           overflow: "hidden",
         }}
       >
-        {/* Top system status bar — LinkAssist brand blue gradient */}
+        {/* Top system status bar - LinkAssist brand blue gradient */}
         <div
           style={{
             padding: "16px 24px",
@@ -1174,7 +1163,7 @@ const FEATURED_CATCHALL = {
   name: "Any B2B service business",
   icon: HiGlobe,
   tag: "Universal Growth Engine",
-  desc: "If your deals close through trust, expertise, and senior relationships, LinkAssist manages your entire growth workflow in one place — strategy, research, drafting, swipe file, and daily engagement.",
+  desc: "If your deals close through trust, expertise, and senior relationships, LinkAssist manages your entire growth workflow in one place - strategy, research, drafting, swipe file, and daily engagement.",
 };
 
 export function ChipRowV2({ chips, end }) {

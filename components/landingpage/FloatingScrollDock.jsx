@@ -51,9 +51,9 @@ export default function FloatingScrollDock() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []); // no deps needed — all tracking is done via refs
+  }, []); // no deps needed - all tracking is done via refs
 
-  // Subtle pointer-reactive sheen — glass "catches" light near the cursor
+  // Subtle pointer-reactive sheen - glass "catches" light near the cursor
   const handlePointerMove = (e) => {
     const el = dockRef.current;
     if (!el) return;
@@ -87,7 +87,7 @@ export default function FloatingScrollDock() {
         }}
       />
 
-      {/* Floating Bottom Scroll Dock — iOS 26 Liquid Glass */}
+      {/* Floating Bottom Scroll Dock - iOS 26 Liquid Glass */}
       <AnimatePresence>
         {visible && (
           <motion.div
@@ -131,7 +131,7 @@ export default function FloatingScrollDock() {
                 display: "contents",
               }}
             >
-              {/* Layer 2 — moving specular sheen */}
+              {/* Layer 2 - moving specular sheen */}
               <div
                 aria-hidden
                 className="glass-specular-sheen"
@@ -147,7 +147,7 @@ export default function FloatingScrollDock() {
                 }}
               />
 
-              {/* Layer 3 — top hairline reflection */}
+              {/* Layer 3 - top hairline reflection */}
               <div
                 aria-hidden
                 style={{
@@ -161,7 +161,7 @@ export default function FloatingScrollDock() {
                 }}
               />
 
-              {/* Layer 4 — bottom counter-reflection */}
+              {/* Layer 4 - bottom counter-reflection */}
               <div
                 aria-hidden
                 style={{

@@ -187,7 +187,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
 
   return (
     <>
-      {/* Reading progress — sits below the nav */}
+      {/* Reading progress - sits below the nav */}
       <div className="fixed top-16 left-0 right-0 z-40" style={{ height: 3, background: "rgba(15,20,26,0.06)" }}>
         <div style={{
           height: "100%", width: `${readingProgress}%`,
@@ -320,7 +320,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
             )}
 
             <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
-              {/* Table of contents — only earns its space on a long post */}
+              {/* Table of contents - only earns its space on a long post */}
               {tableOfContents.length > 1 ? (
                 <aside className="hidden lg:block">
                   <div style={{ position: "sticky", top: 104 }}>

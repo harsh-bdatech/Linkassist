@@ -2,7 +2,7 @@ import { InteriorPage, WhitePanel, PillLink } from "@/components/landingpage/Int
 import { V2 } from "@/components/landingpage/Tokens";
 
 export const metadata = {
-  title: "Partners — LinkAssist",
+  title: "Partners - LinkAssist",
   description: "Agency and affiliate partnerships with LinkAssist.",
 };
 
@@ -22,7 +22,7 @@ const PROGRAMS = [
   {
     n: "03",
     t: "Integrations",
-    d: "If you build for operators — Slack, Notion, CRMs — and can stay as quiet as we are, we’ll talk about shipping together.",
+    d: "If you build for operators - Slack, Notion, CRMs - and can stay as quiet as we are, we’ll talk about shipping together.",
     points: ["Official LinkedIn auth only", "No scraping partners", "Co-marketing when it ships"],
   },
 ];
@@ -58,7 +58,7 @@ export default function PartnersPage() {
           <div>
             <div style={{ font: "700 22px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>Start a conversation</div>
             <p style={{ marginTop: 8, font: "400 15px/1.55 var(--font-sans-brand)", color: "#525B66", maxWidth: 520 }}>
-              Tell us who you serve and how you work. We reply from support@linkassist.ai — usually within two business days.
+              Tell us who you serve and how you work. We reply from support@linkassist.ai - usually within two business days.
             </p>
           </div>
           <PillLink href="/contact">Talk to partnerships</PillLink>

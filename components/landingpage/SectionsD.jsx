@@ -1,4 +1,4 @@
-// SectionsD — TestimonialsV2 (two-row counter-scrolling marquee),
+// SectionsD - TestimonialsV2 (two-row counter-scrolling marquee),
 // FAQV2 (flat accordion), CTAV2 (warm gradient + tape), FooterV2 (cream).
 "use client";
 
@@ -19,10 +19,10 @@ import { useRouter } from "next/navigation";
 const TESTI = [
   { name: "Prashum Lucky", role: "Global Director", avatar: "/assets/testimonials/prashum-lucky.png", text: "LinkAssist saved me hours every week. I create once. It posts like clockwork." },
   { name: "Atul Kumar", role: "Lead AEM Developer", avatar: "/assets/testimonials/atul-gupta.png", text: "I stopped overthinking my content. The ideas and the scheduling just work." },
-  { name: "Pranav Prathi", role: "Associate Architect", avatar: "/assets/testimonials/pranav-prathi.png", text: "From invisible to consistent — my LinkedIn engagement has doubled." },
+  { name: "Pranav Prathi", role: "Associate Architect", avatar: "/assets/testimonials/pranav-prathi.png", text: "From invisible to consistent - my LinkedIn engagement has doubled." },
   { name: "Durgesh Tiwary", role: "Senior QA Lead", avatar: "/assets/testimonials/durgesh-tiwary.png", text: "Feels like I've hired a content team. It's all just LinkAssist." },
-  { name: "Shweta", role: "Professional", avatar: "/assets/testimonials/shweta.png", text: "Finally — a tool that gets my tone right and posts at the right time." },
-  { name: "Debasisa Pattanaik", role: "Team Lead", avatar: "/assets/testimonials/debasisa-pattanaik.png", text: "Posting used to be stressful. Now it's on autopilot — and it works." },
+  { name: "Shweta", role: "Professional", avatar: "/assets/testimonials/shweta.png", text: "Finally - a tool that gets my tone right and posts at the right time." },
+  { name: "Debasisa Pattanaik", role: "Team Lead", avatar: "/assets/testimonials/debasisa-pattanaik.png", text: "Posting used to be stressful. Now it's on autopilot - and it works." },
   { name: "Raj Shekhar", role: "Founder, freight SaaS", avatar: "/assets/testimonials/raj-shekhar.png", text: "We replaced our ghostwriter retainer with a Pro plan and didn't look back." },
 ];
 
@@ -170,7 +170,7 @@ function Card({ t, i }) {
 
 
 
-// FAQ — flat accordion, one open at a time
+// FAQ - flat accordion, one open at a time
 export function FAQV2({ density }) {
   const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
 
@@ -249,7 +249,7 @@ export function FAQV2({ density }) {
   );
 }
 
-// CTA — warm blue→coral gradient + scrolling tape underneath
+// CTA - warm blue→coral gradient + scrolling tape underneath
 export function CTAV2() {
   const router = useRouter();
   return (
@@ -418,7 +418,7 @@ export function CTAV2() {
   );
 }
 
-// Footer — animated city illustration design with driving car & cyclist GIFs
+// Footer - animated city illustration design with driving car & cyclist GIFs
 export function FooterV2() {
   const sections = [
     {

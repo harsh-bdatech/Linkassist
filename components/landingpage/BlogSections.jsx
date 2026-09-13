@@ -117,7 +117,7 @@ export function FeaturedPost({ post }) {
             e.currentTarget.style.boxShadow = "none";
             e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
           }}>
-            {/* Editorial visual — the cover photo when there is one, coral slab when there isn't */}
+            {/* Editorial visual - the cover photo when there is one, coral slab when there isn't */}
             <div style={{
               position: "relative",
               background: V2.coral, color: "#fff",
@@ -180,7 +180,7 @@ export function FeaturedPost({ post }) {
               </div>
             </div>
 
-            {/* Right column — typographic "page" preview, paper-feel */}
+            {/* Right column - typographic "page" preview, paper-feel */}
             <div style={{ position: "relative", background: V2.cream, padding: "44px 40px",
                             display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
@@ -188,7 +188,7 @@ export function FeaturedPost({ post }) {
               <p style={{ marginTop: 16, font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink,
                             letterSpacing: "-0.012em", textWrap: "pretty" }}>
                 "I closed ₹40L of pipeline from a single Wednesday post.
-                Here's the line that did the work — and the three I tried before it."
+                Here's the line that did the work - and the three I tried before it."
               </p>
               <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 6 }}>
                 {[
@@ -349,7 +349,7 @@ export function BlogPagination({ page, totalPages, hrefFor }) {
   );
 }
 
-// Newsletter — warm coral-tint card with a coral pill input. Sits before CTA.
+// Newsletter - warm coral-tint card with a coral pill input. Sits before CTA.
 export function NewsletterCard() {
   return (
     <section style={{ background: V2.cream, padding: "88px 0" }}>
@@ -379,7 +379,7 @@ export function NewsletterCard() {
               <p style={{ marginTop: 12, font: "400 15.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                             maxWidth: 460, textWrap: "pretty" }}>
                 Subscribe and we'll send you the three hooks that performed best
-                across our network this week — plus the one we deleted.
+                across our network this week - plus the one we deleted.
               </p>
             </div>
             <div className="lg:col-span-5">

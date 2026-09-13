@@ -11,7 +11,7 @@ import { HOW } from "@/lib/landingCopy";
 
 // Copy is approved and lives in lib/landingCopy; only the visuals belong here.
 const STEP_VISUALS = [
-  { meta: "2 min setup", icon: Users, kind: "shot", image: "/assets/illustrations/launch-campaign.png", caption: "Voice, topics, and goals — captured once." },
+  { meta: "2 min setup", icon: Users, kind: "shot", image: "/assets/illustrations/launch-campaign.png", caption: "Voice, topics, and goals - captured once." },
   { meta: "Daily", icon: Search, kind: "ideas" },
   { meta: "Minutes", icon: Bot, kind: "write" },
   { meta: "Yours forever", icon: Star, kind: "library" },
@@ -81,7 +81,7 @@ export function HowItWorksV2() {
       className="scroll-mt-24 lg:scroll-mt-32"
       style={{ background: V2.creamDeep, position: "relative" }}
     >
-      {/* Pin height must track STEPS.length — the scroll maths divides by it. */}
+      {/* Pin height must track STEPS.length - the scroll maths divides by it. */}
       <div
         ref={pinRef}
         className="relative"
@@ -470,7 +470,7 @@ function StepVisual({ step }) {
   if (step.kind === "ideas") {
     const ideas = [
       { tag: "Hook", t: "I stopped posting daily. My reach went up.", tone: "Contrarian" },
-      { tag: "Story", t: "The email I almost didn’t send — and the inbound it created.", tone: "Founder" },
+      { tag: "Story", t: "The email I almost didn’t send - and the inbound it created.", tone: "Founder" },
       { tag: "Playbook", t: "A 20-minute Friday system for a full LinkedIn week.", tone: "Tactical" },
     ];
     return (
@@ -536,7 +536,7 @@ function StepVisual({ step }) {
             width={320}
             time="Draft"
             pinned
-            body={"Most founders treat LinkedIn like a billboard.\n\nThe ones who win treat it like a conversation they can keep — without living in the app."}
+            body={"Most founders treat LinkedIn like a billboard.\n\nThe ones who win treat it like a conversation they can keep - without living in the app."}
           />
           <div
             style={{
