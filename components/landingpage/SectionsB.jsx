@@ -450,27 +450,27 @@ export function SchedulingDemoV2({ density }) {
   // Sample posts to scroll
   const feed = [
     {
-      name: "Aanya Mehta", role: "Solopreneur · 47k followers", avatar: "/assets/testimonials/prashum-lucky.png", time: "Today · 9:00 AM", pinned: true,
+      name: "Aanya Mehta", role: "Solopreneur · 47k followers", time: "Today · 9:00 AM", pinned: true,
       body: "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓\n\n1/ Audience didn't 'die' - they just got quieter.\n2/ Coming back without a hook costs you 2 weeks.", likes: "3.4K", comments: "212"
     },
     {
-      name: "Marc Bowen", role: "Partner, Atlas Ventures", avatar: "/assets/testimonials/pranav-prathi.png", time: "Tomorrow · 2:30 PM", pinned: true,
+      name: "Marc Bowen", role: "Partner, Atlas Ventures", time: "Tomorrow · 2:30 PM", pinned: true,
       body: "After 18 years in venture, one signal still predicts most founder outcomes more than the deck: how they tell their company's story in one tweet.", likes: "-", comments: "-"
     },
     {
-      name: "Priya Nair", role: "Founder, Linen & Co.", avatar: "/assets/testimonials/shweta.png", time: "Wed · 8:00 AM", pinned: true,
+      name: "Priya Nair", role: "Founder, Linen & Co.", time: "Wed · 8:00 AM", pinned: true,
       body: "Our 'no-AI' policy lasted exactly six weeks. Here's the honest debrief - and the three rules we now ship to.", likes: "-", comments: "-"
     },
     {
-      name: "Karan Sehgal", role: "Engineering Lead · Series B", avatar: "/assets/testimonials/durgesh-tiwary.png", time: "Wed · 5:30 PM", pinned: true,
+      name: "Karan Sehgal", role: "Engineering Lead · Series B", time: "Wed · 5:30 PM", pinned: true,
       body: "How we cut our LinkedIn drafting time from 2 hours to 14 minutes - without sounding like a robot.", likes: "-", comments: "-"
     },
     {
-      name: "Riya Bose", role: "Brand designer", avatar: "/assets/testimonials/atul-gupta.png", time: "Thu · 11:00 AM", pinned: true,
+      name: "Riya Bose", role: "Brand designer", time: "Thu · 11:00 AM", pinned: true,
       body: "The carousel-PDF trick that's getting us 4× our normal reach. A receipt-style walkthrough.", likes: "-", comments: "-"
     },
     {
-      name: "Debasisa Pattanaik", role: "Team Lead · Fintech", avatar: "/assets/testimonials/debasisa-pattanaik.png", time: "Fri · 8:30 AM", pinned: true,
+      name: "Debasisa Pattanaik", role: "Team Lead · Fintech", time: "Fri · 8:30 AM", pinned: true,
       body: "Three uncomfortable truths about LinkedIn DMs nobody tells founders. Read this before you send the next one.", likes: "-", comments: "-"
     },
   ];

@@ -5,9 +5,9 @@ import React from 'react';
 import { V2 } from './Tokens';
 
 export default function MiniPost({
-  name = "Priya Nair",
-  role = "Founder, Linen & Co.",
-  avatar = "/assets/testimonials/shweta.png",
+  name = "Ambesh Tiwari",
+  role = "Founder, CEO at BDA Technologies",
+  avatar = null,
   time = "2h",
   body,
   likes = "1.2K",
@@ -16,6 +16,14 @@ export default function MiniPost({
   pinned = false,
   width = 340,
 }) {
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
   return (
     <div
       style={{
@@ -28,11 +36,13 @@ export default function MiniPost({
         fontFamily: "var(--font-sans-brand), system-ui, sans-serif",
       }}>
       <div style={{ padding: "12px 14px 6px", display: "flex", alignItems: "flex-start", gap: 10 }}>
-        <img src={avatar} alt=""
+        <div aria-hidden="true"
           style={{
-            width: 38, height: 38, borderRadius: 9999, objectFit: "cover", flexShrink: 0,
-            border: "1px solid rgba(15,20,26,0.06)"
-          }} />
+            width: 38, height: 38, borderRadius: 9999, flexShrink: 0,
+            border: "1px solid rgba(15,20,26,0.06)", background: V2.coralTint,
+            color: V2.coralPress, display: "flex", alignItems: "center", justifyContent: "center",
+            font: "700 11px/1 var(--font-sans-brand)",
+          }}>{initials}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>{name}</span>

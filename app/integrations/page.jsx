@@ -10,6 +10,7 @@ const NOW = [
   { t: "LinkedIn (official)", d: "Personal, Premium, Sales Navigator, or Recruiter - connected with LinkedIn’s official authentication." },
   { t: "Scheduling queue", d: "Approve, edit, or skip posts up to the minute they go live. No extra calendar app." },
   { t: "Analytics", d: "Reactions, comments, and cadence in one place so you know what to write next." },
+  { t: "ChatGPT, Claude & Cursor", d: "Write, schedule, and publish in your voice from the AI app you already use. One click to connect." },
 ];
 
 const NEXT = [
