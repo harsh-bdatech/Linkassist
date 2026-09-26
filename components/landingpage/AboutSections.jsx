@@ -264,13 +264,13 @@ export function Principles() {
 
 export function Team() {
   const team = [
-    { name: "Aanya Verma", role: "Co-founder & CEO", loc: "Bengaluru", avatar: "/assets/testimonials/shweta.png", bio: "Sets the product promise. Previously ran content for two B2B SaaS teams who posted like it was a second job." },
-    { name: "Rohan Mehta", role: "Co-founder & CTO", loc: "Dubai", avatar: "/assets/testimonials/raj-shekhar.png", bio: "Builds the queue and LinkedIn auth. Obsessed with staying inside the rules - no scraping, ever." },
-    { name: "Pranav Prathi", role: "Head of Product", loc: "Bengaluru", avatar: "/assets/testimonials/pranav-prathi.png", bio: "Turns “I’ll post Monday” into a week that actually ships. Calendar first, features second." },
-    { name: "Atul Kumar", role: "Engineering Lead", loc: "Remote", avatar: "/assets/testimonials/atul-gupta.png", bio: "Keeps drafts fast and the queue calm. If it adds a notification, it doesn’t ship." },
-    { name: "Debasisa Pattanaik", role: "Design Lead", loc: "Remote", avatar: "/assets/testimonials/debasisa-pattanaik.png", bio: "Owns the surface you just scrolled. Quiet type, loud about spacing." },
-    { name: "Durgesh Tiwary", role: "Customer Success", loc: "Bengaluru", avatar: "/assets/testimonials/durgesh-tiwary.png", bio: "The reason onboarding feels like a conversation, not a checklist." },
-    { name: "Prashum Lucky", role: "Growth & Partnerships", loc: "Remote", avatar: "/assets/testimonials/prashum-lucky.png", bio: "Helps agencies and affiliates run more accounts without hiring another writer." },
+    { name: "Aanya Verma", role: "Co-founder & CEO", loc: "Bengaluru", bio: "Sets the product promise. Previously ran content for two B2B SaaS teams who posted like it was a second job." },
+    { name: "Rohan Mehta", role: "Co-founder & CTO", loc: "Dubai", bio: "Builds the queue and LinkedIn auth. Obsessed with staying inside the rules - no scraping, ever." },
+    { name: "Pranav Prathi", role: "Head of Product", loc: "Bengaluru", bio: "Turns “I’ll post Monday” into a week that actually ships. Calendar first, features second." },
+    { name: "Atul Kumar", role: "Engineering Lead", loc: "Remote", bio: "Keeps drafts fast and the queue calm. If it adds a notification, it doesn’t ship." },
+    { name: "Debasisa Pattanaik", role: "Design Lead", loc: "Remote", bio: "Owns the surface you just scrolled. Quiet type, loud about spacing." },
+    { name: "Durgesh Tiwary", role: "Customer Success", loc: "Bengaluru", bio: "The reason onboarding feels like a conversation, not a checklist." },
+    { name: "Prashum Lucky", role: "Growth & Partnerships", loc: "Remote", bio: "Helps agencies and affiliates run more accounts without hiring another writer." },
   ];
 
   return (
@@ -306,8 +306,10 @@ export function Team() {
                 e.currentTarget.style.borderColor = "rgba(15,20,26,0.07)";
               }}
             >
-              <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", aspectRatio: "1 / 1", background: V2.coralTint }}>
-                <img src={m.avatar} alt={m.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", aspectRatio: "1 / 1", background: V2.coralTint, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span aria-hidden="true" style={{ font: "700 clamp(3rem, 6vw, 5rem)/1 var(--font-sans-brand)", color: V2.coralPress }}>
+                  {m.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase()}
+                </span>
                 <span style={{
                   position: "absolute", top: 12, left: 12,
                   background: "rgba(255,255,255,0.92)", color: V2.ink,
@@ -389,7 +391,7 @@ export function Press() {
           font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18,
         }}>
-          As featured in
+          Built for Professionals at companies like
         </div>
       </div>
       <LogoLoop

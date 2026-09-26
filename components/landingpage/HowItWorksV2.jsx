@@ -560,7 +560,6 @@ function StepVisual({ step }) {
 
   if (step.kind === "engage") {
     const replies = [
-      { tone: "Agree + add", t: "The hiring bar point lands. We saw the same thing when we stopped over-indexing on years of experience." },
       { tone: "Ask", t: "Curious how you handle this with a team that's already remote-first?" },
       { tone: "Story", t: "We tried exactly this last quarter. The first month was ugly, the third changed everything." },
     ];
@@ -573,7 +572,7 @@ function StepVisual({ step }) {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ width: 30, height: 30, borderRadius: 9999, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)", flexShrink: 0 }} />
             <span>
-              <span style={{ display: "block", font: "600 12.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>Marc Bowen</span>
+              <span style={{ display: "block", font: "600 12.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>Ambesh Tiwari</span>
               <span style={{ display: "block", font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Partner · posted 2h ago</span>
             </span>
           </div>
