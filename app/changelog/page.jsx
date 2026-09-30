@@ -12,6 +12,12 @@ const RELEASES = [
     span: "March 2026 – now",
     summary: "Rebuilt around your voice: a Copilot that plans and writes with you, stronger hooks, and tools to stay consistent.",
     entries: [
+      { date: "Sep 2026", t: "Copilot in the Chrome extension", d: "Open Copilot in a side panel on LinkedIn to plan, write and fill comments without leaving the feed." },
+      { date: "Sep 2026", t: "LinkAssist in ChatGPT, Claude and Cursor", d: "Connect once and write, schedule and publish posts from the AI tools you already use. Attach images and edit your User DNA there too." },
+      { date: "Sep 2026", t: "Live voice mode", d: "Talk to Copilot out loud. Every voice turn goes through Copilot and stays in your chat, and voice typing is more reliable." },
+      { date: "Sep 2026", t: "Copilot remembers your preferences", d: "Tell Copilot how you like to write once. It keeps your latest preference and drops the one it replaces." },
+      { date: "Sep 2026", t: "Smoother dashboard and support", d: "Switching tabs no longer reloads your dashboard, and support opens from the account menu, with the chat bubble tucked away on phones." },
+      { date: "Sep 2026", t: "Billing clarity", d: "Invoice status stays current, and a banner flags an unpaid invoice." },
       { date: "Sep 2026", t: "Post version history", d: "Every edit to a post is kept. Compare earlier versions and restore one in a click." },
       { date: "Sep 2026", t: "Template library", d: "A curated library of proven post structures. Pick one and your draft follows its shape, in your words." },
       { date: "Sep 2026", t: "Analytics by date range", d: "Pick any range and see your numbers in your own timezone, not the server's." },

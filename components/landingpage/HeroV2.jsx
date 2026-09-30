@@ -25,7 +25,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
     ? headline.slice(headline.indexOf(accent) + accent.length)
     : "";
 
-  const pady = density === "compact" ? "pt-24 pb-8 lg:pt-28 lg:pb-16" : "pt-24 pb-12 lg:pt-28 lg:pb-28";
+  const pady = density === "compact" ? "pt-32 pb-8 lg:pt-40 lg:pb-16" : "pt-32 pb-12 lg:pt-40 lg:pb-28";
 
   return (
     <section className={`relative overflow-hidden ${pady}`}
