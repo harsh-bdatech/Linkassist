@@ -10,7 +10,8 @@ const NOW = [
   { t: "LinkedIn (official)", d: "Personal, Premium, Sales Navigator, or Recruiter - connected with LinkedIn’s official authentication." },
   { t: "Scheduling queue", d: "Approve, edit, or skip posts up to the minute they go live. No extra calendar app." },
   { t: "Analytics", d: "Reactions, comments, and cadence in one place so you know what to write next." },
-  { t: "ChatGPT, Claude & Cursor", d: "Write, schedule, and publish in your voice from the AI app you already use. One click to connect." },
+  { t: "ChatGPT, Claude & Cursor", d: "Write, schedule, and publish in your voice from the AI app you already use. Attach images and edit your User DNA too. One click to connect." },
+  { t: "Chrome extension", d: "Copilot in a side panel on LinkedIn, plus AI comments and a swipe file, without leaving the feed." },
 ];
 
 const NEXT = [
@@ -26,7 +27,7 @@ export default function IntegrationsPage() {
       eyebrow="Product · Integrations"
       title="Works with LinkedIn first."
       accent="The rest is coming."
-      sub="We only connect through official LinkedIn auth today. That’s the hard rule. Everything else ships when it can stay that quiet."
+      sub="LinkedIn connects through official auth only. That’s the hard rule. Your AI apps and browser connect on top of it, and the rest ships when it can stay that quiet."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <WhitePanel>

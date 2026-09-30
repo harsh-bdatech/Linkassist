@@ -391,7 +391,7 @@ export function Press() {
           font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18,
         }}>
-          Built for Professionals at companies like
+          Trusted by service businesses & professionals at companies like
         </div>
       </div>
       <LogoLoop
