@@ -52,6 +52,7 @@ export function ContactForm() {
         toast({
           title: "Message sent",
           description: result.message ?? "We'll be in touch soon.",
+          descriptionClassName: "text-slate-700 dark:text-slate-300",
         });
         // Reset form
         e.target.reset();
