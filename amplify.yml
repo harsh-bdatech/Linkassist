@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci --cache .npm --prefer-offline
+    build:
+      commands:
+        - env | grep -E '^(APP_ORIGIN|BLOG_API_KEY|BLOG_API_URL|GOOGLE_GEMINI_API_KEY|NEXTAUTH_URL|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_GTM_ID|SMTP_HOST|SMTP_PASS|SMTP_PORT|SMTP_SECURE|SMTP_USER|UPSTASH_REDIS_REST_TOKEN|UPSTASH_REDIS_REST_URL)=' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - .npm/**/*
