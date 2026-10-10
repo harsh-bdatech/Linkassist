@@ -3,10 +3,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { V2 } from './Tokens';
 import MiniPost from './MiniPost';
-import { SectionHead, TypewriterWords } from './SectionsA';
+import { SectionHead, RevealWords } from './SectionsA';
 import FramerScroll from './FramerScroll';
 import GlassSurface from './GlassSurface';
 
@@ -480,7 +480,7 @@ export function SchedulingDemoV2({ density }) {
     <section className={padY} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <SectionHead eyebrow="See It Working"
-          title={<>Your week of posts, <TypewriterWords text="already written." color={V2.coral} /></>}
+          title={<>Your week of posts, <RevealWords text="already written." color={V2.coral} /></>}
           sub="The composer drafts on Sunday. The queue fills the week. You glance, edit, or ignore - and they ship at peak time." />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
@@ -552,7 +552,7 @@ export function AnalyticsV2({ density }) {
     <section className={padY} style={{ background: V2.creamDeep }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <SectionHead eyebrow="The view"
-          title={<>One screen. Every signal that matters. <TypewriterWords text="No more guessing." color={V2.coral} /></>}
+          title={<>One screen. Every signal that matters. <RevealWords text="No more guessing." color={V2.coral} /></>}
           sub="No 14-tab dashboard, no exports, no LinkedIn analytics scavenger hunt. Just the chart that tells you what to do next." />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, Sparkles, Calendar, BarChart3, ChevUp } from "./Icons";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { ArrowRight, ChevUp } from "./Icons";
 import { V2 } from "./Tokens";
 import GlassSurface from "./GlassSurface";
 import { startFreeTrial } from "@/lib/landingCta";
@@ -36,7 +36,8 @@ export default function FloatingScrollDock() {
 
       // Guard: only setScrollingUp when it actually changes
       let nextScrollingUp = scrollingUpRef.current;
-      if (currentY < lastScrollY.current - 4) {
+      // NavV2 stays pinned during anchor scrolls, so the dock yields to it.
+      if (window.__isNavScrolling || currentY < lastScrollY.current - 4) {
         nextScrollingUp = true;
       } else if (currentY > lastScrollY.current + 8) {
         nextScrollingUp = false;
@@ -89,16 +90,12 @@ export default function FloatingScrollDock() {
 
       {/* Floating Bottom Scroll Dock - iOS 26 Liquid Glass */}
       <AnimatePresence>
-        {visible && (
+        {visible && !scrollingUp && (
           <motion.div
             ref={dockRef}
             onPointerMove={handlePointerMove}
             initial={{ y: 80, opacity: 0, scale: 0.88 }}
-            animate={{
-              y: 0,
-              opacity: 1,
-              scale: scrollingUp ? 1 : 0.93,
-            }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 80, opacity: 0, scale: 0.88 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             style={{
@@ -199,72 +196,6 @@ export default function FloatingScrollDock() {
                 className="w-[1px] h-3 sm:h-3.5 md:h-4 bg-[rgba(15,20,26,0.12)] relative z-10 shrink-0 mx-0.5"
               />
 
-              {/* Middle Links (expands on scroll up for all screens) */}
-              <AnimatePresence>
-                {scrollingUp && (
-                  <motion.div
-                    initial={{ width: 0, opacity: 0 }}
-                    animate={{ width: "auto", opacity: 1 }}
-                    exit={{ width: 0, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="flex items-center gap-1 sm:gap-3 md:gap-4 shrink-0 overflow-hidden whitespace-nowrap relative z-10"
-                  >
-
-                    <a href="#features"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        const el = document.getElementById("features");
-                        if (el) {
-                          if (typeof window !== "undefined") {
-                            window.__isNavScrolling = true;
-                            if (window.__navScrollTimeout) clearTimeout(window.__navScrollTimeout);
-                            window.__navScrollTimeout = setTimeout(() => {
-                              window.__isNavScrolling = false;
-                            }, 1000);
-                            if (window.location.hash) {
-                              window.history.replaceState("", document.title, window.location.pathname + window.location.search);
-                            }
-                          }
-                          const offset = window.innerWidth < 768 ? 160 : 100;
-                          const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-                          window.scrollTo({ top: y, behavior: "smooth" });
-                        }
-                      }}
-                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#0066B2] shrink-0"
-                      style={{ textShadow: "0 1px 2px rgba(255,255,255,0.5)" }}
-                    >
-                      Features
-                    </a>
-
-
-                    <a href="#how-it-works"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        const el = document.getElementById("how-it-works");
-                        if (el) {
-                          if (typeof window !== "undefined") {
-                            window.__isNavScrolling = true;
-                            if (window.__navScrollTimeout) clearTimeout(window.__navScrollTimeout);
-                            window.__navScrollTimeout = setTimeout(() => {
-                              window.__isNavScrolling = false;
-                            }, 1000);
-                            if (window.location.hash) {
-                              window.history.replaceState("", document.title, window.location.pathname + window.location.search);
-                            }
-                          }
-                          const offset = window.innerWidth < 768 ? 160 : 100;
-                          const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-                          window.scrollTo({ top: y, behavior: "smooth" });
-                        }
-                      }}
-                      className="font-semibold text-[9.5px] sm:text-[11.5px] md:text-[12.5px] text-[#4B5563] no-underline transition-colors hover:text-[#0066B2] shrink-0"
-                      style={{ textShadow: "0 1px 2px rgba(255,255,255,0.5)" }}
-                    >
-                      How it works
-                    </a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
               {/* Liquid Pill CTA Button */}
 

@@ -1,27 +1,19 @@
-// HeroV2 - two-column. Left: huge editorial headline + sub + CTAs +
-// trust strip. Right: one of 4 product visualisations (controlled by Tweaks).
-//
-// Visualisations:
-//   "post-stack" - 3 floating LinkedIn post cards with a type-on animation
-//   "dashboard"  - tilted analytics dashboard mock
-//   "calendar"   - week grid with scheduled post chips
-//   "numbers"    - 10x / 95% / 300% poster tiles
+// HeroV2 - centred headline, sub, CTAs and trust strip.
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import { V2, Accent } from './Tokens';
-import MiniPost from './MiniPost';
-import { TypewriterWords } from './SectionsA';
+import { RevealWords, ShineButton } from './SectionsA';
 import { startFreeTrial } from "@/lib/landingCta";
 import { HERO } from "@/lib/landingCopy";
 
 export default function HeroV2({ headline, headlineAccent, typePairing, variant, density }) {
   const accent = headlineAccent || "";
-  const before = accent && headline.includes(accent)
+  const inline = accent && headline.includes(accent);
+  const before = inline
     ? headline.slice(0, headline.indexOf(accent))
-    : headline;
-  const after = accent && headline.includes(accent)
+    : `${headline} `;
+  const after = inline
     ? headline.slice(headline.indexOf(accent) + accent.length)
     : "";
 
@@ -75,10 +67,10 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             {before}
             {accent && (typePairing === "sans+serif" ? (
               <Accent>
-                <TypewriterWords text={accent} color={V2.coral} />
+                <RevealWords text={accent} color={V2.coral} />
               </Accent>
             ) : (
-              <TypewriterWords text={accent} color={V2.coral} />
+              <RevealWords text={accent} color={V2.coral} />
             ))}
             {after}
           </h1>
@@ -99,57 +91,12 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto" style={{ marginTop: 28 }}>
-            <motion.button
-              type="button"
+            <ShineButton
               onClick={() => startFreeTrial("Hero", HERO.ctaPrimary)}
-              whileHover="hover"
-              whileTap={{ scale: 0.96 }}
-              animate={{
-                boxShadow: [
-                  "0 8px 24px -6px rgba(0, 102, 178, 0.4)",
-                  "0 14px 32px 0px rgba(0, 102, 178, 0.75)",
-                  "0 8px 24px -6px rgba(0, 102, 178, 0.4)",
-                ]
-              }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              style={{
-                position: "relative",
-                overflow: "hidden",
-                display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10,
-                background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff", border: 0,
-                padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
-                font: "600 15px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
-              }}
               className="w-full sm:w-auto text-center flex justify-center"
             >
-              {/* Continuous Shimmer Light Beam */}
-              <motion.div
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ duration: 3, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%)",
-                  transform: "skewX(-20deg)",
-                  pointerEvents: "none",
-                }}
-              />
-              <span style={{ position: "relative", zIndex: 1 }}>{HERO.ctaPrimary}</span>
-              <motion.span
-                variants={{
-                  hover: { x: 4 }
-                }}
-                transition={{ duration: 0.2 }}
-                style={{
-                  position: "relative", zIndex: 1,
-                  width: 20, height: 20, borderRadius: 9999, background: "rgba(255,255,255,0.2)",
-                  display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0
-                }}
-              >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </motion.span>
-            </motion.button>
+              {HERO.ctaPrimary}
+            </ShineButton>
             <a
               href="#how-it-works"
               style={{
@@ -186,178 +133,5 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
         </div>
       </div>
     </section>
-  );
-}
-
-
-// --- Variant 2: tilted dashboard
-export function HeroDashboard() {
-  return (
-    <div style={{
-      perspective: "1600px", width: "100%", height: 520,
-      display: "flex", alignItems: "center", justifyContent: "center",
-    }} className="overflow-hidden">
-      <div className="scale-75 min-[400px]:scale-85 sm:scale-100 lg:scale-75 xl:scale-100 origin-center flex-shrink-0"
-        style={{
-          width: 460,
-          transform: "rotateY(-12deg) rotateX(6deg) rotate(1deg)",
-          boxShadow: "0 40px 80px -30px rgba(15,20,26,0.35)",
-          borderRadius: 18, overflow: "hidden", border: "1px solid rgba(15,20,26,0.08)",
-          background: "#fff",
-        }}>
-        <div style={{
-          padding: "10px 12px", display: "flex", alignItems: "center", gap: 8,
-          background: V2.cream, borderBottom: "1px solid rgba(15,20,26,0.06)"
-        }}>
-          <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#FF5F57" }} />
-          <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#FEBC2E" }} />
-          <span style={{ width: 8, height: 8, borderRadius: 9999, background: "#28C840" }} />
-          <span style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#525B66", marginLeft: 10 }}>linkassist.ai / dashboard</span>
-        </div>
-        <div style={{ padding: 18 }}>
-          <div style={{ font: "600 13px/1.2 var(--font-sans-brand)", color: V2.ink }}>This week</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, marginTop: 10 }}>
-            {[
-              { k: "Impressions", v: "184.2k", d: "+22%" },
-              { k: "Engagements", v: "11.3k", d: "+38%" },
-              { k: "New followers", v: "+412", d: "+9%" },
-            ].map((s) => (
-              <div key={s.k} style={{
-                background: V2.cream, border: "1px solid rgba(15,20,26,0.06)",
-                borderRadius: 12, padding: "10px 12px"
-              }}>
-                <div style={{ font: "500 10px/1 var(--font-sans-brand)", color: "#8B95A1", textTransform: "uppercase", letterSpacing: ".04em" }}>{s.k}</div>
-                <div style={{ font: "700 18px/1 var(--font-sans-brand)", color: V2.ink, marginTop: 8 }}>{s.v}</div>
-                <div style={{ font: "500 10px/1 var(--font-sans-brand)", color: V2.coral, marginTop: 6 }}>{s.d}</div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{
-            marginTop: 14, padding: 12, borderRadius: 12,
-            background: "#fff", border: "1px solid rgba(15,20,26,0.06)"
-          }}>
-            <svg viewBox="0 0 400 110" width="100%" height="110">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={V2.blue} stopOpacity="0.32" />
-                  <stop offset="100%" stopColor={V2.blue} stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0 80 C 30 70, 60 88, 95 70 S 160 30, 200 45 S 280 80, 320 35 S 380 18, 400 22 L 400 110 L 0 110 Z"
-                fill="url(#g1)" />
-              <path d="M0 80 C 30 70, 60 88, 95 70 S 160 30, 200 45 S 280 80, 320 35 S 380 18, 400 22"
-                fill="none" stroke={V2.blue} strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="320" cy="35" r="5" fill={V2.coral} stroke="#fff" strokeWidth="2" />
-            </svg>
-          </div>
-
-          <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <img src="/assets/logo-icon.png" width={24} height={24} decoding="async" style={{ width: 24, height: 24, borderRadius: 6 }} alt="" />
-              <span style={{ font: "500 12px/1.3 var(--font-sans-brand)", color: "#525B66" }}>Top post · &ldquo;I quit posting&hellip;&rdquo;</span>
-            </div>
-            <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.coral }}>+3.4K likes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// --- Variant 3: calendar with post chips
-export function HeroCalendar() {
-  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const slots = [
-    { d: 0, h: "9:00", t: "Founder story", c: V2.blue },
-    { d: 1, h: "14:30", t: "Carousel · ROI", c: V2.coral },
-    { d: 2, h: "11:00", t: "Quick take", c: V2.blue },
-    { d: 3, h: "8:30", t: "Customer quote", c: "#16A34A" },
-    { d: 4, h: "17:00", t: "Long-form", c: V2.coral },
-    { d: 6, h: "10:00", t: "Carousel · Hiring", c: V2.blue },
-  ];
-  return (
-    <div style={{ width: "100%", height: 520, display: "flex", alignItems: "center", justifyContent: "center" }} className="overflow-hidden">
-      <div style={{
-        width: "100%", maxWidth: 480, margin: "0 auto",
-        background: "#fff", borderRadius: 18,
-        border: "1px solid rgba(15,20,26,0.08)",
-        boxShadow: "0 30px 60px -25px rgba(15,20,26,0.18)",
-        overflow: "hidden"
-      }} className="lg:scale-75 xl:scale-100 origin-center flex-shrink-0">
-        <div style={{
-          padding: 16, display: "flex", alignItems: "center", justifyContent: "space-between",
-          borderBottom: "1px solid rgba(15,20,26,0.06)"
-        }}>
-          <div style={{ font: "600 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Week of May 13</div>
-          <div style={{ display: "flex", gap: 6 }}>
-            <button style={chevBtn}>‹</button>
-            <button style={chevBtn}>›</button>
-          </div>
-        </div>
-        <div style={{ padding: "0 12px 14px" }}>
-          <div className="overflow-x-auto pb-2 -mx-2 px-2">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6, marginTop: 12 }} className="min-w-[440px] lg:min-w-0">
-              {days.map((d, i) => (
-                <div key={d}>
-                  <div style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center", padding: "4px 0" }}>{d}</div>
-                  <div style={{
-                    height: 180, background: V2.cream, borderRadius: 10,
-                    border: "1px dashed rgba(15,20,26,0.08)", padding: 6,
-                    display: "flex", flexDirection: "column", gap: 5
-                  }}>
-                    {slots.filter((s) => s.d === i).map((s) => (
-                      <div key={s.h} style={{
-                        background: "#fff", borderLeft: `3px solid ${s.c}`,
-                        padding: "6px 8px", borderRadius: 6,
-                        boxShadow: "0 1px 2px rgba(15,20,26,0.06)"
-                      }}>
-                        <div style={{ font: "600 9.5px/1 var(--font-sans-brand)", color: V2.ink }}>{s.h}</div>
-                        <div style={{ font: "500 10px/1.2 var(--font-sans-brand)", color: "#525B66", marginTop: 2 }}>{s.t}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-const chevBtn = {
-  width: 28, height: 28, borderRadius: 8, background: "#F4F6F8",
-  border: 0, cursor: "pointer", color: "#374151", font: "500 14px/1 var(--font-sans-brand)",
-};
-
-// --- Variant 4: poster numbers
-export function HeroNumbers() {
-  const stats = [
-    { n: "10×", l: "Faster content", c: V2.blue },
-    { n: "95%", l: "Time saved weekly", c: V2.coral },
-    { n: "300%", l: "Growth in 90 days", c: V2.ink },
-  ];
-  return (
-    <div style={{ width: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}
-      className="h-auto py-6 md:h-[520px] lg:scale-75 xl:scale-100 origin-center flex-shrink-0">
-      {stats.map((s, i) => (
-        <div key={s.n} style={{
-          background: "#fff",
-          border: "1px solid rgba(15,20,26,0.08)",
-          borderRadius: 18,
-          padding: "22px 28px",
-          display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 18,
-          transform: `rotate(${i % 2 === 0 ? "-0.8" : "0.8"}deg)`,
-          boxShadow: "0 12px 32px -22px rgba(15,20,26,0.25)",
-        }}>
-          <span style={{
-            font: "800 clamp(56px, 8vw, 84px)/0.9 var(--font-sans-brand)",
-            letterSpacing: "-0.04em", color: s.c
-          }}>{s.n}</span>
-          <span style={{ font: "500 16px/1.3 var(--font-sans-brand)", color: "#374151", textAlign: "right" }}>{s.l}</span>
-        </div>
-      ))}
-    </div>
   );
 }

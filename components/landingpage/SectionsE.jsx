@@ -3,16 +3,16 @@
 // Source-backed components & patterns adapted from Watermelon MCP.
 "use client";
 
-import React, { useRef, useState } from "react";
-import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { V2 } from "./Tokens";
 import {
-  AlertCircle, Bot, Building2, Check, CheckCircle, ChevDown, ChevRight,
-  Clock, Eye, FileText, Globe, MessageSq, Repeat2, Shield, Sparkles,
-  TrendDown, TrendUp, Type, Users, X, Zap,
+  AlertCircle, Bot, Building2, Check, ChevDown, ChevRight,
+  Clock, FileText, Globe, Repeat2, Shield, Sparkles,
+  TrendUp, Type, X, Zap,
 } from "./Icons";
 import FramerScroll from "./FramerScroll";
-import { SectionHead, TypewriterWords } from "./SectionsA";
+import { SectionHead, RevealWords } from "./SectionsA";
 import {
   ALTERNATIVES, AUDIENCE, COMPARE, COST, DIAGNOSIS, OUTCOMES, PRODUCT,
 } from "@/lib/landingCopy";
@@ -27,8 +27,6 @@ import {
   HiBackspace,
   HiRefresh,
   HiXCircle,
-  HiArrowRight,
-  HiArrowDown,
   HiSpeakerphone,
   HiCode,
   HiBriefcase,
@@ -38,10 +36,8 @@ import {
   HiScale,
   HiCube,
   HiServer,
-  HiGlobe,
 } from "react-icons/hi";
 
-const COST_ICONS = [Eye, Users, Repeat2, TrendDown, AlertCircle, MessageSq];
 const ALT_ICONS = [Clock, Bot, Type, Building2, FileText, AlertCircle];
 
 const HAIRLINE = "rgba(15,20,26,0.08)";
@@ -60,7 +56,7 @@ function Head({ copy, center = false }) {
     <SectionHead
       center={center}
       eyebrow={copy.eyebrow}
-      title={<>{copy.title} <TypewriterWords text={copy.titleAccent} color={V2.coral} /></>}
+      title={<>{copy.title} <RevealWords text={copy.titleAccent} color={V2.coral} /></>}
       sub={copy.sub}
     />
   );
@@ -86,110 +82,73 @@ function Footnote({ children }) {
 
 // ============================================================================
 // Chapter 02 · The Cost
-// Source pattern: Watermelon animated card grid (revealing-cards / card-cue)
-// Dedicated consequence card treatment with loss-prevention indices and subtle risk accents.
+// The six costs as a receipt printing out of a slot; the footnote is its footer.
 // ============================================================================
 
-function CostCard({ item, index, Icon }) {
-  const [hovered, setHovered] = useState(false);
+const MONO = "var(--font-geist-mono), ui-monospace, Menlo, monospace";
+const PRINT_S = 2.4;
+
+function CostReceipt() {
+  const ref = useRef(null);
+  const printed = useInView(ref, { once: true, amount: 0.35 });
+  const r = COST.receipt;
+  const rule = <div style={{ margin: "18px 0", borderTop: "1.5px dashed #CBD2D9" }} />;
 
   return (
-    <motion.article
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
-      style={{
-        position: "relative",
-        background: "#fff",
-        borderRadius: 20,
-        padding: "26px 24px 24px",
-        border: hovered ? "1px solid rgba(0,102,178,0.35)" : `1px solid ${HAIRLINE}`,
-        boxShadow: hovered
-          ? "0 20px 40px -16px rgba(0,102,178,0.14), 0 4px 12px rgba(15,20,26,0.04)"
-          : "0 2px 6px rgba(15,20,26,0.02)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        height: "100%",
-        overflow: "hidden",
-        transition: "border-color .22s ease, box-shadow .22s ease",
-      }}
-    >
-      {/* Top subtle hairline */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 3,
-          background: hovered
-            ? "linear-gradient(90deg, #0066B2, #64C3FF)"
-            : "rgba(15,20,26,0.06)",
-          transition: "background .22s ease",
-        }}
-      />
-
-      <div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              background: hovered ? V2.coralTint : "rgba(15,20,26,0.04)",
-              color: hovered ? V2.blue : "#4B5563",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "background .22s ease, color .22s ease",
-            }}
+    <div ref={ref} className="mx-auto" style={{ width: "min(460px, 100%)" }}>
+      <div aria-hidden style={{
+        position: "relative", zIndex: 2, height: 14, margin: "0 -14px", borderRadius: 9999,
+        background: "linear-gradient(180deg, #2A3747, #0F141A)", boxShadow: "0 8px 18px -8px rgba(15,20,26,0.6)",
+      }} />
+      {/* The paper is clipped at the slot so it reads as printing out of it. */}
+      <div style={{ overflow: "hidden", margin: "-7px -32px 0", padding: "7px 32px 56px" }}>
+        <div style={{ filter: "drop-shadow(0 22px 26px rgba(15,20,26,0.16))" }}>
+          <motion.div
+            className="cost-receipt"
+            initial={{ y: "-101%" }}
+            animate={printed ? { y: "0%" } : undefined}
+            transition={{ duration: PRINT_S, ease: [0.45, 0, 0.25, 1] }}
+            style={{ position: "relative", background: "#fff", padding: "30px 26px 44px" }}
           >
-            <Icon size={20} />
-          </div>
+            <div style={{ textAlign: "center", font: `700 14px/1.3 ${MONO}`, letterSpacing: ".3em", color: V2.ink }}>RECEIPT</div>
+            <div style={{ marginTop: 6, textAlign: "center", font: `400 12px/1.4 ${MONO}`, color: "#8B95A1" }}>{r.period}</div>
+            {rule}
+            <div style={{ display: "grid", gap: 14 }}>
+              {COST.cards.map((c, i) => (
+                <div key={c.t} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "3px 16px" }}>
+                  <span style={{ font: `600 13.5px/1.35 ${MONO}`, color: V2.ink }}>{c.t}</span>
+                  <span style={{ font: `700 13.5px/1.35 ${MONO}`, color: "#DC2626", textAlign: "right" }}>&minus;{r.charges[i]}</span>
+                  <span style={{ gridColumn: "1 / -1", font: `400 11.5px/1.5 ${MONO}`, color: "#8B95A1" }}>{c.d}</span>
+                </div>
+              ))}
+            </div>
+            {rule}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, font: `800 15px/1.3 ${MONO}`, color: V2.ink }}>
+              <span>TOTAL</span>
+              <span style={{ textAlign: "right" }}>{r.total}</span>
+            </div>
+            {rule}
+            <p style={{ margin: 0, textAlign: "center", font: `400 12px/1.6 ${MONO}`, color: "#5C6670", textWrap: "pretty" }}>{COST.footnote}</p>
+            <p style={{ margin: "12px 0 0", textAlign: "center", font: `700 12px/1.4 ${MONO}`, color: "#DC2626" }}>{r.renews}</p>
+            <div aria-hidden className="cost-barcode" />
+
+            <motion.div
+              aria-hidden
+              initial={{ opacity: 0, scale: 1.8, rotate: -20 }}
+              animate={printed ? { opacity: 1, scale: 1, rotate: -12 } : undefined}
+              transition={{ delay: PRINT_S + 0.2, type: "spring", bounce: 0.4, visualDuration: 0.35 }}
+              style={{
+                position: "absolute", top: 22, right: 18, padding: "6px 10px", borderRadius: 6,
+                border: "2.5px solid #DC2626", color: "#DC2626", textTransform: "uppercase",
+                font: `800 13px/1 ${MONO}`, letterSpacing: ".14em", mixBlendMode: "multiply",
+              }}
+            >
+              {r.stamp}
+            </motion.div>
+          </motion.div>
         </div>
-
-        <h3
-          style={{
-            marginTop: 20,
-            font: "600 18.5px/1.25 var(--font-sans-brand)",
-            color: V2.ink,
-            letterSpacing: "-0.015em",
-          }}
-        >
-          {item.t}
-        </h3>
-
-        <p
-          style={{
-            marginTop: 10,
-            font: "400 14.5px/1.6 var(--font-sans-brand)",
-            color: "#525B66",
-            textWrap: "pretty",
-          }}
-        >
-          {item.d}
-        </p>
       </div>
-
-      <div
-        style={{
-          marginTop: 18,
-          paddingTop: 14,
-          borderTop: `1px solid ${HAIRLINE}`,
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
-          font: "500 12px/1 var(--font-sans-brand)",
-          color: hovered ? V2.blue : "#9CA3AF",
-          transition: "color .22s ease",
-        }}
-      >
-        <AlertCircle size={13} />
-        <span>Compounding impact</span>
-      </div>
-    </motion.article>
+    </div>
   );
 }
 
@@ -197,14 +156,9 @@ export function CostV2() {
   return (
     <Band background={V2.cream} id="cost">
       <Head copy={COST} center />
-      <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {COST.cards.map((c, i) => (
-          <FramerScroll key={c.t} delay={i * 0.07} animation="fade-up">
-            <CostCard item={c} index={i} Icon={COST_ICONS[i]} />
-          </FramerScroll>
-        ))}
+      <div className="mt-10 md:mt-14">
+        <CostReceipt />
       </div>
-      {COST.footnote && <Footnote>{COST.footnote}</Footnote>}
     </Band>
   );
 }
@@ -217,6 +171,45 @@ export const CardGridV2 = CostV2;
 // Source pattern: Watermelon workflow stepper & progressive loop visual
 // Represents the 8-step cycle of frustration that traps founders without a system.
 // ============================================================================
+
+// Boxes of every [data-node] inside ref, grouped by name and relative to it, so connectors can be
+// drawn between whatever the responsive layout actually rendered.
+function useNodeBoxes(ref) {
+  const [boxes, setBoxes] = useState(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const c = el.getBoundingClientRect();
+      const of = {};
+      el.querySelectorAll("[data-node]").forEach((n) => {
+        const r = n.getBoundingClientRect();
+        const l = r.left - c.left, t = r.top - c.top;
+        (of[n.dataset.node] ||= []).push({ l, t, r: l + r.width, b: t + r.height, cx: l + r.width / 2, cy: t + r.height / 2 });
+      });
+      setBoxes({ w: c.width, h: c.height, of });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [ref]);
+  return boxes;
+}
+
+function elbow(x1, y1, x2, y2) {
+  const my = (y1 + y2) / 2;
+  if (Math.abs(x2 - x1) < 1) return `M${x1} ${y1}V${y2}`;
+  const dir = x2 > x1 ? 1 : -1;
+  const r = Math.min(14, Math.abs(x2 - x1) / 2, (y2 - y1) / 4);
+  return `M${x1} ${y1}V${my - r}Q${x1} ${my} ${x1 + dir * r} ${my}H${x2 - dir * r}Q${x2} ${my} ${x2} ${my + r}V${y2}`;
+}
+
+function spine(x, y1, x2, y2) {
+  const r = Math.min(10, Math.max(0, (y2 - y1) / 2));
+  return `M${x} ${y1}V${y2 - r}Q${x} ${y2} ${x + r} ${y2}H${x2}`;
+}
 
 const LOOP_STEP_DETAILS = [
   {
@@ -269,8 +262,48 @@ const LOOP_STEP_DETAILS = [
   },
 ];
 
+// Row 2 runs right to left on desktop so the chain reads as one unbroken snake: 1-4, down, 5-8.
+const SNAKE_ORDER = ["lg:order-1", "lg:order-2", "lg:order-3", "lg:order-4", "lg:order-8", "lg:order-7", "lg:order-6", "lg:order-5"];
+const CHAIN_HOLD_MS = { step: 1000, end: 1700, back: 1500 };
+
+function chainPaths({ of }) {
+  const steps = of.step, end = of["loop-end"][0];
+  const link = (a, b) => {
+    if (Math.abs(a.t - b.t) < 4) return b.cx > a.cx ? `M${a.r} ${a.cy}H${b.l}` : `M${a.l} ${a.cy}H${b.r}`;
+    return elbow(a.cx, a.b, b.cx, b.t);
+  };
+  const first = steps[0], last = steps[steps.length - 1];
+  const x = Math.min(end.l, ...steps.map((st) => st.l)) - 16;
+  return {
+    links: steps.slice(1).map((b, i) => link(steps[i], b)),
+    toEnd: elbow(last.cx, last.b, last.cx, end.t),
+    back: `M${end.l} ${end.cy}H${x + 12}Q${x} ${end.cy} ${x} ${end.cy - 12}V${first.cy + 12}Q${x} ${first.cy} ${x + 12} ${first.cy}H${first.l}`,
+  };
+}
+
 function WorkflowLoopTrack({ steps, end }) {
   const [hoveredIdx, setHoveredIdx] = useState(null);
+  const chainRef = useRef(null);
+  const geo = useNodeBoxes(chainRef);
+  const inView = useInView(chainRef, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  // -1 idle, 0-7 the steps in order, 8 nothing gets posted, 9 back to step one.
+  const [flow, setFlow] = useState(-1);
+  const running = inView && hoveredIdx === null && !reduce;
+  const paths = geo?.of["loop-end"] && chainPaths(geo);
+
+  useEffect(() => {
+    if (!running) return;
+    const ms = flow === 8 ? CHAIN_HOLD_MS.end : flow === 9 ? CHAIN_HOLD_MS.back : CHAIN_HOLD_MS.step;
+    const t = setTimeout(() => setFlow((f) => (f + 1) % 10), flow === -1 ? 400 : ms);
+    return () => clearTimeout(t);
+  }, [flow, running]);
+
+  const trace = paths && (
+    flow >= 1 && flow <= 7 ? { d: paths.links[flow - 1], color: "#0066B2", dur: 0.4 }
+      : flow === 8 ? { d: paths.toEnd, color: "#F43F5E", dur: 0.4 }
+        : flow === 9 ? { d: paths.back, color: "#F43F5E", dur: 1.1 } : null
+  );
 
   return (
     <div className="max-w-[1060px] mx-auto mt-10 md:mt-14">
@@ -306,22 +339,47 @@ function WorkflowLoopTrack({ steps, end }) {
           </div>
         </div>
 
-        {/* 8 Connected Step Cards in a 4-col responsive grid */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div ref={chainRef} className="relative">
+        {paths && (
+          <svg aria-hidden className="absolute inset-0 pointer-events-none" width={geo.w} height={geo.h} style={{ overflow: "visible" }}>
+            <defs>
+              <marker id="chain-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L8 4L0 8z" fill="#94A3B8" />
+              </marker>
+              <marker id="chain-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0L8 4L0 8z" fill="#FB7185" />
+              </marker>
+            </defs>
+            {paths.links.map((d, i) => (
+              <path key={i} d={d} fill="none" stroke="#CBD5E1" strokeWidth={1.75} markerEnd="url(#chain-arrow)" />
+            ))}
+            <path d={paths.toEnd} fill="none" stroke="#FDA4AF" strokeWidth={1.75} markerEnd="url(#chain-back)" />
+            <path d={paths.back} fill="none" stroke="#FDA4AF" strokeWidth={1.75} strokeDasharray="5 6" markerEnd="url(#chain-back)" />
+            {trace && (
+              <motion.path key={flow} d={trace.d} fill="none" stroke={trace.color} strokeWidth={2.75} strokeLinecap="round"
+                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: trace.dur, ease: "easeInOut" }} />
+            )}
+          </svg>
+        )}
+
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-x-7 lg:gap-y-10">
           {steps.map((title, idx) => {
             const detail = LOOP_STEP_DETAILS[idx] || {};
             const Icon = detail.icon || HiQuestionMarkCircle;
-            const isHovered = hoveredIdx === idx;
+            const isHovered = hoveredIdx === null ? flow === idx : hoveredIdx === idx;
+            const passed = hoveredIdx === null && flow > idx;
 
             return (
               <motion.div
                 key={title}
+                data-node="step"
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className={cn(
-                  "relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-200",
+                  SNAKE_ORDER[idx],
+                  "relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-300",
                   "bg-white border shadow-sm",
                   isHovered
                     ? "border-[#0066B2]/40 shadow-[0_12px_30px_rgba(0,102,178,0.12)] -translate-y-0.5"
@@ -337,17 +395,12 @@ function WorkflowLoopTrack({ steps, end }) {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-bold font-mono tracking-wider text-slate-400">
-                        0{idx + 1}
-                      </span>
-                      {idx < 7 && idx !== 3 && (
-                        <HiArrowRight className="hidden lg:block text-slate-300 w-3.5 h-3.5 -mr-1" />
-                      )}
-                      {idx === 3 && (
-                        <HiArrowDown className="hidden lg:block text-slate-300 w-3.5 h-3.5 -mr-1" />
-                      )}
-                    </div>
+                    <span className={cn(
+                      "text-[11px] font-bold font-mono tracking-wider transition-colors duration-300",
+                      isHovered ? "text-[#0066B2]" : passed ? "text-[#0066B2]/45" : "text-slate-400",
+                    )}>
+                      0{idx + 1}
+                    </span>
                   </div>
 
                   {/* Step Title */}
@@ -375,7 +428,15 @@ function WorkflowLoopTrack({ steps, end }) {
         </div>
 
         {/* The Terminal Bottleneck Drop-Off Card */}
-        <div className="relative z-10 mt-6 rounded-2xl border-2 border-dashed border-rose-200/90 bg-gradient-to-r from-rose-50/50 via-white to-rose-50/30 p-6 md:p-7 shadow-sm">
+        <motion.div
+          data-node="loop-end"
+          animate={flow === 8 ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className={cn(
+            "relative z-10 mt-10 rounded-2xl border-2 border-dashed bg-gradient-to-r from-rose-50/50 via-white to-rose-50/30 p-6 md:p-7 shadow-sm transition-colors duration-300",
+            flow === 8 ? "border-rose-400" : "border-rose-200/90",
+          )}
+        >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start sm:items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 shadow-inner shrink-0">
@@ -396,8 +457,11 @@ function WorkflowLoopTrack({ steps, end }) {
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-slate-200/90 shadow-sm text-xs sm:text-sm font-semibold text-[#0066B2] shrink-0 self-start lg:self-center">
-              <Repeat2 size={16} className="text-[#0066B2] shrink-0" />
+            <div className={cn(
+              "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border shadow-sm text-xs sm:text-sm font-semibold shrink-0 self-start lg:self-center transition-colors duration-300",
+              flow === 9 ? "bg-[#0066B2] border-[#0066B2] text-white" : "bg-white border-slate-200/90 text-[#0066B2]",
+            )}>
+              <Repeat2 size={16} className="shrink-0" />
               <span>Tomorrow, the exact same loop starts again</span>
             </div>
           </div>
@@ -417,6 +481,7 @@ function WorkflowLoopTrack({ steps, end }) {
               <span>Zero reusable voice DNA or swipe library</span>
             </div>
           </div>
+        </motion.div>
         </div>
       </div>
     </div>
@@ -1159,13 +1224,6 @@ const INDUSTRY_DETAILS = [
   },
 ];
 
-const FEATURED_CATCHALL = {
-  name: "Any B2B service business",
-  icon: HiGlobe,
-  tag: "Universal Growth Engine",
-  desc: "If your deals close through trust, expertise, and senior relationships, LinkAssist manages your entire growth workflow in one place - strategy, research, drafting, swipe file, and daily engagement.",
-};
-
 export function ChipRowV2({ chips, end }) {
   return (
     <div className="mt-10 flex flex-wrap justify-center gap-3" style={{ maxWidth: 860, margin: "40px auto 0" }}>
@@ -1218,134 +1276,175 @@ export function ChipRowV2({ chips, end }) {
   );
 }
 
-export function AudienceV2() {
-  const [selectedFilter, setSelectedFilter] = useState("All");
+const INDUSTRY_BY_NAME = Object.fromEntries(INDUSTRY_DETAILS.map((ind) => [ind.name, ind]));
+const LEAVES = AUDIENCE.groups.flatMap((g, gi) =>
+  g.industries.map((name) => ({ ...INDUSTRY_BY_NAME[name], group: gi })),
+);
+// Explore across groups (one leaf from each in turn) so consecutive pulses take different branches.
+const EXPLORE = AUDIENCE.groups[0].industries.flatMap((_, row) =>
+  AUDIENCE.groups.map((g, gi) => LEAVES.findIndex((l) => l.group === gi && l.name === g.industries[row])),
+);
+const GROUP_ICONS = [HiUsers, HiAdjustments, HiChip];
+const EXPLORE_MS = 3400;
+const GROW_MS = 1500;
 
-  const filteredIndustries = selectedFilter === "All"
-    ? INDUSTRY_DETAILS
-    : INDUSTRY_DETAILS.filter((ind) => ind.name === selectedFilter);
+function treePaths({ of }) {
+  const root = of.root[0], extra = of.extra[0], groups = of.group, leaves = of.leaf;
+  const wide = groups.length > 1 && Math.abs(groups[0].t - groups[1].t) < 4;
+  const toGroup = groups.map((g) => (wide ? elbow(root.cx, root.b, g.cx, g.t) : spine(root.l + 22, root.b, g.l, g.cy)));
+  const toLeaf = LEAVES.map((leaf, i) => spine(groups[leaf.group].l + 22, groups[leaf.group].b, leaves[i].l, leaves[i].cy));
+  const toExtra = wide ? `M${root.r} ${root.cy}H${extra.l}` : spine(root.l + 22, root.b, extra.l, extra.cy);
+  // The explorer's route crosses its group node so the pulse visibly enters one branch and exits into the next.
+  const route = LEAVES.map((leaf, i) => {
+    const g = groups[leaf.group];
+    const exit = `L${g.l + 22} ${g.b}`;
+    return `${toGroup[leaf.group]}${exit}${toLeaf[i].replace(/^M[^V]+/, "")}`;
+  });
+  return { toGroup, toLeaf, toExtra, route };
+}
+
+export function AudienceV2() {
+  const treeRef = useRef(null);
+  const geo = useNodeBoxes(treeRef);
+  const grown = useInView(treeRef, { once: true, amount: 0.3 });
+  const inView = useInView(treeRef, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const active = EXPLORE[step];
+  const leaf = LEAVES[active];
+  const exploring = settled && !reduce;
+  const paths = geo && treePaths(geo);
+
+  useEffect(() => {
+    if (!grown) return;
+    const t = setTimeout(() => setSettled(true), GROW_MS);
+    return () => clearTimeout(t);
+  }, [grown]);
+
+  useEffect(() => {
+    if (!exploring || !inView || held) return;
+    const t = setTimeout(() => setStep((s) => (s + 1) % EXPLORE.length), EXPLORE_MS);
+    return () => clearTimeout(t);
+  }, [step, exploring, inView, held]);
+
+  const pick = (i) => setStep(EXPLORE.indexOf(i));
+  const grow = (delay) => ({
+    initial: reduce ? false : { opacity: 0, scale: 0.9 },
+    animate: grown || reduce ? { opacity: 1, scale: 1 } : undefined,
+    transition: { type: "spring", bounce: 0.25, visualDuration: 0.45, delay },
+  });
+  const draw = (delay) => ({
+    initial: reduce ? false : { pathLength: 0 },
+    animate: grown || reduce ? { pathLength: 1 } : undefined,
+    transition: { duration: 0.5, ease: "easeOut", delay },
+  });
 
   return (
     <Band background={V2.cream} id="audience">
       <Head copy={AUDIENCE} center />
 
-      {/* Interactive Quick Filter Ticker */}
-      <div className="mt-8 md:mt-10 flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-        <button
-          type="button"
-          onClick={() => setSelectedFilter("All")}
-          className={cn(
-            "px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer",
-            selectedFilter === "All"
-              ? "bg-[#0066B2] text-white shadow-sm font-semibold"
-              : "bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50 font-medium"
-          )}
-        >
-          All Sectors (10)
-        </button>
-        {AUDIENCE.chips.map((chip) => (
-          <button
-            key={chip}
-            type="button"
-            onClick={() => setSelectedFilter(chip === selectedFilter ? "All" : chip)}
-            className={cn(
-              "px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer",
-              selectedFilter === chip
-                ? "bg-[#0066B2] text-white shadow-sm font-semibold"
-                : "bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50 font-medium"
+      <div
+        ref={treeRef}
+        className="relative mt-10 md:mt-14"
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
+        {paths && (
+          <svg aria-hidden className="absolute inset-0 pointer-events-none" width={geo.w} height={geo.h} style={{ overflow: "visible" }}>
+            {paths.toGroup.map((d, i) => (
+              <motion.path key={`g${i}`} d={d} fill="none" stroke="rgba(0,102,178,0.22)" strokeWidth={1.5} {...draw(0.25 + i * 0.08)} />
+            ))}
+            {paths.toLeaf.map((d, i) => (
+              <motion.path key={`l${i}`} d={d} fill="none" stroke="rgba(0,102,178,0.18)" strokeWidth={1.5} {...draw(0.75 + i * 0.05)} />
+            ))}
+            <motion.path d={paths.toExtra} fill="none" stroke="rgba(0,102,178,0.35)" strokeWidth={1.5} strokeDasharray="4 5" {...draw(0.5)} />
+            {exploring && (
+              <motion.path
+                key={`hl${active}`}
+                d={paths.route[active]}
+                fill="none"
+                stroke="#0A66C2"
+                strokeWidth={2.25}
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 1 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, ease: "easeInOut" }}
+              />
             )}
-          >
-            {chip}
-          </button>
-        ))}
-      </div>
+          </svg>
+        )}
+        {paths && exploring && (
+          <motion.span
+            key={`dot${active}`}
+            aria-hidden
+            className="audience-explorer"
+            style={{ offsetPath: `path("${paths.route[active]}")` }}
+            initial={{ offsetDistance: "0%" }}
+            animate={{ offsetDistance: "100%" }}
+            transition={{ duration: 0.9, ease: "easeInOut" }}
+          />
+        )}
 
-      {/* 3-Column Responsive Industry Grid */}
-      <div className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredIndustries.map((ind, i) => {
-          const Icon = ind.icon;
-          return (
-            <FramerScroll key={ind.name} delay={i * 0.04} animation="fade-up">
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="bg-white hover:bg-[#F8FBFF] border border-slate-200/80 hover:border-[#0066B2]/40 rounded-3xl p-6 shadow-sm hover:shadow-[0_14px_34px_rgba(0,102,178,0.10)] transition-all duration-300 flex flex-col justify-between h-full"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <div className="size-fit rounded-xl bg-slate-100/90 p-0.5">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.02),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_6px_0_rgba(0,0,0,0.07),0_2px_4px_0_rgba(0,0,0,0.05)]">
-                        <Icon className={cn("h-5 w-5", ind.iconColor)} />
-                      </div>
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 items-center">
+          <div className="hidden lg:block" />
+          <motion.div data-node="root" {...grow(0)} className="relative z-10 lg:justify-self-center rounded-2xl px-5 py-4 text-white" style={{ background: V2.blueGrad, boxShadow: "0 18px 36px -18px rgba(0,102,178,0.6)" }}>
+            <div style={{ font: "700 16px/1.25 var(--font-sans-brand)" }}>{AUDIENCE.root}</div>
+            <div style={{ marginTop: 4, font: "400 12.5px/1.3 var(--font-sans-brand)", opacity: 0.8 }}>{AUDIENCE.rootSub}</div>
+          </motion.div>
+          <motion.div data-node="extra" {...grow(0.55)} className="relative z-10 ml-10 lg:ml-0 lg:justify-self-start w-fit rounded-full border border-dashed border-[#0066B2]/40 bg-white px-4 py-2 text-[13px] font-semibold text-[#0066B2]">
+            + {AUDIENCE.catchAll}
+          </motion.div>
+        </div>
 
-                    <div className="bg-slate-100/80 inline-flex rounded-lg p-0.5">
-                      <span className="text-[11px] font-medium text-slate-600 bg-white/90 px-2.5 py-0.5 rounded-md shadow-[inset_0_-1px_0px_rgba(0,0,0,0.02),inset_0px_1px_0px_rgba(255,255,255,1),0_1px_2px_rgba(0,0,0,0.04)]">
-                        {ind.tag}
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-lg font-semibold text-slate-900 mt-3.5 leading-snug">
-                    {ind.name}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                    {ind.desc}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                  <span>Growth Vector</span>
-                  <span className="font-semibold text-[#0066B2] inline-flex items-center gap-1">
-                    Inbound Pipeline <CheckCircle size={13} />
+        <div className="mt-6 lg:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {AUDIENCE.groups.map((g, gi) => {
+            const Icon = GROUP_ICONS[gi];
+            const groupOn = leaf.group === gi;
+            return (
+              <div key={g.name} className="ml-10 lg:ml-0">
+                <motion.div
+                  data-node="group"
+                  {...grow(0.4 + gi * 0.08)}
+                  className="relative z-10 flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 transition-colors duration-300"
+                  style={{ borderColor: groupOn ? "rgba(0,102,178,0.45)" : "rgba(15,20,26,0.08)", boxShadow: "0 10px 24px -18px rgba(15,20,26,0.35)" }}
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: V2.coralTint, color: V2.coralPress }}>
+                    <Icon className="h-[18px] w-[18px]" />
                   </span>
+                  <span className="font-semibold text-slate-900" style={{ fontSize: 15 }}>{g.name}</span>
+                  <span className="ml-auto text-[11px] font-medium text-slate-400">{g.industries.length}</span>
+                </motion.div>
+                <div className="mt-3 ml-12 grid gap-2.5">
+                  {LEAVES.map((l, i) => l.group === gi && (
+                    <motion.div
+                      key={l.name}
+                      data-node="leaf"
+                      onPointerEnter={() => pick(i)}
+                      {...grow(0.85 + i * 0.05)}
+                      className={cn(
+                        "relative z-10 flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors duration-300",
+                        i === active ? "border-[#0066B2]/50 bg-white" : "border-transparent bg-white/60 hover:bg-white",
+                      )}
+                    >
+                      {i === active && exploring && <span key={step} className="audience-land" aria-hidden />}
+                      <l.icon className={cn("h-4 w-4 shrink-0", l.iconColor)} />
+                      <span>
+                        <span className="block text-[13.5px] font-semibold leading-tight text-slate-900">{l.name}</span>
+                        <span className="block text-[11px] leading-tight text-slate-500 mt-0.5">{l.tag}</span>
+                      </span>
+                    </motion.div>
+                  ))}
                 </div>
-              </motion.div>
-            </FramerScroll>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Featured Catch-All Card for "Any B2B service business" */}
-      {(selectedFilter === "All" || selectedFilter === "Any B2B service business") && (
-        <FramerScroll delay={0.15} animation="fade-up">
-          <div className="mt-6 rounded-3xl border border-[#0066B2]/20 bg-gradient-to-r from-blue-50/60 via-white to-sky-50/40 p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="flex items-start sm:items-center gap-4.5 max-w-2xl">
-                <div className="size-fit rounded-2xl bg-blue-100/70 p-1 shrink-0">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm text-[#0066B2]">
-                    <HiGlobe className="h-6 w-6" />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                      {FEATURED_CATCHALL.name}
-                    </h3>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066B2]/10 text-[#0066B2] text-[11px] font-semibold">
-                      {FEATURED_CATCHALL.tag}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm sm:text-[14.5px] text-slate-600 leading-relaxed">
-                    {FEATURED_CATCHALL.desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0 self-start lg:self-center">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white/90 border border-slate-200/80 rounded-xl px-3.5 py-2 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>Learns your business once</span>
-                </div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white/90 border border-slate-200/80 rounded-xl px-3.5 py-2 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>100% on-brand voice</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </FramerScroll>
-      )}
     </Band>
   );
 }

@@ -1,23 +1,13 @@
-// SectionsA - LogoMarquee, FeaturesV2, and shared SectionHead / TypewriterWords
+// SectionsA - LogoMarquee, FeaturesV2, and shared SectionHead / RevealWords / ShineButton
 "use client";
 
-import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 import { V2 } from './Tokens';
-import { Calendar, BarChart3, Bot, Users, Sparkles, Shield, Search, FileText, Star, MessageSq, TrendUp } from './Icons';
-import FramerScroll from './FramerScroll';
 import LogoLoop from './LogoLoop';
 import { FEATURES, TRUST_LABEL } from '@/lib/landingCopy';
 import { Card, CardContent } from '@/components/base-ui/card';
-import { cn } from '@/lib/utils';
-import {
-  HiLightBulb,
-  HiSearch,
-  HiPencilAlt,
-  HiBookmark,
-  HiChatAlt2,
-  HiShieldCheck,
-} from 'react-icons/hi';
+import { HiBookmark } from 'react-icons/hi';
 
 export function LogoMarquee() {
   const companyLogos = [
@@ -63,281 +53,207 @@ export function LogoMarquee() {
   );
 }
 
-function Meteors({ number = 12, className = "" }) {
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const meteors = React.useMemo(() => {
-    return new Array(number).fill(true).map((_, idx) => ({
-      id: idx,
-      left: idx * (300 / number) - 150,
-      delay: (idx * 0.17) % 1.2,
-      duration: 2.5 + ((idx * 0.43) % 2),
-    }));
-  }, [number]);
-
-  if (!mounted) return null;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className={className}
-      style={{
-        position: "absolute", inset: 0, overflow: "hidden",
-        pointerEvents: "none", zIndex: 0
-      }}
-      aria-hidden
-    >
-      {meteors.map((m) => (
-        <span
-          key={m.id}
-          className="lc-meteor"
-          style={{
-            position: "absolute",
-            top: "-30px",
-            left: m.left + "px",
-            height: "2px",
-            width: "2px",
-            borderRadius: "9999px",
-            transform: "rotate(45deg)",
-            background: V2.coral,
-            boxShadow: "0 0 0 1px rgba(255,255,255,0.1)",
-            animationDelay: m.delay + "s",
-            animationDuration: m.duration + "s",
-          }}
+// Words are separate text nodes with real spaces, so the heading reads correctly when indexed.
+export function RevealWords({ text, words, color }) {
+  const list = words || (text ? text.split(" ") : []);
+  return list.map((item, i) => {
+    const word = typeof item === "string" ? { text: item, color } : item;
+    return (
+      <React.Fragment key={i}>
+        {i > 0 && " "}
+        <motion.span
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ type: "spring", bounce: 0, visualDuration: 0.45, delay: i * 0.08 }}
+          style={{ display: "inline-block", color: word.color || color || "inherit" }}
         >
-          <span style={{
-            position: "absolute", top: "50%", height: "1px", width: "44px",
-            transform: "translateY(-50%)",
-            background: `linear-gradient(to right, ${V2.coral}, transparent)`
-          }} />
-        </span>
-      ))}
-      <style>{`
-        @keyframes lcMeteorEffect {
-          0% { transform: rotate(45deg) translateX(0); opacity: 1; }
-          75% { opacity: 1; }
-          100% { transform: rotate(45deg) translateX(-260px); opacity: 0; }
-        }
-        .lc-meteor {
-          animation-name: lcMeteorEffect;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-      `}</style>
-    </motion.div>
-  );
+          {word.text}
+        </motion.span>
+      </React.Fragment>
+    );
+  });
 }
 
-export function FeatureCard({ f }) {
-  const cardRef = useRef(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+const SHINE_SHADOWS = {
+  light: {
+    rest: "0 8px 24px -6px rgba(0, 102, 178, 0.4)",
+    hover: "0 14px 32px 0px rgba(0, 102, 178, 0.6)",
+  },
+  onDark: {
+    rest: "0 10px 28px -6px rgba(0, 0, 0, 0.35)",
+    hover: "0 14px 32px 0px rgba(255, 255, 255, 0.35)",
+  },
+};
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
+export function ShineButton({ children, onClick, disabled, tone = "light", compact = false, className = "", style }) {
+  const shadow = SHINE_SHADOWS[tone];
+  const dot = compact ? 19 : 20;
   return (
-    <motion.article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -6, scale: 1.015 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+    <motion.button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      whileHover="hover"
+      whileTap={{ scale: 0.96 }}
+      className={`shine-btn ${className}`}
       style={{
-        position: "relative",
-        background: "#fff",
-        border: isHovered ? "1px solid rgba(0,102,178,0.35)" : "1px solid rgba(15,20,26,0.08)",
-        borderRadius: 18,
-        padding: "26px 26px 22px",
-        overflow: "hidden",
-        boxShadow: isHovered
-          ? "0 24px 50px -20px rgba(0,102,178,0.22), 0 0 20px -5px rgba(0,102,178,0.12)"
-          : "0 1px 3px rgba(15,20,26,0.02)",
-        transition: "border-color .25s, box-shadow .25s",
+        "--shine-shadow": shadow.rest,
+        "--shine-shadow-hover": shadow.hover,
+        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: compact ? 8 : 10,
+        background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff", border: 0,
+        padding: compact ? "13px 22px" : "14px 24px", borderRadius: 9999, cursor: "pointer",
+        font: `600 ${compact ? "14.5px" : "15px"}/1 var(--font-sans-brand)`, letterSpacing: "-0.005em",
+        ...style,
       }}
     >
-      <Meteors number={10} />
-
-      {isHovered && (
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, rgba(0,102,178,0.08), transparent 80%)`,
-            zIndex: 1,
-          }}
-        />
-      )}
-
-      <span
+      <span style={{ position: "relative", zIndex: 1 }}>{children}</span>
+      <motion.span
+        variants={{ hover: { x: 4 } }}
+        transition={{ type: "spring", bounce: 0, visualDuration: 0.2 }}
         style={{
-          position: "absolute",
-          top: 18,
-          right: 22,
-          font: "600 11px/1 var(--font-sans-brand)",
-          color: isHovered ? V2.blue : "#B8C2CC",
-          letterSpacing: ".08em",
-          transition: "color .2s ease",
-          zIndex: 2,
+          position: "relative", zIndex: 1, width: dot, height: dot, borderRadius: 9999,
+          background: "rgba(255,255,255,0.2)", flexShrink: 0,
+          display: "inline-flex", alignItems: "center", justifyContent: "center",
         }}
       >
-        {f.n}
-      </span>
-
-      <motion.div
-        animate={isHovered ? { scale: 1.1, rotate: 6 } : { scale: 1, rotate: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        style={{
-          position: "relative",
-          zIndex: 2,
-          width: 44,
-          height: 44,
-          borderRadius: 12,
-          background: isHovered ? "rgba(0,102,178,0.08)" : V2.coralTint,
-          color: isHovered ? V2.blue : V2.coralPress,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "background .25s, color .25s",
-        }}
-      >
-        <f.icon size={22} />
-      </motion.div>
-
-      <h3 style={{ position: "relative", zIndex: 2, marginTop: 24, font: "600 19px/1.2 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.012em" }}>
-        {f.t}
-      </h3>
-      <p style={{ position: "relative", zIndex: 2, marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
-        {f.d}
-      </p>
-
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: "2px",
-          background: "linear-gradient(90deg, #0066B2, #64C3FF)",
-          transformOrigin: "left",
-          zIndex: 2,
-        }}
-      />
-    </motion.article>
-  );
-}
-
-export function TypewriterWords({ text, words, color }) {
-  const list = words || (text ? text.split(" ").map(w => ({ text: w, color })) : []);
-  const wordsArray = [];
-  let cumulativeCount = 0;
-  for (let i = 0; i < list.length; i++) {
-    const item = list[i];
-    const obj = typeof item === 'string' ? { text: item, color } : item;
-    const chars = obj.text.split("");
-    const startIndex = cumulativeCount;
-    cumulativeCount += chars.length;
-    wordsArray.push({ ...obj, chars, startIndex });
-  }
-
-  return (
-    <>
-      {wordsArray.map((word, wi) => (
-        <span key={wi} style={{ display: "inline-flex", marginRight: "0.28em", whiteSpace: "nowrap" }}>
-          {word.chars.map((char, ci) => (
-            <motion.span
-              key={ci}
-              initial={{ opacity: 0, y: 6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
-              transition={{
-                duration: 0.18,
-                delay: (word.startIndex + ci) * 0.035,
-                ease: "easeOut",
-              }}
-              style={{ display: "inline-block", color: word.color || color || "inherit" }}
-            >
-              {char}
-            </motion.span>
-          ))}
-        </span>
-      ))}
-    </>
+        <svg width={dot / 2} height={dot / 2} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+      </motion.span>
+    </motion.button>
   );
 }
 
 const FEATURE_ITEMS = [
-  {
-    icon: HiLightBulb,
-    iconColor: "text-blue-600",
-    tag: "Captured once · Applied everywhere",
-  },
-  {
-    icon: HiSearch,
-    iconColor: "text-sky-500",
-    tag: "Fresh industry signals",
-  },
-  {
-    icon: HiPencilAlt,
-    iconColor: "text-amber-500",
-    tag: "Your voice · Fast generation",
-  },
-  {
-    icon: HiBookmark,
-    iconColor: "text-indigo-500",
-    tag: "1-click library save",
-  },
-  {
-    icon: HiChatAlt2,
-    iconColor: "text-pink-500",
-    tag: "High-impact engagement",
-  },
-  {
-    icon: HiShieldCheck,
-    iconColor: "text-emerald-500",
-    tag: "Repeatable authority compounding",
-    metrics: [
-      { label: "System Workflow", value: "Automated", color: "text-slate-800" },
-      { label: "Voice Retention", value: "100% On-Brand", color: "text-emerald-600" },
-      { label: "Weekly Cadence", value: "Compounding", color: "text-[#0066B2]" },
-    ],
-  },
+  { vignette: "dna", tag: "Captured once · Applied everywhere" },
+  { vignette: "research", tag: "Fresh industry signals" },
+  { vignette: "write", tag: "Your voice · Fast generation" },
+  { vignette: "library", tag: "1-click library save" },
+  { vignette: "engage", tag: "High-impact engagement" },
+  { vignette: "grow", tag: "Repeatable authority compounding" },
 ];
 
-function WatermelonFeatureCard({ feature, index }) {
-  const Icon = feature.icon;
+const vd = (ms) => ({ "--d": `${ms}ms` });
+const pill = (on) => ({
+  display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 9999,
+  font: "600 10.5px/1 var(--font-sans-brand)",
+  background: on ? "#0A66C2" : "#fff", color: on ? "#fff" : "#374151",
+  border: on ? "1px solid #0A66C2" : "1px solid rgba(15,20,26,0.08)",
+});
+const mini = {
+  background: "#fff", border: "1px solid rgba(15,20,26,0.07)", borderRadius: 10,
+  boxShadow: "0 6px 14px -10px rgba(15,20,26,0.3)",
+};
+const line = (w, ms, tone = "#E3EAF2") => (
+  <span style={{ display: "block", height: 6, borderRadius: 99, width: "100%", background: "#F1F4F8", overflow: "hidden" }}>
+    <i className="reel-bar" style={{ "--w": w, background: tone, ...vd(ms) }} />
+  </span>
+);
 
+// Small product scenes; they mount when the grid scrolls into view, so each builds in once.
+function FeatureVignette({ kind }) {
+  if (kind === "dna") {
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignContent: "center", maxWidth: 230 }}>
+        {["Founder", "B2B SaaS", "Direct", "Story-led", "No jargon"].map((t, i) => (
+          <span key={t} className="reel-pop" style={{ ...pill(i > 1), ...vd(100 + i * 120) }}>{t}</span>
+        ))}
+        <span className="reel-pop" style={{ ...pill(false), color: "#059669", ...vd(800) }}>✓ Saved to DNA</span>
+      </div>
+    );
+  }
+  if (kind === "research") {
+    return (
+      <div style={{ display: "grid", gap: 6, width: "100%", maxWidth: 250 }}>
+        {[["Industry", 0.8], ["Competitors", 0.62], ["Trends", 0.72]].map(([src, w], i) => (
+          <div key={src} className="reel-in" style={{ ...mini, display: "flex", alignItems: "center", gap: 8, padding: "7px 9px", ...vd(100 + i * 140) }}>
+            <span style={{ ...pill(i === 0), padding: "3px 7px", fontSize: 9.5 }}>{src}</span>
+            <span style={{ flex: 1 }}>{line(w, 300 + i * 140)}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (kind === "write") {
+    return (
+      <div style={{ position: "relative", width: "100%", maxWidth: 240 }}>
+        <div className="reel-in" style={{ ...mini, padding: "10px 11px", ...vd(0) }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 9 }}>
+            <span style={{ width: 18, height: 18, borderRadius: 99, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)" }} />
+            <span style={{ width: 70 }}>{line(1, 100, "#C9D6E4")}</span>
+          </div>
+          <span style={{ display: "grid", gap: 5 }}>
+            {line(1, 250, "#0A66C2")}
+            {line(0.86, 400)}
+            {line(0.64, 550)}
+          </span>
+        </div>
+        <span className="reel-pop" style={{ position: "absolute", right: -6, bottom: -10, ...pill(true), background: "#0F141A", borderColor: "#0F141A", ...vd(900) }}>
+          Sounds like you ✓
+        </span>
+      </div>
+    );
+  }
+  if (kind === "library") {
+    return (
+      <div style={{ position: "relative", width: 200, height: 74 }}>
+        {[-8, 0, 8].map((r, i) => (
+          <div key={r} className="reel-in" style={{
+            ...mini, position: "absolute", left: 30 + i * 34, top: 6, width: 82, height: 62, padding: 8,
+            rotate: `${r}deg`, display: "grid", gap: 5, alignContent: "start", ...vd(100 + i * 130),
+          }}>
+            {line(1, 300 + i * 130, "#C9D6E4")}
+            {line(0.7, 380 + i * 130)}
+          </div>
+        ))}
+        <span className="reel-pop" style={{
+          position: "absolute", right: 0, top: -6, width: 26, height: 26, borderRadius: 8, background: "#0A66C2",
+          color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", ...vd(750),
+        }}>
+          <HiBookmark size={14} />
+        </span>
+      </div>
+    );
+  }
+  if (kind === "engage") {
+    return (
+      <div style={{ display: "grid", gap: 6, width: "100%", maxWidth: 240 }}>
+        <div className="reel-in" style={{ ...mini, padding: "7px 9px", ...vd(0) }}>{line(0.9, 150, "#C9D6E4")}</div>
+        <div className="reel-in" style={{
+          ...mini, marginLeft: 22, padding: "7px 10px", borderColor: "rgba(10,102,194,0.3)",
+          display: "flex", alignItems: "center", gap: 8, ...vd(350),
+        }}>
+          <span className="reel-typing" aria-hidden><i /><i /><i /></span>
+          <span style={{ flex: 1 }}>{line(0.8, 900, "#0A66C2")}</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 70, width: "100%", maxWidth: 220 }}>
+      {[0.3, 0.42, 0.38, 0.55, 0.66, 0.78, 1].map((h, i) => (
+        <i key={i} className="reel-col" style={{
+          flex: 1, height: "100%", borderRadius: "5px 5px 2px 2px",
+          background: i === 6 ? "linear-gradient(180deg,#1C83D3,#0066B2)" : "#D6E6F7",
+          "--h": h, ...vd(100 + i * 80),
+        }} />
+      ))}
+    </div>
+  );
+}
+
+function WatermelonFeatureCard({ feature, live }) {
   return (
     <Card className="bg-[#F8FBFF] hover:bg-white border border-slate-200/80 hover:border-[#0066B2]/30 rounded-3xl ring-0 transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,102,178,0.12)] p-0 h-full flex flex-col justify-between">
-      <CardContent className="p-6 md:p-7 flex flex-col justify-between h-full">
+      <CardContent className="p-5 md:p-6 flex flex-col justify-between h-full">
         <div>
-          <div className="flex items-center justify-between mb-4">
-            <div className="bg-slate-200/60 dark:bg-slate-800/40 size-fit rounded-xl p-0.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/90 shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.02),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_6px_0_rgba(0,0,0,0.07),0_2px_4px_0_rgba(0,0,0,0.05)]">
-                <Icon className={cn("h-5 w-5", feature.iconColor)} />
-              </div>
-            </div>
-            <span className="text-[11px] font-bold tracking-widest text-slate-400 font-mono">
-              {feature.n}
-            </span>
+          <div
+            aria-hidden
+            className="relative flex items-center justify-center rounded-2xl mb-5 overflow-hidden"
+            style={{ height: 120, background: "radial-gradient(120% 90% at 80% 0%, rgba(0,102,178,0.10), transparent 60%), #EEF4FB" }}
+          >
+            <span className="absolute top-3 right-3 text-[11px] font-bold tracking-widest text-slate-400 font-mono">{feature.n}</span>
+            {live && <FeatureVignette kind={feature.vignette} />}
           </div>
 
           <h3 className="text-lg md:text-[19px] font-semibold text-slate-900 leading-snug">
@@ -346,22 +262,6 @@ function WatermelonFeatureCard({ feature, index }) {
           <p className="text-slate-600 mt-2 text-sm leading-relaxed">
             {feature.d}
           </p>
-
-          {feature.metrics && (
-            <div className="space-y-2 mt-4 pt-3 border-t border-slate-200/70">
-              {feature.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="flex items-center justify-between rounded-lg bg-white/80 px-3 py-2 text-xs border border-slate-200/50"
-                >
-                  <span className="text-slate-500">{m.label}</span>
-                  <span className={cn("font-semibold", m.color || "text-slate-800")}>
-                    {m.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="mt-5 pt-1">
@@ -383,21 +283,21 @@ export function FeaturesV2({ density }) {
     n: String(i + 1).padStart(2, "0"),
   }));
 
+  const gridRef = useRef(null);
+  const live = useInView(gridRef, { once: true, amount: 0.25 });
   const padY = "py-12 md:py-[92px]";
   return (
     <section id="features" className={`scroll-mt-24 lg:scroll-mt-32 ${padY}`} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <SectionHead
           eyebrow={FEATURES.eyebrow}
-          title={<>{FEATURES.title} <TypewriterWords text={FEATURES.titleAccent} color={V2.coral} /></>}
+          title={<>{FEATURES.title} <RevealWords text={FEATURES.titleAccent} color={V2.coral} /></>}
           sub={FEATURES.sub}
         />
 
-        <div className="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          {features.map((f, idx) => (
-            <FramerScroll key={f.n} delay={idx * 0.08} animation="fade-up">
-              <WatermelonFeatureCard feature={f} index={idx} />
-            </FramerScroll>
+        <div ref={gridRef} className="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          {features.map((f) => (
+            <WatermelonFeatureCard key={f.n} feature={f} live={live} />
           ))}
         </div>
       </div>
