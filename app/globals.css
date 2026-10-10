@@ -560,6 +560,194 @@
   }
 }
 
+/* ShineButton (SectionsA.jsx): the sweep and glow stay off the main thread. */
+.shine-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shine-shadow);
+  transition: box-shadow 0.25s ease;
+}
+
+.shine-btn:hover {
+  box-shadow: var(--shine-shadow-hover);
+}
+
+.shine-btn:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+
+.shine-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: translateX(-100%) skewX(-20deg);
+  animation: shine-sweep 4.5s ease-in-out infinite;
+}
+
+.demo-ghost-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes shine-sweep {
+  66%,
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+  }
+}
+
+/* BeforeAfterV2 AFTER-card orbs (SectionsC.jsx); name and duration are set inline. */
+.ba-orb {
+  position: absolute;
+  border-radius: 9999px;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ba-orb-1 {
+  0%, 100% { transform: translate(-25%, -15%) scale(1); }
+  50% { transform: translate(25%, 15%) scale(1.25); }
+}
+
+@keyframes ba-orb-2 {
+  0%, 100% { transform: translate(30%, 25%) scale(1.15); }
+  50% { transform: translate(-20%, -25%) scale(0.9); }
+}
+
+@keyframes ba-orb-3 {
+  0% { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.25); }
+  100% { transform: rotate(360deg) scale(0.95); }
+}
+
+@keyframes ba-orb-4 {
+  0%, 100% { transform: translate(-15%, 30%); }
+  50% { transform: translate(30%, -10%); }
+}
+
+/* Scene build-ins (HowItWorksV2 and feature vignettes); --d staggers, the scene remounts to replay. */
+.reel-in {
+  opacity: 0;
+  animation: reel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+}
+
+.reel-pop {
+  opacity: 0;
+  animation: reel-pop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0ms) forwards;
+}
+
+.reel-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0066B2, #1C83D3);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: reel-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+}
+
+.reel-col {
+  display: block;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  animation: reel-col 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+}
+
+.reel-typing {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.reel-typing i {
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: #0A66C2;
+  animation: reel-typing 1s ease-in-out infinite;
+}
+
+.reel-typing i:nth-child(2) { animation-delay: 0.15s; }
+.reel-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes reel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reel-pop {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reel-bar {
+  to { transform: scaleX(var(--w, 1)); }
+}
+
+@keyframes reel-col {
+  to { transform: scaleY(var(--h, 1)); }
+}
+
+@keyframes reel-typing {
+  0%, 100% { opacity: 0.25; transform: none; }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* CostV2 receipt: torn zigzag bottom edge and a decorative barcode. */
+.cost-receipt {
+  --zz: 7px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--zz)) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--zz)) 100%;
+}
+
+.cost-barcode {
+  height: 34px;
+  width: 70%;
+  margin: 18px auto 0;
+  background: repeating-linear-gradient(90deg, #0F141A 0 2px, transparent 2px 4px, #0F141A 4px 5px, transparent 5px 8px, #0F141A 8px 11px, transparent 11px 13px);
+  opacity: 0.85;
+}
+
+/* AudienceV2 tree: the explorer pulse rides offset-path; the ring marks where it lands. */
+.audience-explorer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #0A66C2;
+  box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.18), 0 0 18px 4px rgba(10, 102, 194, 0.45);
+  offset-rotate: 0deg;
+  pointer-events: none;
+}
+
+.audience-land {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid #0A66C2;
+  opacity: 0;
+  pointer-events: none;
+  animation: audience-land 0.7s ease-out 0.85s;
+}
+
+@keyframes audience-land {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.12); }
+}
+
 /* v2 landing page motion / glass / how-it-works stack */
 @media (prefers-reduced-motion: reduce) {
   *,

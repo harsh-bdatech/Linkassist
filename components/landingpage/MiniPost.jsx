@@ -75,7 +75,7 @@ export default function MiniPost({
       )}
 
       <div style={{
-        padding: "8px 14px", display: "flex", alignItems: "center", justifycontent: "space-between",
+        padding: "8px 14px", display: "flex", alignItems: "center", justifyContent: "space-between",
         borderTop: "1px solid rgba(15,20,26,0.06)", font: "400 11.5px/1 var(--font-sans-brand)", color: "#8B95A1"
       }}
         className="flex justify-between items-center w-full">

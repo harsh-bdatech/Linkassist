@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import MotionProvider from "@/components/MotionProvider";
 
 // The brand sans. Swap the loader here and the whole site follows.
 const brandSans = Bricolage_Grotesque({
@@ -44,7 +45,7 @@ export default function RootLayout({ children }) {
     >
       <GoogleTagManager gtmId={gtmId} />
       <body className="antialiased" suppressHydrationWarning>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Toaster />
         <Analytics />
         <SpeedInsights />

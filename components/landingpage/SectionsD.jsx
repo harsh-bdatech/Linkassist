@@ -3,17 +3,16 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import Link from 'next/link';
 import { V2 } from './Tokens';
 import { Linkedin, Mail } from './Icons';
-import { SectionHead, TypewriterWords } from './SectionsA';
+import { SectionHead, RevealWords, ShineButton } from './SectionsA';
 import FramerScroll from './FramerScroll';
 import { ShootingStars } from './ShootingStars';
 import { StarsBackground } from './StarsBackground';
 import { startFreeTrial } from "@/lib/landingCta";
 import { FAQ, FAQ_SECTION, FINAL_CTA, FOOTER_TAGLINE, TESTIMONIALS } from "@/lib/landingCopy";
-import { useRouter } from "next/navigation";
 
 
 const TESTI = [
@@ -76,7 +75,7 @@ export function TestimonialsV2({ density }) {
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-6 lg:px-10">
         <SectionHead eyebrow={TESTIMONIALS.eyebrow}
-          title={<>{TESTIMONIALS.title} <TypewriterWords text={TESTIMONIALS.titleAccent} color={V2.coral} /></>}
+          title={<>{TESTIMONIALS.title} <RevealWords text={TESTIMONIALS.titleAccent} color={V2.coral} /></>}
           sub={TESTIMONIALS.sub} />
 
         <div style={{ marginTop: 38 }}>
@@ -182,7 +181,7 @@ export function FAQV2({ density }) {
     <section className={padY} style={{ background: V2.cream }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <SectionHead eyebrow={FAQ_SECTION.eyebrow}
-          title={<>{FAQ_SECTION.title} <TypewriterWords text={FAQ_SECTION.titleAccent} color={V2.coral} /></>}
+          title={<>{FAQ_SECTION.title} <RevealWords text={FAQ_SECTION.titleAccent} color={V2.coral} /></>}
           sub={FAQ_SECTION.sub}
           center />
 
@@ -251,7 +250,6 @@ export function FAQV2({ density }) {
 
 // CTA - warm blue→coral gradient + scrolling tape underneath
 export function CTAV2() {
-  const router = useRouter();
   return (
     <section id="cta" style={{ position: "relative", overflow: "hidden", background: V2.coral, color: "#fff" }}>
       <StarsBackground starDensity={0.0002} />
@@ -289,86 +287,26 @@ export function CTAV2() {
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md mx-auto">
-          <motion.button
-            type="button"
+          <ShineButton
+            tone="onDark"
             onClick={() => startFreeTrial("CTA Section", FINAL_CTA.cta)}
-            style={{
-              position: "relative",
-              overflow: "hidden",
-              display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10,
-              background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff",
-              border: "1px solid rgba(255, 255, 255, 0.4)",
-              padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
-              font: "600 15px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
-              boxShadow: "0 10px 28px -6px rgba(0, 0, 0, 0.4)",
-            }}
             className="w-full sm:w-auto text-center flex justify-center"
+            style={{ border: "1px solid rgba(255, 255, 255, 0.4)" }}
           >
-            {/* Continuous White Shimmer Light Beam */}
-            <motion.div
-              animate={{ x: ["-100%", "200%"] }}
-              transition={{ duration: 3, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
-              style={{
-                position: "absolute",
-                inset: 0,
-                background: "linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%)",
-                transform: "skewX(-20deg)",
-                pointerEvents: "none",
-              }}
-            />
-            <span style={{ position: "relative", zIndex: 1 }}>{FINAL_CTA.cta}</span>
-            <span
-              style={{
-                position: "relative", zIndex: 1,
-                width: 20, height: 20, borderRadius: 9999, background: "rgba(255,255,255,0.2)",
-                display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0
-              }}
-            >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-            </span>
-          </motion.button>
-          <button
-            type="button"
-            onClick={() => router.push("/book-a-demo")}
+            {FINAL_CTA.cta}
+          </ShineButton>
+          <Link
+            href="/book-a-demo"
+            className="demo-ghost-btn"
             style={{
-              position: "relative",
               display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-              background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)",
-              padding: "14px 24px", borderRadius: 9999, cursor: "pointer",
+              color: "#fff",
+              padding: "14px 24px", borderRadius: 9999,
               font: "500 15px/1 var(--font-sans-brand)",
-              overflow: "hidden",
-              transition: "transform 0.15s ease, background 0.15s ease",
             }}
-
           >
-            <span style={{ position: "relative", zIndex: 1 }}>Book a 15-min demo</span>
-            <span className="btn-shine-sweep" />
-
-            <style>{`
-    .btn-shine-sweep {
-      position: absolute;
-      top: 0;
-      left: -60%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(
-        100deg,
-        transparent 0%,
-        rgba(255,255,255,0.8) 50%,
-        transparent 100%
-      );
-      animation: btnShineSweep 3s infinite linear;
-      pointer-events: none;
-      z-index: 0;
-    }
-    @keyframes btnShineSweep {
-      0% { left: -60%; }
-      60% { left: 120%; }
-      100% { left: 120%; }
-    }
-  `}</style>
-          </button>
+            Book a 15-min demo
+          </Link>
         </div>
 
         <div style={{

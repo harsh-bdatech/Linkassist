@@ -29,15 +29,13 @@ export default function LandingPageV2() {
       <NavV2 />
 
       <div className="overflow-x-clip">
-        <FramerScroll animation="fade-up">
-          <HeroV2
-            headline={t.headline}
-            headlineAccent={t.headlineAccent}
-            typePairing={t.typePairing}
-            variant={t.heroVariant}
-            density={t.density}
-          />
-        </FramerScroll>
+        <HeroV2
+          headline={t.headline}
+          headlineAccent={t.headlineAccent}
+          typePairing={t.typePairing}
+          variant={t.heroVariant}
+          density={t.density}
+        />
 
         <FramerScroll animation="scale-in">
           <LogoMarquee />

@@ -4,9 +4,10 @@
 "use client";
 
 import React, { useState } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useScroll, useTransform, useSpring } from 'motion/react';
 import { V2 } from './Tokens';
 import { ArrowRight } from './Icons';
+import { ShineButton } from './SectionsA';
 import { useRouter } from "next/navigation";
 import { redirectTo } from "@/lib/redirect";
 
@@ -374,16 +375,21 @@ export function PricingHero() {
   );
 }
 
+const TILT_SPRING = { stiffness: 300, damping: 30 };
+
 function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const x = useSpring(pointerX, TILT_SPRING);
+  const y = useSpring(pointerY, TILT_SPRING);
+  const innerX = useTransform(x, [-40, 40], [20, -20]);
+  const innerY = useTransform(y, [-40, 40], [20, -20]);
 
   const handleMouseMove = (event) => {
-    const { clientX, clientY } = event;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = (clientX - (rect.left + rect.width / 2)) / 12;
-    const y = (clientY - (rect.top + rect.height / 2)) / 12;
-    setMousePosition({ x, y });
+    pointerX.set((event.clientX - (rect.left + rect.width / 2)) / 12);
+    pointerY.set((event.clientY - (rect.top + rect.height / 2)) / 12);
   };
 
   const p = plan;
@@ -402,14 +408,19 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
       }}
       style={{ height: "100%" }}
     >
-      <div
+      <motion.div
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => {
           setIsHovering(false);
-          setMousePosition({ x: 0, y: 0 });
+          pointerX.set(0);
+          pointerY.set(0);
         }}
+        whileHover={{ scale: 1.015 }}
+        transition={{ type: "spring", bounce: 0, visualDuration: 0.3 }}
         style={{
+          x,
+          y,
           position: "relative",
           height: "100%",
           background: isPopular ? V2.coral : "#fff",
@@ -420,26 +431,21 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
             ? (isPopular ? "0 28px 56px -12px rgba(10,102,194,0.65), 0 10px 24px -4px rgba(0,0,0,0.2)" : "0 22px 46px -10px rgba(15,20,26,0.2), 0 8px 20px -4px rgba(0,0,0,0.1)")
             : (isPopular ? "0 22px 46px -15px rgba(10,102,194,0.52), 0 8px 20px -4px rgba(0,0,0,0.15)" : "0 12px 32px -8px rgba(34,42,53,0.12), 0 4px 12px -2px rgba(0,0,0,0.06)"),
           overflow: "hidden",
-          transform: isHovering
-            ? `translate3d(${mousePosition.x}px, ${mousePosition.y}px, 0) scale3d(1.015, 1.015, 1)`
-            : "translate3d(0px, 0px, 0) scale3d(1, 1, 1)",
-          transition: isHovering ? "transform 0.08s ease-out, box-shadow 0.2s ease" : "transform 0.3s ease-out, box-shadow 0.3s ease",
+          transition: "box-shadow 0.3s ease",
           willChange: "transform",
         }}
       >
         {/* inner content moves opposite the outer tilt, for parallax depth */}
-        <div
+        <motion.div
           style={{
+            x: innerX,
+            y: innerY,
             padding: "30px 26px",
             position: "relative",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
             height: "100%",
-            transform: isHovering
-              ? `translate3d(${-mousePosition.x * 0.5}px, ${-mousePosition.y * 0.5}px, 0)`
-              : "translate3d(0px, 0px, 0)",
-            transition: isHovering ? "transform 0.08s ease-out" : "transform 0.3s ease-out",
           }}
         >
           <div>
@@ -473,81 +479,15 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
                     `${fmtINR(p.pricing.yearly)} billed yearly`}
             </div>
 
-            <motion.button
-              type="button"
+            <ShineButton
               disabled={busy}
               onClick={() => onSelect?.(p)}
-              whileHover="hover"
-              whileTap={{ scale: 0.96 }}
-              animate={{
-                boxShadow: isPopular
-                  ? [
-                    "0 6px 18px -4px rgba(0, 0, 0, 0.3)",
-                    "0 10px 24px 0px rgba(255, 255, 255, 0.45)",
-                    "0 6px 18px -4px rgba(0, 0, 0, 0.3)",
-                  ]
-                  : [
-                    "0 6px 18px -4px rgba(0, 102, 178, 0.4)",
-                    "0 10px 24px 0px rgba(0, 102, 178, 0.75)",
-                    "0 6px 18px -4px rgba(0, 102, 178, 0.4)",
-                  ],
-              }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              style={{
-                marginTop: 18,
-                width: "100%",
-                position: "relative",
-                overflow: "hidden",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-                background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)",
-                color: "#fff",
-                border: isPopular ? "2px solid #ffffff" : 0,
-                padding: "13px 22px",
-                borderRadius: 9999,
-                cursor: "pointer",
-                font: "600 14.5px/1 var(--font-sans-brand)",
-                letterSpacing: "-0.005em",
-              }}
+              tone={isPopular ? "onDark" : "light"}
+              compact
+              style={{ marginTop: 18, width: "100%", border: isPopular ? "2px solid #ffffff" : 0 }}
             >
-              {/* Continuous Shimmer Light Beam */}
-              <motion.div
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ duration: 3, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%)",
-                  transform: "skewX(-20deg)",
-                  pointerEvents: "none",
-                }}
-              />
-              <span style={{ position: "relative", zIndex: 1 }}>{busy ? "Redirecting…" : p.cta}</span>
-              <motion.span
-                variants={{
-                  hover: { x: 4 },
-                }}
-                transition={{ duration: 0.2 }}
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  width: 19,
-                  height: 19,
-                  borderRadius: 9999,
-                  background: "rgba(255,255,255,0.2)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </motion.span>
-            </motion.button>
+              {busy ? "Redirecting…" : p.cta}
+            </ShineButton>
             {p.trial && (
               <p style={{ marginTop: 7, textAlign: "center", font: "400 11.5px/1 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>
                 {p.trial}
@@ -576,8 +516,8 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
               ))}
             </ul>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
