@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import MotionProvider from "@/components/MotionProvider";
+import { SITE_URL } from "@/lib/redirect";
+import { SITE_DESCRIPTION, ldJson, organizationLd, websiteLd } from "@/lib/seo";
 
 // The brand sans. Swap the loader here and the whole site follows.
 const brandSans = Bricolage_Grotesque({
@@ -28,10 +30,13 @@ const serifAccentFont = Newsreader({
 });
 
 export const metadata = {
-  title: "LinkAssist - The Only LinkedIn Assistant You Ever Need",
-  description:
-    "Grow your LinkedIn influence with AI-powered content creation, smart scheduling, and analytics. Save 10+ hours weekly.",
-  yandex: "39fc807962616a99",
+  metadataBase: new URL(SITE_URL),
+  title: "LinkAssist - Your LinkedIn Team. Inside One Software.",
+  description: SITE_DESCRIPTION,
+  applicationName: "LinkAssist",
+  openGraph: { siteName: "LinkAssist", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  verification: { yandex: "39fc807962616a99" },
 };
 
 export default function RootLayout({ children }) {
@@ -45,6 +50,7 @@ export default function RootLayout({ children }) {
     >
       <GoogleTagManager gtmId={gtmId} />
       <body className="antialiased" suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd(), websiteLd()) }} />
         <MotionProvider>{children}</MotionProvider>
         <Toaster />
         <Analytics />

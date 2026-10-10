@@ -2,12 +2,14 @@ import MarketingShell, { PageHero } from "@/components/landingpage/MarketingShel
 import { CTAV2 } from "@/components/landingpage/SectionsD";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/contact",
   title: "Contact LinkAssist - Talk to Sales or Support",
   description:
     "Reach Sales, Support, or Partnerships. We'll help you evaluate LinkAssist, pricing, onboarding, and more.",
-};
+});
 
 const CHANNELS = [
   { n: "01", title: "Support", desc: "Account, billing, or something broken in the product.", email: "support@linkassist.ai" },

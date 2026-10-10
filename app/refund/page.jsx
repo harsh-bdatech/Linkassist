@@ -1,276 +1,140 @@
-"use client";
+import { InteriorPage, LegalList, LegalSection, PillLink, WhitePanel } from "@/components/landingpage/InteriorPage";
+import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+export const metadata = pageMeta({
+  path: "/refund",
+  title: "Refund & Cancellation Policy - LinkAssist",
+  description: "How cancellations, free trials and refunds work for LinkAssist subscriptions billed through Chargebee.",
+});
 
-import MarketingShell from "@/components/landingpage/MarketingShell";
+const SUMMARY = [
+  { t: "Cancel anytime", d: "Cancel from your account. Your plan stays active until the end of the billing period you've paid for." },
+  { t: "Trial before you pay", d: "Every plan starts with a 7-day free trial. Cancel before it ends and you won't be charged." },
+  { t: "First-payment refund", d: "Refunds on your first paid charge within 7 days, if you've used 5 content generations or fewer." },
+  { t: "Billing by Chargebee", d: "Payments, invoices and renewal reminders are handled by Chargebee, our billing provider." },
+];
 
 export default function RefundPage() {
   return (
-    <MarketingShell label="LinkAssist · Refund">
-      <div className="container mx-auto px-4 pb-16 max-w-4xl" style={{ paddingTop: 112 }}>
-        <div className="mb-8">
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 transition-colors"
-          >
-            <Link href="/" className="flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Link>
-          </Button>
-        </div>
-
-        <h1 className="text-4xl font-bold mb-8">
-          Refund and Cancellation Policy
-        </h1>
-        <div className="prose prose-lg max-w-none">
-          <p className="text-muted-foreground mb-6">
-            linkassist.ai - Effective Date: January 1, 2026
-          </p>
-
-          <section className="mb-8">
-            <p className="mb-6">
-              At linkassist.ai, our goal is to provide a powerful and intuitive
-              AI tool to elevate your LinkedIn presence. We want you to be
-              satisfied with our service. This policy outlines your rights and
-              our procedures regarding cancellations and refunds.
-            </p>
-
-            <p className="mb-8">
-              By subscribing to our services, you acknowledge that you have
-              read, understood, and agree to be bound by this policy.
-            </p>
-          </section>
-
-          <section className="mb-8">
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  1. Cancellation Policy
-                </h2>
-                <p className="mb-4">
-                  We believe in giving you full control over your subscription.
-                </p>
-
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      How to Cancel:
-                    </h3>
-                    <p>
-                      You can cancel your subscription at any time directly from
-                      your account dashboard or billing settings. There are no
-                      cancellation fees.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      Effect of Cancellation:
-                    </h3>
-                    <p>
-                      When you cancel, your subscription will remain active
-                      until the end of your current paid billing period (monthly
-                      or annual). You will continue to have full access to all
-                      your subscribed features until this date.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      Future Billings:
-                    </h3>
-                    <p>
-                      You will not be charged for any subsequent billing cycles
-                      after cancellation.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      No Pro-Rata Refunds for Cancellation:
-                    </h3>
-                    <p>
-                      Please note that cancelling a subscription does not
-                      automatically trigger a refund for the partially used
-                      period. For refunds, please see Section 2 below.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  2. Refund Policy
-                </h2>
-                <p className="mb-4">
-                  Our refund policy is designed to allow you to test our service
-                  while protecting us from the costs associated with content
-                  generation.
-                </p>
-
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      Eligibility for a Refund:
-                    </h3>
-                    <p className="mb-2">
-                      We offer a refund on your very first subscription payment
-                      provided you meet both of the following conditions:
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>
-                        <strong>Timeframe:</strong> You must request the refund
-                        within 7 (seven) calendar days of your initial purchase.
-                      </li>
-                      <li>
-                        <strong>Usage Limit:</strong> Your account usage during
-                        these 7 days has not exceeded 5 content generations.
-                        This allows you to adequately test the platform&apos;s
-                        capabilities without extensive use.
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">
-                      When Refunds Are Not Provided:
-                    </h3>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>
-                        <strong>Subscription Renewals:</strong> This refund
-                        policy applies only to your initial subscription. We do
-                        not offer refunds on any renewal payments (monthly or
-                        annual). We send reminder emails before your renewal
-                        date to ensure you have time to cancel if you wish.
-                      </li>
-                      <li>
-                        <strong>Exceeding Usage Limits:</strong> If you have
-                        used the service beyond the specified usage limit within
-                        the 7-day window, you will not be eligible for a refund.
-                      </li>
-                      <li>
-                        <strong>After 7 Days:</strong> No refunds will be
-                        granted for requests made after the 7-day period from
-                        the initial purchase date.
-                      </li>
-                      <li>
-                        <strong>Upgrades or Downgrades:</strong> Payments made
-                        for subscription upgrades are non-refundable.
-                      </li>
-                      <li>
-                        <strong>&quot;Change of Mind&quot;:</strong> As our
-                        service involves significant computational costs for AI
-                        generation, we cannot offer refunds simply for a change
-                        of mind after the eligibility period.
-                      </li>
-                      <li>
-                        <strong>Taxes:</strong> Please note that any applicable
-                        taxes, such as GST, are non-refundable.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  3. How to Request a Refund
-                </h2>
-                <p className="mb-4">
-                  If you meet the eligibility criteria outlined in Section 2:
-                </p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  <li>
-                    Please send an email to our support team at{" "}
-                    <a
-                      href="mailto:support@linkassist.ai"
-                      className="text-blue-600 hover:text-blue-800"
-                    >
-                      support@linkassist.ai
-                    </a>{" "}
-                    from the email address associated with your linkassist.ai
-                    account.
-                  </li>
-                  <li>
-                    Use the subject line: &quot;Refund Request - [Your Account
-                    Email]&quot;.
-                  </li>
-                  <li>
-                    In the email body, please briefly state the reason for your
-                    request.
-                  </li>
-                </ul>
-                <p className="mt-4">
-                  Our team will review your request against the eligibility
-                  criteria and process it within 7-10 business days. Approved
-                  refunds will be credited back to the original method of
-                  payment.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  4. Technical Issues
-                </h2>
-                <p>
-                  If you are unable to use the linkassist.ai service due to a
-                  persistent technical failure or extended downtime originating
-                  from our end, please contact our support team immediately. We
-                  will investigate the issue, and if we determine it&apos;s a
-                  fault on our side, we may, at our discretion, offer a partial
-                  pro-rata refund or a service credit for the affected period.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  5. Governing Law and Jurisdiction
-                </h2>
-                <p>
-                  This Refund and Cancellation Policy shall be governed by and
-                  construed in accordance with the laws of India. You agree that
-                  any legal action or proceeding arising out of or relating to
-                  this policy will be brought exclusively in the competent
-                  courts of New Delhi, India.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">
-                  6. Policy Modifications
-                </h2>
-                <p>
-                  linkassist.ai reserves the right to modify this policy at any
-                  time. We will notify you of any significant changes by posting
-                  the new policy on our website or by sending you an email. Your
-                  continued use of our service after such changes have been made
-                  constitutes your acceptance of the new policy.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">7. Contact Us</h2>
-                <p>
-                  If you have any questions about this policy, please don&apos;t
-                  hesitate to contact us at{" "}
-                  <a
-                    href="mailto:support@linkassist.ai"
-                    className="text-blue-600 hover:text-blue-800"
-                  >
-                    support@linkassist.ai
-                  </a>
-                  .
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
+    <InteriorPage
+      label="LinkAssist · Refund"
+      eyebrow="Legal · Refunds"
+      title="Refund & Cancellation Policy"
+      sub="How cancelling, free trials and refunds work. Effective January 1, 2026 · Last updated October 10, 2026."
+      wide={false}
+      cta={false}
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {SUMMARY.map((p) => (
+          <WhitePanel key={p.t}>
+            <div style={{ font: "700 18px/1.3 var(--font-sans-brand)", color: V2.ink }}>{p.t}</div>
+            <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{p.d}</p>
+          </WhitePanel>
+        ))}
       </div>
-    </MarketingShell>
+
+      <LegalSection
+        n={1}
+        title="Billing and payments"
+        intro="LinkAssist subscriptions are billed through Chargebee, a subscription billing platform. By subscribing you agree to this policy."
+      >
+        <LegalList
+          items={[
+            "You pay on Chargebee's secure hosted checkout. Your card details go to Chargebee and its payment partners and never reach our servers.",
+            "Plans are billed monthly, quarterly or yearly, in Indian Rupees (INR) unless stated otherwise.",
+            "Chargebee issues your invoices, including GST, and emails them to you. You can view and download past invoices from the billing portal in your account.",
+            "Before each renewal you receive a reminder, including the pre-debit notification required for recurring payments in India.",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection n={2} title="Free trial">
+        <LegalList
+          items={[
+            "New subscriptions start with a 7-day free trial. A payment method is collected at checkout to start the trial.",
+            "If you cancel before the trial ends, you will not be charged.",
+            "If you don't cancel, your first payment is taken when the trial ends and your chosen plan continues.",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection n={3} title="Cancellation" intro="You stay in full control of your subscription. There are no cancellation fees.">
+        <LegalList
+          items={[
+            "How to cancel: from the billing settings in your account, or by emailing support@linkassist.ai.",
+            "Effect of cancelling: your plan stays active until the end of your current paid billing period, and you keep full access to your features until then. For example, if your billing period ends on October 31 and you cancel on October 10, you keep access until October 31.",
+            "Future billing: you won't be charged for any billing period after you cancel.",
+            "No pro-rata refunds: cancelling doesn't refund the unused part of the current period. For refunds, see Section 4.",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection
+        n={4}
+        title="Refund policy"
+        intro="Our refund policy lets you test the service properly while covering the computing costs of AI content generation."
+      >
+        <p style={{ fontWeight: 600, color: V2.ink }}>Eligibility. We refund your first paid charge if both of these are true:</p>
+        <LegalList
+          items={[
+            "You request the refund within 7 calendar days of that first charge.",
+            "You have used 5 content generations or fewer in that time.",
+          ]}
+        />
+        <p style={{ fontWeight: 600, color: V2.ink }}>Refunds are not provided for:</p>
+        <LegalList
+          items={[
+            "Renewal payments (monthly, quarterly or yearly). You get a reminder before every renewal so you can cancel in time.",
+            "Accounts that used more than 5 content generations within the 7-day window.",
+            "Requests made more than 7 days after the first charge.",
+            "Payments for upgrades or plan changes.",
+            "A change of mind after the eligibility period, because AI generation has real computing costs.",
+            "Taxes such as GST, which are non-refundable.",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection n={5} title="How to request a refund">
+        <LegalList
+          items={[
+            "Email support@linkassist.ai from the email address on your LinkAssist account.",
+            "Use the subject line \"Refund Request - [your account email]\" and briefly tell us why.",
+            "We review the request against Section 4 and process it within 7-10 business days.",
+            "Approved refunds are issued through Chargebee to your original payment method. Your bank may take a few extra days to show it.",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection n={6} title="Technical issues">
+        <p>
+          If a persistent technical failure or extended downtime on our side stops you from using LinkAssist, contact support right away. If we confirm the fault
+          is ours, we may, at our discretion, offer a partial pro-rata refund or a service credit for the affected period.
+        </p>
+      </LegalSection>
+
+      <LegalSection n={7} title="Governing law and jurisdiction">
+        <p>
+          This policy is governed by the laws of India. Any legal action relating to it will be brought exclusively in the competent courts of New Delhi, India.
+        </p>
+      </LegalSection>
+
+      <LegalSection n={8} title="Changes to this policy">
+        <p>
+          We may update this policy. We&apos;ll tell you about significant changes by email or by posting the new version here. Continuing to use LinkAssist after a
+          change means you accept the updated policy.
+        </p>
+      </LegalSection>
+
+      <WhitePanel>
+        <p style={{ font: "400 14px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
+          Questions about this policy? Email support@linkassist.ai. Effective January 1, 2026 · Last updated October 10, 2026.
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <PillLink href="/terms">Terms of Service</PillLink>
+          <PillLink href="/privacy">Privacy Policy</PillLink>
+        </div>
+      </WhitePanel>
+    </InteriorPage>
   );
 }

@@ -1,4 +1,7 @@
-export const metadata = {
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  path: "/tools/linkedin-headline-generator",
   title: "Free LinkedIn Headline Generator | LinkAssist",
   description:
     "Craft the perfect LinkedIn headline that attracts your ideal audience. AI-powered headline generator - stand out from 900M+ users.",
@@ -10,13 +13,7 @@ export const metadata = {
     "linkedin headline examples",
     "free linkedin tools",
   ],
-  openGraph: {
-    title: "Free LinkedIn Headline Generator | LinkAssist",
-    description:
-      "Craft the perfect LinkedIn headline with AI. Stand out from the crowd and attract your ideal audience.",
-    type: "website",
-  },
-};
+});
 
 export default function HeadlineGeneratorLayout({ children }) {
   return children;

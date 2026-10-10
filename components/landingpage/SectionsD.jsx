@@ -305,7 +305,7 @@ export function CTAV2() {
               font: "500 15px/1 var(--font-sans-brand)",
             }}
           >
-            Book a 15-min demo
+            Book a 20-min demo
           </Link>
         </div>
 

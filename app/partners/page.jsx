@@ -1,10 +1,12 @@
 import { InteriorPage, WhitePanel, PillLink } from "@/components/landingpage/InteriorPage";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/partners",
   title: "Partners - LinkAssist",
   description: "Agency and affiliate partnerships with LinkAssist.",
-};
+});
 
 const PROGRAMS = [
   {

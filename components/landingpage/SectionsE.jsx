@@ -337,8 +337,6 @@ function WorkflowLoopTrack({ steps, end }) {
           </div>
 
           <div className="inline-flex items-center gap-3 text-xs font-medium text-slate-600 bg-white/85 border border-slate-200/60 rounded-xl px-3.5 py-1.5 shadow-sm">
-            <span>Average time lost: <strong className="text-slate-900 font-semibold">45 min/day</strong></span>
-            <span className="w-1 h-1 rounded-full bg-slate-300" />
             <span>Output: <strong className="text-rose-600 font-semibold">0 Posts</strong></span>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import { InteriorPage, WhitePanel } from "@/components/landingpage/InteriorPage";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/brand",
   title: "Brand kit - LinkAssist",
   description: "Logo and colour guidance for press, partners, and anyone writing about LinkAssist.",
-};
+});
 
 const TOKENS = [
   { name: "LinkedIn blue", value: "#0066B2", use: "Primary buttons, links, key UI" },

@@ -1,10 +1,12 @@
 import { InteriorPage, WhitePanel } from "@/components/landingpage/InteriorPage";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/changelog",
   title: "Changelog - LinkAssist",
   description: "Everything that shipped in LinkAssist, from v1 to v2, newest first.",
-};
+});
 
 const RELEASES = [
   {

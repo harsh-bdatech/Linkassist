@@ -1,10 +1,12 @@
 import { InteriorPage, WhitePanel, PillLink } from "@/components/landingpage/InteriorPage";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/careers",
   title: "Careers - LinkAssist",
   description: "LinkAssist is hiring soon.",
-};
+});
 
 export default function CareersPage() {
   return (

@@ -281,7 +281,6 @@ export default function LinkedInPostEditor() {
                                     style={{ font: "400 13px/1.55 var(--font-sans-brand), sans-serif", color: "#0F141A" }}
                                 >
                                     Formatted posts with <strong>bold text</strong> and bullet points stop the scroll and are easier to read.
-                                    They typically get 2-3x more engagement than plain text blocks.
                                 </p>
                             </div>
                         </div>
