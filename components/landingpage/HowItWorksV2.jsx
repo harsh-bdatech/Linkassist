@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { V2 } from "./Tokens";
 import { ArrowRight, Bot, MessageSq, Search, Star, TrendUp, Users } from "./Icons";
 import { SectionHead, RevealWords } from "./SectionsA";
@@ -52,7 +52,7 @@ export function HowItWorksV2() {
       style={{ background: V2.creamDeep, position: "relative" }}
     >
       {/* Each step owns 60svh of scroll while the stage stays pinned. */}
-      <div ref={pinRef} className="relative" style={{ height: `calc(${STEPS.length} * 60svh + 100svh)` }}>
+      <div ref={pinRef} className="relative hidden lg:block" style={{ height: `calc(${STEPS.length} * 60svh + 100svh)` }}>
         <div className="sticky top-0 flex items-center h-svh overflow-hidden" style={{ padding: "80px 0 24px" }}>
           <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
             <div
@@ -92,55 +92,7 @@ export function HowItWorksV2() {
 
             <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-5">
-                <div
-                  className="flex lg:hidden gap-2 overflow-x-auto pb-3 -mx-1 px-1"
-                  role="tablist"
-                  aria-label="How LinkAssist works"
-                  style={{ scrollbarWidth: "none" }}
-                >
-                  {STEPS.map((s, i) => (
-                    <button
-                      key={s.n}
-                      type="button"
-                      role="tab"
-                      aria-selected={active === i}
-                      onClick={() => select(i)}
-                      style={{
-                        flexShrink: 0,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 8,
-                        padding: "10px 14px",
-                        borderRadius: 9999,
-                        border: active === i ? "1px solid rgba(0,102,178,0.35)" : "1px solid rgba(15,20,26,0.10)",
-                        background: active === i ? "#fff" : "transparent",
-                        color: active === i ? V2.blue : "#5C6670",
-                        font: "600 13px/1 var(--font-sans-brand)",
-                        cursor: "pointer",
-                        boxShadow: active === i ? "0 8px 20px -12px rgba(0,102,178,0.35)" : "none",
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: 9999,
-                          background: active === i ? V2.blue : "rgba(15,20,26,0.08)",
-                          color: active === i ? "#fff" : "#5C6670",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          font: "700 10px/1 var(--font-sans-brand)",
-                        }}
-                      >
-                        {s.n}
-                      </span>
-                      {s.title}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="hidden lg:block" role="tablist" aria-label="How LinkAssist works" style={{ position: "relative" }}>
+                <div role="tablist" aria-label="How LinkAssist works" style={{ position: "relative" }}>
                   <div
                     aria-hidden
                     style={{
@@ -348,20 +300,24 @@ export function HowItWorksV2() {
                     </div>
                   </div>
 
-                  <div className="lg:hidden" style={{ padding: "18px 20px 20px" }}>
-                    <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
-                      STEP {step.n} · {step.meta}
-                    </div>
-                    <h3 style={{ marginTop: 8, font: "700 20px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
-                      {step.title}
-                    </h3>
-                    <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>{step.desc}</p>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Phones and tablets get every step stacked; pinning a full-height stage there feels stuck. */}
+      <div className="lg:hidden relative max-w-[960px] mx-auto px-5 sm:px-8" style={{ paddingTop: 72, paddingBottom: 40 }}>
+        <SectionHead
+          center
+          eyebrow={HOW.eyebrow}
+          title={<>{HOW.title} <RevealWords text={HOW.titleAccent} color={V2.coral} /></>}
+          sub={HOW.sub}
+        />
+        <ol className="mt-8 grid gap-5 md:grid-cols-2" style={{ listStyle: "none", padding: 0 }}>
+          {STEPS.map((s) => <StackedStep key={s.n} step={s} />)}
+        </ol>
       </div>
 
       <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 pb-16 md:pb-24 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -622,6 +578,55 @@ function CompoundScene() {
         </div>
       </div>
     </div>
+  );
+}
+
+function StackedStep({ step }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, amount: 0.35 });
+  const Icon = step.icon;
+  return (
+    <li
+      ref={ref}
+      style={{
+        background: "#fff",
+        border: "1px solid rgba(15,20,26,0.08)",
+        borderRadius: 22,
+        overflow: "hidden",
+        boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 22px 44px -32px rgba(0,102,178,0.45)",
+      }}
+    >
+      <div style={{ display: "flex", gap: 14, padding: "18px 18px 16px" }}>
+        <span style={{ width: 40, height: 40, borderRadius: 13, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: V2.blue, color: "#fff" }}>
+          <Icon size={18} />
+        </span>
+        <span>
+          <span style={{ display: "block", font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
+            STEP {step.n} · {step.meta}
+          </span>
+          <span style={{ display: "block", marginTop: 7, font: "700 17px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
+            {step.title}
+          </span>
+          <span style={{ display: "block", marginTop: 6, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
+            {step.desc}
+          </span>
+        </span>
+      </div>
+      <div
+        style={{
+          position: "relative",
+          height: 320,
+          borderTop: "1px solid rgba(15,20,26,0.06)",
+          background: "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
+        }}
+      >
+        {seen && (
+          <div style={{ position: "absolute", inset: 0 }}>
+            <StepVisual step={step} />
+          </div>
+        )}
+      </div>
+    </li>
   );
 }
 

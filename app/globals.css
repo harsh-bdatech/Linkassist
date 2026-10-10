@@ -560,6 +560,15 @@
   }
 }
 
+/* NavV2 drops its backdrop blur under 1024px, as GlassSurface does: it repaints on every scroll frame. */
+@media (max-width: 1023px) {
+  .nav-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+  }
+}
+
 /* ShineButton (SectionsA.jsx): the sweep and glow stay off the main thread. */
 .shine-btn {
   position: relative;

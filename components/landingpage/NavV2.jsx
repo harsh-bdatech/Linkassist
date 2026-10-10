@@ -165,7 +165,7 @@ export default function NavV2() {
       className="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none"
     >
       <div
-        className="max-w-[1180px] mx-auto pointer-events-auto relative overflow-hidden"
+        className="nav-glass max-w-[1180px] mx-auto pointer-events-auto relative overflow-hidden"
         style={{
           // Near-clear fill - blur/saturation do the work, like real iOS 26 glass
           background: "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
