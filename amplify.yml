@@ -7,6 +7,8 @@ frontend:
     build:
       commands:
         - env | grep -E '^(APP_ORIGIN|BLOG_API_KEY|BLOG_API_URL|GOOGLE_GEMINI_API_KEY|NEXTAUTH_URL|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_GTM_ID|SMTP_HOST|SMTP_PASS|SMTP_PORT|SMTP_SECURE|SMTP_USER|UPSTASH_REDIS_REST_TOKEN|UPSTASH_REDIS_REST_URL)=' >> .env.production || true
+        # Turbopack's persistent cache survives in .next/cache and served stale CSS; always build fresh.
+        - rm -rf .next/cache
         - npm run build
   artifacts:
     baseDirectory: .next
@@ -14,5 +16,4 @@ frontend:
       - '**/*'
   cache:
     paths:
-      - .next/cache/**/*
       - .npm/**/*
