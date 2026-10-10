@@ -57,140 +57,24 @@
   z-index: 1;
 }
 
-/* ─── Mobile Fallback - Premium CSS Frosted Glass (triggered under 1024px) ─── */
+/* Under 1024px the surface is opaque: a backdrop blur on a fixed bar re-renders on every scroll frame. */
 @media (max-width: 1023px) {
   .glass-surface {
-    /* Soft frosted glass blur, responsive saturation, WITH webkit prefix */
-    backdrop-filter: blur(25px) saturate(var(--glass-saturation, 1.3)) brightness(1.03) !important;
-    -webkit-backdrop-filter: blur(25px) saturate(var(--glass-saturation, 1.3)) brightness(1.03) !important;
-
-    /* High-contrast responsive frost base for distinct glass boundaries */
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, calc(var(--glass-frost, 0.06) * 3.8)) 0%,
-      rgba(255, 255, 255, calc(var(--glass-frost, 0.06) * 2.2)) 100%
-    ) !important;
-
-    /* Clean shadows: ambient outer drop shadow + thin top-edge specular line */
-    box-shadow:
-      /* Outer soft shadow */
-      0 12px 32px -4px rgba(15, 20, 26, 0.12),
-      0 4px 12px -2px rgba(15, 20, 26, 0.08),
-      /* Top specular highlight */
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      /* Inner backlight glow */
-      inset 0 0 0 0.5px rgba(255, 255, 255, 0.28),
-      inset 0 2px 16px rgba(255, 255, 255, 0.06) !important;
-
-    /* Clean defined border */
-    border: 1.2px solid rgba(255, 255, 255, 0.35) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 12px 32px -4px rgba(15, 20, 26, 0.14), 0 4px 12px -2px rgba(15, 20, 26, 0.08) !important;
+    border: 1px solid rgba(15, 20, 26, 0.08) !important;
     position: relative;
     overflow: hidden;
   }
 
-  /* Specular reflections border and sheen for mobile fallback */
-  .glass-surface::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 1px solid transparent;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.40) 0%,
-      rgba(255, 255, 255, 0.10) 50%,
-      rgba(255, 255, 255, 0.25) 100%
-    ) border-box;
-    -webkit-mask:
-      linear-gradient(#fff 0 0) padding-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: destination-out;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .glass-surface::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.00) 100%
-    );
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Dark mode - lower white values, more transparency on mobile */
-  @media (prefers-color-scheme: dark) {
-    .glass-surface {
-      backdrop-filter: blur(28px) saturate(2.4) brightness(1.18) contrast(1.01) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(2.4) brightness(1.18) contrast(1.01) !important;
-      background:
-        radial-gradient(ellipse 100% 55% at 18% -8%,
-          rgba(255, 255, 255, 0.28) 0%,
-          transparent 55%),
-        linear-gradient(
-          128deg,
-          rgba(255, 255, 255, 0.18) 0%,
-          rgba(120, 180, 255, 0.14) 35%,
-          rgba(200, 150, 255, 0.10) 65%,
-          rgba(100, 200, 255, 0.16) 100%
-        ) !important;
-      border-color: rgba(255, 255, 255, 0.22) !important;
-      box-shadow:
-        0 8px 40px rgba(0, 0, 0, 0.32),
-        0 2px 12px rgba(0, 0, 0, 0.18),
-        -0.5px 0.5px 0 1px rgba(80, 150, 255, 0.30),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
-        inset 1.5px 0 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-        inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
-        inset 0 2px 28px rgba(255, 255, 255, 0.04) !important;
-    }
-  }
-}
-
-/* Hard fallback - if backdrop-filter itself isn't supported (rare) */
-@supports not (backdrop-filter: blur(10px)) {
-  @media (max-width: 1023px) {
-    .glass-surface {
-      background: rgba(255, 255, 255, 0.90) !important;
-      border-color: rgba(255, 255, 255, 0.65) !important;
-    }
+  .glass-specular-sheen {
+    display: none !important;
   }
 }
 
 .glass-surface:focus-visible {
   outline: 2px solid light-dark(#007aff, #0a84ff);
   outline-offset: 2px;
-}
-
-@keyframes glassSweep {
-  0% {
-    background-position: -200px 0;
-  }
-  100% {
-    background-position: calc(100% + 200px) 0;
-  }
-}
-
-@media (max-width: 1023px) {
-  .glass-specular-sheen {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.35) 50%,
-      rgba(255, 255, 255, 0) 100%
-    ) no-repeat !important;
-    background-size: 200px 100% !important;
-    animation: glassSweep 6s linear infinite !important;
-    opacity: 0.6 !important;
-  }
 }

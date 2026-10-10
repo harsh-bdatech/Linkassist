@@ -28,12 +28,10 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
         <div style={{
           position: "absolute", top: -120, right: -80, width: 520, height: 520,
           background: "radial-gradient(closest-side, rgba(0,102,178,0.20), transparent 70%)",
-          filter: "blur(8px)"
         }} />
         <div style={{
           position: "absolute", bottom: -160, left: -100, width: 480, height: 480,
           background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
-          filter: "blur(8px)"
         }} />
       </div>
 

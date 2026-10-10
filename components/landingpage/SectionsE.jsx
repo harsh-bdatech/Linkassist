@@ -262,8 +262,12 @@ const LOOP_STEP_DETAILS = [
   },
 ];
 
-// Row 2 runs right to left on desktop so the chain reads as one unbroken snake: 1-4, down, 5-8.
-const SNAKE_ORDER = ["lg:order-1", "lg:order-2", "lg:order-3", "lg:order-4", "lg:order-8", "lg:order-7", "lg:order-6", "lg:order-5"];
+// Alternate rows run right to left so the chain reads as one unbroken snake: 2 columns on
+// tablets (1-2, 4-3, ...) and 4 on desktop (1-4, 8-5).
+const SNAKE_ORDER = [
+  "md:order-1 lg:order-1", "md:order-2 lg:order-2", "md:order-4 lg:order-3", "md:order-3 lg:order-4",
+  "md:order-5 lg:order-8", "md:order-6 lg:order-7", "md:order-8 lg:order-6", "md:order-7 lg:order-5",
+];
 const CHAIN_HOLD_MS = { step: 1000, end: 1700, back: 1500 };
 
 function chainPaths({ of }) {
@@ -362,7 +366,7 @@ function WorkflowLoopTrack({ steps, end }) {
           </svg>
         )}
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-x-7 lg:gap-y-10">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-x-7 md:gap-y-10">
           {steps.map((title, idx) => {
             const detail = LOOP_STEP_DETAILS[idx] || {};
             const Icon = detail.icon || HiQuestionMarkCircle;
