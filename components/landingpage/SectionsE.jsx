@@ -45,7 +45,7 @@ const HAIRLINE = "rgba(15,20,26,0.08)";
 // Shared shell so every new section bands and pads identically across the page.
 function Band({ children, background = "#fff", id, className = "" }) {
   return (
-    <section id={id} className={`py-12 md:py-[92px] scroll-mt-24 lg:scroll-mt-32 ${className}`} style={{ background }}>
+    <section id={id} className={`py-10 md:py-16 scroll-mt-24 lg:scroll-mt-32 ${className}`} style={{ background }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">{children}</div>
     </section>
   );
@@ -87,11 +87,21 @@ function Footnote({ children }) {
 
 const MONO = "var(--font-geist-mono), ui-monospace, Menlo, monospace";
 const PRINT_S = 2.4;
+const PRINT_DWELL_MS = 500;
 
 function CostReceipt() {
   const ref = useRef(null);
-  const printed = useInView(ref, { once: true, amount: 0.35 });
+  // In view once its top is in the upper 60% of the screen; it is taller than a phone screen.
+  const inView = useInView(ref, { margin: "0px 0px -40% 0px" });
+  const [printed, setPrinted] = useState(false);
   const r = COST.receipt;
+
+  // Print only once the reader has settled on the receipt, not while scrolling past it.
+  useEffect(() => {
+    if (printed || !inView) return;
+    const t = setTimeout(() => setPrinted(true), PRINT_DWELL_MS);
+    return () => clearTimeout(t);
+  }, [inView, printed]);
   const rule = <div style={{ margin: "18px 0", borderTop: "1.5px dashed #CBD2D9" }} />;
 
   return (

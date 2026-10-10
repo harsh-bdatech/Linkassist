@@ -42,7 +42,7 @@ export function BackgroundGradientAnimation() {
 export function BeforeAfterV2({ density }) {
   const before = PROBLEM.stuck;
   const after = PROBLEM.winning;
-  const padY = density === "compact" ? "pt-6 pb-2 md:py-16" : "pt-8 pb-4 md:py-24";
+  const padY = density === "compact" ? "pt-6 pb-2 md:py-16" : "pt-8 pb-4 md:py-16";
 
   return (
     <section className={padY} style={{ background: "#fff", overflow: "visible" }}>

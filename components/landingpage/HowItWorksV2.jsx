@@ -35,11 +35,22 @@ export function HowItWorksV2() {
     const p = scrollYProgress.get();
     return Math.min(1, Math.max(0.04, p * STEPS.length - stepAt(p)));
   });
-  useMotionValueEvent(scrollYProgress, "change", (p) => setActive(stepAt(p)));
+  // A click selects at once; the smooth scroll it starts must not walk the highlight through every step on the way.
+  const clickedRef = useRef(null);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (clickedRef.current !== null) {
+      if (stepAt(p) === clickedRef.current) clickedRef.current = null;
+      return;
+    }
+    setActive(stepAt(p));
+  });
 
   const select = (i) => {
+    setActive(i);
     const el = pinRef.current;
-    if (!el) return setActive(i);
+    if (!el) return;
+    clickedRef.current = i;
+    setTimeout(() => { clickedRef.current = null; }, 1500);
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = Math.max(1, el.offsetHeight - window.innerHeight);
     window.scrollTo({ top: top + ((i + 0.3) / STEPS.length) * total, behavior: "smooth" });
@@ -51,7 +62,21 @@ export function HowItWorksV2() {
       className="scroll-mt-24 lg:scroll-mt-32"
       style={{ background: V2.creamDeep, position: "relative" }}
     >
-      {/* Each step owns 60svh of scroll while the stage stays pinned. */}
+      <div className="hidden lg:block relative max-w-[1240px] mx-auto px-10" style={{ paddingTop: 64 }}>
+        <SectionHead
+          center
+          eyebrow={HOW.eyebrow}
+          title={
+            <>
+              {HOW.title}{" "}
+              <RevealWords text={HOW.titleAccent} color={V2.coral} />
+            </>
+          }
+          sub={HOW.sub}
+        />
+      </div>
+
+      {/* Each step owns 60svh of scroll while the stage stays pinned; the heading above scrolls away. */}
       <div ref={pinRef} className="relative hidden lg:block" style={{ height: `calc(${STEPS.length} * 60svh + 100svh)` }}>
         <div className="sticky top-0 flex items-center h-svh overflow-hidden" style={{ padding: "80px 0 24px" }}>
           <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
@@ -78,19 +103,8 @@ export function HowItWorksV2() {
           </div>
 
           <div className="relative w-full max-w-[1240px] mx-auto px-6 lg:px-10">
-            <SectionHead
-              center
-              eyebrow={HOW.eyebrow}
-              title={
-                <>
-                  {HOW.title}{" "}
-                  <RevealWords text={HOW.titleAccent} color={V2.coral} />
-                </>
-              }
-              sub={HOW.sub}
-            />
 
-            <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-5">
                 <div role="tablist" aria-label="How LinkAssist works" style={{ position: "relative" }}>
                   <div
@@ -116,6 +130,7 @@ export function HowItWorksV2() {
                         aria-selected={on}
                         aria-controls="hiw-panel"
                         onClick={() => select(i)}
+                        className="hiw-step"
                         style={{
                           position: "relative",
                           width: "100%",
@@ -308,7 +323,7 @@ export function HowItWorksV2() {
       </div>
 
       {/* Phones and tablets get every step stacked; pinning a full-height stage there feels stuck. */}
-      <div className="lg:hidden relative max-w-[960px] mx-auto px-5 sm:px-8" style={{ paddingTop: 72, paddingBottom: 40 }}>
+      <div className="lg:hidden relative max-w-[960px] mx-auto px-5 sm:px-8" style={{ paddingTop: 48, paddingBottom: 40 }}>
         <SectionHead
           center
           eyebrow={HOW.eyebrow}
@@ -320,7 +335,7 @@ export function HowItWorksV2() {
         </ol>
       </div>
 
-      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 pb-16 md:pb-24 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 pb-10 md:pb-16 flex flex-col sm:flex-row items-center justify-center gap-4">
         <button
           type="button"
           onClick={() => startFreeTrial("HowItWorks")}

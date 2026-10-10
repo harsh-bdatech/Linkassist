@@ -26,7 +26,7 @@ const TESTI = [
 ];
 
 export function TestimonialsV2({ density }) {
-  const padY = density === "compact" ? "pt-4 pb-8 md:py-16" : "pt-6 pb-12 md:py-24";
+  const padY = density === "compact" ? "pt-4 pb-8 md:py-16" : "pt-6 pb-10 md:py-16";
 
   // Two split rows for the counter-scrolling effect
   const rowA = [...TESTI, ...TESTI];
@@ -171,7 +171,7 @@ function Card({ t, i }) {
 
 // FAQ - flat accordion, one open at a time
 export function FAQV2({ density }) {
-  const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
+  const padY = density === "compact" ? "py-8 md:py-16" : "py-10 md:py-16";
 
   const qs = FAQ;
 
@@ -259,7 +259,7 @@ export function CTAV2() {
         background: `radial-gradient(900px 400px at 80% 110%, rgba(255,255,255,0.16), transparent 60%), radial-gradient(700px 400px at 10% -20%, rgba(255,255,255,0.12), transparent 60%)`,
         pointerEvents: "none"
       }} />
-      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 py-12 lg:py-28 text-center">
+      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 py-12 lg:py-20 text-center">
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",

@@ -818,6 +818,10 @@ a:focus-visible > .blog-card--tinted {
   opacity: 0.85;
 }
 
+/* HowItWorksV2 step buttons: no focus box after a mouse click; keyboard focus still shows. */
+.hiw-step:focus { outline: none; }
+.hiw-step:focus-visible { outline: 2px solid #0A66C2; outline-offset: 4px; border-radius: 16px; }
+
 /* AudienceV2 tree: the explorer pulse rides offset-path; the ring marks where it lands. */
 .audience-explorer {
   position: absolute;
