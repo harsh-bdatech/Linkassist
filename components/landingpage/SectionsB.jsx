@@ -474,7 +474,7 @@ export function SchedulingDemoV2({ density }) {
       body: "Three uncomfortable truths about LinkedIn DMs nobody tells founders. Read this before you send the next one.", likes: "-", comments: "-"
     },
   ];
-  const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
+  const padY = density === "compact" ? "py-8 md:py-16" : "py-10 md:py-16";
 
   return (
     <section className={padY} style={{ background: "#fff" }}>
@@ -543,7 +543,7 @@ const chevBtn2 = { width: 28, height: 28, borderRadius: 8, background: "#F4F6F8"
 
 // 2) Analytics - hand-built mini dashboard with scroll-triggered SVG draw & count-up ticker
 export function AnalyticsV2({ density }) {
-  const padY = density === "compact" ? "py-8 md:py-16" : "py-12 md:py-24";
+  const padY = density === "compact" ? "py-8 md:py-16" : "py-10 md:py-16";
   const [chartRef, chartKey] = useScrollReplay(0.3);
   const [barsRef, barsKey] = useScrollReplay(0.4);
   const [topPostRef, topPostKey] = useScrollReplay(0.4);

@@ -285,7 +285,7 @@ export function FeaturesV2({ density }) {
 
   const gridRef = useRef(null);
   const live = useInView(gridRef, { once: true, amount: 0.25 });
-  const padY = "py-12 md:py-[92px]";
+  const padY = "py-10 md:py-16";
   return (
     <section id="features" className={`scroll-mt-24 lg:scroll-mt-32 ${padY}`} style={{ background: "#fff" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
