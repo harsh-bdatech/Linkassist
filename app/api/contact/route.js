@@ -77,8 +77,27 @@ const emailStyles = `
   </style>
 `;
 
+// Blog newsletter sign-ups have no list yet, so each one is emailed to the support inbox.
+async function subscribeNewsletter(formData) {
+  const email = String(formData.get("email") || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ status: "error", message: "Please enter a valid email address", fieldErrors: { email: "Invalid email" } }, { status: 400 });
+  }
+  await transporter.sendMail({
+    from: `"LinkAssist Blog" <no-reply@linkassist.ai>`,
+    to: "support@linkassist.ai",
+    replyTo: email,
+    subject: `Subscribed for newsletter (blog) - ${email}`,
+    text: `New blog newsletter sign-up\n\nEmail: ${email}\nSubmitted: ${new Date().toISOString()}\n`,
+  });
+  return NextResponse.json({ status: "success", message: "You're subscribed. Watch your inbox.", fieldErrors: null });
+}
+
 export async function POST(request) {
   try {
+    const formData = await request.formData();
+    if (formData.get("intent") === "newsletter") return await subscribeNewsletter(formData);
+
     // Get the site URL from environment
     const siteUrl = process.env.NEXTAUTH_URL || "https://linkassist.ai";
     const logoUrl = `${siteUrl}/linkassist.svg`;
@@ -89,8 +108,6 @@ export async function POST(request) {
       !process.env.SMTP_USER ||
       !process.env.SMTP_PASS
     ) {
-      // Still process the form data for logging
-      const formData = await request.formData();
       const contactData = {
         name: formData.get("name"),
         email: formData.get("email"),
@@ -107,8 +124,6 @@ export async function POST(request) {
         fieldErrors: null,
       });
     }
-
-    const formData = await request.formData();
 
     // Extract form data
     const name = formData.get("name");
