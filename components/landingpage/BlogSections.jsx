@@ -35,9 +35,9 @@ export function BlogHeroV2({ query, setQuery }) {
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 620,
-                     font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
-          Playbooks, scroll-stopping hooks, scheduling timings, and the things
-          we learned shipping 4.1M posts. Short reads, no fluff, no list-bait.
+                     font: "400 clamp(16px, 2.2vw, 19px)/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
+          Playbooks, scroll-stopping hooks, scheduling timings, and what we&apos;ve
+          learned about growing on LinkedIn. Short reads, no fluff, no list-bait.
         </p>
 
         <div style={{ marginTop: 32, maxWidth: 520, position: "relative" }}>
@@ -53,7 +53,7 @@ export function BlogHeroV2({ query, setQuery }) {
             style={{
               width: "100%", padding: "14px 18px 14px 46px",
               borderRadius: 9999, border: "1px solid rgba(15,20,26,0.1)",
-              background: "#fff", font: "400 14.5px/1 var(--font-sans-brand)",
+              background: "#fff", font: "400 16px/1 var(--font-sans-brand)",
               color: V2.ink, outline: "none",
               boxShadow: "0 1px 2px rgba(15,20,26,0.04)",
             }}
@@ -66,29 +66,13 @@ export function BlogHeroV2({ query, setQuery }) {
 
 export function CategoryRail({ cats, active, onSelect }) {
   return (
-    <section style={{ background: V2.cream, paddingTop: 4, paddingBottom: 36 }}>
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-wrap items-center gap-2">
-        {cats.map((c) => {
-          const on = c === active;
-          return (
-            <button key={c} onClick={() => onSelect(c)}
-              style={{
-                padding: "8px 16px", borderRadius: 9999, cursor: "pointer",
-                border: on ? "1px solid transparent" : "1px solid rgba(15,20,26,0.1)",
-                background: on ? V2.coral : "#fff",
-                color: on ? "#fff" : V2.ink,
-                font: "500 13px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
-                transition: "background .15s, color .15s, transform .15s",
-              }}
-              onMouseEnter={(e) => { if (!on) { e.currentTarget.style.background = V2.coralTint; e.currentTarget.style.color = V2.coralPress; } }}
-              onMouseLeave={(e) => { if (!on) { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = V2.ink; } }}>
-              {c}
-            </button>
-          );
-        })}
-        <span style={{ marginLeft: "auto", font: "400 12.5px/1 var(--font-sans-brand)", color: "#8B95A1" }}>
-          Sort: <span style={{ color: V2.ink, fontWeight: 500 }}>Latest</span>
-        </span>
+    <section style={{ background: V2.cream, paddingTop: 8, paddingBottom: 40 }}>
+      <div className="max-w-[880px] mx-auto px-4 sm:px-6 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filter posts by category">
+        {cats.map((c) => (
+          <button key={c} type="button" aria-pressed={c === active} onClick={() => onSelect(c)} className="blog-pill">
+            {c}
+          </button>
+        ))}
       </div>
     </section>
   );
@@ -99,30 +83,11 @@ export function FeaturedPost({ post }) {
     <section style={{ background: "#fff", padding: "32px 0 64px" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <a href={`/blog/${post.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
-          <article style={{
-            display: "grid", gridTemplateColumns: "1fr", gap: 0,
-            borderRadius: 22, overflow: "hidden",
-            border: "1px solid rgba(15,20,26,0.08)",
-            background: "#fff",
-            transition: "transform .25s, box-shadow .25s, border-color .25s",
-          }}
-          className="grid lg:grid-cols-[1.05fr_1fr]"
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "translateY(-3px)";
-            e.currentTarget.style.boxShadow = "0 32px 60px -32px rgba(10,102,194,0.35)";
-            e.currentTarget.style.borderColor = "rgba(10,102,194,0.22)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "none";
-            e.currentTarget.style.boxShadow = "none";
-            e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
-          }}>
+          <article className="blog-card blog-card--featured grid lg:grid-cols-[1.05fr_1fr]">
             {/* Editorial visual - the cover photo when there is one, coral slab when there isn't */}
-            <div style={{
+            <div className="blog-featured-pane lg:min-h-[360px]" style={{
               position: "relative",
               background: V2.coral, color: "#fff",
-              padding: "44px 40px",
-              minHeight: 360,
               display: "flex", flexDirection: "column", justifyContent: "space-between",
             }}>
               {/* Covers are often screenshots of pages that carry their own headline,
@@ -181,7 +146,7 @@ export function FeaturedPost({ post }) {
             </div>
 
             {/* Right column - typographic "page" preview, paper-feel */}
-            <div style={{ position: "relative", background: V2.cream, padding: "44px 40px",
+            <div className="blog-featured-pane" style={{ position: "relative", background: V2.cream,
                             display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
                               textTransform: "uppercase" }}>Hook example #4</div>
@@ -222,36 +187,18 @@ export function FeaturedPost({ post }) {
 }
 
 export function PostCard({ post, i }) {
-  // Slight rotation for the paper-feel grid; every 4th flips to dark ink.
-  const dark = i % 4 === 3;
-  const rot = i % 3 === 0 ? -0.4 : i % 3 === 1 ? 0.3 : 0;
+  // Every 4th card takes the active-pill tint so the grid has rhythm.
+  const tinted = i % 4 === 3;
   return (
-    <a href={`/blog/${post.slug}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
-      <article style={{
-        background: dark ? V2.coral : "#fff",
-        color: dark ? "#fff" : V2.ink,
-        border: dark ? "1px solid transparent" : "1px solid rgba(15,20,26,0.08)",
-        borderRadius: 18, padding: "26px 24px 22px",
-        transform: `rotate(${rot}deg)`,
-        transition: "transform .25s, box-shadow .25s, border-color .25s",
-        height: "100%",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = "translateY(-4px) rotate(0deg)";
-        e.currentTarget.style.boxShadow = "0 22px 44px -28px rgba(10,102,194,0.35)";
-        if (!dark) e.currentTarget.style.borderColor = "rgba(10,102,194,0.22)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = `rotate(${rot}deg)`;
-        e.currentTarget.style.boxShadow = "none";
-        if (!dark) e.currentTarget.style.borderColor = "rgba(15,20,26,0.08)";
-      }}>
+    <a href={`/blog/${post.slug}`} style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
+      <article className={`blog-card${tinted ? " blog-card--tinted" : ""}`} style={{ padding: "26px 24px 22px", height: "100%" }}>
         {post.image && (
           <div style={{
             margin: "-26px -24px 20px",
             aspectRatio: "16 / 9",
             overflow: "hidden",
-            background: dark ? "rgba(255,255,255,0.08)" : V2.creamDeep,
+            borderBottom: "1.5px solid #0F141A",
+            background: V2.creamDeep,
           }}>
             <img src={post.image} alt={post.imageAlt || post.title} loading="lazy"
                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -260,48 +207,43 @@ export function PostCard({ post, i }) {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{
-            padding: "5px 10px", borderRadius: 9999,
-            background: dark ? "rgba(255,255,255,0.2)" : V2.coralTint,
-            color: dark ? "#fff" : V2.coralPress,
-            font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".04em",
+            padding: "5px 11px", borderRadius: 9999, border: "1.5px solid #0F141A",
+            background: tinted ? "#fff" : "#E5F1FB", color: V2.ink,
+            font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
           }}>{post.category}</span>
-          <span style={{
-            font: "400 11.5px/1 var(--font-sans-brand)",
-            color: dark ? "rgba(255,255,255,0.5)" : "#8B95A1",
-          }}>{post.date}</span>
+          <span style={{ font: "400 11.5px/1 var(--font-sans-brand)", color: "#5C6670" }}>{post.date}</span>
         </div>
 
         <h3 style={{
           marginTop: 16,
           font: "700 19px/1.25 var(--font-sans-brand)",
-          color: dark ? "#fff" : V2.ink, letterSpacing: "-0.015em",
+          color: V2.ink, letterSpacing: "-0.015em",
           textWrap: "balance",
         }}>{post.title}</h3>
 
         <p style={{
           marginTop: 10, font: "400 14px/1.55 var(--font-sans-brand)",
-          color: dark ? "rgba(255,255,255,0.7)" : "#525B66",
+          color: "#3F4A56",
           textWrap: "pretty",
         }}>{post.excerpt}</p>
 
-        <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifycontent: "space-between" }}
-             className="flex justify-between items-center w-full">
+        <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{
               width: 26, height: 26, borderRadius: 9999, flexShrink: 0,
               background: "#fff",
               display: "inline-flex", alignItems: "center", justifyContent: "center",
-              border: dark ? "1px solid rgba(255,255,255,0.25)" : "1px solid rgba(15,20,26,0.08)",
+              border: "1.5px solid #0F141A",
             }}>
               <img src={post.author.avatar} alt=""
                    style={{ width: 16, height: 16, objectFit: "contain" }}/>
             </span>
             <span style={{ font: "500 12.5px/1 var(--font-sans-brand)",
-                              color: dark ? "rgba(255,255,255,0.8)" : V2.ink }}>{post.author.name}</span>
+                              color: V2.ink }}>{post.author.name}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10,
                           font: "400 11.5px/1 var(--font-sans-brand)",
-                          color: dark ? "rgba(255,255,255,0.45)" : "#8B95A1" }}>
+                          color: "#5C6670" }}>
             <span>{post.read} read</span>
           </div>
         </div>
@@ -351,13 +293,32 @@ export function BlogPagination({ page, totalPages, hrefFor }) {
 
 // Newsletter - warm coral-tint card with a coral pill input. Sits before CTA.
 export function NewsletterCard() {
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState({ status: "idle", message: "" });
+
+  const subscribe = async (e) => {
+    e.preventDefault();
+    setState({ status: "sending", message: "" });
+    try {
+      const body = new FormData();
+      body.set("intent", "newsletter");
+      body.set("email", email);
+      const res = await fetch("/api/contact", { method: "POST", body });
+      const data = await res.json();
+      setState({ status: data.status === "success" ? "done" : "error", message: data.message });
+      if (data.status === "success") setEmail("");
+    } catch {
+      setState({ status: "error", message: "Something went wrong. Please try again." });
+    }
+  };
+
   return (
     <section style={{ background: V2.cream, padding: "88px 0" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <div style={{
+        <div className="newsletter-card" style={{
           position: "relative",
           background: "#fff",
-          borderRadius: 24, padding: "44px 40px",
+          borderRadius: 24,
           border: "1px solid rgba(10,102,194,0.18)",
           overflow: "hidden",
         }}>
@@ -383,26 +344,33 @@ export function NewsletterCard() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <form onSubmit={(e) => e.preventDefault()}
-                style={{ display: "flex", gap: 8, padding: 6, borderRadius: 9999,
+              <form onSubmit={subscribe} className="newsletter-form"
+                style={{ display: "flex", gap: 8, padding: 6,
                             background: V2.cream, border: "1px solid rgba(15,20,26,0.08)" }}>
-                <input type="email" placeholder="you@yourcompany.com"
-                  style={{ flex: 1, padding: "12px 16px", border: 0, background: "transparent",
-                              outline: "none", font: "400 14px/1 var(--font-sans-brand)", color: V2.ink }}/>
-                <button type="submit"
-                  style={{ background: V2.coral, color: "#fff", border: 0,
+                <input type="email" name="email" required aria-label="Email address" placeholder="you@yourcompany.com"
+                  value={email} onChange={(e) => setEmail(e.target.value)} className="newsletter-input"
+                  style={{ flex: 1, minWidth: 0, padding: "12px 16px", border: 0, borderRadius: 9999, background: "transparent",
+                              outline: "none", font: "400 16px/1 var(--font-sans-brand)", color: V2.ink }}/>
+                <button type="submit" disabled={state.status === "sending"}
+                  style={{ background: V2.coral, opacity: state.status === "sending" ? 0.7 : 1, color: "#fff", border: 0,
                               padding: "12px 18px", borderRadius: 9999, cursor: "pointer",
                               font: "600 13.5px/1 var(--font-sans-brand)", letterSpacing: "-0.005em",
                               transition: "background .15s" }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = V2.coral; }}>
-                  Subscribe →
+                  {state.status === "sending" ? "Subscribing…" : "Subscribe →"}
                 </button>
               </form>
               <div style={{ marginTop: 12, font: "400 12.5px/1 var(--font-sans-brand)", color: "#8B95A1",
                               display: "flex", alignItems: "center", gap: 8 }}>
                 <CheckCircle size={14}/>unsubscribe in one click
               </div>
+              {state.message && (
+                <p role="status" style={{ marginTop: 10, font: "500 13px/1.4 var(--font-sans-brand)",
+                                            color: state.status === "done" ? "#059669" : "#DC2626" }}>
+                  {state.message}
+                </p>
+              )}
             </div>
           </div>
         </div>

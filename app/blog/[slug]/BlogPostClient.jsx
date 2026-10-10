@@ -83,7 +83,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
   const { toast } = useToast();
 
   const postUrl = post.canonicalUrl || post.url;
-  const authorName = post.author?.name || BLOG_AUTHOR;
+  const authorName = BLOG_AUTHOR;
   const catName = categoryName(post.category);
   const catSlug = categorySlug(post.category);
   const readingTime = Math.max(1, post.readingTime || 1);
@@ -245,7 +245,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
             {post.excerpt && (
               <p style={{
                 marginTop: 18, maxWidth: 680,
-                font: "400 18px/1.6 var(--font-sans-brand), sans-serif",
+                font: "400 clamp(16px, 2.2vw, 18px)/1.6 var(--font-sans-brand), sans-serif",
                 color: "#525B66", textWrap: "pretty",
               }}>
                 {post.excerpt}

@@ -569,6 +569,97 @@
   }
 }
 
+/* Blog category pills: outlined, wrapping; the active one is tinted and tilted. */
+.blog-pill {
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 1.5px solid #0F141A;
+  background: transparent;
+  color: #0F141A;
+  font: 500 15px/1 var(--font-sans-brand);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.blog-pill:hover {
+  background: #E5F1FB;
+}
+
+.blog-pill[aria-pressed="true"] {
+  background: #CFE4F7;
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 0 #0F141A;
+}
+
+@media (max-width: 639px) {
+  .blog-pill {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Blog cards share the pills' ink outline and tint; hover lifts and tilts like the active pill. */
+.blog-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1.5px solid #0F141A;
+  background: #fff;
+  color: #0F141A;
+  box-shadow: 0 3px 0 #0F141A;
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.blog-card--featured {
+  border-radius: 24px;
+}
+
+.blog-card--tinted {
+  background: #CFE4F7;
+}
+
+a:hover > .blog-card,
+a:focus-visible > .blog-card {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 6px 0 #0F141A;
+  background: #F2F8FE;
+}
+
+a:hover > .blog-card--featured,
+a:focus-visible > .blog-card--featured {
+  transform: translateY(-3px);
+}
+
+a:hover > .blog-card--tinted,
+a:focus-visible > .blog-card--tinted {
+  background: #BFDAF3;
+}
+
+/* Blog newsletter field: browsers paint autofill a blue box, which clashes with the pill. */
+.newsletter-input:-webkit-autofill,
+.newsletter-input:-webkit-autofill:hover,
+.newsletter-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0F141A;
+  -webkit-box-shadow: 0 0 0 1000px #F8FBFF inset;
+  caret-color: #0F141A;
+  transition: background-color 9999s ease-out;
+}
+
+/* Blog index: desktop padding squeezes phones, and the subscribe row stacks there. */
+.blog-featured-pane { padding: 44px 40px; }
+.newsletter-card { padding: 44px 40px; }
+.newsletter-form { border-radius: 9999px; }
+
+@media (max-width: 639px) {
+  .blog-featured-pane { padding: 28px 22px; }
+  .newsletter-card { padding: 28px 20px; }
+  .newsletter-form { flex-direction: column; border-radius: 22px; }
+  .newsletter-form button { width: 100%; }
+  .blog-v2 { font-size: 16.5px; }
+  .blog-v2 table { display: block; overflow-x: auto; }
+}
+
 /* ShineButton (SectionsA.jsx): the sweep and glow stay off the main thread. */
 .shine-btn {
   position: relative;

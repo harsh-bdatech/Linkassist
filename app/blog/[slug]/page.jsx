@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import MarketingShell from "@/components/landingpage/MarketingShell";
 import { getPost, getPosts, getRelated } from "@/lib/blog";
 import BlogPostClient from "./BlogPostClient";
+import { BLOG_AUTHOR } from "@/lib/blogAuthor";
+import { SITE_URL } from "@/lib/redirect";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -44,27 +46,31 @@ export async function generateStaticParams() {
   return (data?.posts || []).map((p) => ({ slug: p.slug }));
 }
 
-// Escape "<" so post text containing "</script>" cannot break out of the JSON-LD tag.
+// The one CMS field we override: every post is published as the LinkAssist team, so the
+// structured author must match the visible byline. Escapes "<" so text can't close the tag.
 function serializeJsonLd(jsonLd) {
-  return JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+  const team = { "@type": "Organization", name: BLOG_AUTHOR, url: SITE_URL };
+  return JSON.stringify(jsonLd, (key, value) => (key === "author" ? team : value)).replace(/</g, "\\u003c");
 }
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const [post, related] = await Promise.all([getPost(slug), getRelated(slug)]);
   if (!post) notFound();
+  // The client bundle gets no CMS author record (it carries a personal email) and no raw JSON-LD.
+  const { author, jsonLd, ...clientPost } = post;
 
   return (
     <>
-      {post.jsonLd && (
+      {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(post.jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       )}
       <MarketingShell label="LinkAssist · Blog post">
         <div style={{ paddingTop: 24 }}>
-          <BlogPostClient post={post} relatedPosts={related.slice(0, 3)} />
+          <BlogPostClient post={clientPost} relatedPosts={related.slice(0, 3).map(({ author, ...r }) => r)} />
         </div>
       </MarketingShell>
     </>
