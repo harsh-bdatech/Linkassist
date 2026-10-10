@@ -1,10 +1,12 @@
 import { InteriorPage, WhitePanel, TrialButton } from "@/components/landingpage/InteriorPage";
 import { V2 } from "@/components/landingpage/Tokens";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
+  path: "/integrations",
   title: "Integrations - LinkAssist",
   description: "LinkAssist connects through official LinkedIn authentication. See what’s available now and what’s on the roadmap.",
-};
+});
 
 const NOW = [
   { t: "LinkedIn (official)", d: "Personal, Premium, Sales Navigator, or Recruiter - connected with LinkedIn’s official authentication." },

@@ -1,4 +1,7 @@
-export const metadata = {
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  path: "/tools",
   title: "Free LinkedIn Tools | LinkAssist",
   description:
     "Free AI-powered LinkedIn tools to grow your presence. Optimize your profile, generate hooks, craft headlines, create summaries, preview posts, and more.",
@@ -12,13 +15,7 @@ export const metadata = {
     "linkedin post preview",
     "free linkedin tools",
   ],
-  openGraph: {
-    title: "Free LinkedIn Tools | LinkAssist",
-    description:
-      "Free AI-powered LinkedIn tools to grow your presence. Optimize your profile, generate content, and preview posts.",
-    type: "website",
-  },
-};
+});
 
 export default function ToolsLayout({ children }) {
   return <div className="tools-v2-theme">{children}</div>;

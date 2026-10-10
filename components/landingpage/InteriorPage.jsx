@@ -94,3 +94,51 @@ export function TrialButton({ children = "Start free for 7 days" }) {
     </button>
   );
 }
+
+const LEGAL_TEXT = { font: "400 14.5px/1.65 var(--font-sans-brand)", color: "#3F4A56" };
+
+/** A numbered policy section: heading, optional intro, then any content. */
+export function LegalSection({ n, title, intro, children }) {
+  return (
+    <WhitePanel>
+      <h2 id={`section-${n}`} style={{ font: "700 20px/1.3 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em", scrollMarginTop: 110 }}>
+        <span style={{ color: V2.blue, marginRight: 8 }}>{n}.</span>{title}
+      </h2>
+      {intro && <p style={{ ...LEGAL_TEXT, marginTop: 10 }}>{intro}</p>}
+      <div style={{ marginTop: 14, display: "grid", gap: 14, ...LEGAL_TEXT }}>{children}</div>
+    </WhitePanel>
+  );
+}
+
+export function LegalList({ items }) {
+  return (
+    <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 6, listStyle: "disc" }}>
+      {items.map((item) => <li key={typeof item === "string" ? item : item.key}>{item}</li>)}
+    </ul>
+  );
+}
+
+export function LegalTable({ head, rows }) {
+  return (
+    <div style={{ overflowX: "auto", border: "1px solid rgba(15,20,26,0.08)", borderRadius: 14 }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", font: "400 13.5px/1.5 var(--font-sans-brand)" }}>
+        <thead>
+          <tr style={{ background: "#F3F7FC" }}>
+            {head.map((h) => (
+              <th key={h} style={{ textAlign: "left", padding: "10px 14px", font: "600 12.5px/1.3 var(--font-sans-brand)", color: V2.ink, whiteSpace: "nowrap" }}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r[0]} style={{ borderTop: "1px solid rgba(15,20,26,0.06)" }}>
+              {r.map((c, i) => (
+                <td key={i} style={{ padding: "10px 14px", color: i === 0 ? V2.ink : "#525B66", fontWeight: i === 0 ? 600 : 400, verticalAlign: "top" }}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

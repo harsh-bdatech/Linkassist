@@ -1,11 +1,11 @@
 import BlogIndexV2 from "@/components/landingpage/BlogIndexV2";
 import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { getPosts, getCategories, categoryName } from "@/lib/blog";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
 const PAGE_SIZE = 12;
-const BLOG_URL = "https://linkassist.ai/blog";
 
 function readParams(sp) {
   const page = Math.max(1, parseInt(sp?.page, 10) || 1);
@@ -22,12 +22,7 @@ export async function generateMetadata({ searchParams }) {
   const description =
     "Expert tips, strategies and insights to grow your LinkedIn presence: create engaging content, build your network and grow your personal brand.";
 
-  return {
-    title,
-    description,
-    alternates: { canonical: page > 1 ? `${BLOG_URL}?page=${page}` : BLOG_URL },
-    openGraph: { title: "Blog | LinkAssist", description, type: "website", url: BLOG_URL },
-  };
+  return pageMeta({ path: page > 1 ? `/blog?page=${page}` : "/blog", title, description });
 }
 
 function formatDate(iso) {

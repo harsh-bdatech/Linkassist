@@ -1,4 +1,7 @@
-export const metadata = {
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  path: "/tools/linkedin-post-formatter",
   title: "Free LinkedIn Post Formatter | LinkAssist",
   description:
     "Format your LinkedIn posts for maximum readability. Transform walls of text into engaging, easy-to-read content that gets more engagement.",
@@ -10,13 +13,7 @@ export const metadata = {
     "linkedin readability",
     "free linkedin tools",
   ],
-  openGraph: {
-    title: "Free LinkedIn Post Formatter | LinkAssist",
-    description:
-      "Format your LinkedIn posts for maximum readability. Better formatting means better engagement.",
-    type: "website",
-  },
-};
+});
 
 export default function PostFormatterLayout({ children }) {
   return children;

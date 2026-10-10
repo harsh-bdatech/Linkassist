@@ -31,7 +31,7 @@ export function BlogHeroV2({ query, setQuery }) {
           color: V2.ink, letterSpacing: "-0.035em",
           textWrap: "balance", maxWidth: 980,
         }}>
-          Field notes from twelve thousand <Accent>consistent feeds.</Accent>
+          Field notes from <Accent>consistent feeds.</Accent>
         </h1>
 
         <p style={{ marginTop: 22, maxWidth: 620,

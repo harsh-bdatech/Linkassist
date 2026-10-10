@@ -83,7 +83,7 @@ export function Manifesto() {
                           textWrap: "pretty" }}>
               We don't want to be a "marketing tool." We want to be the quiet line
               between Sunday-night intent and Monday-morning shipped - for
-              twelve thousand founders, leaders, and creators who are too good
+              founders, leaders, and creators who are too good
               at their craft to spend Tuesday afternoon staring at a composer.
             </p>
             {/* <div style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 12 }}>
