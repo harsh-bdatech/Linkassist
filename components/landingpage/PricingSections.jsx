@@ -41,12 +41,6 @@ function useScrollReplay(threshold = 0.2) {
   return [ref, replayKey];
 }
 
-const BILLING_OPTIONS = [
-  { id: "monthly", label: "Monthly billing" },
-  { id: "quarterly", label: "Quarterly billing", tag: "Save 15%" },
-  { id: "yearly", label: "Yearly billing", tag: "Save 25%" },
-];
-
 const BILLING_MONTHS = { monthly: 1, quarterly: 3, yearly: 12 };
 
 // Amounts in paise, tax-exclusive - mirrors ITEM_PRICE_MAP in
@@ -72,33 +66,14 @@ const PLANS = [
     ],
   },
   {
-    id: "starter",
-    name: "Starter",
-    desc: "Everything you need to build a consistent LinkedIn presence.",
-    pricing: { monthly: 149900, quarterly: 382245, yearly: 1349100 },
-    cta: "Start with Starter",
-    popular: false,
-    trial: "7-day free trial included",
-    inherits: "Free",
-    features: [
-      "30 posts / month",
-      "100 content ideas",
-      "500 AI comments / month",
-      "AI image generation (10 / mo)",
-      "MCP server for ChatGPT, Claude & Cursor",
-      "Analytics",
-      "Email support",
-    ],
-  },
-  {
     id: "growth",
     name: "Growth",
     desc: "For professionals scaling their LinkedIn presence with campaigns and AI strategy.",
-    pricing: { monthly: 249900, quarterly: 637245, yearly: 2249100 },
+    pricing: { monthly: 249900, quarterly: 674900, yearly: 2499000 },
     cta: "Go Growth",
-    popular: true,
+    popular: false,
     trial: "7-day free trial included",
-    inherits: "Starter",
+    inherits: "Free",
     features: [
       "50 posts / month",
       "Unlimited content ideas",
@@ -108,11 +83,49 @@ const PLANS = [
       "5 campaigns",
       "AI image generation (30 / mo)",
       "Custom image avatar (10 / mo)",
+      "MCP server for ChatGPT, Claude & Cursor",
       "Advanced scheduling & analytics",
       "Email / WhatsApp support",
     ],
   },
+  {
+    id: "premium",
+    name: "Premium",
+    desc: "For one leader who wants LinkedIn done for them, with a dedicated account manager.",
+    pricing: { monthly: 1999900, quarterly: 5399900, yearly: 19999000 },
+    cta: "Go Premium",
+    popular: true,
+    badge: "DONE FOR YOU",
+    trial: "7-day free trial included",
+    inherits: "Growth",
+    features: [
+      "Dedicated account manager",
+      "Your LinkedIn account taken care of by our team",
+    ],
+  },
 ];
+
+// Off the main pricing page; sold only through the unlisted /starter page.
+export const STARTER_PLAN = {
+  id: "starter",
+  name: "Starter",
+  desc: "Everything you need to build a consistent LinkedIn presence.",
+  pricing: { monthly: 149900, quarterly: 404900, yearly: 1499000 },
+  cta: "Start with Starter",
+  popular: true,
+  badge: "GREAT AS A GIFT",
+  trial: "7-day free trial included",
+  inherits: "Free",
+  features: [
+    "30 posts / month",
+    "100 content ideas",
+    "500 AI comments / month",
+    "AI image generation (7 / mo)",
+    "MCP server for ChatGPT, Claude & Cursor",
+    "Analytics",
+    "Email support",
+  ],
+};
 
 const ENTERPRISE = {
   name: "Enterprise",
@@ -144,18 +157,15 @@ function monthlyEquivalent(plan, billing) {
 // --- Isometric 3D Stacked Deck → Scroll-Driven Fan-Out ----------------------
 // Reference design: cards stacked at rotateX(52deg) rotateZ(-34deg) with
 // translateZ layering. On scroll the rotation flattens and cards fan out.
-export function PricingStack3D({ plans: livePlans = {} }) {
-  const router = useRouter();
-  const [billing, setBilling] = useState("monthly");
+const withLivePricing = (plan, livePlans) => {
+  const live = livePlans[plan.id];
+  if (!live?.pricing) return plan;
+  return { ...plan, pricing: { ...plan.pricing, ...live.pricing } };
+};
+
+function useCheckout(billing) {
   const [redirecting, setRedirecting] = useState(null);
   const [error, setError] = useState(null);
-  const sectionRef = React.useRef(null);
-
-  const plans = PLANS.map((p) => {
-    const live = livePlans[p.id];
-    if (!live?.pricing) return p;
-    return { ...p, pricing: { ...p.pricing, ...live.pricing } };
-  });
 
   const handleSelect = async (plan) => {
     if (plan.free) {
@@ -182,6 +192,41 @@ export function PricingStack3D({ plans: livePlans = {} }) {
       setRedirecting(null);
     }
   };
+
+  return { handleSelect, redirecting, error };
+}
+
+function BillingToggle({ billing, onChange }) {
+  return (
+    <div className="flex justify-center mb-10">
+      <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-sm">
+        {["monthly", "quarterly", "yearly"].map((type) => {
+          const active = billing === type;
+          const label = type === "monthly" ? "Monthly" : type === "quarterly" ? "Quarterly (-10%)" : "Yearly (2 months free)";
+          return (
+            <button
+              key={type}
+              onClick={() => onChange(type)}
+              className={`px-4.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${active
+                ? "bg-[#0066B2] text-white shadow-sm"
+                : "text-slate-600 hover:text-slate-900"
+                }`}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function PricingStack3D({ plans: livePlans = {} }) {
+  const router = useRouter();
+  const [billing, setBilling] = useState("monthly");
+  const sectionRef = React.useRef(null);
+  const plans = PLANS.map((p) => withLivePricing(p, livePlans));
+  const { handleSelect, redirecting, error } = useCheckout(billing);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -210,14 +255,14 @@ export function PricingStack3D({ plans: livePlans = {} }) {
     ["0 36px 60px rgba(0,0,0,0.35)", "0 16px 36px -8px rgba(34,42,53,0.18), 0 6px 16px -4px rgba(0,0,0,0.08)"]
   );
 
-  // ── Card 1 (STARTER) - middle Z = center card, stays in place ────────────
+  // ── Card 1 (GROWTH) - middle Z = center card, stays in place ────────────
   const card1Z = useTransform(smoothProgress, [0, 1], [24, 0]);
   const card1Shadow = useTransform(
     smoothProgress, [0, 1],
     ["0 36px 60px rgba(0,0,0,0.35)", "0 24px 50px -12px rgba(10,102,194,0.55), 0 8px 20px -4px rgba(0,0,0,0.15)"]
   );
 
-  // ── Card 2 (GROWTH) - lowest Z = back-most card in isometric view ───
+  // ── Card 2 (PREMIUM) - lowest Z = back-most card in isometric view ───
   // Fans out to the RIGHT on scroll (X: 0 → +394px)
   const card2X = useTransform(smoothProgress, [0, 1], [0, 394]);
   const card2Y = useTransform(smoothProgress, [0, 1], [0, 0]);
@@ -236,27 +281,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
     >
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
 
-        {/* Billing Toggle */}
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-sm">
-            {["monthly", "quarterly", "yearly"].map((type) => {
-              const active = billing === type;
-              const label = type === "monthly" ? "Monthly" : type === "quarterly" ? "Quarterly (-15%)" : "Yearly (-25%)";
-              return (
-                <button
-                  key={type}
-                  onClick={() => setBilling(type)}
-                  className={`px-4.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${active
-                    ? "bg-[#0066B2] text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
-                    }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <BillingToggle billing={billing} onChange={setBilling} />
 
         {/* ── Desktop: Isometric 3D Stack → Fan-out on Scroll ── */}
         <div
@@ -351,7 +376,11 @@ export function PricingStack3D({ plans: livePlans = {} }) {
 
 // -------------------------------------------------------------------------
 
-export function PricingHero() {
+export function PricingHero({
+  eyebrow = "Simple, transparent pricing",
+  title = <>One plan that pays for itself in <span style={{ color: V2.coral }}>one client.</span></>,
+  subtitle = "Grow your LinkedIn presence on autopilot. Pay monthly, quarterly, or save more with a yearly plan - cancel anytime.",
+}) {
   return (
     <section className="relative overflow-hidden"
       style={{ background: V2.cream, paddingTop: 96, paddingBottom: 56 }}>
@@ -370,7 +399,7 @@ export function PricingHero() {
           font: "500 12.5px/1 var(--font-sans-brand)", color: "#525B66",
         }}>
           <span style={{ width: 6, height: 6, borderRadius: 9999, background: V2.coral }} />
-          Simple, transparent pricing
+          {eyebrow}
         </div>
 
         <h1 style={{
@@ -379,14 +408,32 @@ export function PricingHero() {
           color: V2.ink, letterSpacing: "-0.03em",
           textWrap: "balance", maxWidth: 760, marginLeft: "auto", marginRight: "auto",
         }}>
-          One plan that pays for itself in <span style={{ color: V2.coral }}>one client.</span>
+          {title}
         </h1>
         <p style={{
           marginTop: 16, font: "400 17px/1.55 var(--font-sans-brand)", color: "#525B66",
           maxWidth: 560, marginLeft: "auto", marginRight: "auto", textWrap: "pretty",
         }}>
-          Grow your LinkedIn presence on autopilot. Pay monthly, quarterly, or save more with a yearly plan - cancel anytime.
+          {subtitle}
         </p>
+      </div>
+    </section>
+  );
+}
+
+export function StarterOffer({ plans: livePlans = {} }) {
+  const [billing, setBilling] = useState("monthly");
+  const plan = withLivePricing(STARTER_PLAN, livePlans);
+  const { handleSelect, redirecting, error } = useCheckout(billing);
+
+  return (
+    <section className="pb-16 md:pb-24" style={{ background: V2.cream }}>
+      <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
+        <BillingToggle billing={billing} onChange={setBilling} />
+        <div className="mx-auto" style={{ maxWidth: 400 }}>
+          <PricingCard plan={plan} billing={billing} onSelect={handleSelect} busy={redirecting === plan.id} />
+        </div>
+        {error && <p className="mt-4 text-center text-sm text-red-600">{error}</p>}
       </div>
     </section>
   );
@@ -473,7 +520,7 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
                 padding: "5px 12px", borderRadius: 9999,
                 font: "600 10px/1 var(--font-sans-brand)", letterSpacing: ".08em",
                 boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
-              }}>MOST POPULAR</span>
+              }}>{p.badge || "MOST POPULAR"}</span>
             )}
             <div style={{
               font: "600 13px/1 var(--font-sans-brand)", letterSpacing: ".08em", textTransform: "uppercase",

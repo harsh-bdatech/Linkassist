@@ -7,11 +7,11 @@ export const metadata = pageMeta({
   path: "/pricing",
   title: "Pricing - LinkAssist",
   description:
-    "Simple, transparent LinkedIn automation pricing. A free plan, plus Starter and Growth with a 7-day free trial, billed monthly, quarterly, or yearly.",
+    "Simple, transparent LinkedIn automation pricing. A free plan, plus Growth and Premium with a 7-day free trial, billed monthly, quarterly, or yearly.",
 });
 
 export default async function PricingPage() {
-  const plans = await getPlans();
+  const { starter, ...plans } = await getPlans();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(softwareLd(plans)) }} />
