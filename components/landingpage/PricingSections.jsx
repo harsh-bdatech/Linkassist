@@ -9,7 +9,7 @@ import { V2 } from './Tokens';
 import { ArrowRight } from './Icons';
 import { ShineButton } from './SectionsA';
 import { useRouter } from "next/navigation";
-import { redirectTo } from "@/lib/redirect";
+import { redirectTo, redirectToApp } from "@/lib/redirect";
 
 // Reusable hook: fires a new "replayKey" every time the observed element
 // enters the viewport - including re-entering after scrolling away and back UP or DOWN.
@@ -53,6 +53,25 @@ const BILLING_MONTHS = { monthly: 1, quarterly: 3, yearly: 12 };
 // linkedin-autopilot/lib/chargebeeCatalog.js. Update both places together.
 const PLANS = [
   {
+    id: "free",
+    name: "Free",
+    desc: "Keep a steady LinkedIn presence with the essentials, at no cost.",
+    pricing: { monthly: 0, quarterly: 0, yearly: 0 },
+    cta: "Get started",
+    popular: false,
+    free: true,
+    trial: "No card charge, ever",
+    features: [
+      "5 posts / month",
+      "AI Post Writer",
+      "AI image generation (2 / mo)",
+      "User DNA",
+      "Post scheduling",
+      "Chrome extension with Swipe Post",
+      "AI support",
+    ],
+  },
+  {
     id: "starter",
     name: "Starter",
     desc: "Everything you need to build a consistent LinkedIn presence.",
@@ -60,15 +79,13 @@ const PLANS = [
     cta: "Start with Starter",
     popular: false,
     trial: "7-day free trial included",
+    inherits: "Free",
     features: [
       "30 posts / month",
       "100 content ideas",
       "500 AI comments / month",
-      "AI Post Writer",
       "AI image generation (10 / mo)",
-      "Swipe Post",
-      "User DNA",
-      "Post scheduling",
+      "MCP server for ChatGPT, Claude & Cursor",
       "Analytics",
       "Email support",
     ],
@@ -81,6 +98,7 @@ const PLANS = [
     cta: "Go Growth",
     popular: true,
     trial: "7-day free trial included",
+    inherits: "Starter",
     features: [
       "50 posts / month",
       "Unlimited content ideas",
@@ -90,32 +108,27 @@ const PLANS = [
       "5 campaigns",
       "AI image generation (30 / mo)",
       "Custom image avatar (10 / mo)",
-      "Swipe Post",
-      "User DNA",
       "Advanced scheduling & analytics",
       "Email / WhatsApp support",
     ],
   },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    desc: "For companies whose marketing team runs LinkedIn for founders, CXOs, and leaders.",
-    pricing: null,
-    cta: "Contact sales",
-    popular: false,
-    enterprise: true,
-    features: [
-      "Central billing and administration",
-      "Brand style matching per leader",
-      "Company profile management",
-      "CXOs & team profile management",
-      "One-tap approval link for CXOs",
-      "Custom onboarding",
-      "Dedicated account manager",
-      "Everything in Growth, for every profile",
-    ],
-  },
 ];
+
+const ENTERPRISE = {
+  name: "Enterprise",
+  desc: "For companies whose marketing team runs LinkedIn for founders, CXOs, and leaders.",
+  cta: "Contact sales",
+  features: [
+    "Central billing and administration",
+    "Brand style matching per leader",
+    "Company profile management",
+    "CXOs & team profile management",
+    "One-tap approval link for CXOs",
+    "Custom onboarding",
+    "Dedicated account manager",
+    "Everything in Growth, for every profile",
+  ],
+};
 
 const fmtINR = (paise) =>
   `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
@@ -145,8 +158,8 @@ export function PricingStack3D({ plans: livePlans = {} }) {
   });
 
   const handleSelect = async (plan) => {
-    if (plan.enterprise) {
-      router.push("/contact");
+    if (plan.free) {
+      redirectToApp("/consent");
       return;
     }
     try {
@@ -187,7 +200,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
   const stackRotateX = useTransform(smoothProgress, [0, 1], [52, 0]);
   const stackRotateZ = useTransform(smoothProgress, [0, 1], [-34, 0]);
 
-  // ── Card 0 (STARTER) - highest Z = front-most card in isometric view ─────
+  // ── Card 0 (FREE) - highest Z = front-most card in isometric view ─────
   // Fans out to the LEFT on scroll (X: 0 → -394px ≈ card_width + gap)
   const card0X = useTransform(smoothProgress, [0, 1], [0, -394]);
   const card0Y = useTransform(smoothProgress, [0, 1], [0, 0]);
@@ -197,14 +210,14 @@ export function PricingStack3D({ plans: livePlans = {} }) {
     ["0 36px 60px rgba(0,0,0,0.35)", "0 16px 36px -8px rgba(34,42,53,0.18), 0 6px 16px -4px rgba(0,0,0,0.08)"]
   );
 
-  // ── Card 1 (GROWTH) - middle Z = center card, stays in place ────────────
+  // ── Card 1 (STARTER) - middle Z = center card, stays in place ────────────
   const card1Z = useTransform(smoothProgress, [0, 1], [24, 0]);
   const card1Shadow = useTransform(
     smoothProgress, [0, 1],
     ["0 36px 60px rgba(0,0,0,0.35)", "0 24px 50px -12px rgba(10,102,194,0.55), 0 8px 20px -4px rgba(0,0,0,0.15)"]
   );
 
-  // ── Card 2 (ENTERPRISE) - lowest Z = back-most card in isometric view ───
+  // ── Card 2 (GROWTH) - lowest Z = back-most card in isometric view ───
   // Fans out to the RIGHT on scroll (X: 0 → +394px)
   const card2X = useTransform(smoothProgress, [0, 1], [0, 394]);
   const card2Y = useTransform(smoothProgress, [0, 1], [0, 0]);
@@ -272,6 +285,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
                 y: card2Y,
                 z: card2Z,
                 zIndex: 10,
+                borderRadius: 18,
                 boxShadow: card2Shadow,
               }}
             >
@@ -288,6 +302,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
                 x: 0,
                 z: card1Z,
                 zIndex: 20,
+                borderRadius: 18,
                 boxShadow: card1Shadow,
               }}
             >
@@ -305,6 +320,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
                 y: card0Y,
                 z: card0Z,
                 zIndex: 30,
+                borderRadius: 18,
                 boxShadow: card0Shadow,
               }}
             >
@@ -320,7 +336,8 @@ export function PricingStack3D({ plans: livePlans = {} }) {
           ))}
         </div>
 
-        {/* Scroll hint */}
+        <EnterpriseCard onContact={() => router.push("/contact")} />
+
         <div className="text-center mt-4">
           {error && (
             <p className="mb-3 text-sm text-red-600">{error}</p>
@@ -393,7 +410,7 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
   };
 
   const p = plan;
-  const price = p.enterprise ? "Let's talk" : monthlyEquivalent(p, billing);
+  const price = monthlyEquivalent(p, billing);
   const isPopular = !!p.popular;
 
   return (
@@ -470,10 +487,10 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
 
             <div style={{ marginTop: 16, display: "flex", alignItems: "baseline", gap: 6 }}>
               <span style={{ font: "800 42px/1 var(--font-sans-brand)", letterSpacing: "-0.03em" }}>{price}</span>
-              {!p.enterprise && <span style={{ font: "500 12.5px/1 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>/ mo excl. GST</span>}
+              <span style={{ font: "500 12.5px/1 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.6)" : "#8B95A1" }}>{p.free ? "/ mo" : "/ mo excl. GST"}</span>
             </div>
             <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: isPopular ? "rgba(255,255,255,0.5)" : "#8B95A1", marginTop: 5 }}>
-              {p.enterprise ? "Custom pricing" :
+              {p.free ? "free forever" :
                 billing === "monthly" ? "billed monthly" :
                   billing === "quarterly" ? `${fmtINR(p.pricing.quarterly)} billed every 3 months` :
                     `${fmtINR(p.pricing.yearly)} billed yearly`}
@@ -494,23 +511,18 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
               </p>
             )}
 
-            <ul style={{ marginTop: 18, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 9 }}>
+            <div style={{
+              marginTop: 18, font: "600 11.5px/1 var(--font-sans-brand)", letterSpacing: ".08em",
+              textTransform: "uppercase", color: isPopular ? "rgba(255,255,255,0.7)" : "#8B95A1"
+            }}>{p.inherits ? `Everything in ${p.inherits}, plus` : "What's included"}</div>
+            <ul style={{ marginTop: 12, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 9 }}>
               {p.features.map((f) => (
                 <li key={f} style={{
                   display: "flex", gap: 9, alignItems: "flex-start",
                   font: "400 13px/1.45 var(--font-sans-brand)",
                   color: isPopular ? "rgba(255,255,255,0.85)" : "#374151"
                 }}>
-                  <span style={{
-                    flexShrink: 0, marginTop: 3, width: 14, height: 14, borderRadius: 9999,
-                    background: isPopular ? "rgba(255,255,255,0.22)" : V2.coralTint,
-                    color: isPopular ? "#fff" : V2.coralPress,
-                    display: "inline-flex", alignItems: "center", justifyContent: "center"
-                  }}>
-                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" /></svg>
-                  </span>
+                  <CheckDot onDark={isPopular} />
                   <span>{f}</span>
                 </li>
               ))}
@@ -518,6 +530,76 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
           </div>
         </motion.div>
       </motion.div>
+    </motion.div>
+  );
+}
+
+function CheckDot({ onDark = false }) {
+  return (
+    <span style={{
+      flexShrink: 0, marginTop: 3, width: 14, height: 14, borderRadius: 9999,
+      background: onDark ? "rgba(255,255,255,0.22)" : V2.coralTint,
+      color: onDark ? "#fff" : V2.coralPress,
+      display: "inline-flex", alignItems: "center", justifyContent: "center"
+    }}>
+      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12" /></svg>
+    </span>
+  );
+}
+
+function EnterpriseCard({ onContact }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="mt-6 md:mt-10 mx-auto flex flex-col md:flex-row overflow-hidden"
+      style={{
+        maxWidth: 1158,
+        background: "#fff",
+        border: "1px solid rgba(15,20,26,0.08)",
+        borderRadius: 18,
+        boxShadow: "0 12px 32px -8px rgba(34,42,53,0.12), 0 4px 12px -2px rgba(0,0,0,0.06)",
+      }}
+    >
+      <div className="md:w-2/5" style={{ padding: "30px 26px", background: V2.coralBg }}>
+        <div style={{
+          font: "600 13px/1 var(--font-sans-brand)", letterSpacing: ".08em",
+          textTransform: "uppercase", color: V2.coralPress
+        }}>{ENTERPRISE.name}</div>
+        <div style={{ marginTop: 12, font: "400 13.5px/1.45 var(--font-sans-brand)", color: "#525B66" }}>
+          {ENTERPRISE.desc}
+        </div>
+        <div style={{ marginTop: 16, font: "800 42px/1 var(--font-sans-brand)", letterSpacing: "-0.03em", color: V2.ink }}>
+          {"Let's talk"}
+        </div>
+        <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 5 }}>
+          Custom pricing, tailored to your team size
+        </div>
+        <ShineButton onClick={onContact} tone="light" compact style={{ marginTop: 18, width: "100%" }}>
+          {ENTERPRISE.cta}
+        </ShineButton>
+      </div>
+      <div className="flex-1" style={{ padding: "30px 26px" }}>
+        <div style={{
+          font: "600 11.5px/1 var(--font-sans-brand)", letterSpacing: ".08em",
+          textTransform: "uppercase", color: "#8B95A1"
+        }}>Everything in Growth, plus</div>
+        <ul className="grid sm:grid-cols-2" style={{ marginTop: 18, padding: 0, listStyle: "none", columnGap: 24, rowGap: 11 }}>
+          {ENTERPRISE.features.map((f) => (
+            <li key={f} style={{
+              display: "flex", gap: 9, alignItems: "flex-start",
+              font: "400 13px/1.45 var(--font-sans-brand)", color: "#374151"
+            }}>
+              <CheckDot />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </motion.div>
   );
 }
