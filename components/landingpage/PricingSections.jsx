@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { motion, useMotionValue, useScroll, useTransform, useSpring } from 'motion/react';
 import { V2 } from './Tokens';
-import { ArrowRight } from './Icons';
+import { ArrowRight, Check } from './Icons';
 import { ShineButton } from './SectionsA';
 import { useRouter } from "next/navigation";
 import { redirectTo, redirectToApp } from "@/lib/redirect";
@@ -60,7 +60,7 @@ const PLANS = [
       "AI Post Writer",
       "AI image generation (2 / mo)",
       "User DNA",
-      "Post scheduling",
+      "Publish straight to LinkedIn",
       "Chrome extension with Swipe Post",
       "AI support",
     ],
@@ -648,5 +648,151 @@ function EnterpriseCard({ onContact }) {
         </ul>
       </div>
     </motion.div>
+  );
+}
+
+
+// -------------------------------------------------------------------------
+// Full comparison table. Values mirror PLAN_LIMITS in linkedin-autopilot/lib/plans.js;
+// -1 there is "Unlimited" here. Update both places together.
+const CMP_PLANS = ["free", "growth", "premium", "enterprise"];
+
+const COMPARISON = [
+  { group: "Content", rows: [
+    { label: "AI posts per month", values: ["5", "50", "50", "Unlimited"] },
+    { label: "Content ideas (Idea Labs)", values: [false, "Unlimited", "Unlimited", "Unlimited"] },
+    { label: "AI Post Writer", values: ["Basic", "Advanced", "Advanced", "Advanced"] },
+    { label: "AI images per month", values: ["2", "30", "30", "Unlimited"] },
+    { label: "Custom image avatars per month", values: [false, "10", "10", "Unlimited"] },
+    { label: "User DNA", values: [true, true, true, true] },
+    { label: "Frameworks and swipe file", values: [true, true, true, true] },
+  ]},
+  { group: "Growth tools", rows: [
+    { label: "Copilot (AI Strategy, web and extension)", values: [false, true, true, true] },
+    { label: "Post scheduling", values: [false, true, true, true] },
+    { label: "Campaigns", values: [false, "5", "5", "Unlimited"] },
+    { label: "AI comments in the Chrome extension", values: [false, "Unlimited", "Unlimited", "Unlimited"] },
+    { label: "Chrome extension with Swipe Post", values: [true, true, true, true] },
+    { label: "ChatGPT, Claude and Cursor (MCP)", values: [false, true, true, true] },
+    { label: "Analytics", values: [false, "Full", "Full", "Multi-profile"] },
+    { label: "Company page publishing", values: [false, "1 page", "1 page", "Unlimited"] },
+  ]},
+  { group: "Service", rows: [
+    { label: "Free trial", values: [false, "7 days", "7 days", "Custom onboarding"] },
+    { label: "Support", values: ["AI support", "Email and WhatsApp", "Dedicated manager", "Dedicated manager"] },
+    { label: "Your account run by our team", values: [false, false, true, true] },
+    { label: "Team profiles, central billing, CXO approval links", values: [false, false, false, true] },
+  ]},
+];
+
+function CmpValue({ v }) {
+  if (v === true) {
+    return (
+      <span style={{ display: "inline-flex", width: 22, height: 22, borderRadius: 9999, alignItems: "center",
+                       justifyContent: "center", background: "#E5F1FB", color: V2.coral }}>
+        <Check size={13} />
+      </span>
+    );
+  }
+  if (v === false) return <span style={{ color: "#B8C2CC" }}>—</span>;
+  return <span>{v}</span>;
+}
+
+export function PlanComparison({ plans: livePlans = {} }) {
+  const router = useRouter();
+  const { handleSelect, redirecting, error } = useCheckout("monthly");
+  const byId = Object.fromEntries(PLANS.map((p) => [p.id, withLivePricing(p, livePlans)]));
+  const cols = CMP_PLANS.map((id) => {
+    if (id === "enterprise") return { id, name: ENTERPRISE.name, price: "Custom", cta: ENTERPRISE.cta, onClick: () => router.push("/contact") };
+    const p = byId[id];
+    return { id, name: p.name, price: p.free ? "₹0" : monthlyEquivalent(p, "monthly"), per: p.free ? "" : "/mo", popular: p.popular,
+             cta: p.cta, onClick: () => handleSelect(p), busy: redirecting === p.id };
+  });
+  const cell = { padding: "14px 16px", font: "400 14px/1.4 var(--font-sans-brand)", color: V2.ink, textAlign: "center",
+                 borderTop: "1px solid rgba(15,20,26,0.07)", whiteSpace: "nowrap" };
+  const head = { position: "sticky", left: 0, background: "#fff", textAlign: "left", font: "500 14px/1.4 var(--font-sans-brand)",
+                 color: "#374151", minWidth: 220, whiteSpace: "normal" };
+
+  return (
+    <section className="py-16 md:py-24" style={{ background: "#fff" }}>
+      <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
+        <div style={{ textAlign: "center" }}>
+          <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em", textTransform: "uppercase" }}>
+            Compare plans
+          </div>
+          <h2 style={{ marginTop: 12, font: "800 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--font-sans-brand)", color: V2.ink,
+                         letterSpacing: "-0.025em", textWrap: "balance" }}>
+            Everything in every plan, <span style={{ color: V2.coral }}>side by side.</span>
+          </h2>
+          <p style={{ marginTop: 12, font: "400 16px/1.55 var(--font-sans-brand)", color: "#525B66", maxWidth: 560,
+                        marginLeft: "auto", marginRight: "auto", textWrap: "pretty" }}>
+            Monthly prices, excluding GST. Quarterly saves 10% and yearly gives two months free.
+          </p>
+        </div>
+
+        <div className="mt-12 overflow-x-auto" style={{ border: "1px solid rgba(15,20,26,0.08)", borderRadius: 20, background: "#fff" }}>
+          <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, minWidth: 820 }}>
+            <thead>
+              <tr>
+                <th style={{ ...cell, ...head, borderTop: 0, verticalAlign: "bottom", zIndex: 2 }} scope="col">
+                  <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>Features</span>
+                </th>
+                {cols.map((c) => (
+                  <th key={c.id} scope="col" style={{ ...cell, borderTop: 0, padding: "22px 16px 18px", verticalAlign: "bottom",
+                                                      background: c.popular ? "#F5FAFF" : "#fff" }}>
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                      {c.popular && (
+                        <span style={{ font: "600 10.5px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".12em", textTransform: "uppercase" }}>
+                          Done for you
+                        </span>
+                      )}
+                      <span style={{ font: "700 16px/1 var(--font-sans-brand)", color: V2.ink }}>{c.name}</span>
+                      <span style={{ font: "800 22px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
+                        {c.price}<span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{c.per || ""}</span>
+                      </span>
+                      <button type="button" onClick={c.onClick} disabled={c.busy} style={{
+                        marginTop: 6, padding: "9px 16px", borderRadius: 9999, cursor: "pointer",
+                        background: c.popular ? V2.coral : "#fff", color: c.popular ? "#fff" : V2.ink,
+                        border: c.popular ? "1px solid transparent" : "1px solid rgba(15,20,26,0.14)",
+                        font: "600 13px/1 var(--font-sans-brand)", opacity: c.busy ? 0.6 : 1,
+                      }}>
+                        {c.busy ? "Opening…" : c.cta}
+                      </button>
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON.map((g) => (
+                <React.Fragment key={g.group}>
+                  <tr>
+                    <th scope="colgroup" colSpan={cols.length + 1} style={{ ...cell, ...head, background: V2.cream,
+                        font: "600 12px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em", textTransform: "uppercase",
+                        padding: "12px 16px" }}>
+                      {g.group}
+                    </th>
+                  </tr>
+                  {g.rows.map((r) => (
+                    <tr key={r.label}>
+                      <th scope="row" style={{ ...cell, ...head }}>{r.label}</th>
+                      {r.values.map((v, i) => (
+                        <td key={cols[i].id} style={{ ...cell, background: cols[i].popular ? "#F5FAFF" : "#fff" }}>
+                          <CmpValue v={v} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </React.Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {error && <p className="mt-4 text-center text-sm text-red-600">{error}</p>}
+        <p style={{ marginTop: 14, textAlign: "center", font: "400 13px/1.5 var(--font-sans-brand)", color: "#8B95A1" }}>
+          Starter, a lighter paid plan, is available on request. Need more posts or images in a month? Credit packs never expire.
+        </p>
+      </div>
+    </section>
   );
 }

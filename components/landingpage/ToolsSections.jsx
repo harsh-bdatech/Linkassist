@@ -128,13 +128,8 @@ export function FeaturedTool() {
   return (
     <section style={{ background: "#fff", padding: "32px 0 24px" }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <article style={{
-          display: "grid", gridTemplateColumns: "1fr",
-          borderRadius: 24, overflow: "hidden",
-          background: V2.coral, color: "#fff",
-          border: "1px solid rgba(255,255,255,0.04)",
-        }} className="grid lg:grid-cols-[1.05fr_1fr]">
-          <div style={{ position: "relative", padding: "44px 40px" }}>
+        <article className="blog-card blog-card--featured grid lg:grid-cols-[1.05fr_1fr]">
+          <div className="blog-featured-pane" style={{ position: "relative", background: V2.coral, color: "#fff" }}>
             <div aria-hidden style={{
               position: "absolute", inset: 0, pointerEvents: "none",
               background: "radial-gradient(800px 320px at -10% 110%, rgba(255,255,255,0.14), transparent 60%), radial-gradient(700px 320px at 110% -10%, rgba(255,255,255,0.1), transparent 60%)",
@@ -198,6 +193,31 @@ export function FeaturedTool() {
               </div>
             </div>
           </div>
+
+          {/* Paper pane: the same hook stack the blog's featured card shows. */}
+          <div className="blog-featured-pane" style={{ position: "relative", background: V2.cream,
+                          display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".18em",
+                            textTransform: "uppercase" }}>Five hooks · one topic</div>
+            <p style={{ marginTop: 16, font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink,
+                          letterSpacing: "-0.012em", textWrap: "pretty" }}>
+              &ldquo;{hooks[0]}&rdquo;
+            </p>
+            <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 6 }}>
+              {hooks.slice(1).map((h, i) => (
+                <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10,
+                                        font: "400 13.5px/1.45 var(--font-sans-brand)", color: "#8B95A1" }}>
+                  <span style={{ marginTop: 5, width: 6, height: 6, borderRadius: 9999,
+                                  background: "rgba(15,20,26,0.18)", flexShrink: 0 }} />
+                  {h}
+                </div>
+              ))}
+            </div>
+            <a href="/tools/linkedin-hook-generator" style={{ marginTop: 28, display: "inline-flex", alignItems: "center", gap: 8,
+                            font: "600 13.5px/1 var(--font-sans-brand)", color: V2.coral, alignSelf: "flex-start", textDecoration: "none" }}>
+              Generate five for your topic <ArrowRight size={16}/>
+            </a>
+          </div>
         </article>
       </div>
     </section>
@@ -216,39 +236,19 @@ export function ToolsGrid() {
         />
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {TOOLS.map((tool) => (
-            <article key={tool.n}
-              style={{
-                position: "relative",
-                background: tool.featured ? V2.cream : "#fff",
-                border: tool.featured
-                  ? "1px solid rgba(10,102,194,0.25)"
-                  : "1px solid rgba(15,20,26,0.08)",
-                borderRadius: 18,
-                padding: "26px 26px 22px",
-                transition: "transform .25s, box-shadow .25s, border-color .25s",
-                display: "flex", flexDirection: "column",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-3px) rotate(-0.3deg)";
-                e.currentTarget.style.boxShadow = "0 24px 50px -28px rgba(10,102,194,0.35)";
-                e.currentTarget.style.borderColor = "rgba(10,102,194,0.32)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "none";
-                e.currentTarget.style.boxShadow = "none";
-                e.currentTarget.style.borderColor = tool.featured
-                  ? "rgba(10,102,194,0.25)" : "rgba(15,20,26,0.08)";
-              }}>
+          {TOOLS.map((tool, i) => (
+            <a key={tool.n} href={tool.href} style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
+            <article className={`blog-card${tool.featured || i % 4 === 3 ? " blog-card--tinted" : ""}`}
+              style={{ padding: "26px 24px 22px", height: "100%", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div style={{
                   width: 44, height: 44, borderRadius: 12,
-                  background: V2.coralTint, color: V2.coralPress,
+                  background: "#fff", color: V2.ink, border: "1.5px solid #0F141A",
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
                   <tool.icon size={22} />
                 </div>
-                <span style={{ font: "600 11px/1 var(--font-sans-brand)", color: "#B8C2CC", letterSpacing: ".08em" }}>
+                <span style={{ font: "600 11.5px/1 var(--font-sans-brand)", color: "#5C6670", letterSpacing: ".08em" }}>
                   {tool.n}
                 </span>
               </div>
@@ -257,7 +257,7 @@ export function ToolsGrid() {
                               color: V2.ink, letterSpacing: "-0.015em" }}>
                 {tool.title}
               </h3>
-              <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66",
+              <p style={{ marginTop: 8, font: "400 14px/1.55 var(--font-sans-brand)", color: "#3F4A56",
                             textWrap: "pretty", flex: 1 }}>
                 {tool.desc}
               </p>
@@ -266,23 +266,20 @@ export function ToolsGrid() {
                               justifyContent: "space-between", gap: 8 }}>
                 {tool.badge ? (
                   <span style={{
-                    padding: "5px 10px", borderRadius: 9999,
-                    background: tool.featured ? V2.coral : V2.coralTint,
-                    color: tool.featured ? "#fff" : V2.coralPress,
-                    font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".04em",
+                    padding: "5px 11px", borderRadius: 9999, border: "1.5px solid #0F141A",
+                    background: tool.featured || i % 4 === 3 ? "#fff" : "#E5F1FB", color: V2.ink,
+                    font: "600 11px/1 var(--font-sans-brand)", letterSpacing: ".02em",
                   }}>{tool.badge}</span>
                 ) : <span />}
-                <a href={tool.href} style={{
-                  font: "600 13.5px/1 var(--font-sans-brand)", color: V2.ink, textDecoration: "none",
+                <span style={{
+                  font: "600 13.5px/1 var(--font-sans-brand)", color: V2.ink,
                   display: "inline-flex", alignItems: "center", gap: 6,
-                  transition: "color .15s",
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.color = V2.coral}
-                onMouseLeave={(e) => e.currentTarget.style.color = V2.ink}>
+                }}>
                   {tool.cta} <ArrowRight size={14}/>
-                </a>
+                </span>
               </div>
             </article>
+            </a>
           ))}
         </div>
       </div>
@@ -333,7 +330,7 @@ export function ComingSoon() {
           {COMING_SOON.map((t, i) => (
             <span key={t} style={{
               padding: "10px 16px", borderRadius: 9999,
-              background: "#fff", border: "1px dashed rgba(15,20,26,0.18)",
+              background: "#fff", border: "1.5px solid #0F141A",
               font: "500 13px/1 var(--font-sans-brand)", color: V2.ink,
               display: "inline-flex", alignItems: "center", gap: 8,
             }}>

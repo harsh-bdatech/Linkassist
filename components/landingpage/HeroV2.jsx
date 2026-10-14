@@ -42,13 +42,13 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "4px 10px 4px 4px", borderRadius: 9999,
             background: "#fff", border: "1px solid rgba(15,20,26,0.08)",
-            font: "500 11px/1 var(--font-sans-brand)", color: "#374151",
+            font: "500 13px/1 var(--font-sans-brand)", color: "#374151",
             boxShadow: "0 1px 2px rgba(15,20,26,0.04)"
           }}>
             <span style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "3px 8px", borderRadius: 9999, background: V2.coralTint,
-              color: V2.coralPress, font: "600 9px/1 var(--font-sans-brand)", letterSpacing: ".02em"
+              color: V2.coralPress, font: "600 13px/1 var(--font-sans-brand)", letterSpacing: ".02em"
             }}>
               NEW
             </span>
@@ -57,7 +57,7 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
 
           <h1 style={{
             marginTop: 24,
-            font: `800 ${density === "compact" ? "clamp(2.25rem, 5vw, 3.75rem)" : "clamp(2.5rem, 5.5vw, 4.5rem)"}/0.95 var(--font-sans-brand)`,
+            font: `800 ${density === "compact" ? "clamp(2.1rem, 5vw, 3.75rem)" : "clamp(2.15rem, 5.5vw, 4.5rem)"}/0.95 var(--font-sans-brand)`,
             color: V2.ink,
             letterSpacing: "-0.035em",
             textWrap: "balance",
@@ -73,13 +73,15 @@ export default function HeroV2({ headline, headlineAccent, typePairing, variant,
             {after}
           </h1>
 
-          <p style={{
-            marginTop: 20, maxWidth: 860, marginInline: "auto",
-            font: "600 clamp(17px, 1.9vw, 21px)/1.4 var(--font-sans-brand)", color: "#1C2A3D",
-            letterSpacing: "-0.01em", textWrap: "pretty"
-          }}>
-            {HERO.subhead}
-          </p>
+          {HERO.subhead?.trim() && (
+            <p style={{
+              marginTop: 20, maxWidth: 860, marginInline: "auto",
+              font: "600 clamp(17px, 1.9vw, 21px)/1.4 var(--font-sans-brand)", color: "#1C2A3D",
+              letterSpacing: "-0.01em", textWrap: "pretty"
+            }}>
+              {HERO.subhead}
+            </p>
+          )}
 
           <p style={{
             marginTop: 14, maxWidth: 860, marginInline: "auto",

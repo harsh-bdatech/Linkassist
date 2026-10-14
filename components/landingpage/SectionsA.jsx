@@ -8,15 +8,33 @@ import LogoLoop from './LogoLoop';
 import { FEATURES, TRUST_LABEL } from '@/lib/landingCopy';
 import { Card, CardContent } from '@/components/base-ui/card';
 import { HiBookmark } from 'react-icons/hi';
+import { RiOpenaiFill } from 'react-icons/ri';
+import { SiAccenture, SiAnthropic, SiCursor, SiGoogle, SiInfosys, SiRazorpay, SiWipro, SiZoho } from 'react-icons/si';
+
+// Mark + name set in text, so a brand with no wordmark file still sits level with the PNG wordmarks.
+const markLogo = (Icon, name) => ({
+  ariaLabel: name,
+  node: (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 9, height: 64, color: "#2F3A47", font: "700 21px/1 var(--font-sans-brand)", letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
+      <Icon size={26} aria-hidden />{name}
+    </span>
+  ),
+});
 
 export function LogoMarquee() {
   const companyLogos = [
     { src: "/assets/clientlogos/1.png", alt: "EY" },
+    markLogo(SiGoogle, "Google"),
     { src: "/assets/clientlogos/2.png", alt: "Apple" },
+    markLogo(SiInfosys, "Infosys"),
     { src: "/assets/clientlogos/3.png", alt: "SEW" },
+    markLogo(SiAccenture, "Accenture"),
     { src: "/assets/clientlogos/4.png", alt: "GlobalLogic" },
+    markLogo(SiWipro, "Wipro"),
     { src: "/assets/clientlogos/5.png", alt: "TCS" },
+    markLogo(SiRazorpay, "Razorpay"),
     { src: "/assets/clientlogos/6.png", alt: "Amazon" },
+    markLogo(SiZoho, "Zoho"),
   ];
 
   return (
@@ -26,7 +44,7 @@ export function LogoMarquee() {
     }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <div style={{
-          font: "500 12px/1 var(--font-sans-brand)", color: "#8B7355", letterSpacing: ".18em",
+          font: "500 13px/1 var(--font-sans-brand)", color: "#6B5A45", letterSpacing: ".18em",
           textTransform: "uppercase", textAlign: "center", marginBottom: 18
         }}>
           {TRUST_LABEL}
@@ -125,18 +143,24 @@ export function ShineButton({ children, onClick, disabled, tone = "light", compa
 }
 
 const FEATURE_ITEMS = [
-  { vignette: "dna", tag: "Captured once · Applied everywhere" },
-  { vignette: "research", tag: "Fresh industry signals" },
-  { vignette: "write", tag: "Your voice · Fast generation" },
-  { vignette: "library", tag: "1-click library save" },
-  { vignette: "engage", tag: "High-impact engagement" },
-  { vignette: "grow", tag: "Repeatable authority compounding" },
+  { img: "/assets/product/copilot.jpg", pos: "56% 74%", zoom: 1.8, tag: "Chat · Live voice · Schedules" },
+  { img: "/assets/product/idea-labs.jpg", pos: "55% 42%", zoom: 1.7, tag: "Every morning · With sources" },
+  { img: "/assets/product/post-writer.jpg", pos: "42% 36%", zoom: 1.8, tag: "YouTube · Blog · PDF · Text" },
+  { img: "/assets/product/user-dna.jpg", pos: "52% 15%", zoom: 1.5, tag: "Scored · Captured once" },
+  { img: "/assets/product/frameworks.jpg", pos: "58% 52%", zoom: 1.8, tag: "99 shapes · Your templates" },
+  { img: "/assets/product/all-posts.jpg", pos: "60% 38%", zoom: 1.8, tag: "Calendar · List · Kanban" },
+  { img: "/assets/product/campaign.jpg", pos: "58% 40%", zoom: 1.8, tag: "Timeslots · Approval emails" },
+  { img: "/assets/product/analytics.jpg", pos: "62% 26%", zoom: 1.9, tag: "Health score · Golden hours" },
+  { img: "/assets/product/consistency.jpg", pos: "60% 30%", zoom: 1.8, tag: "Streak · Weekly goals" },
+  { img: "/assets/product/dashboard.jpg", pos: "60% 22%", zoom: 1.9, tag: "Synced from LinkedIn" },
+  { vignette: "extension", tag: "Side panel · Comments · Capture" },
+  { vignette: "mcp", tag: "23 tools · No API key" },
 ];
 
 const vd = (ms) => ({ "--d": `${ms}ms` });
 const pill = (on) => ({
   display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 9999,
-  font: "600 10.5px/1 var(--font-sans-brand)",
+  font: "600 13px/1 var(--font-sans-brand)",
   background: on ? "#0A66C2" : "#fff", color: on ? "#fff" : "#374151",
   border: on ? "1px solid #0A66C2" : "1px solid rgba(15,20,26,0.08)",
 });
@@ -167,7 +191,7 @@ function FeatureVignette({ kind }) {
       <div style={{ display: "grid", gap: 6, width: "100%", maxWidth: 250 }}>
         {[["Industry", 0.8], ["Competitors", 0.62], ["Trends", 0.72]].map(([src, w], i) => (
           <div key={src} className="reel-in" style={{ ...mini, display: "flex", alignItems: "center", gap: 8, padding: "7px 9px", ...vd(100 + i * 140) }}>
-            <span style={{ ...pill(i === 0), padding: "3px 7px", fontSize: 9.5 }}>{src}</span>
+            <span style={{ ...pill(i === 0), padding: "3px 7px", fontSize: 13 }}>{src}</span>
             <span style={{ flex: 1 }}>{line(w, 300 + i * 140)}</span>
           </div>
         ))}
@@ -242,31 +266,89 @@ function FeatureVignette({ kind }) {
   );
 }
 
+// xAI's Grok mark; no installed icon set carries it.
+function GrokIcon({ size = 13 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M9.27 15.29l7.98-5.91c.39-.29.95-.17 1.14.28.9 2.09.4 4.64-1.27 6.3-1.66 1.66-4.08 2.16-6.26 1.3l-2.72 1.26c3.9 2.59 8.6 1.73 11.44-1.1 2.26-2.26 2.96-5.3 2.21-8.05l.01.01c-1.09-4.55.26-6.36 3.03-10.07.07-.09.13-.18.2-.27l-3.65 3.64v-.01L9.27 15.29zM7.62 18.69c-2.7-2.56-2.23-6.53-.02-8.75 1.63-1.64 4.32-2.3 6.6-1.33l2.71-1.25c-.49-.35-1.11-.73-1.83-.99-3.03-1.25-6.63-.62-9.08 1.83-2.37 2.37-3.09 6.02-1.84 9.1 1.01 2.45-.67 4.18-2.36 5.93-.6.62-1.2 1.24-1.68 1.9l7.5-6.44z" />
+    </svg>
+  );
+}
+
+const AI_APPS = [
+  { name: "ChatGPT", Icon: RiOpenaiFill },
+  { name: "Claude", Icon: SiAnthropic },
+  { name: "Cursor", Icon: SiCursor },
+  { name: "Grok", Icon: GrokIcon },
+];
+
+function SurfaceVignette({ kind }) {
+  const chip = (on, t) => <span key={t} style={{ ...pill(on), font: "600 13px/1 var(--font-sans-brand)", padding: "6px 10px" }}>{t}</span>;
+  if (kind === "extension") {
+    return (
+      <div style={{ ...mini, width: "min(260px, 100%)", padding: "10px 12px", display: "grid", gap: 8 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", font: "500 13px/1 var(--font-sans-brand)", color: "#525B66" }}>
+          <span>Add a comment</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "#0A66C2", fontWeight: 700 }}>
+            <img src="/assets/logo-icon.png" alt="" width="14" height="14" style={{ borderRadius: 4 }} />LinkAssist
+          </span>
+        </div>
+        <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>{["Safe", "Balanced", "Bold"].map((t) => chip(t === "Balanced", t))}</div>
+        <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>{["Add value", "Agree", "Disagree"].map((t) => chip(t === "Add value", t))}</div>
+      </div>
+    );
+  }
+  return (
+    <div style={{ ...mini, width: "min(260px, 100%)", padding: "10px 12px", display: "grid", gap: 8 }}>
+      <div style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#525B66" }}>Works inside</div>
+      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
+        {AI_APPS.map(({ name, Icon }) => (
+          <span key={name} style={{ ...pill(false), display: "inline-flex", alignItems: "center", gap: 5, font: "600 13px/1 var(--font-sans-brand)", padding: "6px 10px 6px 8px" }}>
+            <Icon size={13} aria-hidden />{name}
+          </span>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>{["generate_post", "schedule_post"].map((t) => chip(true, t))}</div>
+    </div>
+  );
+}
+
 function WatermelonFeatureCard({ feature, live }) {
   return (
     <Card className="bg-[#F8FBFF] hover:bg-white border border-slate-200/80 hover:border-[#0066B2]/30 rounded-3xl ring-0 transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,102,178,0.12)] p-0 h-full flex flex-col justify-between">
       <CardContent className="p-5 md:p-6 flex flex-col justify-between h-full">
         <div>
           <div
-            aria-hidden
-            className="relative flex items-center justify-center rounded-2xl mb-5 overflow-hidden"
-            style={{ height: 120, background: "radial-gradient(120% 90% at 80% 0%, rgba(0,102,178,0.10), transparent 60%), #EEF4FB" }}
+            className="feature-shot relative flex items-center justify-center rounded-2xl mb-5 overflow-hidden"
+            style={{ height: 168, background: "radial-gradient(120% 90% at 80% 0%, rgba(0,102,178,0.10), transparent 60%), #EEF4FB" }}
           >
-            <span className="absolute top-3 right-3 text-[11px] font-bold tracking-widest text-slate-400 font-mono">{feature.n}</span>
-            {live && <FeatureVignette kind={feature.vignette} />}
+            {feature.img ? (
+              <img
+                src={feature.img}
+                alt={`${feature.t} in LinkAssist`}
+                width="1600"
+                height="900"
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
+                style={{ objectPosition: feature.pos, transformOrigin: feature.pos, transform: `scale(${feature.zoom || 1})` }}
+              />
+            ) : (
+              live && <SurfaceVignette kind={feature.vignette} />
+            )}
+            <span className="absolute top-3 right-3 text-[13px] font-bold tracking-widest text-slate-500 font-mono bg-white/80 rounded-md px-1.5 py-0.5">{feature.n}</span>
           </div>
 
           <h3 className="text-lg md:text-[19px] font-semibold text-slate-900 leading-snug">
             {feature.t}
           </h3>
-          <p className="text-slate-600 mt-2 text-sm leading-relaxed">
+          <p className="text-slate-600 mt-2 text-[15px] leading-relaxed">
             {feature.d}
           </p>
         </div>
 
         <div className="mt-5 pt-1">
           <div className="bg-slate-200/60 inline-flex rounded-lg p-0.5">
-            <div className="text-slate-600 inline-flex items-center rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.01),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_2px_0_rgba(0,0,0,0.08),0_1px_4px_0_rgba(0,0,0,0.05)]">
+            <div className="text-slate-600 inline-flex items-center rounded-md bg-white/90 px-2.5 py-1 text-[13px] font-medium shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.01),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_2px_0_rgba(0,0,0,0.08),0_1px_4px_0_rgba(0,0,0,0.05)]">
               {feature.tag}
             </div>
           </div>
@@ -310,7 +392,7 @@ export function SectionHead({ eyebrow, title, sub, center = true }) {
   return (
     <div style={{ maxWidth: 760, margin: center ? "0 auto" : 0, textAlign: center ? "center" : "left" }}>
       <div style={{
-        font: "500 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em",
+        font: "500 13px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em",
         textTransform: "uppercase"
       }}>{eyebrow}</div>
       <h2 style={{
@@ -321,7 +403,7 @@ export function SectionHead({ eyebrow, title, sub, center = true }) {
       </h2>
       {sub && (
         <p style={{
-          marginTop: 6, font: "400 clamp(12.5px, 2vw, 17px)/1.45 var(--font-sans-brand)", color: "#525B66",
+          marginTop: 6, font: "400 clamp(13px, 2vw, 17px)/1.45 var(--font-sans-brand)", color: "#525B66",
           maxWidth: 600, textWrap: "pretty",
           marginLeft: center ? "auto" : 0, marginRight: center ? "auto" : 0
         }}>

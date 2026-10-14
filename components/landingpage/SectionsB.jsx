@@ -92,7 +92,7 @@ function CountUpStat({ value, label }) {
       >
         {currentNum}{isPercent ? "%" : ""}
       </motion.div>
-      <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 4 }}>{label}</div>
+      <div style={{ font: "400 13px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 4 }}>{label}</div>
     </div>
   );
 }
@@ -289,12 +289,12 @@ function CalendarWidget() {
     border: active ? `1px solid ${V2.blue}` : '1px solid rgba(15,20,26,0.1)',
     background: active ? '#EFF6FF' : '#F9FAFB',
     color: active ? V2.blue : '#374151',
-    font: '500 11px/1 var(--font-sans-brand)',
+    font: '500 13px/1 var(--font-sans-brand)',
   });
   const navBtn = {
     width: 26, height: 26, borderRadius: 6, cursor: 'pointer',
     border: '1px solid rgba(15,20,26,0.1)', background: '#F9FAFB',
-    color: '#374151', font: '500 14px/26px var(--font-sans-brand)',
+    color: '#374151', font: '500 15px/26px var(--font-sans-brand)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   };
 
@@ -317,7 +317,7 @@ function CalendarWidget() {
             {[['#3B82F6','Scheduled'],['#10B981','Published'],['#8B5CF6','LinkedIn']].map(([c,l]) => (
               <div key={l} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <span style={{ width: 6, height: 6, borderRadius: 9999, background: c, display: 'inline-block' }}/>
-                <span style={{ font: '400 10px/1 var(--font-sans-brand)', color: '#6B7280' }}>{l}</span>
+                <span style={{ font: '400 13px/1 var(--font-sans-brand)', color: '#6B7280' }}>{l}</span>
               </div>
             ))}
           </div>
@@ -339,7 +339,7 @@ function CalendarWidget() {
           {/* Day-of-week headers */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,minmax(0,1fr))' }}>
             {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => (
-              <div key={d} style={{ textAlign: 'center', font: '500 10px/1 var(--font-sans-brand)', color: '#9CA3AF', padding: '4px 0', borderBottom: '1px solid #F3F4F6' }}>{d}</div>
+              <div key={d} style={{ textAlign: 'center', font: '500 13px/1 var(--font-sans-brand)', color: '#9CA3AF', padding: '4px 0', borderBottom: '1px solid #F3F4F6' }}>{d}</div>
             ))}
           </div>
           {/* Date cells */}
@@ -365,12 +365,12 @@ function CalendarWidget() {
                   {/* Events */}
                   {evs.slice(0, 2).map((ev, ei) => {
                     if (ev.type === 'comment') return (
-                      <div key={ei} style={{ display: 'flex', alignItems: 'center', gap: 3, font: '400 9px/1 var(--font-sans-brand)', color: '#6B7280' }}>
+                      <div key={ei} style={{ display: 'flex', alignItems: 'center', gap: 3, font: '400 13px/1 var(--font-sans-brand)', color: '#6B7280' }}>
                         <span>💬</span><span>{ev.count}</span>
                       </div>
                     );
                     if (ev.type === 'check') return (
-                      <div key={ei} style={{ display: 'flex', alignItems: 'center', gap: 2, font: '400 8px/1.2 var(--font-sans-brand)', color: '#6B7280', border: '1px solid #E5E7EB', borderRadius: 3, padding: '1px 3px' }}>
+                      <div key={ei} style={{ display: 'flex', alignItems: 'center', gap: 2, font: '400 13px/1.2 var(--font-sans-brand)', color: '#6B7280', border: '1px solid #E5E7EB', borderRadius: 3, padding: '1px 3px' }}>
                         <span>☐</span><span style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{ev.label}</span>
                       </div>
                     );
@@ -379,17 +379,17 @@ function CalendarWidget() {
                         display: 'flex', alignItems: 'center', gap: 2,
                         padding: '2px 3px', borderRadius: 3, overflow: 'hidden',
                         background: ev.type === 'linkedin' ? '#8B5CF6' : '#10B981',
-                        color: '#fff', font: '500 8px/1.2 var(--font-sans-brand)',
+                        color: '#fff', font: '500 13px/1.2 var(--font-sans-brand)',
                       }}>
                         {ev.type === 'linkedin' && (
-                          <span style={{ flexShrink:0, background:'rgba(0,0,0,0.25)', borderRadius:2, padding:'0 2px', font:'700 7px/1 var(--font-sans-brand)' }}>la</span>
+                          <span style={{ flexShrink:0, background:'rgba(0,0,0,0.25)', borderRadius:2, padding:'0 2px', font:'700 13px/1 var(--font-sans-brand)' }}>la</span>
                         )}
                         <span style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{ev.label}</span>
                       </div>
                     );
                   })}
                   {evs.length > 2 && (
-                    <div style={{ font: '400 8px/1 var(--font-sans-brand)', color: '#9CA3AF' }}>+{evs.length-2}</div>
+                    <div style={{ font: '400 13px/1 var(--font-sans-brand)', color: '#9CA3AF' }}>+{evs.length-2}</div>
                   )}
                 </div>
               );
@@ -404,7 +404,7 @@ function CalendarWidget() {
           <div style={{ overflowX: 'auto' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 8, minWidth: 560 }}>
               {WEEK_SLOTS.map((s, i) => (
-                <div key={i} style={{ font: '500 11px/1 var(--font-sans-brand)', color: '#8B95A1', textAlign: 'center', padding: '4px 0' }}>{s.day}</div>
+                <div key={i} style={{ font: '500 13px/1 var(--font-sans-brand)', color: '#8B95A1', textAlign: 'center', padding: '4px 0' }}>{s.day}</div>
               ))}
               {WEEK_SLOTS.map((s, i) => (
                 <div key={i} style={{
@@ -424,8 +424,8 @@ function CalendarWidget() {
                         boxShadow: '0 1px 2px rgba(15,20,26,0.06)',
                       }}
                     >
-                      <div style={{ font: '600 11px/1 var(--font-sans-brand)', color: V2.ink }}>{s.time}</div>
-                      <div style={{ font: '500 11px/1.3 var(--font-sans-brand)', color: '#525B66', marginTop: 3 }}>{s.label}</div>
+                      <div style={{ font: '600 13px/1 var(--font-sans-brand)', color: V2.ink }}>{s.time}</div>
+                      <div style={{ font: '500 13px/1.3 var(--font-sans-brand)', color: '#525B66', marginTop: 3 }}>{s.label}</div>
                     </motion.div>
                   )}
                 </div>
@@ -436,7 +436,7 @@ function CalendarWidget() {
           <div style={{ paddingTop: 12, borderTop: '1px solid rgba(15,20,26,0.06)', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
             <CountUpStat value="12" label="Posts this week" />
             <CountUpStat value="45" label="Posts this month" />
-            <CountUpStat value="98%" label="On-time delivery" />
+            <CountUpStat value="30s" label="Undo on every publish" />
           </div>
         </>
       )}
@@ -450,27 +450,27 @@ export function SchedulingDemoV2({ density }) {
   // Sample posts to scroll
   const feed = [
     {
-      name: "Aanya Mehta", role: "Solopreneur · 47k followers", time: "Today · 9:00 AM", pinned: true,
+      name: "Ishita Verma", role: "Solopreneur · 47k followers", time: "Today · 9:00 AM", pinned: true,
       body: "I quit posting on LinkedIn for 6 months. Here's what nobody warned me about ↓\n\n1/ Audience didn't 'die' - they just got quieter.\n2/ Coming back without a hook costs you 2 weeks.", likes: "3.4K", comments: "212"
     },
     {
-      name: "Marc Bowen", role: "Partner, Atlas Ventures", time: "Tomorrow · 2:30 PM", pinned: true,
+      name: "Daniel Ortiz", role: "Venture partner", time: "Tomorrow · 2:30 PM", pinned: true,
       body: "After 18 years in venture, one signal still predicts most founder outcomes more than the deck: how they tell their company's story in one tweet.", likes: "-", comments: "-"
     },
     {
-      name: "Priya Nair", role: "Founder, Linen & Co.", time: "Wed · 8:00 AM", pinned: true,
+      name: "Meera Krishnan", role: "D2C founder", time: "Wed · 8:00 AM", pinned: true,
       body: "Our 'no-AI' policy lasted exactly six weeks. Here's the honest debrief - and the three rules we now ship to.", likes: "-", comments: "-"
     },
     {
-      name: "Karan Sehgal", role: "Engineering Lead · Series B", time: "Wed · 5:30 PM", pinned: true,
+      name: "Rohan Desai", role: "Engineering Lead · Series B", time: "Wed · 5:30 PM", pinned: true,
       body: "How we cut our LinkedIn drafting time from 2 hours to 14 minutes - without sounding like a robot.", likes: "-", comments: "-"
     },
     {
-      name: "Riya Bose", role: "Brand designer", time: "Thu · 11:00 AM", pinned: true,
+      name: "Sana Qureshi", role: "Brand designer", time: "Thu · 11:00 AM", pinned: true,
       body: "The carousel-PDF trick that's getting us 4× our normal reach. A receipt-style walkthrough.", likes: "-", comments: "-"
     },
     {
-      name: "Debasisa Pattanaik", role: "Team Lead · Fintech", time: "Fri · 8:30 AM", pinned: true,
+      name: "Vikram Iyer", role: "Team Lead · Fintech", time: "Fri · 8:30 AM", pinned: true,
       body: "Three uncomfortable truths about LinkedIn DMs nobody tells founders. Read this before you send the next one.", likes: "-", comments: "-"
     },
   ];
@@ -497,7 +497,7 @@ export function SchedulingDemoV2({ density }) {
               position: "absolute", top: 14, left: 18, zIndex: 3,
               background: "#fff", padding: "5px 10px", borderRadius: 9999,
               border: "1px solid rgba(15,20,26,0.08)",
-              font: "600 11px/1 var(--font-sans-brand)", color: V2.ink,
+              font: "600 13px/1 var(--font-sans-brand)", color: V2.ink,
               display: "inline-flex", alignItems: "center", gap: 6,
               boxShadow: "0 1px 2px rgba(15,20,26,0.04)"
             }}>
@@ -537,8 +537,8 @@ export function SchedulingDemoV2({ density }) {
     </section>
   );
 }
-const pillBtn = { font: "500 12px/1 var(--font-sans-brand)", color: "#374151", background: "#F4F6F8", border: 0, borderRadius: 9999, padding: "6px 12px", cursor: "pointer" };
-const chevBtn2 = { width: 28, height: 28, borderRadius: 8, background: "#F4F6F8", border: 0, cursor: "pointer", color: "#374151", font: "500 14px/1 var(--font-sans-brand)" };
+const pillBtn = { font: "500 13px/1 var(--font-sans-brand)", color: "#374151", background: "#F4F6F8", border: 0, borderRadius: 9999, padding: "6px 12px", cursor: "pointer" };
+const chevBtn2 = { width: 28, height: 28, borderRadius: 8, background: "#F4F6F8", border: 0, cursor: "pointer", color: "#374151", font: "500 15px/1 var(--font-sans-brand)" };
 
 
 // 2) Analytics - hand-built mini dashboard with scroll-triggered SVG draw & count-up ticker
@@ -567,7 +567,7 @@ export function AnalyticsV2({ density }) {
                   className="flex justify-between items-center w-full">
                   <div>
                     <div style={{ font: "600 15px/1.2 var(--font-sans-brand)", color: V2.ink }}>Reach</div>
-                    <div style={{ font: "400 12.5px/1.4 var(--font-sans-brand)", color: "#8B95A1" }}>Last 30 days · vs. previous</div>
+                    <div style={{ font: "400 13px/1.4 var(--font-sans-brand)", color: "#8B95A1" }}>Last 30 days · vs. previous</div>
                   </div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                     <span style={{ font: "800 28px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>184.2k</span>
@@ -633,7 +633,7 @@ export function AnalyticsV2({ density }) {
                   >
                     <g transform="translate(490 24)">
                       <rect x="0" y="0" width="160" height="34" rx="8" fill={V2.ink} />
-                      <text x="14" y="22" fill="#fff" style={{ font: "500 12px var(--font-sans-brand)" }}>&ldquo;Hooks that worked&rdquo; · 18.4k</text>
+                      <text x="14" y="22" fill="#fff" style={{ font: "500 13px var(--font-sans-brand)" }}>&ldquo;Hooks that worked&rdquo; · 18.4k</text>
                     </g>
                     <line x1="580" y1="60" x2="580" y2="34" stroke={V2.ink} strokeWidth="1.5" />
                   </motion.g>
@@ -641,7 +641,7 @@ export function AnalyticsV2({ density }) {
 
                 <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 4 }}>
                   {["W1", "W2", "W3", "W4", "W5", "W6", "W7"].map((w) => (
-                    <div key={w} style={{ font: "400 11px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center" }}>{w}</div>
+                    <div key={w} style={{ font: "400 13px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center" }}>{w}</div>
                   ))}
                 </div>
               </div>
@@ -660,10 +660,10 @@ export function AnalyticsV2({ density }) {
                 </div>
                 <div style={{ marginTop: 8, display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6 }}>
                   {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-                    <div key={i} style={{ font: "400 10px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center" }}>{d}</div>
+                    <div key={i} style={{ font: "400 13px/1 var(--font-sans-brand)", color: "#8B95A1", textAlign: "center" }}>{d}</div>
                   ))}
                 </div>
-                <div style={{ marginTop: 10, font: "500 12px/1.4 var(--font-sans-brand)", color: "#525B66" }}>
+                <div style={{ marginTop: 10, font: "500 13px/1.4 var(--font-sans-brand)", color: "#525B66" }}>
                   Best window - <strong style={{ color: V2.blue }}>Fri 5–6 PM</strong>
                 </div>
               </div>
@@ -688,7 +688,7 @@ export function AnalyticsV2({ density }) {
                   <p style={{ marginTop: 10, font: "400 13.5px/1.5 var(--font-sans-brand)", color: V2.ink }}>
                     &ldquo;I quit posting on LinkedIn for 6 months. Here&apos;s what nobody warned me about &darr;&rdquo;
                   </p>
-                  <div style={{ marginTop: 12, display: "flex", gap: 16, font: "500 11.5px/1 var(--font-sans-brand)", color: "#525B66" }}>
+                  <div style={{ marginTop: 12, display: "flex", gap: 16, font: "500 13px/1 var(--font-sans-brand)", color: "#525B66" }}>
                     <span><strong style={{ color: V2.ink }}>3.4K</strong> reactions</span>
                     <span><strong style={{ color: V2.ink }}>212</strong> comments</span>
                   </div>
@@ -802,7 +802,7 @@ export function FollowerTicker() {
 
       {/* content - must stay above the gradient */}
       <div style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.7)", letterSpacing: ".06em", textTransform: "uppercase" }}>
+        <div style={{ font: "500 13px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.7)", letterSpacing: ".06em", textTransform: "uppercase" }}>
           Followers · live
         </div>
         <motion.div
@@ -814,7 +814,7 @@ export function FollowerTicker() {
         >
           {count.toLocaleString()}
         </motion.div>
-        <div style={{ marginTop: 6, font: "500 12px/1.4 var(--font-sans-brand)", color: "#fff" }}>
+        <div style={{ marginTop: 6, font: "500 13px/1.4 var(--font-sans-brand)", color: "#fff" }}>
           +412 this week
         </div>
       </div>

@@ -98,6 +98,7 @@ export default function FloatingScrollDock() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 80, opacity: 0, scale: 0.88 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
+            className="hidden lg:block"
             style={{
               "--mx": "50%",
               position: "fixed",
@@ -185,7 +186,7 @@ export default function FloatingScrollDock() {
                   }}
                 />
                 <span
-                  className="font-bold text-[10.5px] sm:text-[12px] md:text-[13px] text-[#0F141A] tracking-tight leading-none"
+                  className="font-bold text-[13px] sm:text-[13px] md:text-[13px] text-[#0F141A] tracking-tight leading-none"
                   style={{ textShadow: "0 1px 3px rgba(255,255,255,0.6)" }}
                 >
                   LinkAssist
@@ -204,7 +205,7 @@ export default function FloatingScrollDock() {
                   e.preventDefault();
                   startFreeTrial("Floating dock");
                 }}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2 md:px-4.5 md:py-2 rounded-full text-[#fff] font-semibold text-[10px] sm:text-[12px] md:text-[13px] leading-none no-underline border border-white/40 relative z-10 shrink-0 transition-transform active:scale-95"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2 md:px-4.5 md:py-2 rounded-full text-[#fff] font-semibold text-[13px] sm:text-[13px] md:text-[13px] leading-none no-underline border border-white/40 relative z-10 shrink-0 transition-transform active:scale-95"
                 style={{
                   background: `linear-gradient(135deg, ${V2.coral} 0%, #1c83d3 100%)`,
                   boxShadow: `
