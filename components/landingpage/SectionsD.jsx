@@ -22,7 +22,7 @@ const TESTI = [
   { name: "Durgesh Tiwary", role: "Senior QA Lead", avatar: "/assets/testimonials/durgesh-tiwary.png", text: "Feels like I've hired a content team. It's all just LinkAssist." },
   { name: "Shweta", role: "Professional", avatar: "/assets/testimonials/shweta.png", text: "Finally - a tool that gets my tone right and posts at the right time." },
   { name: "Debasisa Pattanaik", role: "Team Lead", avatar: "/assets/testimonials/debasisa-pattanaik.png", text: "Posting used to be stressful. Now it's on autopilot - and it works." },
-  { name: "Raj Shekhar", role: "Founder, freight SaaS", avatar: "/assets/testimonials/raj-shekhar.png", text: "We replaced our ghostwriter retainer with a Pro plan and didn't look back." },
+  { name: "Raj Shekhar", role: "Founder, freight SaaS", avatar: "/assets/testimonials/raj-shekhar.png", text: "We replaced our ghostwriter retainer with LinkAssist and didn't look back." },
 ];
 
 export function TestimonialsV2({ density }) {
@@ -158,7 +158,7 @@ function Card({ t, i }) {
         <div>
           <div style={{ font: "600 13.5px/1.2 var(--font-sans-brand)" }}>{t.name}</div>
           <div style={{
-            font: "400 12px/1.3 var(--font-sans-brand)",
+            font: "400 13px/1.3 var(--font-sans-brand)",
             color: isBlue ? "rgba(255,255,255,0.6)" : "#8B95A1"
           }}>{t.role}</div>
         </div>
@@ -206,7 +206,7 @@ export function FAQV2({ density }) {
                       font: "600 15px/1.35 var(--font-sans-brand)", color: V2.ink, textAlign: "left",
                     }}>
                     <span style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                      <span aria-hidden style={{ flexShrink: 0, color: on ? V2.coral : "#A4ADB7", font: "700 11px/1.5 var(--font-sans-brand)", letterSpacing: ".08em" }}>
+                      <span aria-hidden style={{ flexShrink: 0, color: on ? V2.coral : "#A4ADB7", font: "700 13px/1.5 var(--font-sans-brand)", letterSpacing: ".08em" }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{it.q}</span>
@@ -232,7 +232,7 @@ export function FAQV2({ density }) {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         style={{ overflow: "hidden" }}
                       >
-                        <div style={{ padding: "0 18px 20px 50px", font: "400 14px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
+                        <div style={{ padding: "0 18px 20px 50px", font: "400 15px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
                           {it.a}
                         </div>
                       </motion.div>
@@ -263,7 +263,7 @@ export function CTAV2() {
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",
-          padding: "6px 14px", borderRadius: 9999, font: "500 12px/1 var(--font-sans-brand)"
+          padding: "6px 14px", borderRadius: 9999, font: "500 13px/1 var(--font-sans-brand)"
         }}>
           <span style={{
             width: 6, height: 6, borderRadius: 9999, background: "#fff",
@@ -273,7 +273,7 @@ export function CTAV2() {
         </div>
 
         <h2 style={{
-          marginTop: 22, font: "800 clamp(2.25rem, 5vw, 3.75rem)/1 var(--font-sans-brand)",
+          marginTop: 22, font: "800 clamp(1.85rem, 5vw, 3.75rem)/1 var(--font-sans-brand)",
           letterSpacing: "-0.035em", textWrap: "balance"
         }}>
           {FINAL_CTA.title}<br />
@@ -432,7 +432,7 @@ export function FooterV2() {
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
                         style={{
-                        font: "400 14px/1 var(--font-sans-brand)", color: "#6a7695",
+                        font: "400 15px/1 var(--font-sans-brand)", color: "#6a7695",
                         textDecoration: "none", transition: "color .2s ease"
                       }}
                         className="hover:text-[#0066B2]">
@@ -538,7 +538,7 @@ export function FooterV2() {
         position: "relative",
         zIndex: 10
       }}>
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-wrap gap-4 items-center justify-between font-body text-xs text-[#7f88a6]">
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-wrap gap-4 items-center justify-between font-body text-[13px] text-[#7f88a6]">
           <span>© 2026 LinkAssist. Made with care for founders & creators.</span>
           <span>Not endorsed by or affiliated with the LinkedIn Corporation.</span>
         </div>

@@ -77,7 +77,7 @@ export function BeforeAfterV2({ density }) {
               style={{ display: "flex", alignItems: "center", gap: 10 }}
             >
               <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#9CA3AF" }} />
-              <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Most founders</span>
+              <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#525B66", letterSpacing: ".14em", textTransform: "uppercase" }}>Most founders</span>
             </motion.div>
             <motion.h3
               initial={{ x: -8, opacity: 0 }}
@@ -185,7 +185,7 @@ export function BeforeAfterV2({ density }) {
                   width: 10, height: 10, borderRadius: 9999, background: "#fff",
                   boxShadow: `0 0 0 4px rgba(255,255,255,0.25)`
                 }} />
-                <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>The ones winning</span>
+                <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "rgba(255,255,255,0.6)", letterSpacing: ".14em", textTransform: "uppercase" }}>The ones winning</span>
               </motion.div>
               <motion.h3
                 initial={{ x: 8, opacity: 0 }}

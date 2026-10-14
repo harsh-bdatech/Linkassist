@@ -1035,3 +1035,9 @@ a:focus-visible > .blog-card--tinted {
     animation: none;
   }
 }
+
+/* Landing page on phones and tablets: running text no smaller than 15px */
+@media (max-width: 1023px) {
+  [data-screen-label="LinkAssist"] .text-sm { font-size: 15px; line-height: 1.6; }
+  [data-screen-label="LinkAssist"] .feature-shot img { transform: none !important; object-position: 50% 30% !important; }
+}

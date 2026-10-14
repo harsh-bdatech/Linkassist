@@ -9,13 +9,17 @@ import { startFreeTrial } from "@/lib/landingCta";
 import { HOW } from "@/lib/landingCopy";
 
 // Copy is approved and lives in lib/landingCopy; only the visuals belong here.
+// shot: the product screenshot shown in the device for that step, always uncropped.
+// Every product screenshot is exported at 1600x870.
+const SHOT_ASPECT = "1600 / 870";
+
 const STEP_VISUALS = [
-  { meta: "2 min setup", icon: Users, kind: "dna" },
-  { meta: "Daily", icon: Search, kind: "ideas" },
-  { meta: "Minutes", icon: Bot, kind: "write" },
-  { meta: "Yours forever", icon: Star, kind: "library" },
-  { meta: "Every day", icon: MessageSq, kind: "engage" },
-  { meta: "Every week", icon: TrendUp, kind: "compound" },
+  { meta: "2 min setup", icon: Users, kind: "dna", shot: "/assets/product/user-dna.jpg" },
+  { meta: "Daily", icon: Search, kind: "ideas", shot: "/assets/product/idea-labs.jpg" },
+  { meta: "Minutes", icon: Bot, kind: "write", shot: "/assets/product/post-writer.jpg" },
+  { meta: "Yours forever", icon: Star, kind: "library", shot: "/assets/product/frameworks.jpg" },
+  { meta: "Every day", icon: MessageSq, kind: "engage", shot: "/assets/product/copilot.jpg" },
+  { meta: "Every week", icon: TrendUp, kind: "compound", shot: "/assets/product/analytics.jpg" },
 ];
 
 const STEPS = HOW.steps.map((s, i) => ({
@@ -76,8 +80,8 @@ export function HowItWorksV2() {
         />
       </div>
 
-      {/* Each step owns 60svh of scroll while the stage stays pinned; the heading above scrolls away. */}
-      <div ref={pinRef} className="relative hidden lg:block" style={{ height: `calc(${STEPS.length} * 60svh + 100svh)` }}>
+      {/* Each step owns 26svh of scroll while the stage stays pinned; the heading above scrolls away. */}
+      <div ref={pinRef} className="relative hidden lg:block" style={{ height: `calc(${STEPS.length} * 26svh + 100svh)` }}>
         <div className="sticky top-0 flex items-center h-svh overflow-hidden" style={{ padding: "80px 0 24px" }}>
           <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
             <div
@@ -184,10 +188,10 @@ export function HowItWorksV2() {
                               gap: 10,
                             }}
                           >
-                            <span style={{ font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
+                            <span style={{ font: "600 13px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
                               STEP {s.n}
                             </span>
-                            <span style={{ font: "500 11px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{s.meta}</span>
+                            <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{s.meta}</span>
                           </span>
                           <span
                             style={{
@@ -200,35 +204,13 @@ export function HowItWorksV2() {
                           >
                             {s.title}
                           </span>
-                          <AnimatePresence initial={false}>
-                            {on && (
-                              <motion.span
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.22, ease: "easeOut" }}
-                                style={{ display: "block", overflow: "hidden" }}
-                              >
-                                <span
-                                  style={{
-                                    display: "block",
-                                    marginTop: 8,
-                                    font: "400 14px/1.55 var(--font-sans-brand)",
-                                    color: "#525B66",
-                                  }}
-                                >
-                                  {s.desc}
-                                </span>
-                              </motion.span>
-                            )}
-                          </AnimatePresence>
                           {on && (
                             <span
                               aria-hidden
                               style={{
                                 display: "block",
                                 height: 3,
-                                marginTop: 14,
+                                marginTop: 12,
                                 borderRadius: 99,
                                 background: "rgba(0,102,178,0.12)",
                                 overflow: "hidden",
@@ -253,68 +235,12 @@ export function HowItWorksV2() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
-                <div
-                  id="hiw-panel"
-                  role="tabpanel"
-                  style={{
-                    background: "#fff",
-                    border: "1px solid rgba(15,20,26,0.08)",
-                    borderRadius: 28,
-                    boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 28px 60px -36px rgba(0,102,178,0.45)",
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 8,
-                      padding: "12px 16px",
-                      borderBottom: "1px solid rgba(15,20,26,0.06)",
-                      background: V2.cream,
-                    }}
-                  >
-                    <span style={{ display: "flex", gap: 6 }}>
-                      {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
-                        <span key={c} style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
-                      ))}
-                    </span>
-                    <span
-                      style={{
-                        marginLeft: 8,
-                        flex: 1,
-                        height: 28,
-                        borderRadius: 8,
-                        background: "#fff",
-                        border: "1px solid rgba(15,20,26,0.08)",
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "0 12px",
-                        font: "500 12px/1 var(--font-sans-brand)",
-                        color: "#8B95A1",
-                      }}
-                    >
-                      app.linkassist.ai · {step.title}
-                    </span>
-                    <span style={{ font: "600 12px/1 var(--font-sans-brand)", color: V2.blue, paddingRight: 4 }}>
-                      {step.n} / {String(STEPS.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <div
-                    className="h-[280px] sm:h-[320px] lg:h-[min(400px,46svh)]"
-                    style={{
-                      position: "relative",
-                      background:
-                        "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
-                    }}
-                  >
-                    <div key={step.n} style={{ position: "absolute", inset: 0 }}>
-                      <StepVisual step={step} />
-                    </div>
-                  </div>
-
+              <div className="lg:col-span-7 flex flex-col items-center justify-center" id="hiw-panel" role="tabpanel">
+                <PhoneFrame step={step} />
+                <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 10, font: "500 14px/1 var(--font-sans-brand)", color: "#525B66" }}>
+                  <span style={{ font: "700 13px/1 var(--font-sans-brand)", color: V2.blue }}>{step.n} / {String(STEPS.length).padStart(2, "0")}</span>
+                  <span aria-hidden style={{ width: 4, height: 4, borderRadius: 99, background: "#C5D3E0" }} />
+                  <span>{step.title}</span>
                 </div>
               </div>
             </div>
@@ -364,6 +290,37 @@ export function HowItWorksV2() {
   );
 }
 
+// A tablet whose screen matches the screenshot's own aspect, so the whole app shows with no crop.
+// Any crop cut a heading or a sidebar in half and read as a zoomed fragment, not a product.
+export function PhoneFrame({ step, width = "min(100%, 760px)" }) {
+  return (
+    <div
+      aria-label={`${step.title} in LinkAssist`}
+      style={{
+        position: "relative", width,
+        background: "#0F141A", borderRadius: 22, padding: 10,
+        boxShadow: "0 1px 2px rgba(15,20,26,0.2), 0 34px 70px -34px rgba(0,102,178,0.55), inset 0 0 0 2px rgba(255,255,255,0.08)",
+      }}
+    >
+      <span aria-hidden style={{ position: "absolute", top: 5, left: "50%", transform: "translateX(-50%)", width: 6, height: 6, borderRadius: 99, background: "#2A3747" }} />
+      <div style={{ position: "relative", width: "100%", aspectRatio: SHOT_ASPECT, borderRadius: 14, overflow: "hidden", background: "#F8FBFF" }}>
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.img
+            key={step.shot}
+            src={step.shot}
+            alt=""
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%" }}
+          />
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 const card = {
   background: "#fff",
   border: "1px solid rgba(15,20,26,0.08)",
@@ -372,7 +329,7 @@ const card = {
 };
 
 const label = {
-  font: "600 10.5px/1 var(--font-sans-brand)",
+  font: "600 13px/1 var(--font-sans-brand)",
   color: "#8B95A1",
   letterSpacing: ".1em",
   textTransform: "uppercase",
@@ -382,7 +339,7 @@ const chip = (on) => ({
   display: "inline-flex",
   padding: "5px 10px",
   borderRadius: 9999,
-  font: "500 11.5px/1 var(--font-sans-brand)",
+  font: "500 13px/1 var(--font-sans-brand)",
   background: on ? V2.coralTint : "#F3F6FA",
   color: on ? V2.coralPress : "#374151",
 });
@@ -405,7 +362,7 @@ function DnaScene() {
           <span style={{ width: 34, height: 34, borderRadius: 9999, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)", flexShrink: 0 }} />
           <span style={{ flex: 1 }}>
             <span style={{ display: "block", font: "700 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Your User DNA</span>
-            <span style={{ display: "block", marginTop: 3, font: "400 11.5px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Captured once, used in every post</span>
+            <span style={{ display: "block", marginTop: 3, font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Captured once, used in every post</span>
           </span>
           <span className="reel-in" style={{ ...chip(true), ...d(900) }}>Saved ✓</span>
         </div>
@@ -420,7 +377,7 @@ function DnaScene() {
           ))}
         </div>
         <div className="reel-in" style={{ marginTop: 16, ...d(600) }}>
-          <div style={{ display: "flex", justifyContent: "space-between", font: "500 11.5px/1 var(--font-sans-brand)", color: "#5C6670" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", font: "500 13px/1 var(--font-sans-brand)", color: "#5C6670" }}>
             <span>Profile depth</span><span style={{ color: V2.blue }}>Strong</span>
           </div>
           <div style={{ marginTop: 7, height: 5, borderRadius: 99, background: "rgba(0,102,178,0.1)", overflow: "hidden" }}>
@@ -447,7 +404,7 @@ function IdeasScene() {
             <span style={{ ...chip(true), borderRadius: 8, fontWeight: 700, flexShrink: 0 }}>{idea.tag}</span>
             <span style={{ flex: 1 }}>
               <span style={{ display: "block", font: "600 14px/1.4 var(--font-sans-brand)", color: V2.ink }}>{idea.t}</span>
-              <span style={{ display: "block", marginTop: 4, font: "400 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{idea.tone}</span>
+              <span style={{ display: "block", marginTop: 4, font: "400 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{idea.tone}</span>
             </span>
             {i === 0 && <span className="reel-in" style={{ ...chip(false), background: V2.blue, color: "#fff", ...d(800) }}>Write it</span>}
           </div>
@@ -470,7 +427,7 @@ function WriteScene() {
             <span style={{ width: 34, height: 34, borderRadius: 9999, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)" }} />
             <span>
               <span style={{ display: "block", font: "600 13px/1.2 var(--font-sans-brand)", color: V2.ink }}>You</span>
-              <span style={{ display: "block", marginTop: 2, font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Draft · written in your voice</span>
+              <span style={{ display: "block", marginTop: 2, font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Draft · written in your voice</span>
             </span>
           </div>
           {lines.map((l, i) => (
@@ -486,7 +443,7 @@ function WriteScene() {
         </div>
         <span className="reel-pop" style={{
           position: "absolute", right: -10, bottom: -12, background: V2.ink, color: "#fff",
-          font: "600 11px/1 var(--font-sans-brand)", padding: "8px 12px", borderRadius: 9999,
+          font: "600 13px/1 var(--font-sans-brand)", padding: "8px 12px", borderRadius: 9999,
           boxShadow: "0 10px 20px -10px rgba(15,20,26,0.5)", ...d(1500),
         }}>
           Sounds like you ✓
@@ -506,7 +463,7 @@ function LibraryScene() {
     <div style={SCENE_PAD}>
       <div className="reel-in" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14, padding: "0 4px", ...d(0) }}>
         <span style={{ font: "700 14px/1 var(--font-sans-brand)", color: V2.ink }}>Swipe library</span>
-        <span style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#8B95A1" }}>24 saved</span>
+        <span style={{ font: "500 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>24 saved</span>
       </div>
       <div style={{ display: "grid", gap: 10 }}>
         {saved.map((p, i) => (
@@ -514,9 +471,9 @@ function LibraryScene() {
             <span style={{ width: 8, height: 8, marginTop: 6, borderRadius: 99, background: i === 0 ? V2.blue : "#C5D3E0", flexShrink: 0 }} />
             <span style={{ flex: 1 }}>
               <span style={{ display: "block", font: "600 13px/1.4 var(--font-sans-brand)", color: V2.ink }}>{p.body}</span>
-              <span style={{ display: "block", marginTop: 4, font: "400 11px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{p.name} · {p.likes} reactions</span>
+              <span style={{ display: "block", marginTop: 4, font: "400 13px/1 var(--font-sans-brand)", color: "#8B95A1" }}>{p.name} · {p.likes} reactions</span>
             </span>
-            <span className="reel-pop" style={{ ...chip(true), fontWeight: 600, fontSize: 10, flexShrink: 0, ...d(700 + i * 160) }}>Saved</span>
+            <span className="reel-pop" style={{ ...chip(true), fontWeight: 600, fontSize: 13, flexShrink: 0, ...d(700 + i * 160) }}>Saved</span>
           </div>
         ))}
       </div>
@@ -535,11 +492,11 @@ function EngageScene() {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ width: 30, height: 30, borderRadius: 9999, background: "linear-gradient(135deg,#cfe0f7,#9dc2ff)", flexShrink: 0 }} />
           <span>
-            <span style={{ display: "block", font: "600 12.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>Ambesh Tiwari</span>
-            <span style={{ display: "block", font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Partner · posted 2h ago</span>
+            <span style={{ display: "block", font: "600 13px/1.2 var(--font-sans-brand)", color: V2.ink }}>Ambesh Tiwari</span>
+            <span style={{ display: "block", font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Partner · posted 2h ago</span>
           </span>
         </div>
-        <p style={{ margin: "10px 0 0", font: "400 12.5px/1.5 var(--font-sans-brand)", color: "#374151" }}>
+        <p style={{ margin: "10px 0 0", font: "400 13px/1.5 var(--font-sans-brand)", color: "#374151" }}>
           Most hiring problems are actually positioning problems in disguise.
         </p>
       </div>
@@ -553,8 +510,8 @@ function EngageScene() {
             ...card, boxShadow: "none", padding: "11px 13px",
             border: `1px solid ${i === 0 ? "rgba(10,102,194,0.35)" : "rgba(15,20,26,0.08)"}`, ...d(900 + i * 220),
           }}>
-            <span style={{ ...chip(true), fontWeight: 600, fontSize: 10, padding: "4px 8px" }}>{r.tone}</span>
-            <p style={{ margin: "9px 0 0", font: "400 12.5px/1.45 var(--font-sans-brand)", color: "#374151" }}>{r.t}</p>
+            <span style={{ ...chip(true), fontWeight: 600, fontSize: 13, padding: "4px 8px" }}>{r.tone}</span>
+            <p style={{ margin: "9px 0 0", font: "400 13px/1.45 var(--font-sans-brand)", color: "#374151" }}>{r.t}</p>
           </div>
         ))}
       </div>
@@ -570,7 +527,7 @@ function CompoundScene() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <span>
             <span style={{ display: "block", font: "700 14px/1.2 var(--font-sans-brand)", color: V2.ink }}>Profile reach</span>
-            <span style={{ display: "block", marginTop: 3, font: "400 11.5px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Last 8 weeks · sample</span>
+            <span style={{ display: "block", marginTop: 3, font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>Last 8 weeks · sample</span>
           </span>
           <span className="reel-pop" style={{ ...chip(true), fontWeight: 600, ...d(1100) }}>Every week, posted</span>
         </div>
@@ -586,7 +543,7 @@ function CompoundScene() {
         <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
           {[["Posts", "24"], ["Comments", "86"], ["Inbound DMs", "7"]].map(([k, v], i) => (
             <div key={k} className="reel-in" style={{ background: "#F6F9FC", borderRadius: 10, padding: "9px 10px", ...d(800 + i * 110) }}>
-              <span style={{ display: "block", ...label, fontSize: 9.5 }}>{k}</span>
+              <span style={{ display: "block", ...label, fontSize: 13 }}>{k}</span>
               <span style={{ display: "block", marginTop: 6, font: "700 16px/1 var(--font-sans-brand)", color: V2.ink }}>{v}</span>
             </div>
           ))}
@@ -616,13 +573,13 @@ function StackedStep({ step }) {
           <Icon size={18} />
         </span>
         <span>
-          <span style={{ display: "block", font: "600 11px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
+          <span style={{ display: "block", font: "600 13px/1 var(--font-sans-brand)", color: V2.blue, letterSpacing: ".12em" }}>
             STEP {step.n} · {step.meta}
           </span>
           <span style={{ display: "block", marginTop: 7, font: "700 17px/1.25 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.02em" }}>
             {step.title}
           </span>
-          <span style={{ display: "block", marginTop: 6, font: "400 14px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
+          <span style={{ display: "block", marginTop: 6, font: "400 15px/1.55 var(--font-sans-brand)", color: "#525B66" }}>
             {step.desc}
           </span>
         </span>
@@ -630,15 +587,20 @@ function StackedStep({ step }) {
       <div
         style={{
           position: "relative",
-          height: 320,
+          aspectRatio: SHOT_ASPECT,
           borderTop: "1px solid rgba(15,20,26,0.06)",
           background: "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
         }}
       >
         {seen && (
-          <div style={{ position: "absolute", inset: 0 }}>
-            <StepVisual step={step} />
-          </div>
+          <img
+            src={step.shot}
+            alt={`${step.title} in LinkAssist`}
+            width="1600"
+            height="900"
+            loading="lazy"
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%" }}
+          />
         )}
       </div>
     </li>

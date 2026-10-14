@@ -96,10 +96,11 @@ function CostReceipt() {
   const [printed, setPrinted] = useState(false);
   const r = COST.receipt;
 
-  // Print only once the reader has settled on the receipt, not while scrolling past it.
+  // Print once the reader settles on it; touch readers scroll past, so print at once for them.
   useEffect(() => {
     if (printed || !inView) return;
-    const t = setTimeout(() => setPrinted(true), PRINT_DWELL_MS);
+    const touch = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+    const t = setTimeout(() => setPrinted(true), touch ? 0 : PRINT_DWELL_MS);
     return () => clearTimeout(t);
   }, [inView, printed]);
   const rule = <div style={{ margin: "18px 0", borderTop: "1.5px dashed #CBD2D9" }} />;
@@ -121,14 +122,14 @@ function CostReceipt() {
             style={{ position: "relative", background: "#fff", padding: "30px 26px 44px" }}
           >
             <div style={{ textAlign: "center", font: `700 14px/1.3 ${MONO}`, letterSpacing: ".3em", color: V2.ink }}>RECEIPT</div>
-            <div style={{ marginTop: 6, textAlign: "center", font: `400 12px/1.4 ${MONO}`, color: "#8B95A1" }}>{r.period}</div>
+            <div style={{ marginTop: 6, textAlign: "center", font: `400 13px/1.4 ${MONO}`, color: "#5C6670" }}>{r.period}</div>
             {rule}
             <div style={{ display: "grid", gap: 14 }}>
               {COST.cards.map((c, i) => (
                 <div key={c.t} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "3px 16px" }}>
                   <span style={{ font: `600 13.5px/1.35 ${MONO}`, color: V2.ink }}>{c.t}</span>
                   <span style={{ font: `700 13.5px/1.35 ${MONO}`, color: "#DC2626", textAlign: "right" }}>&minus;{r.charges[i]}</span>
-                  <span style={{ gridColumn: "1 / -1", font: `400 11.5px/1.5 ${MONO}`, color: "#8B95A1" }}>{c.d}</span>
+                  <span style={{ gridColumn: "1 / -1", font: `400 13px/1.5 ${MONO}`, color: "#5C6670" }}>{c.d}</span>
                 </div>
               ))}
             </div>
@@ -138,8 +139,8 @@ function CostReceipt() {
               <span style={{ textAlign: "right" }}>{r.total}</span>
             </div>
             {rule}
-            <p style={{ margin: 0, textAlign: "center", font: `400 12px/1.6 ${MONO}`, color: "#5C6670", textWrap: "pretty" }}>{COST.footnote}</p>
-            <p style={{ margin: "12px 0 0", textAlign: "center", font: `700 12px/1.4 ${MONO}`, color: "#DC2626" }}>{r.renews}</p>
+            <p style={{ margin: 0, textAlign: "center", font: `400 13px/1.6 ${MONO}`, color: "#5C6670", textWrap: "pretty" }}>{COST.footnote}</p>
+            <p style={{ margin: "12px 0 0", textAlign: "center", font: `700 13px/1.4 ${MONO}`, color: "#DC2626" }}>{r.renews}</p>
             <div aria-hidden className="cost-barcode" />
 
             <motion.div
@@ -336,18 +337,18 @@ function WorkflowLoopTrack({ steps, end }) {
         {/* Top Status Bar */}
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/70">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/70 text-rose-700 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/70 text-rose-700 text-[13px] font-semibold">
               <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
               The Inconsistent Founder Loop
             </span>
-            <span className="hidden sm:inline text-xs text-slate-400">·</span>
-            <span className="hidden sm:inline text-xs font-medium text-slate-500">
+            <span className="hidden sm:inline text-[13px] text-slate-400">·</span>
+            <span className="hidden sm:inline text-[13px] font-medium text-slate-500">
               8 friction steps without a system
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-3 text-xs font-medium text-slate-600 bg-white/85 border border-slate-200/60 rounded-xl px-3.5 py-1.5 shadow-sm">
-            <span>Output: <strong className="text-rose-600 font-semibold">0 Posts</strong></span>
+          <div className="inline-flex items-center gap-3 text-[13px] font-medium text-slate-600 bg-white/85 border border-slate-200/60 rounded-xl px-3.5 py-1.5 shadow-sm">
+            <span>Output: <strong className="text-rose-700 font-semibold">0 Posts</strong></span>
           </div>
         </div>
 
@@ -374,7 +375,7 @@ function WorkflowLoopTrack({ steps, end }) {
           </svg>
         )}
 
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-x-7 md:gap-y-10">
+        <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-x-7 md:gap-y-10">
           {steps.map((title, idx) => {
             const detail = LOOP_STEP_DETAILS[idx] || {};
             const Icon = detail.icon || HiQuestionMarkCircle;
@@ -408,7 +409,7 @@ function WorkflowLoopTrack({ steps, end }) {
                     </div>
 
                     <span className={cn(
-                      "text-[11px] font-bold font-mono tracking-wider transition-colors duration-300",
+                      "text-[13px] font-bold font-mono tracking-wider transition-colors duration-300",
                       isHovered ? "text-[#0066B2]" : passed ? "text-[#0066B2]/45" : "text-slate-400",
                     )}>
                       0{idx + 1}
@@ -421,7 +422,7 @@ function WorkflowLoopTrack({ steps, end }) {
                   </h4>
 
                   {/* Micro Description */}
-                  <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+                  <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
                     {detail.desc}
                   </p>
                 </div>
@@ -429,7 +430,7 @@ function WorkflowLoopTrack({ steps, end }) {
                 {/* Bottom Inset Tag Badge */}
                 <div className="mt-4 pt-2 border-t border-slate-100">
                   <div className="inline-flex rounded-lg bg-slate-100/80 p-0.5">
-                    <span className="text-[10.5px] font-medium text-slate-600 rounded-md bg-white/90 px-2 py-0.5 shadow-[inset_0_-1px_0px_rgba(0,0,0,0.02),inset_0px_1px_0px_rgba(255,255,255,1),0_1px_2px_rgba(0,0,0,0.04)]">
+                    <span className="text-[13px] font-medium text-slate-600 rounded-md bg-white/90 px-2 py-0.5 shadow-[inset_0_-1px_0px_rgba(0,0,0,0.02),inset_0px_1px_0px_rgba(255,255,255,1),0_1px_2px_rgba(0,0,0,0.04)]">
                       {detail.tag}
                     </span>
                   </div>
@@ -459,18 +460,18 @@ function WorkflowLoopTrack({ steps, end }) {
                   <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                     {end}
                   </h3>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-100/80 text-rose-700 text-[11px] font-semibold">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-100/80 text-rose-700 text-[13px] font-semibold">
                     The Daily Bottleneck
                   </span>
                 </div>
-                <p className="mt-1 text-sm sm:text-[14.5px] text-slate-600 leading-normal">
+                <p className="mt-1 text-[15px] sm:text-[14.5px] text-slate-600 leading-normal">
                   Another day slips by without building pipeline or compounding credibility.
                 </p>
               </div>
             </div>
 
             <div className={cn(
-              "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border shadow-sm text-xs sm:text-sm font-semibold shrink-0 self-start lg:self-center transition-colors duration-300",
+              "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border shadow-sm text-[13px] sm:text-[15px] font-semibold shrink-0 self-start lg:self-center transition-colors duration-300",
               flow === 9 ? "bg-[#0066B2] border-[#0066B2] text-white" : "bg-white border-slate-200/90 text-[#0066B2]",
             )}>
               <Repeat2 size={16} className="shrink-0" />
@@ -479,7 +480,7 @@ function WorkflowLoopTrack({ steps, end }) {
           </div>
 
           {/* 3 Diagnosis Takeaway Chips */}
-          <div className="mt-5 pt-4 border-t border-rose-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-600">
+          <div className="mt-5 pt-4 border-t border-rose-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[13px] text-slate-600">
             <div className="flex items-center gap-2 bg-white/75 rounded-lg px-3 py-1.5 border border-slate-200/50">
               <span className="text-rose-500 font-bold">✕</span>
               <span>Relying on motivation instead of process</span>
@@ -595,7 +596,7 @@ export function AlternativeRow({ item, index, openIndex, onToggle, Icon }) {
           <motion.span
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={SPRING_ACCORDION}
-            style={{ flexShrink: 0, color: isOpen ? V2.coral : "#8B95A1", display: "inline-flex" }}
+            style={{ flexShrink: 0, color: isOpen ? V2.coral : "#5C6670", display: "inline-flex" }}
           >
             <ChevDown width={18} height={18} />
           </motion.span>
@@ -708,7 +709,7 @@ export function ProductV2() {
               padding: "4px 10px",
               borderRadius: 9999,
               background: "rgba(255,255,255,0.12)",
-              font: "600 11px/1 var(--font-sans-brand)",
+              font: "600 13px/1 var(--font-sans-brand)",
               color: "#8ED0FF",
               letterSpacing: ".04em",
             }}
@@ -771,8 +772,8 @@ export function ProductV2() {
                 <div className="hidden sm:flex items-center gap-2">
                   <span
                     style={{
-                      font: "500 11.5px/1 var(--font-sans-brand)",
-                      color: isSelected ? V2.blue : "#9CA3AF",
+                      font: "500 13px/1 var(--font-sans-brand)",
+                      color: isSelected ? V2.blue : "#4B5563",
                       padding: "4px 8px",
                       borderRadius: 6,
                       background: isSelected ? "rgba(0,102,178,0.08)" : "rgba(15,20,26,0.04)",
@@ -869,7 +870,7 @@ export function CompareRowsV2() {
             padding: "16px 26px",
             background: "rgba(15,20,26,0.03)",
             borderBottom: `1px solid ${HAIRLINE}`,
-            font: "600 12px/1 var(--font-sans-brand)",
+            font: "600 13px/1 var(--font-sans-brand)",
             color: "#6B7280",
             letterSpacing: ".08em",
             textTransform: "uppercase",
@@ -911,7 +912,7 @@ export function CompareRowsV2() {
                     color: "#fff",
                     borderRadius: 6,
                     padding: "3px 8px",
-                    font: "600 10px/1 var(--font-sans-brand)",
+                    font: "600 13px/1 var(--font-sans-brand)",
                     letterSpacing: ".05em",
                     textTransform: "uppercase",
                   }}
@@ -943,7 +944,7 @@ export function CompareRowsV2() {
                     borderRadius: 9999,
                     background: "rgba(0,102,178,0.12)",
                     color: V2.blue,
-                    font: "600 12px/1 var(--font-sans-brand)",
+                    font: "600 13px/1 var(--font-sans-brand)",
                   }}
                 >
                   <Check size={12} strokeWidth={3} />
@@ -958,8 +959,8 @@ export function CompareRowsV2() {
                     padding: "4px 10px",
                     borderRadius: 9999,
                     background: "rgba(15,20,26,0.05)",
-                    color: "#9CA3AF",
-                    font: "500 12px/1 var(--font-sans-brand)",
+                    color: "#4B5563",
+                    font: "500 13px/1 var(--font-sans-brand)",
                   }}
                 >
                   <X size={12} strokeWidth={2} />
@@ -1010,8 +1011,8 @@ export function CompareRowsV2() {
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  font: "400 14px/1.4 var(--font-sans-brand)",
-                  color: "#9CA3AF",
+                  font: "400 15px/1.4 var(--font-sans-brand)",
+                  color: "#4B5563",
                 }}
               >
                 <X size={14} className="text-gray-400" />
@@ -1144,8 +1145,8 @@ export function OutcomesV2() {
               <span
                 style={{
                   flexShrink: 0,
-                  font: "600 11px/1 var(--font-sans-brand)",
-                  color: "#9CA3AF",
+                  font: "600 13px/1 var(--font-sans-brand)",
+                  color: "#4B5563",
                   letterSpacing: ".05em",
                   padding: "4px 8px",
                   borderRadius: 6,
@@ -1252,7 +1253,7 @@ export function ChipRowV2({ chips, end }) {
             border: `1px solid ${HAIRLINE}`,
             borderRadius: 9999,
             padding: "10px 18px",
-            font: "500 14px/1.2 var(--font-sans-brand)",
+            font: "500 15px/1.2 var(--font-sans-brand)",
             color: "#374151",
             boxShadow: "0 2px 6px rgba(15,20,26,0.03)",
             display: "inline-flex",
@@ -1405,7 +1406,7 @@ export function AudienceV2() {
           <div className="hidden lg:block" />
           <motion.div data-node="root" {...grow(0)} className="relative z-10 lg:justify-self-center rounded-2xl px-5 py-4 text-white" style={{ background: V2.blueGrad, boxShadow: "0 18px 36px -18px rgba(0,102,178,0.6)" }}>
             <div style={{ font: "700 16px/1.25 var(--font-sans-brand)" }}>{AUDIENCE.root}</div>
-            <div style={{ marginTop: 4, font: "400 12.5px/1.3 var(--font-sans-brand)", opacity: 0.8 }}>{AUDIENCE.rootSub}</div>
+            <div style={{ marginTop: 4, font: "400 13px/1.3 var(--font-sans-brand)", opacity: 0.8 }}>{AUDIENCE.rootSub}</div>
           </motion.div>
           <motion.div data-node="extra" {...grow(0.55)} className="relative z-10 ml-10 lg:ml-0 lg:justify-self-start w-fit rounded-full border border-dashed border-[#0066B2]/40 bg-white px-4 py-2 text-[13px] font-semibold text-[#0066B2]">
             + {AUDIENCE.catchAll}
@@ -1428,7 +1429,7 @@ export function AudienceV2() {
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="font-semibold text-slate-900" style={{ fontSize: 15 }}>{g.name}</span>
-                  <span className="ml-auto text-[11px] font-medium text-slate-400">{g.industries.length}</span>
+                  <span className="ml-auto text-[13px] font-medium text-slate-400">{g.industries.length}</span>
                 </motion.div>
                 <div className="mt-3 ml-12 grid gap-2.5">
                   {LEAVES.map((l, i) => l.group === gi && (
@@ -1446,7 +1447,7 @@ export function AudienceV2() {
                       <l.icon className={cn("h-4 w-4 shrink-0", l.iconColor)} />
                       <span>
                         <span className="block text-[13.5px] font-semibold leading-tight text-slate-900">{l.name}</span>
-                        <span className="block text-[11px] leading-tight text-slate-500 mt-0.5">{l.tag}</span>
+                        <span className="block text-[13px] leading-tight text-slate-500 mt-0.5">{l.tag}</span>
                       </span>
                     </motion.div>
                   ))}

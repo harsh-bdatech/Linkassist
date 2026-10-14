@@ -4,6 +4,34 @@
 import React from 'react';
 import { V2 } from './Tokens';
 
+const AVATAR_BG = ["#DCEBFA", "#FCE4DE", "#E3F3E6", "#F3E8FB", "#FFF1D6", "#E0F4F7"];
+const AVATAR_SKIN = ["#F4CBA6", "#D9A277", "#B9794F", "#8D5B3B"];
+const AVATAR_HAIR = ["#2B2420", "#5A3B2A", "#1F2A44", "#7A5230"];
+const AVATAR_SHIRT = ["#0066B2", "#1F8A70", "#C2410C", "#5B21B6", "#374151", "#B91C1C"];
+
+// Deterministic head-and-shoulders illustration, so a fictional poster still reads as a person.
+function IllustratedAvatar({ name, size = 38 }) {
+  const h = [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const pick = (list, k) => list[(Math.imul(h ^ k, 2654435761) >>> 8) % list.length];
+  const bg = pick(AVATAR_BG, 1);
+  const skin = pick(AVATAR_SKIN, 2);
+  const hair = pick(AVATAR_HAIR, 3);
+  const shirt = pick(AVATAR_SHIRT, 4);
+  const style = pick([0, 1, 2, 3], 5);
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 38 38"
+      style={{ borderRadius: 9999, flexShrink: 0, border: "1px solid rgba(15,20,26,0.06)" }}>
+      <circle cx="19" cy="19" r="19" fill={bg} />
+      {style === 1 && <ellipse cx="19" cy="18" rx="9.5" ry="11" fill={hair} />}
+      <path d="M5 38c1-8 6-11 14-11s13 3 14 11z" fill={shirt} />
+      <circle cx="19" cy="16" r="7" fill={skin} />
+      {style === 0 && <path d="M12 15c0-6 14-6 14 0v-1c-1-4-4-5-7-5s-6 1-7 5z" fill={hair} />}
+      {style === 2 && <path d="M12 16c0-7 14-7 14 0-2-3-4-4-7-4s-5 1-7 4z" fill={hair} />}
+      {style === 3 && (<><path d="M12 15c0-6 14-6 14 0-1-4-4-5-7-5s-6 1-7 5z" fill={hair} /><circle cx="19" cy="8.5" r="3" fill={hair} /></>)}
+    </svg>
+  );
+}
+
 export default function MiniPost({
   name = "Ambesh Tiwari",
   role = "Founder, CEO at BDA Technologies",
@@ -16,14 +44,6 @@ export default function MiniPost({
   pinned = false,
   width = 340,
 }) {
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-
   return (
     <div
       style={{
@@ -36,21 +56,20 @@ export default function MiniPost({
         fontFamily: "var(--font-sans-brand), system-ui, sans-serif",
       }}>
       <div style={{ padding: "12px 14px 6px", display: "flex", alignItems: "flex-start", gap: 10 }}>
-        <div aria-hidden="true"
-          style={{
-            width: 38, height: 38, borderRadius: 9999, flexShrink: 0,
-            border: "1px solid rgba(15,20,26,0.06)", background: V2.coralTint,
-            color: V2.coralPress, display: "flex", alignItems: "center", justifyContent: "center",
-            font: "700 11px/1 var(--font-sans-brand)",
-          }}>{initials}</div>
+        {avatar ? (
+          <img src={avatar} alt="" width="38" height="38" loading="lazy"
+            style={{ width: 38, height: 38, borderRadius: 9999, flexShrink: 0, objectFit: "cover", border: "1px solid rgba(15,20,26,0.06)" }} />
+        ) : (
+          <IllustratedAvatar name={name} />
+        )}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ font: "600 13.5px/1.2 var(--font-sans-brand)", color: V2.ink }}>{name}</span>
-            <span style={{ font: "400 12px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>· 1st</span>
+            <span style={{ font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1" }}>· 1st</span>
           </div>
-          <div style={{ font: "400 11.5px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 1 }}>{role}</div>
+          <div style={{ font: "400 13px/1.3 var(--font-sans-brand)", color: "#8B95A1", marginTop: 1 }}>{role}</div>
           <div style={{
-            font: "400 11px/1.2 var(--font-sans-brand)", color: "#8B95A1", marginTop: 2,
+            font: "400 13px/1.2 var(--font-sans-brand)", color: "#8B95A1", marginTop: 2,
             display: "flex", alignItems: "center", gap: 4
           }}>
             <span>{time}</span><span>·</span>
@@ -60,7 +79,7 @@ export default function MiniPost({
         </div>
         {pinned && (
           <span style={{
-            font: "600 10px/1 var(--font-sans-brand)", color: V2.coral, background: V2.coralTint,
+            font: "600 13px/1 var(--font-sans-brand)", color: V2.coral, background: V2.coralTint,
             padding: "4px 8px", borderRadius: 9999, letterSpacing: ".04em"
           }}>SCHEDULED</span>
         )}
@@ -76,7 +95,7 @@ export default function MiniPost({
 
       <div style={{
         padding: "8px 14px", display: "flex", alignItems: "center", justifyContent: "space-between",
-        borderTop: "1px solid rgba(15,20,26,0.06)", font: "400 11.5px/1 var(--font-sans-brand)", color: "#8B95A1"
+        borderTop: "1px solid rgba(15,20,26,0.06)", font: "400 13px/1 var(--font-sans-brand)", color: "#8B95A1"
       }}
         className="flex justify-between items-center w-full">
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
