@@ -79,7 +79,7 @@ export function ToolsHeroV2() {
 
           <p style={{ marginTop: 22, maxWidth: 580,
                        font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
-            Free, unlimited, no-signup utilities. Use them once or daily - they're
+            Free, unlimited, no-signup utilities. Use them once or daily - they&apos;re
             the same engines that ship 4.1M posts a year inside LinkAssist.
           </p>
         </div>
@@ -307,7 +307,7 @@ export function ComingSoon() {
             <p style={{ marginTop: 8, font: "400 14.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                           maxWidth: 540, textWrap: "pretty" }}>
               The next batch - voted on by the people already using them.
-              Got one you wish existed? Tell us, we'll ship it.
+              Got one you wish existed? Tell us, we&apos;ll ship it.
             </p>
           </div>
           <button

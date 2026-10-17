@@ -43,7 +43,7 @@ export function AboutHero() {
         <p style={{ marginTop: 22, maxWidth: 660,
                      font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
           We started LinkAssist after the third year of half-finished drafts and
-          "I'll post Monday" calendar blocks. One quiet assistant that plans, writes,
+          &quot;I&apos;ll post Monday&quot; calendar blocks. One quiet assistant that plans, writes,
           and ships your week - built so daily showup stops being a job.
         </p>
 
@@ -81,7 +81,7 @@ export function Manifesto() {
           <div className="lg:col-span-7">
             <p style={{ font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.012em",
                           textWrap: "pretty" }}>
-              We don't want to be a "marketing tool." We want to be the quiet line
+              We don&apos;t want to be a &quot;marketing tool.&quot; We want to be the quiet line
               between Sunday-night intent and Monday-morning shipped - for
               founders, leaders, and creators who are too good
               at their craft to spend Tuesday afternoon staring at a composer.
@@ -225,7 +225,7 @@ export function Principles() {
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <PageSectionHead
           eyebrow="The principles"
-          title={<>Four rules we won't <span style={{ color: V2.coral }}>break for growth.</span></>}
+          title={<>Four rules we won&apos;t <span style={{ color: V2.coral }}>break for growth.</span></>}
           sub="The shortest list we could agree on. Every product decision passes through it before it ships."
         />
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -152,8 +152,8 @@ export function FeaturedPost({ post }) {
                               textTransform: "uppercase" }}>Hook example #4</div>
               <p style={{ marginTop: 16, font: "500 22px/1.45 var(--font-sans-brand)", color: V2.ink,
                             letterSpacing: "-0.012em", textWrap: "pretty" }}>
-                "I closed ₹40L of pipeline from a single Wednesday post.
-                Here's the line that did the work - and the three I tried before it."
+                &quot;I closed ₹40L of pipeline from a single Wednesday post.
+                Here&apos;s the line that did the work - and the three I tried before it.&quot;
               </p>
               <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 6 }}>
                 {[
@@ -339,7 +339,7 @@ export function NewsletterCard() {
               </h3>
               <p style={{ marginTop: 12, font: "400 15.5px/1.55 var(--font-sans-brand)", color: "#525B66",
                             maxWidth: 460, textWrap: "pretty" }}>
-                Subscribe and we'll send you the three hooks that performed best
+                Subscribe and we&apos;ll send you the three hooks that performed best
                 across our network this week - plus the one we deleted.
               </p>
             </div>

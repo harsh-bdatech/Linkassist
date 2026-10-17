@@ -6,6 +6,17 @@ import { motion } from "motion/react";
 import { V2 } from "./Tokens";
 import { startFreeTrial } from "@/lib/landingCta";
 
+// FloatingScrollDock reads this flag to stay put during nav-triggered smooth scrolls.
+function markNavScrolling() {
+  window.__isNavScrolling = true;
+  if (window.__navScrollTimeout) clearTimeout(window.__navScrollTimeout);
+  window.__navScrollTimeout = setTimeout(() => {
+    window.__isNavScrolling = false;
+  }, 1000);
+}
+
+const ROUTE_SECTIONS = ["pricing", "tools", "blog"];
+
 export default function NavV2() {
   const router = useRouter();
   const pathname = usePathname();
@@ -17,7 +28,9 @@ export default function NavV2() {
     { href: "blog", label: "Blog" },
   ];
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [sectionActive, setSectionActive] = useState("");
+  const routeActive = ROUTE_SECTIONS.find((s) => pathname === `/${s}` || pathname.startsWith(`/${s}/`));
+  const active = routeActive || sectionActive;
   const [showNav, setShowNav] = useState(true);
   const lastScrollY = useRef(0);
   const showNavRef = useRef(true);
@@ -89,18 +102,7 @@ export default function NavV2() {
   }, []);
 
   useEffect(() => {
-    if (pathname === "/pricing") {
-      setActive("pricing");
-      return;
-    }
-    if (pathname === "/tools" || pathname.startsWith("/tools/")) {
-      setActive("tools");
-      return;
-    }
-    if (pathname === "/blog" || pathname.startsWith("/blog/")) {
-      setActive("blog");
-      return;
-    }
+    if (routeActive) return;
 
     const ids = ["features", "how-it-works"];
     const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
@@ -115,7 +117,7 @@ export default function NavV2() {
         });
 
         const activeId = ids.find((id) => intersectingMap[id]);
-        setActive(activeId || "");
+        setSectionActive(activeId || "");
       },
       {
         rootMargin: "-140px 0px -60% 0px",
@@ -125,7 +127,7 @@ export default function NavV2() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, routeActive]);
 
   const PAGES = { tools: "/tools", blog: "/blog", pricing: "/pricing" };
 
@@ -137,11 +139,7 @@ export default function NavV2() {
 
     const el = document.getElementById(href);
     if (el && typeof window !== "undefined" && window.location.pathname === "/") {
-      window.__isNavScrolling = true;
-      if (window.__navScrollTimeout) clearTimeout(window.__navScrollTimeout);
-      window.__navScrollTimeout = setTimeout(() => {
-        window.__isNavScrolling = false;
-      }, 1000);
+      markNavScrolling();
       if (window.location.hash) {
         window.history.replaceState("", document.title, window.location.pathname + window.location.search);
       }

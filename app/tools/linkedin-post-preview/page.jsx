@@ -19,10 +19,7 @@ export default function PostPreviewPage() {
 
   // Debounced analysis
   useEffect(() => {
-    if (!postText.trim()) {
-      setAnalysis(null);
-      return;
-    }
+    if (!postText.trim()) return;
 
     const timer = setTimeout(() => {
       // Client-side analysis
@@ -206,7 +203,7 @@ export default function PostPreviewPage() {
               </div>
 
               {/* Analysis */}
-              <PostAnalyzer analysis={analysis} />
+              <PostAnalyzer analysis={postText.trim() ? analysis : null} />
             </div>
 
             {/* Preview Section */}
