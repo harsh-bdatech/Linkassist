@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { V2 } from "@/components/landingpage/Tokens";
 import Image from "next/image";
@@ -8,14 +8,13 @@ import { useToast } from "@/components/ui/use-toast";
 import {
   Calendar,
   Clock,
-  Twitter,
-  Linkedin,
-  Facebook,
   Link as LinkIcon,
   Copy,
   Check,
   ArrowRight,
 } from "lucide-react";
+import { FaFacebook, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
 
 // Category is a name string in list payloads and may be an object on the enriched post.
@@ -88,7 +87,10 @@ export default function BlogPostClient({ post, relatedPosts }) {
   const catSlug = categorySlug(post.category);
   const readingTime = Math.max(1, post.readingTime || 1);
   // Heading ids are already in post.content; the TOC must link to them, never invent its own.
-  const tableOfContents = (post.headings || []).filter((h) => h.id && (h.level === 2 || h.level === 3));
+  const tableOfContents = useMemo(
+    () => (post.headings || []).filter((h) => h.id && (h.level === 2 || h.level === 3)),
+    [post.headings],
+  );
   const faqs = (post.faqs || [])
     .map((f) => ({ q: f.question || f.q, a: f.answer || f.a }))
     .filter((f) => f.q && f.a);
@@ -97,13 +99,13 @@ export default function BlogPostClient({ post, relatedPosts }) {
   const shareTargets = [
     { key: "twitter", label: "Share on X",
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(postUrl)}`,
-      icon: Twitter },
+      icon: FaXTwitter },
     { key: "linkedin", label: "Share on LinkedIn",
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`,
-      icon: Linkedin },
+      icon: FaLinkedin },
     { key: "facebook", label: "Share on Facebook",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
-      icon: Facebook },
+      icon: FaFacebook },
   ];
 
   // View ping goes through our own route so the CMS key never reaches the browser.
@@ -143,7 +145,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [tableOfContents.length]);
+  }, [tableOfContents]);
 
   const copyArticleAsMarkdown = async () => {
     let markdown = `# ${post.title}\n\n`;
