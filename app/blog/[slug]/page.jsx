@@ -5,7 +5,7 @@ import BlogPostClient from "./BlogPostClient";
 import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { SITE_URL } from "@/lib/redirect";
 
-export const revalidate = 300;
+export const revalidate = 60;
 export const dynamicParams = true;
 
 // SEO fields come from the CMS verbatim; it is the source of truth for every site it serves.
