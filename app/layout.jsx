@@ -2,8 +2,6 @@ import { Bricolage_Grotesque, Geist_Mono, Newsreader } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import MotionProvider from "@/components/MotionProvider";
 import { SITE_URL } from "@/lib/redirect";
 import { SITE_DESCRIPTION, ldJson, organizationLd, websiteLd } from "@/lib/seo";
@@ -53,8 +51,6 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd(), websiteLd()) }} />
         <MotionProvider>{children}</MotionProvider>
         <Toaster />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

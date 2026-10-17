@@ -1,7 +1,7 @@
 // components/tools/editor/EditorTextarea.jsx
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { applyBold, applyItalic, applyStrikethrough } from '@/lib/utils/textFormatting';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -11,13 +11,8 @@ export default function EditorTextarea({
     onSelectionChange
 }) {
     const textareaRef = useRef(null);
-    const [charCount, setCharCount] = useState(0);
-    const [lineCount, setLineCount] = useState(1);
-
-    useEffect(() => {
-        setCharCount(value.length);
-        setLineCount(value ? value.split('\n').length : 1);
-    }, [value]);
+    const charCount = value.length;
+    const lineCount = value ? value.split('\n').length : 1;
 
     // Expose ref logic to parent via custom event or just trust parent uses selection change
     // In a real app we might forwardRef, but here we'll keep it simple
