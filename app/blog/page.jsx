@@ -3,7 +3,7 @@ import { BLOG_AUTHOR } from "@/lib/blogAuthor";
 import { getPosts, getCategories, categoryName } from "@/lib/blog";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 const PAGE_SIZE = 12;
 

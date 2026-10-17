@@ -7,19 +7,6 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/blog/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, s-maxage=900, stale-while-revalidate=1800",
-          },
-          {
-            key: "CDN-Cache-Control",
-            value: "public, s-maxage=900",
-          },
-        ],
-      },
-      {
         source: "/about",
         headers: [
           {

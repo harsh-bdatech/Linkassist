@@ -137,8 +137,9 @@ rather than introducing new card or heading styles.
 
 1. **Missing `BLOG_API_KEY` fails quietly.** The blog renders empty and only a
    server log warns. Set it in every environment.
-2. **Blog data is ISR-cached for 5 minutes** (robots/sitemap/feeds for 1 hour);
-   a CMS edit takes that long to appear.
+2. **Blog data is ISR-cached for 1 minute** (robots/sitemap/feeds for 1 hour);
+   a CMS edit takes that long to appear. Never add a `/blog` Cache-Control in
+   `next.config.mjs`: CloudFront honours it on top of ISR and held new posts ~45 min.
 3. **`prose` classes do nothing** - see above.
 4. **CSS `filter` inherits to children.** The footer's hue-rotate sits on an
    isolated image layer, not the container - the container also holds the
