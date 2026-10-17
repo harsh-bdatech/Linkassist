@@ -84,7 +84,7 @@ async function subscribeNewsletter(formData) {
     return NextResponse.json({ status: "error", message: "Please enter a valid email address", fieldErrors: { email: "Invalid email" } }, { status: 400 });
   }
   await transporter.sendMail({
-    from: `"LinkAssist Blog" <no-reply@linkassist.ai>`,
+    from: `"LinkAssist Blog" <support@linkassist.ai>`,
     to: "support@linkassist.ai",
     replyTo: email,
     subject: `Subscribed for newsletter (blog) - ${email}`,
@@ -273,7 +273,7 @@ export async function POST(request) {
     try {
       // Send email to support team
       await transporter.sendMail({
-        from: `"LinkAssist Contact" <no-reply@linkassist.ai>`,
+        from: `"LinkAssist Contact" <support@linkassist.ai>`,
         to: "support@linkassist.ai",
         replyTo: contactData.email,
         subject: `New Contact: ${contactData.topic} - ${contactData.name}`,
@@ -293,7 +293,7 @@ Reply to: ${contactData.email}
 
       // Send confirmation email to user
       await transporter.sendMail({
-        from: `"LinkAssist" <no-reply@linkassist.ai>`,
+        from: `"LinkAssist" <support@linkassist.ai>`,
         to: contactData.email,
         replyTo: "support@linkassist.ai",
         subject: "Thank you for contacting LinkAssist",
