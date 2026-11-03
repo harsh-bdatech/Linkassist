@@ -32,6 +32,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "pub-*.r2.dev",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.linkassist.ai",
+      },
     ],
   },
 };
