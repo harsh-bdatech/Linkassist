@@ -5,6 +5,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
+import Link from "next/link";
 import { V2 } from "./Tokens";
 import {
   AlertCircle, Bot, Building2, Check, ChevDown, ChevRight,
@@ -903,7 +904,7 @@ export function CompareRowsV2() {
                   color: r.win ? V2.blue : V2.ink,
                 }}
               >
-                {r.opt}
+                {r.href ? <Link href={r.href} className="hover:underline">{r.opt}</Link> : r.opt}
               </span>
               {r.win && (
                 <span

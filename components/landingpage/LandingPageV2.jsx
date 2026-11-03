@@ -7,7 +7,7 @@ import { LogoMarquee, FeaturesV2 } from "./SectionsA";
 import { HowItWorksV2 } from "./HowItWorksV2";
 import { SchedulingDemoV2 } from "./SectionsB";
 import { BeforeAfterV2 } from "./SectionsC";
-import { TestimonialsV2, FAQV2, CTAV2, FooterV2 } from "./SectionsD";
+import { TestimonialsV2, FAQV2, AskAIV2, CTAV2, FooterV2 } from "./SectionsD";
 import {
   /* AlternativesV2, */ AudienceV2, CompareRowsV2, CostV2, DiagnosisV2, OutcomesV2, ProductV2,
 } from "./SectionsE";
@@ -92,6 +92,10 @@ export default function LandingPageV2() {
 
         <FramerScroll animation="reveal-card">
           <FAQV2 density={t.density} />
+        </FramerScroll>
+
+        <FramerScroll animation="fade-up">
+          <AskAIV2 />
         </FramerScroll>
 
         <FramerScroll animation="scale-in">

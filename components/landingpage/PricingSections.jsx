@@ -59,6 +59,7 @@ const PLANS = [
       "5 posts / month",
       "AI Post Writer",
       "AI image generation (2 / mo)",
+      "1 set of content ideas / month",
       "User DNA",
       "Publish straight to LinkedIn",
       "Chrome extension with Swipe Post",
@@ -71,7 +72,7 @@ const PLANS = [
     desc: "For professionals scaling their LinkedIn presence with campaigns and AI strategy.",
     pricing: { monthly: 249900, quarterly: 674900, yearly: 2499000 },
     cta: "Go Growth",
-    popular: false,
+    popular: true,
     trial: "7-day free trial included",
     inherits: "Free",
     features: [
@@ -94,7 +95,7 @@ const PLANS = [
     desc: "For one leader who wants LinkedIn done for them, with a dedicated account manager.",
     pricing: { monthly: 1999900, quarterly: 5399900, yearly: 19999000 },
     cta: "Go Premium",
-    popular: true,
+    popular: false,
     badge: "DONE FOR YOU",
     trial: "7-day free trial included",
     inherits: "Growth",
@@ -513,13 +514,13 @@ function PricingCard({ plan, billing, index = 0, onSelect, busy = false }) {
           }}
         >
           <div>
-            {isPopular && (
+            {(isPopular || p.badge) && (
               <span style={{
                 position: "absolute", top: 20, right: 20,
-                background: "#fff", color: V2.coral,
+                background: isPopular ? "#fff" : V2.coralTint, color: isPopular ? V2.coral : V2.coralPress,
                 padding: "5px 12px", borderRadius: 9999,
                 font: "600 10px/1 var(--font-sans-brand)", letterSpacing: ".08em",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
+                boxShadow: isPopular ? "0 2px 6px rgba(0,0,0,0.15)" : "none"
               }}>{p.badge || "MOST POPULAR"}</span>
             )}
             <div style={{
@@ -660,7 +661,7 @@ const CMP_PLANS = ["free", "growth", "premium", "enterprise"];
 const COMPARISON = [
   { group: "Content", rows: [
     { label: "AI posts per month", values: ["5", "50", "50", "Unlimited"] },
-    { label: "Content ideas (Idea Labs)", values: [false, "Unlimited", "Unlimited", "Unlimited"] },
+    { label: "Content ideas (Idea Labs)", values: ["1 set / month", "Unlimited", "Unlimited", "Unlimited"] },
     { label: "AI Post Writer", values: ["Basic", "Advanced", "Advanced", "Advanced"] },
     { label: "AI images per month", values: ["2", "30", "30", "Unlimited"] },
     { label: "Custom image avatars per month", values: [false, "10", "10", "Unlimited"] },
@@ -675,7 +676,7 @@ const COMPARISON = [
     { label: "Chrome extension with Swipe Post", values: [true, true, true, true] },
     { label: "ChatGPT, Claude and Cursor (MCP)", values: [false, true, true, true] },
     { label: "Analytics", values: [false, "Full", "Full", "Multi-profile"] },
-    { label: "Company page publishing", values: [false, "1 page", "1 page", "Unlimited"] },
+    { label: "Company page publishing", values: [false, "4 pages", "4 pages", "Unlimited"] },
   ]},
   { group: "Service", rows: [
     { label: "Free trial", values: [false, "7 days", "7 days", "Custom onboarding"] },
@@ -706,7 +707,7 @@ export function PlanComparison({ plans: livePlans = {} }) {
     if (id === "enterprise") return { id, name: ENTERPRISE.name, price: "Custom", cta: ENTERPRISE.cta, onClick: () => router.push("/contact") };
     const p = byId[id];
     return { id, name: p.name, price: p.free ? "₹0" : monthlyEquivalent(p, "monthly"), per: p.free ? "" : "/mo", popular: p.popular,
-             cta: p.cta, onClick: () => handleSelect(p), busy: redirecting === p.id };
+             badge: p.badge, cta: p.cta, onClick: () => handleSelect(p), busy: redirecting === p.id };
   });
   const cell = { padding: "14px 16px", font: "400 14px/1.4 var(--font-sans-brand)", color: V2.ink, textAlign: "center",
                  borderTop: "1px solid rgba(15,20,26,0.07)", whiteSpace: "nowrap" };
@@ -741,9 +742,9 @@ export function PlanComparison({ plans: livePlans = {} }) {
                   <th key={c.id} scope="col" style={{ ...cell, borderTop: 0, padding: "22px 16px 18px", verticalAlign: "bottom",
                                                       background: c.popular ? "#F5FAFF" : "#fff" }}>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                      {c.popular && (
+                      {(c.popular || c.badge) && (
                         <span style={{ font: "600 10.5px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".12em", textTransform: "uppercase" }}>
-                          Done for you
+                          {c.badge || "Most popular"}
                         </span>
                       )}
                       <span style={{ font: "700 16px/1 var(--font-sans-brand)", color: V2.ink }}>{c.name}</span>
