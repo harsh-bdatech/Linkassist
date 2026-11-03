@@ -676,7 +676,7 @@ const COMPARISON = [
     { label: "Chrome extension with Swipe Post", values: [true, true, true, true] },
     { label: "ChatGPT, Claude and Cursor (MCP)", values: [false, true, true, true] },
     { label: "Analytics", values: [false, "Full", "Full", "Multi-profile"] },
-    { label: "Company page publishing", values: [false, "1 page", "1 page", "Unlimited"] },
+    { label: "Company page publishing", values: [false, "4 pages", "4 pages", "Unlimited"] },
   ]},
   { group: "Service", rows: [
     { label: "Free trial", values: [false, "7 days", "7 days", "Custom onboarding"] },

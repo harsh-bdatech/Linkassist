@@ -5,14 +5,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Link from 'next/link';
-import { V2 } from './Tokens';
+import { V2, Accent } from './Tokens';
 import { Linkedin, Mail } from './Icons';
 import { SectionHead, RevealWords, ShineButton } from './SectionsA';
 import FramerScroll from './FramerScroll';
 import { ShootingStars } from './ShootingStars';
 import { StarsBackground } from './StarsBackground';
 import { startFreeTrial } from "@/lib/landingCta";
-import { FAQ, FAQ_SECTION, FINAL_CTA, FOOTER_TAGLINE, TESTIMONIALS } from "@/lib/landingCopy";
+import { SiAnthropic, SiGooglegemini, SiPerplexity } from 'react-icons/si';
+import { RiOpenaiFill } from 'react-icons/ri';
+import { ASK_AI, FAQ, FAQ_SECTION, FINAL_CTA, FOOTER_TAGLINE, TESTIMONIALS } from "@/lib/landingCopy";
 
 
 const TESTI = [
@@ -248,8 +250,53 @@ export function FAQV2({ density }) {
   );
 }
 
+const ASK_AI_ICONS = { Claude: SiAnthropic, ChatGPT: RiOpenaiFill, Gemini: SiGooglegemini, Perplexity: SiPerplexity };
+
+export function AskAIV2() {
+  return (
+    <section style={{ background: V2.cream }} className="px-4 sm:px-6 lg:px-10 pb-10 md:pb-16">
+      <div className="max-w-[1240px] mx-auto text-center" style={{
+        position: "relative", overflow: "hidden", borderRadius: 22, color: "#fff",
+        padding: "clamp(40px, 7vw, 72px) 24px",
+        background: `radial-gradient(70% 90% at 50% 120%, rgba(100,195,255,0.45), transparent 70%), ${V2.ink}`,
+      }}>
+        <h2 style={{
+          font: "800 clamp(1.75rem, 4.5vw, 3.25rem)/1.05 var(--font-sans-brand)",
+          letterSpacing: "-0.035em", textWrap: "balance",
+        }}>
+          {ASK_AI.title} <Accent color="#8ED0FF">{ASK_AI.titleAccent}</Accent>
+        </h2>
+        <p style={{
+          margin: "18px auto 0", maxWidth: 560,
+          font: "400 16.5px/1.6 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)",
+        }}>
+          {ASK_AI.lead}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {ASK_AI.providers.map(({ name, href }) => {
+            const Icon = ASK_AI_ICONS[name];
+            return (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                className="demo-ghost-btn"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 10, color: "#fff",
+                  padding: "14px 22px", borderRadius: 14, border: "1px solid rgba(255,255,255,0.22)",
+                  background: "rgba(255,255,255,0.08)", font: "500 15px/1 var(--font-sans-brand)",
+                }}>
+                <Icon size={20} aria-hidden />
+                Ask {name}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // CTA - warm blue→coral gradient + scrolling tape underneath
-export function CTAV2() {
+export function CTAV2({ copy }) {
+  const c = { ...FINAL_CTA, ...copy };
   return (
     <section id="cta" style={{ position: "relative", overflow: "hidden", background: V2.coral, color: "#fff" }}>
       <StarsBackground starDensity={0.0002} />
@@ -269,31 +316,31 @@ export function CTAV2() {
             width: 6, height: 6, borderRadius: 9999, background: "#fff",
             boxShadow: `0 0 0 4px rgba(255,255,255,0.3)`
           }} />
-          {FINAL_CTA.eyebrow}
+          {c.eyebrow}
         </div>
 
         <h2 style={{
           marginTop: 22, font: "800 clamp(1.85rem, 5vw, 3.75rem)/1 var(--font-sans-brand)",
           letterSpacing: "-0.035em", textWrap: "balance"
         }}>
-          {FINAL_CTA.title}<br />
-          <span style={{ color: "#8ED0FF" }}>{FINAL_CTA.titleAccent}</span>
+          {c.title}{c.titleAccent && <><br />
+          <span style={{ color: "#8ED0FF" }}>{c.titleAccent}</span></>}
         </h2>
         <p style={{
           marginTop: 18, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
           font: "400 16.5px/1.6 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
         }}>
-          {FINAL_CTA.lead}
+          {c.lead}
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md mx-auto">
           <ShineButton
             tone="onDark"
-            onClick={() => startFreeTrial("CTA Section", FINAL_CTA.cta)}
+            onClick={() => startFreeTrial("CTA Section", c.cta)}
             className="w-full sm:w-auto text-center flex justify-center"
             style={{ border: "1px solid rgba(255, 255, 255, 0.4)" }}
           >
-            {FINAL_CTA.cta}
+            {c.cta}
           </ShineButton>
           <Link
             href="/book-a-demo"
@@ -313,7 +360,7 @@ export function CTAV2() {
           marginTop: 26, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20,
           font: "400 13px/1.4 var(--font-sans-brand)", color: "rgba(255,255,255,0.72)"
         }}>
-          {FINAL_CTA.reassure.map((t) => (
+          {c.reassure.map((t) => (
             <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ED0FF"
                 strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -364,7 +411,18 @@ export function FooterV2() {
         { l: "Features", h: "/#features" },
         { l: "Pricing", h: "/pricing" },
         { l: "Integrations", h: "/integrations" },
+        { l: "AI post writer", h: "/ai-linkedin-post-writer" },
+        { l: "ChatGPT & Claude (MCP)", h: "/mcp" },
+        { l: "Enterprise", h: "/enterprise" },
         { l: "Changelog", h: "/changelog" },
+      ]
+    },
+    {
+      title: "Compare", links: [
+        { l: "Taplio alternative", h: "/taplio-alternative" },
+        { l: "Compare LinkedIn tools", h: "/compare" },
+        { l: "Ghostwriter cost in India", h: "/linkedin-ghostwriter-cost-india" },
+        { l: "Is LinkedIn AI safe?", h: "/safe-linkedin-ai" },
       ]
     },
     {
@@ -397,7 +455,7 @@ export function FooterV2() {
     <footer className="new_footer_area" style={{ background: "#fbfbfd", color: V2.ink, position: "relative", overflow: "hidden" }}>
       <div className="new_footer_top" style={{ padding: "80px 0px 270px", position: "relative", overflowX: "hidden" }}>
         <div className="max-w-[1240px] mx-auto px-6 lg:px-10 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-10">
+          <div className="grid grid-cols-2 md:grid-cols-7 gap-10">
             <div className="col-span-2">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <img

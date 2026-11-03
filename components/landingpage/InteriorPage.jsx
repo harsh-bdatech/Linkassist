@@ -15,6 +15,7 @@ export function InteriorPage({
   children,
   wide = true,
   cta = true,
+  ctaCopy,
 }) {
   return (
     <MarketingShell label={label}>
@@ -27,7 +28,7 @@ export function InteriorPage({
           {children}
         </div>
       </section>
-      {cta && <CTAV2 />}
+      {cta && <CTAV2 copy={ctaCopy} />}
     </MarketingShell>
   );
 }
@@ -140,5 +141,75 @@ export function LegalTable({ head, rows }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** Visible Q&A that backs a page's FAQPage JSON-LD; the two must say the same thing. */
+export function FaqPanel({ items, title = "Common questions" }) {
+  return (
+    <WhitePanel>
+      <h2 style={{ font: "700 20px/1.3 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em" }}>{title}</h2>
+      <div style={{ marginTop: 14, display: "grid", gap: 18 }}>
+        {items.map(({ q, a }) => (
+          <div key={q}>
+            <h3 style={{ font: "600 15.5px/1.4 var(--font-sans-brand)", color: V2.ink }}>{q}</h3>
+            <p style={{ ...LEGAL_TEXT, marginTop: 6 }}>{a}</p>
+          </div>
+        ))}
+      </div>
+    </WhitePanel>
+  );
+}
+
+/** The short-answer card at the top of a page: the paragraph we want lifted into snippets. */
+export function AnswerBox({ title, children }) {
+  return (
+    <WhitePanel>
+      <h2 style={{ font: "700 20px/1.3 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em" }}>{title}</h2>
+      <p style={{ ...LEGAL_TEXT, marginTop: 10, fontSize: 16 }}>{children}</p>
+    </WhitePanel>
+  );
+}
+
+export function CodeBlock({ children }) {
+  return (
+    <pre style={{ margin: 0, padding: "14px 16px", borderRadius: 12, background: V2.ink, color: "#E6EDF5", overflowX: "auto", font: "400 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace" }}>
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+/** Internal hrefs route client-side; external ones open in a new tab and pass no ranking. */
+export function TextLink({ href, children }) {
+  const style = { color: V2.coral, textDecoration: "underline", textUnderlineOffset: 3 };
+  if (href.startsWith("/")) return <Link href={href} style={style}>{children}</Link>;
+  return <a href={href} target="_blank" rel="nofollow noopener noreferrer" style={style}>{children}</a>;
+}
+
+export function CtaRow({ trial = "Start free for 7 days", href = "/pricing", label = "See pricing" }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <TrialButton>{trial}</TrialButton>
+      {href && <PillLink href={href}>{label}</PillLink>}
+    </div>
+  );
+}
+
+/** Testimonials quoted exactly as they appear on the home page. */
+export function QuotePanel({ title, quotes }) {
+  return (
+    <WhitePanel>
+      <h2 style={{ font: "700 20px/1.3 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em" }}>{title}</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4" style={{ marginTop: 16 }}>
+        {quotes.map(([text, name, role]) => (
+          <figure key={name} style={{ margin: 0, padding: 18, borderRadius: 16, background: V2.coralBg, border: "1px solid rgba(15,20,26,0.06)" }}>
+            <blockquote style={{ margin: 0, font: "500 15px/1.55 var(--font-sans-brand)", color: V2.ink }}>&ldquo;{text}&rdquo;</blockquote>
+            <figcaption style={{ marginTop: 10, font: "400 13px/1.4 var(--font-sans-brand)", color: "#525B66" }}>
+              <strong style={{ color: V2.ink }}>{name}</strong>, {role}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </WhitePanel>
   );
 }
