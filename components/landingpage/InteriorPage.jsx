@@ -183,6 +183,7 @@ export function CodeBlock({ children }) {
 export function TextLink({ href, children }) {
   const style = { color: V2.coral, textDecoration: "underline", textUnderlineOffset: 3 };
   if (href.startsWith("/")) return <Link href={href} style={style}>{children}</Link>;
+  if (!href.startsWith("http")) return <a href={href} style={style}>{children}</a>;
   return <a href={href} target="_blank" rel="nofollow noopener noreferrer" style={style}>{children}</a>;
 }
 
