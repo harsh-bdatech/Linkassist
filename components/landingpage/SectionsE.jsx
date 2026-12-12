@@ -46,7 +46,7 @@ const HAIRLINE = "rgba(15,20,26,0.08)";
 // Shared shell so every new section bands and pads identically across the page.
 function Band({ children, background = "#fff", id, className = "" }) {
   return (
-    <section id={id} className={`py-10 md:py-16 scroll-mt-24 lg:scroll-mt-32 ${className}`} style={{ background }}>
+    <section id={id} className={`la-sec scroll-mt-24 lg:scroll-mt-32 ${className}`} style={{ background }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">{children}</div>
     </section>
   );
@@ -316,7 +316,7 @@ function WorkflowLoopTrack({ steps, end }) {
   }, [flow, running]);
 
   const trace = paths && (
-    flow >= 1 && flow <= 7 ? { d: paths.links[flow - 1], color: "#0066B2", dur: 0.4 }
+    flow >= 1 && flow <= 7 ? { d: paths.links[flow - 1], color: "#0A66C2", dur: 0.4 }
       : flow === 8 ? { d: paths.toEnd, color: "#F43F5E", dur: 0.4 }
         : flow === 9 ? { d: paths.back, color: "#F43F5E", dur: 1.1 } : null
   );
@@ -324,7 +324,7 @@ function WorkflowLoopTrack({ steps, end }) {
   return (
     <div className="max-w-[1060px] mx-auto mt-10 md:mt-14">
       {/* Visual loop wrapper with rich depth */}
-      <div className="rounded-3xl border border-slate-200/90 bg-[#F8FBFF] p-6 sm:p-8 md:p-10 shadow-[0_24px_54px_-20px_rgba(0,102,178,0.08)] relative overflow-hidden">
+      <div className="rounded-3xl border border-slate-200/90 bg-[#F8FBFF] p-6 sm:p-8 md:p-10 shadow-[0_24px_54px_-20px_rgba(10,102,194,0.08)] relative overflow-hidden">
         {/* Ambient background glow accents */}
         <div
           aria-hidden
@@ -396,7 +396,7 @@ function WorkflowLoopTrack({ steps, end }) {
                   "relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-300",
                   "bg-white border shadow-sm",
                   isHovered
-                    ? "border-[#0066B2]/40 shadow-[0_12px_30px_rgba(0,102,178,0.12)] -translate-y-0.5"
+                    ? "border-[#0A66C2]/40 shadow-[0_12px_30px_rgba(10,102,194,0.12)] -translate-y-0.5"
                     : "border-slate-200/80 hover:border-slate-300"
                 )}
               >
@@ -405,13 +405,13 @@ function WorkflowLoopTrack({ steps, end }) {
                   <div className="flex items-center justify-between mb-3.5">
                     <div className="size-fit rounded-xl bg-slate-100/90 p-0.5">
                       <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0.02),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_6px_0_rgba(0,0,0,0.07),0_2px_4px_0_rgba(0,0,0,0.05)]">
-                        <Icon className={cn("h-5 w-5", detail.iconColor || "text-[#0066B2]")} />
+                        <Icon className={cn("h-5 w-5", detail.iconColor || "text-[#0A66C2]")} />
                       </div>
                     </div>
 
                     <span className={cn(
                       "text-[13px] font-bold font-mono tracking-wider transition-colors duration-300",
-                      isHovered ? "text-[#0066B2]" : passed ? "text-[#0066B2]/45" : "text-slate-400",
+                      isHovered ? "text-[#0A66C2]" : passed ? "text-[#0A66C2]/45" : "text-slate-400",
                     )}>
                       0{idx + 1}
                     </span>
@@ -473,7 +473,7 @@ function WorkflowLoopTrack({ steps, end }) {
 
             <div className={cn(
               "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border shadow-sm text-[13px] sm:text-[15px] font-semibold shrink-0 self-start lg:self-center transition-colors duration-300",
-              flow === 9 ? "bg-[#0066B2] border-[#0066B2] text-white" : "bg-white border-slate-200/90 text-[#0066B2]",
+              flow === 9 ? "bg-[#0A66C2] border-[#0A66C2] text-white" : "bg-white border-slate-200/90 text-[#0A66C2]",
             )}>
               <Repeat2 size={16} className="shrink-0" />
               <span>Tomorrow, the exact same loop starts again</span>
@@ -502,12 +502,91 @@ function WorkflowLoopTrack({ steps, end }) {
   );
 }
 
+// The loop as a ring: the eight steps sit on one circle, a blue arc keeps sweeping round them, and the
+// middle never changes - nothing gets posted. Each time the dot passes the last step and comes
+// back to the first, the middle pulses. Words only, no cards: the old 8-card grid (WorkflowLoopTrack,
+// kept below as the fallback) said the same thing with five times the ink.
+const RING_STEP_MS = 850;
+
+function LoopRing({ steps, end }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(0); // steps taken; keeps counting so the dot never spins backwards
+  const N = steps.length;
+
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const t = setTimeout(() => setN((v) => v + 1), RING_STEP_MS);
+    return () => clearTimeout(t);
+  }, [n, inView, reduce]);
+
+  const cur = n % N;
+  const laps = Math.floor(n / N);
+
+  return (
+    <div ref={ref} className="loop-ring" style={{ "--n": N }}>
+      {/* the track */}
+      <svg aria-hidden viewBox="0 0 100 100" className="loop-ring-track">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(15,20,26,0.10)" strokeWidth="0.35" strokeDasharray="0.9 1.3" className="loop-ring-outer" />
+      </svg>
+
+      {/* the dot, carried round by rotating the whole layer */}
+      {(
+        <motion.div aria-hidden className="loop-ring-orbit rm-hide"
+          initial={false} animate={{ rotate: n * (360 / N) }}
+          transition={{ type: "spring", stiffness: 70, damping: 16 }}>
+          {/* a blue arc on the track, from the last step up to the current one */}
+          <svg viewBox="0 0 100 100" style={{ width: "100%", height: "100%", rotate: "-90deg", overflow: "visible" }}>
+            <circle cx="50" cy="50" r="40" pathLength="100" fill="none" stroke="#0A66C2" strokeWidth="0.9"
+              strokeLinecap="round" strokeDasharray={`${100 / N} ${100 - 100 / N}`} strokeDashoffset={100 / N}
+              className="loop-ring-outer" style={{ filter: "drop-shadow(0 0 1.5px rgba(10,102,194,0.6))" }} />
+          </svg>
+        </motion.div>
+      )}
+
+      {/* the steps, on the circle, starting at the top */}
+      <ol className="loop-ring-steps">
+        {steps.map((t, i) => {
+          const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+          const on = !reduce && i === cur;
+          return (
+            <motion.li key={t}
+              initial={false}
+              animate={{ color: on ? "#0F141A" : "#7D8796", scale: on ? 1.08 : 1 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ "--cx": Math.cos(a).toFixed(4), "--cy": Math.sin(a).toFixed(4) }}
+              data-on={on || undefined}>
+              {t}
+            </motion.li>
+          );
+        })}
+      </ol>
+
+      {/* the middle: where every lap ends */}
+      <div className="loop-ring-core">
+        <motion.svg key={`i${laps}`} viewBox="0 0 24 24" aria-hidden width="26" height="26"
+          initial={reduce ? false : { rotate: -180, opacity: 0.4 }} animate={{ rotate: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          fill="none" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5" />
+        </motion.svg>
+        <motion.p key={`e${laps}`}
+          initial={reduce || laps === 0 ? false : { scale: 1.12, color: "#DC2626" }}
+          animate={{ scale: 1, color: "#0F141A" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
+          {end}
+        </motion.p>
+      </div>
+    </div>
+  );
+}
+
 export function DiagnosisV2() {
   return (
     <Band background="#fff" id="problem">
       <Head copy={DIAGNOSIS} center />
-      <WorkflowLoopTrack steps={DIAGNOSIS.loop} end={DIAGNOSIS.loopEnd} />
-      <Footnote>{DIAGNOSIS.footnote}</Footnote>
+      <LoopRing steps={DIAGNOSIS.loop} end={DIAGNOSIS.loopEnd} />
     </Band>
   );
 }
@@ -558,12 +637,12 @@ export function AlternativeRow({ item, index, openIndex, onToggle, Icon }) {
           overflow: "hidden",
           background: isOpen ? "#fff" : "rgba(255,255,255,0.76)",
           borderStyle: "solid",
-          borderColor: isOpen ? "rgba(0,102,178,0.28)" : HAIRLINE,
+          borderColor: isOpen ? "rgba(10,102,194,0.28)" : HAIRLINE,
           borderTopWidth: isFirst || isAfterOpen || isOpen ? 1 : 0,
           borderBottomWidth: isLast || isBeforeOpen || isOpen ? 1 : 0,
           borderLeftWidth: 1,
           borderRightWidth: 1,
-          boxShadow: isOpen ? "0 18px 36px -18px rgba(0,102,178,0.24)" : "none",
+          boxShadow: isOpen ? "0 18px 36px -18px rgba(10,102,194,0.24)" : "none",
           transition: "border-color .22s ease, box-shadow .22s ease",
         }}
       >
@@ -737,7 +816,7 @@ export function ProductV2() {
                   gap: 14,
                   padding: "15px 24px",
                   cursor: "pointer",
-                  background: isSelected ? "rgba(0,102,178,0.04)" : "transparent",
+                  background: isSelected ? "rgba(10,102,194,0.04)" : "transparent",
                   borderLeft: isSelected ? `3px solid ${V2.coral}` : "3px solid transparent",
                   borderBottom: i === PRODUCT.lines.length - 1 ? 0 : `1px solid ${HAIRLINE}`,
                   transition: "background .2s ease, border-color .2s ease",
@@ -777,7 +856,7 @@ export function ProductV2() {
                       color: isSelected ? V2.blue : "#4B5563",
                       padding: "4px 8px",
                       borderRadius: 6,
-                      background: isSelected ? "rgba(0,102,178,0.08)" : "rgba(15,20,26,0.04)",
+                      background: isSelected ? "rgba(10,102,194,0.08)" : "rgba(15,20,26,0.04)",
                       transition: "background .2s, color .2s",
                     }}
                   >
@@ -893,7 +972,7 @@ export function CompareRowsV2() {
             className="grid grid-cols-1 md:grid-cols-[1.2fr_2fr_1fr] items-center"
             style={{
               borderTop: i === 0 ? 0 : `1px solid ${HAIRLINE}`,
-              background: r.win ? "rgba(0,102,178,0.05)" : "transparent",
+              background: r.win ? "rgba(10,102,194,0.05)" : "transparent",
               padding: "20px 24px",
             }}
           >
@@ -943,7 +1022,7 @@ export function CompareRowsV2() {
                     gap: 5,
                     padding: "4px 10px",
                     borderRadius: 9999,
-                    background: "rgba(0,102,178,0.12)",
+                    background: "rgba(10,102,194,0.12)",
                     color: V2.blue,
                     font: "600 13px/1 var(--font-sans-brand)",
                   }}
@@ -973,69 +1052,6 @@ export function CompareRowsV2() {
         ))}
       </div>
 
-      {/* Differentiators split grid */}
-      <div style={{ maxWidth: 860, margin: "64px auto 0" }}>
-        <h3
-          style={{
-            textAlign: "center",
-            font: "700 clamp(20px, 2.6vw, 26px)/1.25 var(--font-sans-brand)",
-            color: V2.ink,
-            letterSpacing: "-0.02em",
-            textWrap: "balance",
-          }}
-        >
-          {COMPARE.diffHeading}
-        </h3>
-
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {COMPARE.diffs.map((d, i) => (
-            <motion.div
-              key={d.us}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.28, delay: i * 0.06, ease: "easeOut" }}
-              style={{
-                background: "#fff",
-                borderRadius: 16,
-                padding: "20px 22px",
-                border: `1px solid ${HAIRLINE}`,
-                boxShadow: "0 2px 8px rgba(15,20,26,0.03)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: 12,
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  font: "400 15px/1.4 var(--font-sans-brand)",
-                  color: "#4B5563",
-                }}
-              >
-                <X size={14} className="text-gray-400" />
-                <span>{d.most}</span>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  font: "600 16px/1.4 var(--font-sans-brand)",
-                  color: V2.ink,
-                }}
-              >
-                <Check size={16} strokeWidth={2.8} style={{ color: V2.coral }} />
-                <span>{d.us}</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
     </Band>
   );
 }
@@ -1085,7 +1101,7 @@ export function OutcomesV2() {
             top: 10,
             bottom: 10,
             width: 2,
-            background: `linear-gradient(to bottom, #0066B2, ${V2.coral})`,
+            background: `linear-gradient(to bottom, #0A66C2, ${V2.coral})`,
             borderRadius: 2,
             transformOrigin: "top",
             scaleY: fill,
@@ -1247,7 +1263,7 @@ export function ChipRowV2({ chips, end }) {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          whileHover={{ y: -3, borderColor: "rgba(0,102,178,0.4)" }}
+          whileHover={{ y: -3, borderColor: "rgba(10,102,194,0.4)" }}
           transition={{ duration: 0.24, delay: i * 0.03, ease: "easeOut" }}
           style={{
             background: "#fff",
@@ -1280,7 +1296,7 @@ export function ChipRowV2({ chips, end }) {
             borderRadius: 9999,
             padding: "10px 20px",
             font: "600 14px/1.2 var(--font-sans-brand)",
-            boxShadow: "0 4px 12px rgba(0,102,178,0.22)",
+            boxShadow: "0 4px 12px rgba(10,102,194,0.22)",
           }}
         >
           {end}
@@ -1370,12 +1386,12 @@ export function AudienceV2() {
         {paths && (
           <svg aria-hidden className="absolute inset-0 pointer-events-none" width={geo.w} height={geo.h} style={{ overflow: "visible" }}>
             {paths.toGroup.map((d, i) => (
-              <motion.path key={`g${i}`} d={d} fill="none" stroke="rgba(0,102,178,0.22)" strokeWidth={1.5} {...draw(0.25 + i * 0.08)} />
+              <motion.path key={`g${i}`} d={d} fill="none" stroke="rgba(10,102,194,0.22)" strokeWidth={1.5} {...draw(0.25 + i * 0.08)} />
             ))}
             {paths.toLeaf.map((d, i) => (
-              <motion.path key={`l${i}`} d={d} fill="none" stroke="rgba(0,102,178,0.18)" strokeWidth={1.5} {...draw(0.75 + i * 0.05)} />
+              <motion.path key={`l${i}`} d={d} fill="none" stroke="rgba(10,102,194,0.18)" strokeWidth={1.5} {...draw(0.75 + i * 0.05)} />
             ))}
-            <motion.path d={paths.toExtra} fill="none" stroke="rgba(0,102,178,0.35)" strokeWidth={1.5} strokeDasharray="4 5" {...draw(0.5)} />
+            <motion.path d={paths.toExtra} fill="none" stroke="rgba(10,102,194,0.35)" strokeWidth={1.5} strokeDasharray="4 5" {...draw(0.5)} />
             {exploring && (
               <motion.path
                 key={`hl${active}`}
@@ -1405,11 +1421,11 @@ export function AudienceV2() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 items-center">
           <div className="hidden lg:block" />
-          <motion.div data-node="root" {...grow(0)} className="relative z-10 lg:justify-self-center rounded-2xl px-5 py-4 text-white" style={{ background: V2.blueGrad, boxShadow: "0 18px 36px -18px rgba(0,102,178,0.6)" }}>
+          <motion.div data-node="root" {...grow(0)} className="relative z-10 lg:justify-self-center rounded-2xl px-5 py-4 text-white" style={{ background: V2.blueGrad, boxShadow: "0 18px 36px -18px rgba(10,102,194,0.6)" }}>
             <div style={{ font: "700 16px/1.25 var(--font-sans-brand)" }}>{AUDIENCE.root}</div>
             <div style={{ marginTop: 4, font: "400 13px/1.3 var(--font-sans-brand)", opacity: 0.8 }}>{AUDIENCE.rootSub}</div>
           </motion.div>
-          <motion.div data-node="extra" {...grow(0.55)} className="relative z-10 ml-10 lg:ml-0 lg:justify-self-start w-fit rounded-full border border-dashed border-[#0066B2]/40 bg-white px-4 py-2 text-[13px] font-semibold text-[#0066B2]">
+          <motion.div data-node="extra" {...grow(0.55)} className="relative z-10 ml-10 lg:ml-0 lg:justify-self-start w-fit rounded-full border border-dashed border-[#0A66C2]/40 bg-white px-4 py-2 text-[13px] font-semibold text-[#0A66C2]">
             + {AUDIENCE.catchAll}
           </motion.div>
         </div>
@@ -1424,7 +1440,7 @@ export function AudienceV2() {
                   data-node="group"
                   {...grow(0.4 + gi * 0.08)}
                   className="relative z-10 flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 transition-colors duration-300"
-                  style={{ borderColor: groupOn ? "rgba(0,102,178,0.45)" : "rgba(15,20,26,0.08)", boxShadow: "0 10px 24px -18px rgba(15,20,26,0.35)" }}
+                  style={{ borderColor: groupOn ? "rgba(10,102,194,0.45)" : "rgba(15,20,26,0.08)", boxShadow: "0 10px 24px -18px rgba(15,20,26,0.35)" }}
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: V2.coralTint, color: V2.coralPress }}>
                     <Icon className="h-[18px] w-[18px]" />
@@ -1441,7 +1457,7 @@ export function AudienceV2() {
                       {...grow(0.85 + i * 0.05)}
                       className={cn(
                         "relative z-10 flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors duration-300",
-                        i === active ? "border-[#0066B2]/50 bg-white" : "border-transparent bg-white/60 hover:bg-white",
+                        i === active ? "border-[#0A66C2]/50 bg-white" : "border-transparent bg-white/60 hover:bg-white",
                       )}
                     >
                       {i === active && exploring && <span key={step} className="audience-land" aria-hidden />}

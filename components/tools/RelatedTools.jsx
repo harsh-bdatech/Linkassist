@@ -67,7 +67,7 @@ export default function RelatedTools({ currentTool }) {
         </h2>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4 mt-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10 [&>*]:min-w-0">
         {relatedTools.map((tool) => (
           <Link
             key={tool.slug}

@@ -3,7 +3,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useInView } from 'motion/react';
 import Link from 'next/link';
 import { V2, Accent } from './Tokens';
 import { Linkedin, Mail } from './Icons';
@@ -12,23 +12,16 @@ import FramerScroll from './FramerScroll';
 import { ShootingStars } from './ShootingStars';
 import { StarsBackground } from './StarsBackground';
 import { startFreeTrial } from "@/lib/landingCta";
+import { LINKEDIN_URL } from "@/lib/seo";
 import { SiAnthropic, SiGooglegemini, SiPerplexity } from 'react-icons/si';
 import { RiOpenaiFill } from 'react-icons/ri';
 import { ASK_AI, FAQ, FAQ_SECTION, FINAL_CTA, FOOTER_TAGLINE, TESTIMONIALS } from "@/lib/landingCopy";
 
 
-const TESTI = [
-  { name: "Prashum Lucky", role: "Global Director", avatar: "/assets/testimonials/prashum-lucky.png", text: "LinkAssist saved me hours every week. I create once. It posts like clockwork." },
-  { name: "Atul Kumar", role: "Lead AEM Developer", avatar: "/assets/testimonials/atul-gupta.png", text: "I stopped overthinking my content. The ideas and the scheduling just work." },
-  { name: "Pranav Prathi", role: "Associate Architect", avatar: "/assets/testimonials/pranav-prathi.png", text: "From invisible to consistent - my LinkedIn engagement has doubled." },
-  { name: "Durgesh Tiwary", role: "Senior QA Lead", avatar: "/assets/testimonials/durgesh-tiwary.png", text: "Feels like I've hired a content team. It's all just LinkAssist." },
-  { name: "Shweta", role: "Professional", avatar: "/assets/testimonials/shweta.png", text: "Finally - a tool that gets my tone right and posts at the right time." },
-  { name: "Debasisa Pattanaik", role: "Team Lead", avatar: "/assets/testimonials/debasisa-pattanaik.png", text: "Posting used to be stressful. Now it's on autopilot - and it works." },
-  { name: "Raj Shekhar", role: "Founder, freight SaaS", avatar: "/assets/testimonials/raj-shekhar.png", text: "We replaced our ghostwriter retainer with LinkAssist and didn't look back." },
-];
+const TESTI = TESTIMONIALS.quotes;
 
 export function TestimonialsV2({ density }) {
-  const padY = density === "compact" ? "pt-4 pb-8 md:py-16" : "pt-6 pb-10 md:py-16";
+  const padY = "la-sec";
 
   // Two split rows for the counter-scrolling effect
   const rowA = [...TESTI, ...TESTI];
@@ -44,7 +37,7 @@ export function TestimonialsV2({ density }) {
         width: 300,
         height: 300,
         borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0, 102, 178, 0.12) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(10,102,194, 0.12) 0%, transparent 70%)",
         filter: "blur(40px)",
         pointerEvents: "none",
         zIndex: 0
@@ -130,7 +123,7 @@ function Card({ t, i }) {
       borderRadius: 18, padding: "22px 22px 20px",
       transform: `rotate(${rot}deg)`,
       boxShadow: isBlue
-        ? "0 8px 32px 0 rgba(0, 102, 178, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2)"
+        ? "0 8px 32px 0 rgba(10,102,194, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2)"
         : "0 8px 32px 0 rgba(15, 20, 26, 0.05), inset 0 1px 1.5px rgba(255, 255, 255, 0.6)",
     }}>
       <div style={{ display: "flex", gap: 1 }}>
@@ -171,79 +164,84 @@ function Card({ t, i }) {
 
 
 
-// FAQ - flat accordion, one open at a time
-export function FAQV2({ density }) {
-  const padY = density === "compact" ? "py-8 md:py-16" : "py-10 md:py-16";
+// FAQ - the heading and a way to talk to a person on the left (it stays put on desktop), one
+// column of questions on the right, separated by hairlines rather than boxed. One answer open at a
+// time. Every answer stays in the DOM, collapsed to zero height when closed: the page's FAQPage
+// schema lists all of them, and schema with no matching visible text is a manual-action risk.
+function FaqItem({ it, i, on, onToggle }) {
+  return (
+    <li style={{ borderTop: "1px solid rgba(15,20,26,0.09)" }}>
+      <h3 style={{ margin: 0 }}>
+        <button type="button" onClick={onToggle}
+          id={`faq-q-${i}`} aria-expanded={on} aria-controls={`faq-a-${i}`}
+          className="faq-q"
+          style={{
+            width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20,
+            padding: "24px 0", border: 0, background: "transparent", cursor: "pointer", textAlign: "left",
+            font: "600 clamp(16px, 1.5vw, 19px)/1.35 var(--font-sans-brand)", letterSpacing: "-0.01em",
+            color: on ? V2.coral : V2.ink, transition: "color .25s",
+          }}>
+          <span>{it.q}</span>
+          <motion.span aria-hidden
+            initial={false}
+            animate={{ rotate: on ? 45 : 0, backgroundColor: on ? V2.coral : "rgba(15,20,26,0.05)", color: on ? "#fff" : V2.ink }}
+            transition={{ type: "spring", stiffness: 420, damping: 26 }}
+            style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 9999, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </motion.span>
+        </button>
+      </h3>
+      <motion.div
+        id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}
+        initial={false}
+        animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
+        transition={{ height: { type: "spring", stiffness: 260, damping: 32 }, opacity: { duration: on ? 0.35 : 0.15, delay: on ? 0.08 : 0 } }}
+        style={{ overflow: "hidden" }}
+        inert={!on}
+      >
+        <p style={{ margin: 0, padding: "0 56px 26px 0", font: "400 16px/1.65 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty", maxWidth: 640 }}>
+          {it.a}
+        </p>
+      </motion.div>
+    </li>
+  );
+}
 
-  const qs = FAQ;
-
+export function FAQV2() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className={padY} style={{ background: V2.cream }}>
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
-        <SectionHead eyebrow={FAQ_SECTION.eyebrow}
-          title={<>{FAQ_SECTION.title} <RevealWords text={FAQ_SECTION.titleAccent} color={V2.coral} /></>}
-          sub={FAQ_SECTION.sub}
-          center />
+    <section id="faq" className="la-sec scroll-mt-24" style={{ background: V2.cream }}>
+      <div className="max-w-[1160px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-4">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky" style={{ top: 120 }}>
+            <SectionHead eyebrow={FAQ_SECTION.eyebrow}
+              title={<>{FAQ_SECTION.title} <RevealWords text={FAQ_SECTION.titleAccent} color={V2.coral} /></>}
+              sub={FAQ_SECTION.sub}
+              center={false} />
+            <div className="hidden lg:block" style={{ font: "400 15px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
+              <div style={{ font: "600 15px/1.4 var(--font-sans-brand)", color: V2.ink }}>{FAQ_SECTION.more}</div>
+              <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <Link href="/book-a-demo" className="faq-link">{FAQ_SECTION.demo} <span aria-hidden>→</span></Link>
+                <a href="mailto:support@linkassist.ai" className="faq-link">{FAQ_SECTION.email} <span aria-hidden>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4" style={{ marginTop: 36, maxWidth: 980, marginLeft: "auto", marginRight: "auto" }}>
-          {qs.map((it, i) => {
-            const on = open === i;
-            return (
-              <FramerScroll key={i} animation="fade-up" delay={i * 0.06}>
-                <div style={{
-                  background: "#fff",
-                  borderRadius: 14,
-                  border: "1px solid rgba(15,20,26,0.06)",
-                  overflow: "hidden",
-                  height: "100%",
-                }}>
-                  <button onClick={() => setOpen(on ? -1 : i)}
-                    aria-expanded={on}
-                    aria-controls={`faq-answer-${i}`}
-                    style={{
-                      width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-                      gap: 14, padding: "18px 18px", border: 0, background: "transparent", cursor: "pointer",
-                      font: "600 15px/1.35 var(--font-sans-brand)", color: V2.ink, textAlign: "left",
-                    }}>
-                    <span style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                      <span aria-hidden style={{ flexShrink: 0, color: on ? V2.coral : "#A4ADB7", font: "700 13px/1.5 var(--font-sans-brand)", letterSpacing: ".08em" }}>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span>{it.q}</span>
-                    </span>
-                    <span style={{
-                      flexShrink: 0, width: 28, height: 28, borderRadius: 9999,
-                      background: on ? V2.coral : V2.cream, color: on ? "#fff" : V2.ink,
-                      display: "inline-flex", alignItems: "center", justifyContent: "center",
-                      transition: "background .2s, transform .2s",
-                      transform: on ? "rotate(45deg)" : "rotate(0deg)"
-                    }}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-                    </span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {on && (
-                      <motion.div
-                        id={`faq-answer-${i}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        style={{ overflow: "hidden" }}
-                      >
-                        <div style={{ padding: "0 18px 20px 50px", font: "400 15px/1.6 var(--font-sans-brand)", color: "#525B66" }}>
-                          {it.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </FramerScroll>
-            );
-          })}
+        <ul className="lg:col-span-7" style={{ listStyle: "none", margin: 0, padding: 0, borderBottom: "1px solid rgba(15,20,26,0.09)" }}>
+          {FAQ.map((it, i) => (
+            <FaqItem key={it.q} it={it} i={i} on={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
+          ))}
+        </ul>
+
+        {/* on phones the way to a person comes after the questions */}
+        <div className="lg:hidden" style={{ marginTop: 28 }}>
+          <div style={{ font: "600 15px/1.4 var(--font-sans-brand)", color: V2.ink }}>{FAQ_SECTION.more}</div>
+          <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <Link href="/book-a-demo" className="faq-link">{FAQ_SECTION.demo} <span aria-hidden>→</span></Link>
+            <a href="mailto:support@linkassist.ai" className="faq-link">{FAQ_SECTION.email} <span aria-hidden>→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -298,7 +296,9 @@ export function AskAIV2() {
 export function CTAV2({ copy }) {
   const c = { ...FINAL_CTA, ...copy };
   return (
-    <section id="cta" style={{ position: "relative", overflow: "hidden", background: V2.coral, color: "#fff" }}>
+    <section id="cta" className="la-sec" style={{ position: "relative" }}>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div style={{ position: "relative", overflow: "hidden", background: V2.coral, color: "#fff", borderRadius: "clamp(24px, 3vw, 36px)" }}>
       <StarsBackground starDensity={0.0002} />
       <ShootingStars />
       <div style={{
@@ -306,7 +306,7 @@ export function CTAV2({ copy }) {
         background: `radial-gradient(900px 400px at 80% 110%, rgba(255,255,255,0.16), transparent 60%), radial-gradient(700px 400px at 10% -20%, rgba(255,255,255,0.12), transparent 60%)`,
         pointerEvents: "none"
       }} />
-      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 py-12 lg:py-20 text-center">
+      <div className="relative max-w-[1240px] mx-auto px-6 lg:px-10 py-16 lg:py-28 text-center">
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)",
@@ -326,14 +326,16 @@ export function CTAV2({ copy }) {
           {c.title}{c.titleAccent && <><br />
           <span style={{ color: "#8ED0FF" }}>{c.titleAccent}</span></>}
         </h2>
-        <p style={{
-          marginTop: 18, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
-          font: "400 16.5px/1.6 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
-        }}>
-          {c.lead}
-        </p>
+        {c.lead && (
+          <p style={{
+            marginTop: 18, maxWidth: 640, marginLeft: "auto", marginRight: "auto",
+            font: "400 16.5px/1.6 var(--font-sans-brand)", color: "rgba(255,255,255,0.75)"
+          }}>
+            {c.lead}
+          </p>
+        )}
 
-        <div className="mt-7 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md mx-auto">
+        <div className="mt-7 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-xl mx-auto">
           <ShineButton
             tone="onDark"
             onClick={() => startFreeTrial("CTA Section", c.cta)}
@@ -399,11 +401,81 @@ export function CTAV2({ copy }) {
         </div>
         <style>{`@keyframes lcTape { to { transform: translateX(-50%); } }`}</style>
       </div>
+      </div>
+      </div>
     </section>
   );
 }
 
-// Footer - animated city illustration design with driving car & cyclist GIFs
+// Footer - room to breathe: brand and links on one quiet row, then the LinkAssist wordmark set
+// huge and faint across the bottom, rising in letter by letter when it scrolls into view. (The
+// skyline and tree it replaced were hotlinked from a third-party CDN.)
+// "Still not sure LinkAssist is right for you?" - the footer's centrepiece. A chat box types the
+// question a visitor would ask; each button opens that AI with the full research prompt. Typing
+// starts when it scrolls in; with reduced motion the question is simply there.
+function AskYourAI() {
+  const ref = React.useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const q = ASK_AI.ask;
+  const [n, setN] = useState(0);
+  const [hover, setHover] = useState(null);
+  useEffect(() => {
+    if (!inView) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const t = setTimeout(() => setN(q.length), 0); return () => clearTimeout(t); }
+    let i = 0;
+    const t = setInterval(() => { i += 1; setN(i); if (i >= q.length) clearInterval(t); }, 38);
+    return () => clearInterval(t);
+  }, [inView, q]);
+  const done = n >= q.length;
+
+  return (
+    <div ref={ref} style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
+      <div style={{ font: "600 12px/1 var(--font-sans-brand)", letterSpacing: ".16em", textTransform: "uppercase", color: V2.coral }}>{ASK_AI.eyebrow}</div>
+      <h2 style={{ margin: "18px auto 0", maxWidth: 760, font: "800 clamp(1.75rem, 3.6vw, 3.125rem)/1.05 var(--font-sans-brand)", letterSpacing: "-0.035em", color: V2.ink, textWrap: "balance" }}>
+        {ASK_AI.title} <Accent color={V2.coral}>{ASK_AI.titleAccent}</Accent>
+      </h2>
+      <p style={{ margin: "18px auto 0", maxWidth: 520, font: "400 clamp(15px, 1.4vw, 17px)/1.6 var(--font-sans-brand)", color: "#525B66", textWrap: "pretty" }}>
+        {ASK_AI.lead}
+      </p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={inView ? { opacity: 1, y: 0, scale: 1 } : undefined}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        className="ask-box"
+        style={{
+          margin: "clamp(32px, 4vw, 48px) auto 0", maxWidth: 680, textAlign: "left",
+          background: "rgba(255,255,255,0.86)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)",
+          border: "1px solid rgba(15,20,26,0.08)", borderRadius: 22, padding: "20px 20px 16px",
+          boxShadow: "0 30px 60px -30px rgba(10,102,194,0.35), 0 2px 6px rgba(15,20,26,0.04)",
+        }}>
+        <div aria-hidden style={{ minHeight: "3.1em", font: "500 clamp(16px, 1.6vw, 19px)/1.55 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.01em" }}>
+          {q.slice(0, n)}
+          <span className={done ? "ask-caret ask-caret-idle" : "ask-caret"} />
+        </div>
+        <span className="sr-only">{q}</span>
+        <div className="ask-row" style={{ marginTop: 14, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+          {ASK_AI.providers.map(({ name, href }, i) => {
+            const Icon = ASK_AI_ICONS[name];
+            return (
+              <motion.a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                onMouseEnter={() => setHover(name)} onMouseLeave={() => setHover(null)}
+                initial={{ opacity: 0, y: 8 }} animate={done ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 }}
+                whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}
+                className="ask-btn">
+                <Icon size={16} aria-hidden /> Ask {name}
+              </motion.a>
+            );
+          })}
+          <span aria-hidden className="ask-hint" style={{ marginLeft: "auto", font: "400 12.5px/1 var(--font-sans-brand)", color: "#7D8796" }}>
+            {hover ? `Opens ${hover} in a new tab` : ASK_AI.hint}
+          </span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export function FooterV2() {
   const sections = [
     {
@@ -451,49 +523,70 @@ export function FooterV2() {
     },
   ];
 
-  return (
-    <footer className="new_footer_area" style={{ background: "#fbfbfd", color: V2.ink, position: "relative", overflow: "hidden" }}>
-      <div className="new_footer_top" style={{ padding: "80px 0px 270px", position: "relative", overflowX: "hidden" }}>
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-10 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-7 gap-10">
-            <div className="col-span-2">
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <img
-                  src="/assets/logo-icon.png"
-                  width={36}
-                  height={36}
-                  decoding="async"
-                  loading="lazy"
-                  style={{ width: 36, height: 36, borderRadius: 9 }}
-                  alt=""
-                />
-                <span style={{ font: "700 20px/1 var(--font-sans-brand)", color: "#263b5e", letterSpacing: "-0.015em" }}>LinkAssist</span>
-              </div>
-              <p style={{ marginTop: 16, font: "300 15px/1.6 var(--font-sans-brand)", color: "#6a7695", maxWidth: 320 }}>
-                {FOOTER_TAGLINE}
-              </p>
-              <div style={{ marginTop: 18, display: "flex", gap: 8 }}>
-                <a href="#" style={socialBtn} className="social-icon-hover"><Linkedin size={18} /></a>
-                <a href="mailto:support@linkassist.ai" style={socialBtn} className="social-icon-hover"><Mail size={18} /></a>
-              </div>
-            </div>
+  const ease = [0.16, 1, 0.3, 1];
 
+  return (
+    <footer style={{ background: "var(--page-bg)", color: V2.ink, position: "relative", overflow: "hidden", borderTop: "1px solid rgba(15,20,26,0.06)" }}>
+      {/* the question, with the wordmark rising behind it: one band where there used to be two */}
+      <div style={{ position: "relative", paddingTop: "clamp(72px, 9vw, 128px)" }}>
+        <div aria-hidden style={{ position: "absolute", left: "50%", top: "8%", width: 900, maxWidth: "100%", height: 520, translate: "-50% 0", background: "radial-gradient(closest-side, rgba(10,102,194,0.10), transparent)", pointerEvents: "none" }} />
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
+          <AskYourAI />
+        </div>
+        <motion.div
+          aria-hidden="true"
+          initial="hide" whileInView="show" viewport={{ once: true, amount: 0.3 }}
+          style={{
+            marginTop: "clamp(-40px, -3vw, -16px)", display: "flex", justifyContent: "center",
+            font: "800 clamp(64px, 16.5vw, 250px)/1 var(--font-sans-brand)", letterSpacing: "-0.065em",
+            whiteSpace: "nowrap", userSelect: "none", marginBottom: "-0.12em", position: "relative", zIndex: 0,
+          }}>
+          {"LinkAssist".split("").map((ch, i) => (
+            <motion.span key={i}
+              variants={{
+                hide: { y: "55%", opacity: 0 },
+                show: { y: "0%", opacity: 1, transition: { duration: 1, ease, delay: i * 0.045 } },
+              }}
+              style={{
+                display: "inline-block", paddingTop: "0.06em",
+                backgroundImage: "linear-gradient(180deg, rgba(10,102,194,0.20) 15%, rgba(10,102,194,0.02) 92%)",
+                WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
+              }}>
+              {ch}
+            </motion.span>
+          ))}
+        </motion.div>
+      </div>
+
+      <div style={{ borderTop: "1px solid rgba(15,20,26,0.07)", position: "relative", background: "var(--page-bg)" }}>
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-12" style={{ paddingBlock: "clamp(48px, 6vw, 80px)" }}>
+          <div className="lg:col-span-4">
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <img src="/assets/logo-icon.png" width={28} height={28} decoding="async" loading="lazy"
+                style={{ width: 28, height: 28, borderRadius: 7 }} alt="" />
+              <span style={{ font: "700 18px/1 var(--font-sans-brand)", color: V2.ink, letterSpacing: "-0.015em" }}>LinkAssist</span>
+            </div>
+            <p style={{ marginTop: 16, font: "400 14.5px/1.6 var(--font-sans-brand)", color: "#525B66", maxWidth: 300, textWrap: "pretty" }}>
+              {FOOTER_TAGLINE}
+            </p>
+            <div style={{ marginTop: 20, display: "flex", gap: 10 }}>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkAssist on LinkedIn" style={socialBtn} className="social-icon-hover"><Linkedin size={17} /></a>
+              <a href="mailto:support@linkassist.ai" aria-label="Email LinkAssist" style={socialBtn} className="social-icon-hover"><Mail size={17} /></a>
+            </div>
+          </div>
+
+          <nav aria-label="Footer" className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-8 gap-y-10">
             {sections.map((s) => (
               <div key={s.title}>
-                <div style={{ font: "600 13px/1 var(--font-sans-brand)", color: "#263b5e", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 20 }}>{s.title}</div>
-                <ul style={{ padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                <div style={{ font: "500 12px/1 var(--font-sans-brand)", color: "#7D8796", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: 18 }}>{s.title}</div>
+                <ul style={{ padding: 0, margin: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 4 }}>
                   {s.links.map((l) => (
                     <li key={l.l}>
                       <Link
                         href={l.h}
-                        {...(l.h.startsWith("http")
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        style={{
-                        font: "400 15px/1 var(--font-sans-brand)", color: "#6a7695",
-                        textDecoration: "none", transition: "color .2s ease"
-                      }}
-                        className="hover:text-[#0066B2]">
+                        {...(l.h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="ft-link"
+                        style={{ font: "400 14.5px/1.4 var(--font-sans-brand)", display: "inline-block", paddingBlock: 6 }}>
                         {l.l}
                       </Link>
                     </li>
@@ -501,239 +594,28 @@ export function FooterV2() {
                 </ul>
               </div>
             ))}
+          </nav>
+        </div>
+
+        <div style={{ borderTop: "1px solid rgba(15,20,26,0.07)" }}>
+          <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-wrap gap-x-6 gap-y-2 items-center justify-between"
+            style={{ paddingBlock: "22px 26px", font: "400 13px/1.5 var(--font-sans-brand)", color: "#7D8796" }}>
+            <span>© 2026 LinkAssist, operated by BDA Technologies Private Limited.</span>
+            <span>Not endorsed by or affiliated with the LinkedIn Corporation.</span>
           </div>
         </div>
-
-        {/* Animated City Background + Volkswagen & Cyclist GIFs */}
-        <div style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 340,
-          width: "100%",
-          pointerEvents: "none",
-        }}>
-          {/* The skyline art ships lavender. Rotate it onto LinkedIn blue here and
-              not on the parent, which also holds the brand-blue pin and the car. */}
-          <div aria-hidden style={{
-            position: "absolute",
-            inset: 0,
-            background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigB8iI5tb8WSVBuVUGc9UjjB8O0708X7Fdic_4O1LT4CmLHoiwhanLXiRhe82yw0R7LgACQ2IhZaTY0hhmGi0gYp_Ynb49CVzfmXtYHUVKgXXpWvJ_oYT8cB4vzsnJLe3iCwuzj-w6PeYq_JaHmy_CoGoa6nw0FBo-2xLdOPvsLTh_fmYH2xhkaZ-OGQ/s16000/footer_bg.png") no-repeat scroll center top',
-            backgroundSize: "cover",
-            opacity: 0.88,
-            filter: "hue-rotate(310deg) saturate(1.1)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 20%, #000 60%)",
-          }} />
-          <div className="footer-car" style={{
-            background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia0PYPxwT5ifToyP3SNZeQWfJEWrUENYA5IXM6sN5vLwAKvaJS1pQVu8mOFFUa_ET4JuHNTFAxKURFerJYHDUWXLXl1vDofYXuij45JZelYOjEFoCOn7E6Vxu0fwV7ACPzArcno1rYuVxGB7JY6G7__e4_KZW4lTYIaHSLVaVLzklZBLZnQw047oq5-Q/s16000/volks.gif") no-repeat center center',
-            backgroundSize: "100%",
-            filter: "hue-rotate(206deg) saturate(2) brightness(0.9)"
-          }} />
-
-          {/* Floating Navigation Pin Symbol with LinkAssist Logo */}
-          <div className="footer-car-pin">
-            <svg width="44" height="53" viewBox="0 0 48 58" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block" }}>
-              <path
-                d="M24 0C10.7452 0 0 10.7452 0 24C0 37.2548 24 58 24 58C24 58 48 37.2548 48 24C48 10.7452 37.2548 0 24 0Z"
-                fill={V2.blue}
-                stroke="#ffffff"
-                strokeWidth="3"
-              />
-            </svg>
-            <img
-              src="/assets/logo-icon.png"
-              width={28}
-              height={28}
-              decoding="async"
-              loading="lazy"
-              alt=""
-              style={{
-                position: "absolute",
-                top: "8px",
-                left: "8px",
-                width: "28px",
-                height: "28px",
-                borderRadius: "50%",
-                background: "#ffffff",
-                padding: "4px",
-                boxSizing: "border-box",
-                objectFit: "contain"
-              }}
-            />
-          </div>
-          <div className="footer-cyclist" style={{
-            background: 'url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyLGwEUVwPK6Vi8xXMymsc-ZXVwLWyXhogZxbcXQYSY55REw_0D4VTQnsVzCrL7nsyjd0P7RVOI5NKJbQ75koZIalD8mqbMquP20fL3DxsWngKkOLOzoOf9sMuxlbyfkIBTsDw5WFUj-YJiI50yzgVjF8cZPHhEjkOP_PRTQXDHEq8AyWpBiJdN9SfQA/s16000/cyclist.gif") no-repeat center center',
-            backgroundSize: "100%"
-          }} />
-          {/* Dynamic SVG Tree that reacts to passing traffic */}
-          <svg width="60" height="95" viewBox="0 0 60 95" style={{
-            position: "absolute",
-            bottom: "38px",
-            left: "78%",
-            transform: "translateX(-50%)",
-            zIndex: 1,
-            pointerEvents: "none"
-          }}>
-            <path d="M27 95 L27 60 L33 60 L33 95 Z" fill="#6B4A2F" />
-            <g className="tree-leaves" style={{ transformOrigin: "30px 60px" }}>
-              <circle cx="30" cy="38" r="22" fill="#15803d" />
-              <circle cx="18" cy="44" r="15" fill="#16a34a" />
-              <circle cx="42" cy="44" r="15" fill="#16a34a" />
-              <circle cx="30" cy="22" r="14" fill="#22c55e" />
-              <circle cx="26" cy="32" r="6" fill="#4ade80" opacity="0.6" />
-              <circle cx="36" cy="22" r="5" fill="#4ade80" opacity="0.6" />
-            </g>
-          </svg>
-        </div>
       </div>
-
-      <div style={{
-        padding: "24px 0 32px",
-        background: "#fbfbfd",
-        borderTop: "1px solid #e2e2eb",
-        position: "relative",
-        zIndex: 10
-      }}>
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-wrap gap-4 items-center justify-between font-body text-[13px] text-[#7f88a6]">
-          <span>© 2026 LinkAssist. Made with care for founders & creators.</span>
-          <span>Not endorsed by or affiliated with the LinkedIn Corporation.</span>
-        </div>
-      </div>
-
-      <style>{`
-        .footer-car {
-          position: absolute;
-          bottom: 12px;
-          left: 0;
-          z-index: 1;
-          width: 275px;
-          height: 87px;
-          transform-origin: bottom left;
-          will-change: transform;
-          animation: lcCarDrive 24s linear infinite;
-        }
-        .footer-car-pin {
-          position: absolute;
-          bottom: 95px;
-          left: 0;
-          z-index: 10;
-          width: 44px;
-          height: 53px;
-          transform-origin: bottom left;
-          filter: drop-shadow(0px 3px 6px rgba(0, 102, 178, 0.35));
-          will-change: transform;
-          /* lcPinDrive = same path as car but +115.5px so the pin stays centred above the bonnet */
-          animation: lcPinDrive 24s linear infinite, lcNavBob 2s ease-in-out infinite;
-          pointer-events: none;
-        }
-        @keyframes lcNavBob {
-          0%, 100% { margin-top: 0; }
-          50% { margin-top: -6px; }
-        }
-        .footer-cyclist {
-          position: absolute;
-          bottom: 0px;
-          left: 0;
-          z-index: 2;
-          width: 88px;
-          height: 100px;
-          transform-origin: bottom left;
-          will-change: transform;
-          animation: lcCyclistDrive 24s linear infinite;
-        }
-        /* translateX vw values = parent-relative, identical to the old left% values
-           since the parent container spans full viewport width */
-        @keyframes lcCarDrive {
-          0%   { transform: translateX(-35vw); }
-          30%  { transform: translateX(-35vw); }
-          63%  { transform: translateX(110vw); }
-          100% { transform: translateX(110vw); }
-        }
-        /* Pin travels the same path but offset +115.5px to stay centred above the car bonnet */
-        @keyframes lcPinDrive {
-          0%   { transform: translateX(calc(-35vw + 115.5px)); }
-          30%  { transform: translateX(calc(-35vw + 115.5px)); }
-          63%  { transform: translateX(calc(110vw + 115.5px)); }
-          100% { transform: translateX(calc(110vw + 115.5px)); }
-        }
-        @keyframes lcCyclistDrive {
-          0%   { transform: translateX(-15vw); }
-          100% { transform: translateX(110vw); }
-        }
-        @keyframes lcTreeLeavesSway {
-          0%, 75%, 89%, 100% {
-            transform: rotate(0deg) skewX(0deg);
-          }
-          76% { transform: rotate(-3deg) skewX(-2deg); }
-          77% { transform: rotate(5deg) skewX(4deg); }
-          78% { transform: rotate(-8deg) skewX(-6deg); }   /* Cyclist shoots past at top speed! */
-          79% { transform: rotate(10deg) skewX(8deg); }
-          80% { transform: rotate(-6deg) skewX(-4deg); }
-          81% { transform: rotate(5deg) skewX(3deg); }
-          82% { transform: rotate(-3deg) skewX(-2deg); }
-          83% { transform: rotate(2deg) skewX(1deg); }
-          84% { transform: rotate(-4deg) skewX(-3deg); }   /* Car passes by! */
-          85% { transform: rotate(3deg) skewX(2deg); }
-          86% { transform: rotate(-2deg) skewX(-1deg); }
-          87% { transform: rotate(1deg); }
-          88% { transform: rotate(0deg); }
-        }
-        .tree-leaves {
-          transform-origin: 30px 60px;
-          animation: lcTreeLeavesSway 24s ease-in-out infinite;
-        }
-        .social-icon-hover {
-          transition: all 0.2s linear;
-        }
-        .social-icon-hover:hover {
-          background: #0066B2 !important;
-          color: #ffffff !important;
-          border-color: #0066B2 !important;
-        }
-        @media (max-width: 767px) {
-          .footer-car {
-            /* scale moves into keyframes since animation now owns transform */
-            animation-duration: 8s;
-          }
-          .footer-car-pin {
-            animation-duration: 8s, 2s;
-            bottom: 84px;
-          }
-          .footer-cyclist {
-            animation-duration: 8s;
-          }
-          /* Mobile uses pixel start (off-screen) + vw end, combined with scale */
-          @keyframes lcCarDrive {
-            0%   { transform: translateX(-250px) scale(0.85); }
-            40%  { transform: translateX(-250px) scale(0.85); }
-            70%  { transform: translateX(105vw) scale(0.85); }
-            100% { transform: translateX(105vw) scale(0.85); }
-          }
-          @keyframes lcPinDrive {
-            0%   { transform: translateX(calc(-250px + 115.5px)) scale(0.85); }
-            40%  { transform: translateX(calc(-250px + 115.5px)) scale(0.85); }
-            70%  { transform: translateX(calc(105vw + 115.5px)) scale(0.85); }
-            100% { transform: translateX(calc(105vw + 115.5px)) scale(0.85); }
-          }
-          @keyframes lcCyclistDrive {
-            0%   { transform: translateX(-100px) scale(0.8); }
-            100% { transform: translateX(105vw) scale(0.8); }
-          }
-        }
-      `}</style>
     </footer>
   );
 }
 
 const socialBtn = {
-  width: 42,
-  height: 42,
+  width: 40,
+  height: 40,
   borderRadius: 9999,
-  background: "#ebeef5",
-  color: "#858da8",
-  border: "1px solid #e2e2eb",
+  background: "#fff",
+  color: "#3E4A59",
+  border: "1px solid rgba(15,20,26,0.10)",
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",

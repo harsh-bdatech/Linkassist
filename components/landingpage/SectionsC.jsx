@@ -12,7 +12,7 @@ import { PROBLEM } from '@/lib/landingCopy';
 // Drifting orbs behind the AFTER card; keyframes live in globals.css (.ba-orb).
 const ORBS = [
   { top: "5%", left: "5%", size: 360, duration: 9, bg: "rgba(100, 195, 255, 0.55) 0%, rgba(28, 131, 211, 0.22) 45%, rgba(28, 131, 211, 0) 70%" },
-  { bottom: "5%", right: "5%", size: 420, duration: 11, bg: "rgba(0, 102, 178, 0.55) 0%, rgba(0, 58, 112, 1) 45%, rgba(0, 58, 112, 0) 70%" },
+  { bottom: "5%", right: "5%", size: 420, duration: 11, bg: "rgba(10,102,194, 0.55) 0%, rgba(0, 58, 112, 1) 45%, rgba(0, 58, 112, 0) 70%" },
   { top: "20%", right: "10%", size: 320, duration: 13, bg: "rgba(188, 229, 255, 0.6) 0%, rgba(100, 195, 255, 0.22) 45%, rgba(100, 195, 255, 0) 70%" },
   { bottom: "10%", left: "10%", size: 360, duration: 10, bg: "rgba(10, 102, 194, 0.55) 0%, rgba(0, 77, 138, 0.22) 45%, rgba(0, 77, 138, 0) 70%" },
 ];

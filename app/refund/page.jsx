@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 const SUMMARY = [
   { t: "Cancel anytime", d: "Cancel from your account. Your plan stays active until the end of the billing period you've paid for." },
-  { t: "Trial before you pay", d: "Every plan starts with a 7-day free trial. Cancel before it ends and you won't be charged." },
+  { t: "Trial before you pay", d: "Every paid plan starts with a 7-day free trial. Cancel before it ends and you won't be charged." },
   { t: "First-payment refund", d: "Refunds on your first paid charge within 7 days, if you've used 5 content generations or fewer." },
   { t: "Billing by Chargebee", d: "Payments, invoices and renewal reminders are handled by Chargebee, our billing provider." },
 ];

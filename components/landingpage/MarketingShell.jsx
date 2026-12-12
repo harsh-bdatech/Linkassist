@@ -31,7 +31,7 @@ export function PageHero({ eyebrow, title, accent, sub }) {
             right: -80,
             width: 520,
             height: 520,
-            background: "radial-gradient(closest-side, rgba(0,102,178,0.18), transparent 70%)",
+            background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
           }}
         />
         <div
@@ -116,7 +116,7 @@ export function ContentCard({ children, wide = false }) {
             border: "1px solid rgba(15,20,26,0.08)",
             borderRadius: 24,
             padding: "32px 28px",
-            boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
+            boxShadow: "0 18px 50px -36px rgba(10,102,194,0.35)",
           }}
         >
           {children}

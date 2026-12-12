@@ -3,10 +3,10 @@
 
 export const V2 = {
   // Core
-  blue:        "#0066B2",
-  blueHover:   "#004D8A",
-  bluePress:   "#003A70",
-  blueGrad:    "linear-gradient(135deg, #0066B2 0%, #004D8A 100%)",
+  blue:        "#0A66C2",
+  blueHover:   "#004182",
+  bluePress:   "#00325F",
+  blueGrad:    "linear-gradient(135deg, #0A66C2 0%, #004182 100%)",
   // Primary accent - LinkedIn blue (--linkedin-blue), replaces the old coral.
   coral:       "#0A66C2",
   coralHover:  "#1C83D3",
@@ -18,8 +18,8 @@ export const V2 = {
   creamDeep:   "#EDF6FF",
   ink:         "#0F141A",   // hero h1 ink (deeper than gray-900 for impact)
   // Gradients used on the redesigned CTAs (mirrors --gradient-brand / --gradient-card)
-  warmGrad:    "linear-gradient(135deg, #0066B2 0%, #1C83D3 55%, #64C3FF 100%)",
-  warmGradSoft:"linear-gradient(135deg, rgba(0,102,178,0.05) 0%, rgba(100,195,255,0.15) 100%)",
+  warmGrad:    "linear-gradient(135deg, #0A66C2 0%, #1C83D3 55%, #64C3FF 100%)",
+  warmGradSoft:"linear-gradient(135deg, rgba(10,102,194,0.05) 0%, rgba(100,195,255,0.15) 100%)",
 };
 
 // The italic serif word inside a headline. Family comes from the loader in app/layout.jsx.

@@ -68,7 +68,7 @@ function Timeline({ entries }) {
         aria-hidden
         style={{
           position: "absolute", left: 7, top: 10, bottom: 10, width: 2,
-          background: "linear-gradient(180deg, rgba(0,102,178,0.35), rgba(15,20,26,0.08))",
+          background: "linear-gradient(180deg, rgba(10,102,194,0.35), rgba(15,20,26,0.08))",
           borderRadius: 99,
         }}
       />

@@ -5,6 +5,7 @@ import MarketingShell, { PageHero } from "./MarketingShell";
 import { CTAV2 } from "./SectionsD";
 import { V2 } from "./Tokens";
 import { startFreeTrial } from "@/lib/landingCta";
+import { TRIAL_CTA } from "@/lib/landingCopy";
 
 export function InteriorPage({
   label,
@@ -41,7 +42,7 @@ export function WhitePanel({ children }) {
         border: "1px solid rgba(15,20,26,0.08)",
         borderRadius: 24,
         padding: "28px 26px",
-        boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
+        boxShadow: "0 18px 50px -36px rgba(10,102,194,0.35)",
       }}
     >
       {children}
@@ -64,7 +65,7 @@ export function PillLink({ href, children }) {
         color: "#fff",
         font: "600 14px/1 var(--font-sans-brand)",
         textDecoration: "none",
-        boxShadow: "0 10px 22px -12px rgba(0,102,178,0.55)",
+        boxShadow: "0 10px 22px -12px rgba(10,102,194,0.55)",
       }}
     >
       {children}
@@ -72,7 +73,7 @@ export function PillLink({ href, children }) {
   );
 }
 
-export function TrialButton({ children = "Start free for 7 days" }) {
+export function TrialButton({ children = TRIAL_CTA }) {
   return (
     <button
       type="button"
@@ -187,7 +188,7 @@ export function TextLink({ href, children }) {
   return <a href={href} target="_blank" rel="nofollow noopener noreferrer" style={style}>{children}</a>;
 }
 
-export function CtaRow({ trial = "Start free for 7 days", href = "/pricing", label = "See pricing" }) {
+export function CtaRow({ trial = TRIAL_CTA, href = "/pricing", label = "See pricing" }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
       <TrialButton>{trial}</TrialButton>

@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import { motion, useInView, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 import { V2 } from './Tokens';
 import LogoLoop from './LogoLoop';
 import { FEATURES, TRUST_LABEL } from '@/lib/landingCopy';
@@ -39,8 +39,7 @@ export function LogoMarquee() {
 
   return (
     <section className="logo-loop-section" style={{
-      background: V2.creamDeep, padding: "10px 0", overflow: "hidden",
-      borderTop: "1px solid rgba(15,20,26,0.04)", borderBottom: "1px solid rgba(15,20,26,0.04)"
+      background: "var(--page-bg)", padding: "clamp(40px, 5vw, 64px) 0", overflow: "hidden"
     }}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-10">
         <div style={{
@@ -95,8 +94,8 @@ export function RevealWords({ text, words, color }) {
 
 const SHINE_SHADOWS = {
   light: {
-    rest: "0 8px 24px -6px rgba(0, 102, 178, 0.4)",
-    hover: "0 14px 32px 0px rgba(0, 102, 178, 0.6)",
+    rest: "0 8px 24px -6px rgba(10,102,194, 0.4)",
+    hover: "0 14px 32px 0px rgba(10,102,194, 0.6)",
   },
   onDark: {
     rest: "0 10px 28px -6px rgba(0, 0, 0, 0.35)",
@@ -107,19 +106,34 @@ const SHINE_SHADOWS = {
 export function ShineButton({ children, onClick, disabled, tone = "light", compact = false, className = "", style }) {
   const shadow = SHINE_SHADOWS[tone];
   const dot = compact ? 19 : 20;
+  // Magnetic: the button leans toward a mouse pointer over it, and springs back when it leaves.
+  const reduce = useReducedMotion();
+  const spring = { stiffness: 220, damping: 16, mass: 0.5 };
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const x = useSpring(mx, spring), y = useSpring(my, spring);
+  const pull = (e) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left - r.width / 2) * 0.28);
+    my.set((e.clientY - r.top - r.height / 2) * 0.38);
+  };
+  const release = () => { mx.set(0); my.set(0); };
   return (
     <motion.button
       type="button"
       onClick={onClick}
+      onPointerMove={pull}
+      onPointerLeave={release}
       disabled={disabled}
       whileHover="hover"
       whileTap={{ scale: 0.96 }}
       className={`shine-btn ${className}`}
       style={{
+        x, y,
         "--shine-shadow": shadow.rest,
         "--shine-shadow-hover": shadow.hover,
         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: compact ? 8 : 10,
-        background: "linear-gradient(135deg, #0066B2 0%, #005291 100%)", color: "#fff", border: 0,
+        background: "linear-gradient(135deg, #0A66C2 0%, #005291 100%)", color: "#fff", border: 0,
         padding: compact ? "13px 22px" : "14px 24px", borderRadius: 9999, cursor: "pointer",
         font: `600 ${compact ? "14.5px" : "15px"}/1 var(--font-sans-brand)`, letterSpacing: "-0.005em",
         ...style,
@@ -143,18 +157,18 @@ export function ShineButton({ children, onClick, disabled, tone = "light", compa
 }
 
 const FEATURE_ITEMS = [
-  { img: "/assets/product/copilot.jpg", pos: "56% 74%", zoom: 1.8, tag: "Chat · Live voice · Schedules" },
-  { img: "/assets/product/idea-labs.jpg", pos: "55% 42%", zoom: 1.7, tag: "Every morning · With sources" },
-  { img: "/assets/product/post-writer.jpg", pos: "42% 36%", zoom: 1.8, tag: "YouTube · Blog · PDF · Text" },
-  { img: "/assets/product/user-dna.jpg", pos: "52% 15%", zoom: 1.5, tag: "Scored · Captured once" },
-  { img: "/assets/product/frameworks.jpg", pos: "58% 52%", zoom: 1.8, tag: "99 shapes · Your templates" },
-  { img: "/assets/product/all-posts.jpg", pos: "60% 38%", zoom: 1.8, tag: "Calendar · List · Kanban" },
-  { img: "/assets/product/campaign.jpg", pos: "58% 40%", zoom: 1.8, tag: "Timeslots · Approval emails" },
-  { img: "/assets/product/analytics.jpg", pos: "62% 26%", zoom: 1.9, tag: "Health score · Golden hours" },
-  { img: "/assets/product/consistency.jpg", pos: "60% 30%", zoom: 1.8, tag: "Streak · Weekly goals" },
-  { img: "/assets/product/dashboard.jpg", pos: "60% 22%", zoom: 1.9, tag: "Synced from LinkedIn" },
-  { vignette: "extension", tag: "Side panel · Comments · Capture" },
-  { vignette: "mcp", tag: "23 tools · No API key" },
+  { img: "/assets/product/copilot.jpg", pos: "56% 74%", zoom: 1.8 },
+  { img: "/assets/product/idea-labs.jpg", pos: "55% 42%", zoom: 1.7 },
+  { img: "/assets/product/post-writer.jpg", pos: "42% 36%", zoom: 1.8 },
+  { img: "/assets/product/user-dna.jpg", pos: "52% 15%", zoom: 1.5 },
+  { img: "/assets/product/frameworks.jpg", pos: "58% 52%", zoom: 1.8 },
+  { img: "/assets/product/all-posts.jpg", pos: "60% 38%", zoom: 1.8 },
+  { img: "/assets/product/campaign.jpg", pos: "58% 40%", zoom: 1.8 },
+  { img: "/assets/product/analytics.jpg", pos: "62% 26%", zoom: 1.9 },
+  { img: "/assets/product/consistency.jpg", pos: "60% 30%", zoom: 1.8 },
+  { img: "/assets/product/dashboard.jpg", pos: "60% 22%", zoom: 1.9 },
+  { vignette: "extension" },
+  { vignette: "mcp" },
 ];
 
 const vd = (ms) => ({ "--d": `${ms}ms` });
@@ -258,7 +272,7 @@ function FeatureVignette({ kind }) {
       {[0.3, 0.42, 0.38, 0.55, 0.66, 0.78, 1].map((h, i) => (
         <i key={i} className="reel-col" style={{
           flex: 1, height: "100%", borderRadius: "5px 5px 2px 2px",
-          background: i === 6 ? "linear-gradient(180deg,#1C83D3,#0066B2)" : "#D6E6F7",
+          background: i === 6 ? "linear-gradient(180deg,#1C83D3,#0A66C2)" : "#D6E6F7",
           "--h": h, ...vd(100 + i * 80),
         }} />
       ))}
@@ -315,12 +329,12 @@ function SurfaceVignette({ kind }) {
 
 function WatermelonFeatureCard({ feature, live }) {
   return (
-    <Card className="bg-[#F8FBFF] hover:bg-white border border-slate-200/80 hover:border-[#0066B2]/30 rounded-3xl ring-0 transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,102,178,0.12)] p-0 h-full flex flex-col justify-between">
+    <Card className="bg-[#F8FBFF] hover:bg-white border border-slate-200/80 hover:border-[#0A66C2]/30 rounded-3xl ring-0 transition-all duration-300 hover:shadow-[0_14px_36px_rgba(10,102,194,0.12)] p-0 h-full flex flex-col justify-between">
       <CardContent className="p-5 md:p-6 flex flex-col justify-between h-full">
         <div>
           <div
             className="feature-shot relative flex items-center justify-center rounded-2xl mb-5 overflow-hidden"
-            style={{ height: 168, background: "radial-gradient(120% 90% at 80% 0%, rgba(0,102,178,0.10), transparent 60%), #EEF4FB" }}
+            style={{ height: 168, background: "radial-gradient(120% 90% at 80% 0%, rgba(10,102,194,0.10), transparent 60%), #EEF4FB" }}
           >
             {feature.img ? (
               <img
@@ -390,21 +404,21 @@ export function FeaturesV2({ density }) {
 // Shared section header
 export function SectionHead({ eyebrow, title, sub, center = true }) {
   return (
-    <div style={{ maxWidth: 760, margin: center ? "0 auto" : 0, textAlign: center ? "center" : "left" }}>
+    <div className="la-head" style={{ maxWidth: 760, marginInline: center ? "auto" : 0, textAlign: center ? "center" : "left" }}>
       <div style={{
         font: "500 13px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em",
         textTransform: "uppercase"
       }}>{eyebrow}</div>
       <h2 style={{
-        marginTop: 6, font: "800 clamp(1.3rem, 3.2vw, 2.875rem)/1.08 var(--font-sans-brand)",
+        marginTop: 18, font: "800 clamp(1.75rem, 3.6vw, 3.125rem)/1.05 var(--font-sans-brand)",
         color: V2.ink, letterSpacing: "-0.028em", textWrap: "balance"
       }}>
         {title}
       </h2>
       {sub && (
         <p style={{
-          marginTop: 6, font: "400 clamp(13px, 2vw, 17px)/1.45 var(--font-sans-brand)", color: "#525B66",
-          maxWidth: 600, textWrap: "pretty",
+          marginTop: 20, font: "400 clamp(15px, 1.4vw, 18px)/1.6 var(--font-sans-brand)", color: "#525B66",
+          maxWidth: 560, textWrap: "pretty",
           marginLeft: center ? "auto" : 0, marginRight: center ? "auto" : 0
         }}>
           {sub}

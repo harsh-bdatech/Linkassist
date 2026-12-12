@@ -1,10 +1,12 @@
 "use client";
 
+import { scrollToSection } from "@/lib/smoothScroll";
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { V2 } from "./Tokens";
 import { startFreeTrial } from "@/lib/landingCta";
+import { TRIAL_CTA } from "@/lib/landingCopy";
 
 // FloatingScrollDock reads this flag to stay put during nav-triggered smooth scrolls.
 function markNavScrolling() {
@@ -43,18 +45,18 @@ export default function NavV2() {
       if (section) {
         sessionStorage.removeItem("scrollToSection");
         let attempts = 0;
+        // land once the page has laid out (fonts, pins), straight there - no long glide from the top
         const tryScroll = () => {
           const el = document.getElementById(section);
           if (el) {
-            const offset = window.innerWidth < 768 ? 64 : 84;
-            const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-            window.scrollTo({ top: y, behavior: "smooth" });
+            requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(el, { immediate: true })));
           } else if (attempts < 15) {
             attempts++;
             setTimeout(tryScroll, 100);
           }
         };
-        setTimeout(tryScroll, 100);
+        const ready = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => addEventListener("load", r, { once: true }));
+        Promise.all([ready, document.fonts?.ready]).then(() => setTimeout(tryScroll, 60));
       }
     };
 
@@ -143,9 +145,7 @@ export default function NavV2() {
       if (window.location.hash) {
         window.history.replaceState("", document.title, window.location.pathname + window.location.search);
       }
-      const offset = window.innerWidth < 768 ? 64 : 84;
-      const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      scrollToSection(el);
       return;
     }
 
@@ -233,16 +233,18 @@ export default function NavV2() {
             {items.map((item) => {
               const on = active === item.href;
               return (
-                <button
+                <a
                   key={item.href}
-                  onClick={() => go(item.href)}
+                  href={PAGES[item.href] || `/#${item.href}`}
+                  onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(item.href); }}
                   style={{
+                    textDecoration: "none", display: "inline-block",
                     font: "600 13.5px/1 var(--font-sans-brand)",
                     color: on ? V2.coral : "#4B5563",
                     padding: "8px 14px",
                     border: 0,
                     borderRadius: "9999px",
-                    background: on ? "rgba(0,102,178,0.1)" : "transparent",
+                    background: on ? "rgba(10,102,194,0.1)" : "transparent",
                     cursor: "pointer",
                     transition: "all .18s ease",
                     textShadow: "0 1px 2px rgba(255,255,255,0.4)",
@@ -261,7 +263,7 @@ export default function NavV2() {
                   }}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </div>
@@ -280,21 +282,21 @@ export default function NavV2() {
                 background: `linear-gradient(135deg, ${V2.coral} 0%, #1c83d3 100%)`,
                 letterSpacing: "-0.005em",
                 boxShadow: `
-                  0 6px 16px -2px rgba(0, 102, 178, 0.35),
+                  0 6px 16px -2px rgba(10,102,194, 0.35),
                   inset 0 1px 1px rgba(255, 255, 255, 0.6)
                 `,
                 transition: "transform .15s, box-shadow .15s",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "scale(1.03)";
-                e.currentTarget.style.boxShadow = "0 10px 22px -2px rgba(0, 102, 178, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.8)";
+                e.currentTarget.style.boxShadow = "0 10px 22px -2px rgba(10,102,194, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.8)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "scale(1)";
-                e.currentTarget.style.boxShadow = "0 6px 16px -2px rgba(0, 102, 178, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6)";
+                e.currentTarget.style.boxShadow = "0 6px 16px -2px rgba(10,102,194, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6)";
               }}
             >
-              Start free → 7 days
+              {TRIAL_CTA}
             </button>
           </div>
 
@@ -307,7 +309,7 @@ export default function NavV2() {
                 borderRadius: "9999px",
                 border: "1px solid rgba(255,255,255,0.25)",
                 cursor: "pointer",
-                padding: "6px",
+                padding: "6px", minWidth: 44, minHeight: 44,
                 color: V2.ink,
                 display: "flex",
                 alignItems: "center",
@@ -339,19 +341,23 @@ export default function NavV2() {
             {items.map((item) => {
               const on = active === item.href;
               return (
-                <button
+                <a
                   key={item.href}
-                  onClick={() => {
+                  href={PAGES[item.href] || `/#${item.href}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+                    e.preventDefault();
                     setIsOpen(false);
                     go(item.href);
                   }}
                   style={{
+                    textDecoration: "none", display: "block",
                     font: "600 14.5px var(--font-sans-brand)",
                     color: on ? V2.coral : "#374151",
                     padding: "10px 14px",
                     borderRadius: "12px",
                     border: 0,
-                    background: on ? "rgba(0,102,178,0.1)" : "transparent",
+                    background: on ? "rgba(10,102,194,0.1)" : "transparent",
                     cursor: "pointer",
                     textAlign: "left",
                     transition: "all .15s ease",
@@ -359,7 +365,7 @@ export default function NavV2() {
                   }}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
             <hr style={{ border: 0, borderTop: "1px solid rgba(255,255,255,0.2)", margin: "6px 0" }} />
@@ -378,10 +384,10 @@ export default function NavV2() {
                   cursor: "pointer",
                   background: `linear-gradient(135deg, ${V2.coral} 0%, #1c83d3 100%)`,
                   textAlign: "center",
-                  boxShadow: "0 4px 14px rgba(0, 102, 178, 0.35)",
+                  boxShadow: "0 4px 14px rgba(10,102,194, 0.35)",
                 }}
               >
-                Start free → 7 days
+                {TRIAL_CTA}
               </button>
             </div>
           </div>

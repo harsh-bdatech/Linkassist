@@ -7,7 +7,7 @@ import { V2 } from './Tokens';
 const AVATAR_BG = ["#DCEBFA", "#FCE4DE", "#E3F3E6", "#F3E8FB", "#FFF1D6", "#E0F4F7"];
 const AVATAR_SKIN = ["#F4CBA6", "#D9A277", "#B9794F", "#8D5B3B"];
 const AVATAR_HAIR = ["#2B2420", "#5A3B2A", "#1F2A44", "#7A5230"];
-const AVATAR_SHIRT = ["#0066B2", "#1F8A70", "#C2410C", "#5B21B6", "#374151", "#B91C1C"];
+const AVATAR_SHIRT = ["#0A66C2", "#1F8A70", "#C2410C", "#5B21B6", "#374151", "#B91C1C"];
 
 // Deterministic head-and-shoulders illustration, so a fictional poster still reads as a person.
 function IllustratedAvatar({ name, size = 38 }) {

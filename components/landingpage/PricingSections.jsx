@@ -209,7 +209,7 @@ function BillingToggle({ billing, onChange }) {
               key={type}
               onClick={() => onChange(type)}
               className={`px-4.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${active
-                ? "bg-[#0066B2] text-white shadow-sm"
+                ? "bg-[#0A66C2] text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
                 }`}
             >
@@ -286,7 +286,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
 
         {/* ── Desktop: Isometric 3D Stack → Fan-out on Scroll ── */}
         <div
-          className="hidden md:flex items-center justify-center"
+          className="hidden min-[1200px]:flex items-center justify-center"
           style={{ minHeight: 680, perspective: "1400px" }}
         >
           {/* The rotating stack container - mirrors .scd-31__stack */}
@@ -356,7 +356,7 @@ export function PricingStack3D({ plans: livePlans = {} }) {
         </div>
 
         {/* ── Mobile: regular single-column stack ── */}
-        <div className="md:hidden flex flex-col gap-3.5 py-3">
+        <div className="min-[1200px]:hidden grid grid-cols-1 lg:grid-cols-3 gap-3.5 py-3 max-w-[520px] lg:max-w-[1100px] mx-auto">
           {plans.map((p, idx) => (
             <PricingCard key={p.id} plan={p} billing={billing} index={idx} onSelect={handleSelect} busy={redirecting === p.id} />
           ))}
@@ -388,7 +388,7 @@ export function PricingHero({
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{
           position: "absolute", top: -120, right: -80, width: 520, height: 520,
-          background: "radial-gradient(closest-side, rgba(0,102,178,0.18), transparent 70%)",
+          background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
           filter: "blur(8px)"
         }} />
       </div>

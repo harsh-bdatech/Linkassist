@@ -1,0 +1,114 @@
+/* Home-page intro (IntroLoader.jsx). Hidden unless the boot script put .la-intro on <html>,
+   so a crawler or a visitor without JavaScript never sees it. */
+
+@property --la-p { syntax: "<integer>"; inherits: true; initial-value: 0; }
+
+.root { display: none; }
+:global(html.la-intro) .root {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  /* phase A: the counter creeps on its own until the timeline takes over */
+  animation: count 1.2s cubic-bezier(.3, .6, .3, 1) .1s both;
+}
+@keyframes count { to { --la-p: 76; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+.blue { position: absolute; inset: 0; background: #0A66C2; }
+.panel {
+  position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(70vw 60vh at 50% 110%, rgba(10, 102, 194, .08), transparent 70%), #F8FBFF;
+}
+
+
+.stage {
+  position: absolute; inset: 0;
+  display: grid; place-items: center; padding: 72px 20px 80px;
+}
+
+/* ---- the scene: drawn by hand ------------------------------------------------------- */
+
+.scene { animation: fade .4s both; /* opacity only: GSAP owns the exit */ }
+.sketch { display: block; width: min(660px, 94vw); height: auto; overflow: visible; }
+
+/* the pen: every line is pathLength=1, so 1 = not drawn yet, 0 = drawn */
+.ln {
+  fill: none; stroke: #0F141A; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.first { animation: draw .45s cubic-bezier(.45, .05, .35, 1) both; }
+.first:nth-child(2) { animation-delay: .08s; }
+.first:nth-child(3) { animation-delay: .12s; }
+.first:nth-child(n+4) { animation-delay: .28s; }
+.first:nth-child(n+6) { animation-delay: .38s; animation-duration: .22s; }
+.first:nth-child(n+9) { animation-delay: .18s; }
+.first:nth-child(n+11) { animation-delay: .45s; animation-duration: .25s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.blue { stroke: #0A66C2; opacity: .92; }
+.blueInk { stroke: #0A66C2; }
+
+/* lines boil, the way pen drawings do */
+.ink { animation: boil .36s steps(1) infinite; }
+@keyframes boil {
+  0% { filter: url(#la-boil-1); }
+  33% { filter: url(#la-boil-2); }
+  66% { filter: url(#la-boil-3); }
+}
+
+.hand {
+  font: italic 400 26px/1 var(--font-serif-accent); fill: #3E4A59; text-anchor: middle;
+  animation: fade .4s .5s both;
+}
+
+/* ---- chrome ------------------------------------------------------------------------- */
+
+.count {
+  position: absolute; left: clamp(18px, 3vw, 40px); bottom: 20px;
+  display: flex; align-items: baseline; gap: 10px;
+  font: 500 10px/1 var(--font-geist-mono); letter-spacing: .2em; text-transform: uppercase; color: #525B66;
+  counter-reset: pct var(--la-p);
+  animation: fade .5s .1s both;
+}
+.count b {
+  min-width: 4ch;
+  font: 300 40px/1 var(--font-sans-brand); letter-spacing: -0.05em; color: #0F141A;
+  font-variant-numeric: tabular-nums;
+}
+.count b::before { content: counter(pct) "%"; }
+
+.skip {
+  position: absolute; right: clamp(18px, 3vw, 40px); bottom: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 12px 9px 16px; border-radius: 9999px;
+  border: 1px solid rgba(15, 20, 26, .12); background: rgba(255, 255, 255, .75);
+  color: #0F141A; font: 500 13px/1 var(--font-sans-brand); cursor: pointer;
+  transition: background .2s, border-color .2s;
+  animation: fade .5s .15s both;
+}
+.skip:hover { background: #fff; border-color: rgba(15, 20, 26, .24); }
+.skip:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
+.skip kbd {
+  font: 500 10px/1 var(--font-geist-mono); color: #525B66;
+  padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(15, 20, 26, .12); background: #fff;
+}
+
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(10, 102, 194, .12); }
+.bar i {
+  display: block; height: 100%; background: #0A66C2;
+  transform-origin: left; transform: scaleX(calc(var(--la-p) / 100));
+}
+
+/* phone: same drawing, scaled; a slightly heavier pen so it still reads */
+@media (max-width: 700px) {
+  .stage { padding: 60px 8px 76px; }
+  .ln { stroke-width: 4.4; }
+  .hand { font-size: 30px; }
+  .skip kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root * { animation: none !important; }
+  .first { stroke-dashoffset: 0; }
+}

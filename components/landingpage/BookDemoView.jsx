@@ -2,6 +2,7 @@
 
 import { Calendar, CheckCircle, Clock, Video } from "./Icons";
 import { startFreeTrial } from "@/lib/landingCta";
+import { TRIAL_CTA } from "@/lib/landingCopy";
 import { V2, Accent } from "./Tokens";
 
 const CHIPS = [
@@ -32,7 +33,7 @@ export default function BookDemoView() {
               right: -60,
               width: 420,
               height: 420,
-              background: "radial-gradient(closest-side, rgba(0,102,178,0.16), transparent 70%)",
+              background: "radial-gradient(closest-side, rgba(10,102,194,0.16), transparent 70%)",
             }}
           />
         </div>
@@ -115,7 +116,7 @@ export default function BookDemoView() {
             border: "1px solid rgba(15,20,26,0.08)",
             borderRadius: 28,
             overflow: "hidden",
-            boxShadow: "0 28px 60px -36px rgba(0,102,178,0.4)",
+            boxShadow: "0 28px 60px -36px rgba(10,102,194,0.4)",
           }}
         >
           <div
@@ -203,7 +204,7 @@ export default function BookDemoView() {
                 textUnderlineOffset: 3,
               }}
             >
-              Start free for 7 days
+              {TRIAL_CTA}
             </button>
           </p>
         </div>

@@ -189,7 +189,7 @@ function EngagementBar({ height, isPeak, index }) {
           position: "absolute",
           inset: 0,
           background: isPeak
-            ? `linear-gradient(180deg, #64C3FF 0%, ${V2.blue} 35%, #003A70 65%, ${V2.blue} 100%)`
+            ? `linear-gradient(180deg, #64C3FF 0%, ${V2.blue} 35%, #00325F 65%, ${V2.blue} 100%)`
             : `linear-gradient(180deg, #8ED0FF 0%, #1C83D3 35%, ${V2.blue} 65%, #1C83D3 100%)`,
           backgroundSize: "100% 220%",
         }}
@@ -725,7 +725,7 @@ function BackgroundGradientAnimation() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
         style={{
           position: "absolute", bottom: "5%", right: "5%", width: 420, height: 420, borderRadius: 9999,
-          background: "radial-gradient(circle, rgba(0, 102, 178, 0.9) 0%, rgba(0, 58, 112, 0.8) 70%)",
+          background: "radial-gradient(circle, rgba(10,102,194, 0.9) 0%, rgba(0, 58, 112, 0.8) 70%)",
           filter: "blur(55px)",
         }}
       />

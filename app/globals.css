@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-brand-blue: #0066B2;
-  --color-brand-blue-hover: #004D8A;
+  --color-brand-blue: #0A66C2;
+  --color-brand-blue-hover: #004182;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans-brand);
@@ -265,7 +265,7 @@
   border: 1px solid rgba(15, 20, 26, 0.08);
   border-radius: 20px;
   padding: 26px;
-  box-shadow: 0 18px 50px -36px rgba(0, 102, 178, 0.35);
+  box-shadow: 0 18px 50px -36px rgba(10,102,194, 0.35);
 }
 
 .tools-v2-theme .tv2-panel-soft {
@@ -751,7 +751,7 @@ a:focus-visible > .blog-card--tinted {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #0066B2, #1C83D3);
+  background: linear-gradient(90deg, #0A66C2, #1C83D3);
   transform-origin: 0 50%;
   transform: scaleX(0);
   animation: reel-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
@@ -913,10 +913,9 @@ a:focus-visible > .blog-card--tinted {
     transform: translateZ(0);
   }
 
-  .framer-scroll-container:nth-of-type(n+4) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 650px;
-  }
+  /* No content-visibility: auto here. It sized every off-screen section as a 650px placeholder
+     until reached, so the page changed height under every pin and in-page link (the Features
+     tour locked over the testimonials; "See how it works" landed on the receipt). */
 }
 
 .scd-01,
@@ -1040,4 +1039,95 @@ a:focus-visible > .blog-card--tinted {
 @media (max-width: 1023px) {
   [data-screen-label="LinkAssist"] .text-sm { font-size: 15px; line-height: 1.6; }
   [data-screen-label="LinkAssist"] .feature-shot img { transform: none !important; object-position: 50% 30% !important; }
+}
+
+/* First-visit intro (components/landingpage/IntroLoader.jsx): the page holds still under the
+   loader. The gutter stays reserved so nothing shifts when the scrollbar comes back. */
+html.la-intro { overflow: hidden; scrollbar-gutter: stable; background: #F8FBFF; }
+
+/* HeroV2 story progress: one dot per headline, the current one stretched */
+.hero-dot { display: block; width: 6px; height: 6px; border-radius: 9999px; background: rgba(15, 20, 26, .18); transition: height .3s, background .3s; }
+.hero-dot[data-on] { height: 20px; background: #0A66C2; }
+
+/* ---- Spacing system (December 2026) -------------------------------------------------------
+   The page was cluttered by system, not content: 64px between sections, a different band colour
+   behind every section, 6px between a heading and its subtitle. Award-level sites (cal.com,
+   Linear, Framer) give every section 120-128px above and below, on one background, and let
+   space - not colour - separate the sections. Every marketing section opts in with .la-sec;
+   every SectionHead carries .la-head. Change the rhythm here, once. */
+:root {
+  --sec-y: clamp(96px, 11vw, 152px);        /* above and below every section */
+  --sec-head-gap: clamp(40px, 4.5vw, 64px); /* heading block -> its content */
+  --page-bg: #F8FBFF;                        /* one background for the whole page */
+}
+.la-sec { padding-block: var(--sec-y) !important; background: var(--page-bg) !important; }
+.la-head { margin-bottom: var(--sec-head-gap); }
+
+/* Footer links: an underline that draws in on hover */
+.ft-link {
+  color: #3E4A59; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .35s cubic-bezier(.16, 1, .3, 1), color .2s;
+}
+.ft-link:hover, .ft-link:focus-visible { color: #0A66C2; background-size: 100% 1px; }
+.social-icon-hover { transition: background .2s, color .2s, border-color .2s; }
+.social-icon-hover:hover { background: #0A66C2 !important; color: #fff !important; border-color: #0A66C2 !important; }
+
+/* Problem section: the loop as a ring (LoopRing in SectionsE.jsx) */
+/* a fixed width with a max, never a bare percentage: inside a shrink-to-fit parent a % width
+   resolves to 0 until first layout, the ring had no height, and every pin below locked early */
+.loop-ring { --r: 40%; position: relative; width: 560px; max-width: 100%; aspect-ratio: 1; margin-inline: auto; }
+@media (max-height: 700px) and (min-width: 641px) { .loop-ring { width: min(560px, calc(100svh - 110px)); } }
+.loop-ring-track, .loop-ring-orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loop-ring-steps { list-style: none; margin: 0; padding: 0; }
+.loop-ring-steps li {
+  position: absolute; left: calc(50% + var(--r) * var(--cx)); top: calc(50% + var(--r) * var(--cy));
+  translate: -50% -50%; width: max-content; max-width: 11em; text-align: center;
+  padding: 7px 12px; border-radius: 9999px; background: var(--page-bg);
+  font: 500 15px/1.3 var(--font-sans-brand); letter-spacing: -0.01em; text-wrap: balance;
+  transition: box-shadow .3s, background .3s;
+}
+.loop-ring-steps li[data-on] { background: #fff; box-shadow: 0 0 0 1px rgba(10, 102, 194, .35), 0 10px 24px -14px rgba(10, 102, 194, .55); }
+.loop-ring-core {
+  position: absolute; inset: 30%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; text-align: center;
+}
+.loop-ring-core p { margin: 0; font: 800 clamp(20px, 2.6vw, 30px)/1.1 var(--font-sans-brand); letter-spacing: -0.03em; text-wrap: balance; }
+@media (max-width: 640px) {
+  .loop-ring { --r: 35%; }
+  .loop-ring-outer { r: 35px; }
+  .loop-ring-steps li { font-size: 12px; max-width: 8.5em; padding: 5px 8px; }
+  .loop-ring-core { inset: 31%; gap: 8px; }
+  .loop-ring-core p { font-size: 18px; }
+}
+
+/* FAQ: hover and focus for the questions, and the two ways to reach a person */
+.faq-q:hover { color: #0A66C2 !important; }
+.faq-q:focus-visible { outline: 2px solid #0A66C2; outline-offset: 4px; border-radius: 8px; }
+.faq-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 9999px;
+  border: 1px solid rgba(15, 20, 26, .14); background: #fff; color: #0F141A;
+  font: 500 14px/1 var(--font-sans-brand); text-decoration: none; transition: border-color .2s, color .2s;
+}
+.faq-link:hover { border-color: #0A66C2; color: #0A66C2; }
+
+/* motion-only decoration, rendered on server and client alike, hidden for reduced motion */
+@media (prefers-reduced-motion: reduce) { .rm-hide { display: none !important; } }
+
+/* footer: the "Still not sure" prompt box */
+.ask-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: #0A66C2; }
+.ask-caret-idle { animation: ask-blink 1s steps(1) infinite; }
+@keyframes ask-blink { 50% { opacity: 0; } }
+.ask-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 9999px;
+  border: 1px solid rgba(15,20,26,.12); background: #fff; color: #0F141A; text-decoration: none;
+  font: 500 14px/1 var(--font-sans-brand); transition: border-color .2s, color .2s, box-shadow .2s;
+}
+.ask-btn:hover { border-color: #0A66C2; color: #0A66C2; box-shadow: 0 8px 18px -10px rgba(10,102,194,.5); }
+.ask-btn:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ask-caret-idle { animation: none; } }
+@media (max-width: 640px) {
+  .ask-hint { display: none; }
+  .ask-row { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .ask-btn { justify-content: center; padding: 0 8px; gap: 6px; font-size: 13px; white-space: nowrap; }
 }

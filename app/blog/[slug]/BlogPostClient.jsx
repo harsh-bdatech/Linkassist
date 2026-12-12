@@ -311,7 +311,7 @@ export default function BlogPostClient({ post, relatedPosts }) {
                 position: "relative", marginTop: -28, marginBottom: 48,
                 borderRadius: 22, overflow: "hidden",
                 border: "1px solid rgba(15,20,26,0.08)",
-                boxShadow: "0 30px 60px -40px rgba(0,102,178,0.45)",
+                boxShadow: "0 30px 60px -40px rgba(10,102,194,0.45)",
                 aspectRatio: "16 / 7",
               }}>
                 <Image src={post.featuredImage.url}

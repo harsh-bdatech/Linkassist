@@ -3,18 +3,19 @@
 import React, { useState } from "react";
 import NavV2 from "./NavV2";
 import HeroV2 from "./HeroV2";
-import { LogoMarquee, FeaturesV2 } from "./SectionsA";
-import { HowItWorksV2 } from "./HowItWorksV2";
-import { SchedulingDemoV2 } from "./SectionsB";
-import { BeforeAfterV2 } from "./SectionsC";
-import { TestimonialsV2, FAQV2, AskAIV2, CTAV2, FooterV2 } from "./SectionsD";
-import {
-  /* AlternativesV2, */ AudienceV2, CompareRowsV2, CostV2, DiagnosisV2, OutcomesV2, ProductV2,
-} from "./SectionsE";
+import { LogoMarquee } from "./SectionsA";
+import FeaturesMotion from "./FeaturesMotion";
+import { HowItWorksMotion } from "./HowItWorksMotion";
+import { TestimonialsV2, FAQV2, CTAV2, FooterV2 } from "./SectionsD";
+import { CompareRowsV2, DiagnosisV2, CostV2, AudienceV2 } from "./SectionsE";
 import { useTweaks, TweaksPanel, useEditModeAvailability } from "./Tweaks";
 import FramerScroll from "./FramerScroll";
 import FloatingScrollDock from "./FloatingScrollDock";
+import IntroLoader from "./IntroLoader";
 
+// Nine sections, one job each. Problem, Cost, Meet LinkAssist, the scheduling demo, Outcomes,
+// Who it's for and Ask AI left in the December 2026 cut: each restated a point another section
+// already makes. They are unmounted, not deleted (CLAUDE.md, "Known dead code").
 export default function LandingPageV2() {
   const [t, setTweak] = useTweaks();
   const [panelOpen, setPanelOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function LandingPageV2() {
 
   return (
     <div className="w-full relative" data-screen-label="LinkAssist">
+      <IntroLoader />
       <NavV2 />
 
       <div className="overflow-x-clip">
@@ -41,65 +43,44 @@ export default function LandingPageV2() {
           <LogoMarquee />
         </FramerScroll>
 
-        {/* Ch 01 - the problem, before any product talk. */}
-        <FramerScroll animation="scale-in">
-          <BeforeAfterV2 density={t.density} />
-        </FramerScroll>
-
-        <FramerScroll animation="fade-up">
-          <CostV2 />
-        </FramerScroll>
-
+        {/* The one problem section: the daily loop, and what it costs. */}
         <FramerScroll animation="fade-up">
           <DiagnosisV2 />
         </FramerScroll>
 
-        {/* <FramerScroll animation="fade-up">
-          <AlternativesV2 />
-        </FramerScroll> */}
-
+        {/* What the loop costs: a receipt that prints out of a slot as it scrolls in. */}
         <FramerScroll animation="fade-up">
-          <ProductV2 />
+          <CostV2 />
         </FramerScroll>
       </div>
 
-      <HowItWorksV2 density={t.density} />
+      <HowItWorksMotion />
 
       <div className="overflow-x-clip">
+        {/* Proof straight after the product story, not at the bottom of the page. */}
         <FramerScroll animation="fade-up">
-          <FeaturesV2 density={t.density} />
+          <TestimonialsV2 density={t.density} />
         </FramerScroll>
 
-        <FramerScroll animation="reveal-card">
-          <SchedulingDemoV2 density={t.density} />
+        {/* Not wrapped in FramerScroll: it pins itself, and a transformed ancestor would break the pin. */}
+        <FeaturesMotion />
+
+        {/* Who it is for: the tree grows in, then a dot walks it from root to each industry. */}
+        <FramerScroll animation="fade-up">
+          <AudienceV2 />
         </FramerScroll>
 
         <FramerScroll animation="fade-up">
           <CompareRowsV2 />
         </FramerScroll>
 
-        <FramerScroll animation="fade-up">
-          <OutcomesV2 />
-        </FramerScroll>
-
-        <FramerScroll animation="fade-up">
-          <AudienceV2 />
-        </FramerScroll>
-
-        <FramerScroll animation="fade-up">
-          <TestimonialsV2 density={t.density} />
-        </FramerScroll>
-
         <FramerScroll animation="reveal-card">
           <FAQV2 density={t.density} />
         </FramerScroll>
 
-        <FramerScroll animation="fade-up">
-          <AskAIV2 />
-        </FramerScroll>
-
+        {/* By here the page has made its case: headline and button, no paragraph. */}
         <FramerScroll animation="scale-in">
-          <CTAV2 />
+          <CTAV2 copy={{ lead: null }} />
         </FramerScroll>
 
         <FooterV2 />

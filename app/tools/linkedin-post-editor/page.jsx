@@ -186,7 +186,7 @@ export default function LinkedInPostEditor() {
                                     background: "#fff",
                                     border: "1px solid rgba(15,20,26,0.08)",
                                     borderRadius: 20,
-                                    boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
+                                    boxShadow: "0 18px 50px -36px rgba(10,102,194,0.35)",
                                 }}
                             >
                                 <EditorToolbar

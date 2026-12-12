@@ -13,7 +13,7 @@ export function AboutHero() {
              style={{ background: V2.cream, paddingTop: 96, paddingBottom: 80 }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{ position: "absolute", top: -120, right: -80, width: 520, height: 520,
-                      background: "radial-gradient(closest-side, rgba(0,102,178,0.18), transparent 70%)",
+                      background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
                       filter: "blur(8px)" }} />
         <div style={{ position: "absolute", bottom: -180, left: -120, width: 520, height: 520,
                       background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
@@ -297,8 +297,8 @@ export function Team() {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-5px)";
-                e.currentTarget.style.boxShadow = "0 22px 44px -28px rgba(0,102,178,0.45)";
-                e.currentTarget.style.borderColor = "rgba(0,102,178,0.22)";
+                e.currentTarget.style.boxShadow = "0 22px 44px -28px rgba(10,102,194,0.45)";
+                e.currentTarget.style.borderColor = "rgba(10,102,194,0.22)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "none";
@@ -340,7 +340,7 @@ export function Team() {
                 flexDirection: "column",
                 justifyContent: "space-between",
                 minHeight: 320,
-                boxShadow: "0 20px 40px -24px rgba(0,102,178,0.55)",
+                boxShadow: "0 20px 40px -24px rgba(10,102,194,0.55)",
                 transition: "transform .22s ease",
               }}
               onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-5px)"; }}

@@ -1,0 +1,331 @@
+/* How it works, as a motion graphic (HowItWorksMotion.jsx).
+   Inner classes are plain names scoped under .root, as in FeaturesMotion.module.css.
+   The stage (.cv) is a fixed 520×520 design scaled by --k; every px inside it is a stage pixel. */
+
+.root {
+  --p: 0;
+  position: relative;
+  background: var(--page-bg);
+  padding: var(--sec-y) 0;
+}
+.root :global(.wrap) { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+
+/* One row, the height of the stage, whatever step is on: the section never changes height
+   mid-loop, so it cannot shift the pinned Features section below it. */
+.root :global(.grid) {
+  --s: clamp(440px, min(calc(100svh - 150px), 46vw), 540px);
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) var(--s);
+  grid-template-rows: var(--s);
+  justify-content: center;
+  gap: 56px;
+  margin-top: 40px;
+}
+.root :global(.side) { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+
+/* ---- the step list ---- */
+.root :global(.segs) { display: none; }
+.root :global(.rail) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.root :global(.rail li) { position: relative; border-radius: 16px; transition: background-color .3s, box-shadow .3s; }
+.root :global(.rail li.on) { background: #fff; box-shadow: 0 18px 40px -28px rgba(15, 20, 26, .35), inset 0 0 0 1px rgba(15, 20, 26, .06); }
+.root :global(.rail button) {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; gap: 14px; width: 100%; padding: 12px 16px 14px; border-radius: 16px;
+}
+.root :global(.rail button:focus-visible) { outline: 2px solid #0A66C2; outline-offset: 2px; }
+.root :global(.rail .n) { flex: none; font: 700 12px/22px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: #8A94A0; }
+.root :global(.rail li.on .n), .root :global(.rail li.done .n) { color: #0A66C2; }
+.root :global(.rail .tx) { min-width: 0; }
+.root :global(.rail b) { display: block; font: 700 16.5px/22px var(--font-sans-brand); letter-spacing: -.01em; color: #5C6670; transition: color .3s; }
+.root :global(.rail li.on b), .root :global(.rail button:hover b) { color: #0F141A; }
+.root :global(.rail .dd) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1); }
+.root :global(.rail .dd > span) { overflow: hidden; }
+.root :global(.rail .d) { display: block; padding-top: 6px; font: 400 14.5px/1.5 var(--font-sans-brand); color: #525B66; text-wrap: pretty; }
+.root :global(.rail li.on .dd) { grid-template-rows: 1fr; }
+.root :global(.rail .bar) {
+  position: absolute; left: 52px; right: 18px; bottom: 7px; height: 2px; border-radius: 2px;
+  background: rgba(15, 20, 26, .07); overflow: hidden; opacity: 0;
+}
+.root :global(.rail li.on .bar) { opacity: 1; }
+.root :global(.rail .bar::after), .root :global(.segs i::after) {
+  content: ""; position: absolute; inset: 0; background: #0A66C2; transform-origin: 0 50%; transform: scaleX(var(--p));
+}
+
+/* ---- the stage ---- */
+.root :global(.stage) {
+  position: relative; width: var(--s); height: var(--s); align-self: center;
+  border-radius: 26px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 20% 0%, #FFFFFF 0%, #F5F9FE 55%, #EAF2FC 100%);
+  box-shadow: 0 50px 90px -60px rgba(15, 20, 26, .45), inset 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.stage::before) {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(15, 20, 26, .08) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.root :global(.cv) {
+  position: absolute; left: 0; top: 0; width: 520px; height: 520px;
+  transform-origin: 0 0; transform: scale(var(--k, 1));
+  font-family: var(--font-sans-brand); color: #0F141A;
+}
+.root :global(.cv > *) { position: absolute; }
+.root :global(.cv > :not(.dna)) { visibility: hidden; }   /* before the script runs: the first step's card alone */
+.root :global(.cv b), .root :global(.cv em) { font-style: normal; }
+.root :global(.cv p) { margin: 0; }
+.root :global(.pp) {
+  all: unset; position: absolute; right: 12px; bottom: 12px; z-index: 2; cursor: pointer;
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); color: #0F141A;
+  box-shadow: 0 8px 20px -10px rgba(15, 20, 26, .5), 0 0 0 1px rgba(15, 20, 26, .08);
+}
+.root :global(.pp:focus-visible) { outline: 2px solid #0A66C2; outline-offset: 2px; }
+
+/* shared bits */
+.root :global(.av) {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A66C2, #004C87); color: #fff; font: 800 14px/1 var(--font-sans-brand);
+}
+.root :global(.av.sm) { width: 28px; height: 28px; font-size: 11px; }
+.root :global(.av.pr) { background: linear-gradient(135deg, #E3603F, #B8432A); }
+.root :global(.who) { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.root :global(.who b) { font-size: 15.5px; font-weight: 700; line-height: 1.1; }
+.root :global(.who small) { font-size: 12px; line-height: 1.1; color: #5C6670; }
+
+/* 01 · User DNA */
+.root :global(.dna) {
+  left: 90px; top: 92px; width: 340px; padding: 18px 18px 16px; border-radius: 22px; background: #fff;
+  box-shadow: 0 36px 70px -40px rgba(15, 20, 26, .5), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.dh) { display: flex; align-items: center; gap: 12px; }
+.root :global(.hx) { margin-left: auto; width: 72px; height: 34px; overflow: visible; color: #0A66C2; }
+.root :global(.hx line) { stroke: currentColor; stroke-width: 1.5; opacity: .22; }
+.root :global(.hx circle) { fill: currentColor; }
+.root :global(.row) {
+  position: relative; display: flex; align-items: center; gap: 10px; height: 40px; margin-top: 10px;
+  padding: 0 10px 0 12px; border-radius: 12px; background: #F5F8FC;
+}
+.root :global(.row small) {
+  flex: none; width: 74px; font: 700 9.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em; text-transform: uppercase; color: #8A94A0;
+}
+.root :global(.row b) { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.root :global(.row .sk) { position: absolute; left: 96px; top: 16px; width: 120px; height: 8px; border-radius: 6px; background: #E2E9F1; opacity: 0; }
+.root :global(.row .ok) { margin-left: auto; display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #0A66C2; color: #fff; }
+.root :global(.score) { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: #5C6670; }
+.root :global(.score svg) { width: 34px; height: 34px; transform: rotate(-90deg); }
+.root :global(.score circle) { fill: none; stroke-width: 3.5; }
+.root :global(.score .rt) { stroke: #E3EAF2; }
+.root :global(.score .rf) { stroke: #0A66C2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 8; }
+.root :global(.score .sn) { margin-left: auto; font-size: 18px; font-weight: 800; color: #0F141A; }
+.root :global(.qq) {
+  display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 10px; border-radius: 999px;
+  background: #0F141A; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 14px 30px -16px rgba(15, 20, 26, .7);
+}
+.root :global(.qq svg) { color: #64C3FF; }
+.root :global(.q0) { left: 22px; top: 30px; }
+.root :global(.q1) { left: 300px; top: 50px; }
+.root :global(.q2) { left: 16px; top: 448px; }
+.root :global(.q3) { left: 268px; top: 468px; }
+.root :global(.me) {
+  left: 16px; top: 16px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 6px;
+  border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700;
+  box-shadow: 0 14px 30px -18px rgba(15, 20, 26, .5), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.me .mx) { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: #E5F0FA; color: #0A66C2; }
+
+/* 02 · Ideas */
+.root :global(.wires) { left: 0; top: 0; width: 520px; height: 520px; overflow: visible; }
+.root :global(.wires path) { fill: none; }
+.root :global(.wires .wb) { stroke: #C9D6E3; stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.root :global(.wires .wf) { stroke: #0A66C2; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 8 92; stroke-dashoffset: 8; }
+.root :global(.src) { left: 18px; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.root :global(.src .dot) {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: #fff; color: #0A66C2;
+  box-shadow: 0 12px 26px -16px rgba(15, 20, 26, .5), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.src small) { font-size: 10.5px; font-weight: 600; color: #5C6670; white-space: nowrap; }
+.root :global(.sr0) { top: 116px; }
+.root :global(.sr1) { top: 196px; }
+.root :global(.sr2) { top: 276px; }
+.root :global(.sr3) { top: 356px; }
+.root :global(.hub) { left: 170px; top: 224px; width: 88px; height: 88px; }
+.root :global(.hub .hc) {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(135deg, #0A66C2, #004C87); color: #fff; box-shadow: 0 20px 40px -16px rgba(10, 102, 194, .7);
+}
+.root :global(.hub .pulse) { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #0A66C2; opacity: 0; }
+.root :global(.hub small) { position: absolute; left: 50%; top: 98px; transform: translateX(-50%); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.root :global(.am) {
+  left: 150px; top: 182px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-radius: 999px; background: #FFF4DB; color: #7A5000; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.root :global(.idea) {
+  left: 312px; width: 194px; height: 74px; padding: 10px 12px; border-radius: 14px; background: #fff;
+  border: 1.5px solid rgba(15, 20, 26, .08); box-shadow: 0 16px 34px -22px rgba(15, 20, 26, .5);
+}
+.root :global(.idea small) {
+  display: flex; align-items: center; gap: 5px; font: 700 9.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em; text-transform: uppercase; color: #0A66C2;
+}
+.root :global(.idea b) {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 7px; font-size: 13px; line-height: 1.3; font-weight: 700;
+}
+.root :global(.idea .pick) {
+  position: absolute; right: -8px; top: -8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: #0A66C2; color: #fff; box-shadow: 0 6px 14px -6px rgba(10, 102, 194, .8);
+}
+.root :global(.i0) { top: 150px; }
+.root :global(.i1) { top: 236px; }
+.root :global(.i2) { top: 322px; }
+
+/* 03 · Write */
+.root :global(.post) {
+  left: 70px; top: 118px; width: 380px; padding: 18px 20px 14px; border-radius: 22px; background: #fff;
+  box-shadow: 0 40px 80px -44px rgba(15, 20, 26, .55), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.post .glow) { position: absolute; inset: -3px; border-radius: 25px; border: 2px solid #0A66C2; opacity: 0; pointer-events: none; }
+.root :global(.ph) { display: flex; align-items: center; gap: 12px; }
+.root :global(.st) {
+  position: relative; margin-left: auto; display: flex; align-items: center; gap: 6px; min-width: 86px; height: 24px; padding: 0 10px;
+  border-radius: 999px; background: #F1F5F9; color: #525B66;
+  font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase;
+}
+.root :global(.st .sd) { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #F2B84B; }
+.root :global(.st .live) { position: absolute; left: 23px; }
+.root :global(.post .hook) { margin: 14px 0 6px; font-size: 16.5px; line-height: 1.35; font-weight: 700; }
+.root :global(.body) { min-height: 63px; font-size: 13.5px; line-height: 1.55; color: #2A3340; white-space: pre-line; }
+.root :global(.pf) {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid rgba(15, 20, 26, .08); color: #5C6670; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.root :global(.rx) { display: flex; align-items: center; }
+.root :global(.rx b) { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; box-shadow: 0 0 0 2px #fff; }
+.root :global(.rx .r1) { background: #0A66C2; }
+.root :global(.rx .r2) { background: #E3603F; margin-left: -5px; }
+.root :global(.rx em) { margin-left: 8px; }
+.root :global(.vc) {
+  top: 66px; display: flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px;
+  background: #E5F0FA; color: #0A66C2; font-size: 12px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 10px 20px -14px rgba(10, 102, 194, .6);
+}
+.root :global(.v0) { left: 20px; }
+.root :global(.v1) { left: 92px; }
+.root :global(.v2) { left: 194px; }
+.root :global(.you) {
+  left: 318px; top: 96px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 6px; border-radius: 13px;
+  background: #0F141A; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 18px 34px -16px rgba(15, 20, 26, .7);
+}
+.root :global(.you b) { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #fff; color: #0A66C2; }
+
+/* 04 · Swipe library */
+.root :global(.lib) {
+  left: 248px; top: 62px; width: 256px; padding: 14px; border-radius: 20px; background: #fff;
+  box-shadow: 0 40px 80px -44px rgba(15, 20, 26, .55), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.lh) { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.root :global(.lh .lbi) { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #E5F0FA; color: #0A66C2; }
+.root :global(.lh small) { margin-left: auto; font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8A94A0; }
+.root :global(.ls) {
+  display: flex; align-items: center; gap: 8px; height: 34px; margin-top: 10px; padding: 0 10px; border-radius: 10px;
+  border: 1.5px solid rgba(15, 20, 26, .1); color: #8A94A0; font-size: 13px;
+}
+.root :global(.ls .lq) { color: #0F141A; font-weight: 500; white-space: pre; }
+.root :global(.ls .caret) { width: 1.5px; height: 16px; margin-left: -7px; background: #0A66C2; }
+.root :global(.lg) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.root :global(.lt) { position: relative; height: 84px; padding: 9px 10px; border-radius: 12px; border: 1.5px solid rgba(15, 20, 26, .07); background: #FAFCFE; }
+.root :global(.lt .la) { display: block; width: 18px; height: 18px; border-radius: 50%; background: #DCE7F3; }
+.root :global(.lt i) { display: block; height: 5px; margin-top: 6px; border-radius: 4px; background: #E3EAF2; }
+.root :global(.lt i:nth-of-type(2)) { width: 86%; }
+.root :global(.lt i:nth-of-type(3)) { width: 62%; }
+.root :global(.lt em) {
+  position: absolute; left: 10px; bottom: 8px; padding: 4px 6px; border-radius: 6px; background: #EDF3F9; color: #5C6670;
+  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase;
+}
+.root :global(.lt.hit em) { background: #E5F0FA; color: #0A66C2; }
+.root :global(.lt .bm) { position: absolute; right: 7px; top: 7px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #0A66C2; color: #fff; }
+.root :global(.model) {
+  left: 272px; top: 214px; z-index: 3; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px;
+  border-radius: 999px; background: #0F141A; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 14px 28px -14px rgba(15, 20, 26, .7);
+}
+
+/* 05 · Stay visible */
+.root :global(.bell) {
+  left: 332px; top: 20px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px;
+  background: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 14px 30px -18px rgba(15, 20, 26, .5), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.bell b) { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #0A66C2; color: #fff; }
+.root :global(.cm) {
+  left: 188px; top: 300px; width: 312px; display: flex; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #fff;
+  box-shadow: 0 26px 50px -30px rgba(15, 20, 26, .55), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.cm p) { font-size: 13px; line-height: 1.4; color: #2A3340; }
+.root :global(.cm p b) { display: block; margin-bottom: 2px; font-size: 13px; color: #0F141A; }
+.root :global(.rp) {
+  left: 196px; top: 384px; width: 262px; padding: 11px 13px 12px; border-radius: 16px; background: #F5FAFF;
+  border: 1.5px solid #0A66C2; box-shadow: 0 26px 50px -30px rgba(10, 102, 194, .55);
+}
+.root :global(.rp small) {
+  display: flex; align-items: center; gap: 5px; color: #0A66C2;
+  font: 700 9.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase;
+}
+.root :global(.rp p) { margin: 7px 0 10px; font-size: 13px; line-height: 1.4; color: #0F141A; }
+.root :global(.send) {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 74px; height: 28px; padding: 0 12px;
+  border-radius: 9px; background: #0A66C2; color: #fff; font-size: 12px; font-weight: 700; overflow: hidden;
+}
+.root :global(.sent) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; background: #12A15A; }
+
+/* 06 · Authority compounds */
+.root :global(.wk) { left: 54px; top: 64px; display: grid; grid-template-columns: repeat(10, 34px); gap: 8px; }
+.root :global(.wk i) { display: block; width: 34px; height: 34px; border-radius: 9px; background: rgba(10, 102, 194, var(--o)); }
+.root :global(.wk i:first-child) { background: #0A66C2; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(10, 102, 194, .35); }
+.root :global(.curve) { left: 40px; top: 214px; width: 440px; height: 200px; overflow: visible; }
+.root :global(.curve .base) { fill: none; stroke: rgba(15, 20, 26, .1); stroke-width: 1.5; }
+.root :global(.curve .cl) { fill: none; stroke: #0A66C2; stroke-width: 3.5; stroke-linecap: round; }
+.root :global(.curve .tp) { fill: #0A66C2; stroke: #fff; stroke-width: 3; }
+.root :global(.ib) {
+  display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 5px; border-radius: 999px; background: #fff;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 14px 30px -18px rgba(15, 20, 26, .55), 0 0 0 1px rgba(15, 20, 26, .07);
+}
+.root :global(.ib b) { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #E5F0FA; color: #0A66C2; }
+.root :global(.b0) { left: 96px; top: 330px; }
+.root :global(.b1) { left: 210px; top: 276px; }
+.root :global(.b2) { left: 322px; top: 216px; }
+
+/* the call to action under it */
+.root :global(.cta) { display: flex; justify-content: center; margin-top: 40px; }
+.root :global(.cta button) {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 9999px;
+  background: linear-gradient(135deg, #0A66C2 0%, #004182 100%); color: #fff; font: 600 15px/1 var(--font-sans-brand);
+  box-shadow: 0 10px 24px -10px rgba(10,102,194, .55);
+}
+.root :global(.cta button:focus-visible) { outline: 2px solid #0A66C2; outline-offset: 3px; }
+
+/* Below 1024px: the stage on top at full width, then a progress strip and the current step only.
+   Every step sits in the same grid cell, so the block is as tall as the longest one at all times. */
+@media (max-width: 1023px) {
+  .root { padding: 48px 0 44px; }
+  .root :global(.wrap) { padding: 0 20px; }
+  .root :global(.grid) { grid-template-columns: minmax(0, 540px); grid-template-rows: auto; gap: 16px; margin-top: 26px; }
+  .root :global(.stage) { order: -1; width: 100%; height: auto; aspect-ratio: 1; border-radius: 22px; }
+  .root :global(.segs) { display: flex; gap: 6px; }
+  .root :global(.segs button) { all: unset; cursor: pointer; flex: 1; display: flex; align-items: center; height: 18px; }
+  .root :global(.segs i) { position: relative; display: block; width: 100%; height: 3px; border-radius: 3px; background: rgba(15, 20, 26, .1); overflow: hidden; }
+  .root :global(.segs button:not(.on) i::after) { transform: scaleX(0); }
+  .root :global(.segs button.done i::after) { transform: scaleX(1); }
+  .root :global(.rail) { display: grid; margin-top: 6px; }
+  .root :global(.rail li) { grid-area: 1 / 1; visibility: hidden; }
+  .root :global(.rail li.on) { visibility: visible; background: none; box-shadow: none; }
+  .root :global(.rail button) { padding: 6px 2px 0; }
+  .root :global(.rail .dd) { grid-template-rows: 1fr; transition: none; }
+  .root :global(.rail .bar) { display: none; }
+  .root :global(.cta) { margin-top: 28px; }
+}

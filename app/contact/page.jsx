@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 
 const CHANNELS = [
   { n: "01", title: "Support", desc: "Account, billing, or something broken in the product.", email: "support@linkassist.ai" },
-  { n: "02", title: "Sales", desc: "Plans, pricing, onboarding, and whether Pro is right for your team.", email: "support@linkassist.ai" },
+  { n: "02", title: "Sales", desc: "Plans, pricing, onboarding, and which plan fits your team.", email: "support@linkassist.ai" },
   { n: "03", title: "Partnerships", desc: "Agencies, affiliates, co-marketing, and integrations.", email: "support@linkassist.ai" },
 ];
 
@@ -37,7 +37,7 @@ export default function ContactPage() {
                 border: "1px solid rgba(15,20,26,0.08)",
                 borderRadius: 22,
                 padding: 24,
-                boxShadow: "0 18px 50px -36px rgba(0,102,178,0.35)",
+                boxShadow: "0 18px 50px -36px rgba(10,102,194,0.35)",
               }}
             >
               <div style={{ font: "700 11px/1 var(--font-sans-brand)", color: V2.coral, letterSpacing: ".14em" }}>CHANNEL {c.n}</div>

@@ -49,7 +49,7 @@ export function ToolsHeroV2() {
              style={{ background: V2.cream, paddingTop: 96, paddingBottom: 72 }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{ position: "absolute", top: -120, right: -80, width: 520, height: 520,
-                      background: "radial-gradient(closest-side, rgba(0,102,178,0.18), transparent 70%)",
+                      background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
                       filter: "blur(8px)" }} />
         <div style={{ position: "absolute", bottom: -180, left: -120, width: 460, height: 460,
                       background: "radial-gradient(closest-side, rgba(10,102,194,0.18), transparent 70%)",
@@ -80,7 +80,7 @@ export function ToolsHeroV2() {
           <p style={{ marginTop: 22, maxWidth: 580,
                        font: "400 19px/1.55 var(--font-sans-brand)", color: "#374151", textWrap: "pretty" }}>
             Free, unlimited, no-signup utilities. Use them once or daily - they&apos;re
-            the same engines that ship 4.1M posts a year inside LinkAssist.
+            the same engines that write posts inside LinkAssist.
           </p>
         </div>
 
@@ -89,9 +89,9 @@ export function ToolsHeroV2() {
             display: "flex", flexWrap: "wrap", gap: 10,
           }}>
             {[
-              { v: "1.4M",  l: "Hooks generated" },
-              { v: "260k",  l: "Profiles scored" },
-              { v: "100%",  l: "Free, forever" },
+              { v: "Free",  l: "Every tool, forever" },
+              { v: "No signup", l: "No email, no card" },
+              { v: "Unlimited", l: "Use them daily" },
             ].map((s) => (
               <div key={s.l} style={{
                 flex: "1 1 130px",

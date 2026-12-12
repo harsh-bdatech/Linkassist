@@ -91,7 +91,7 @@ export function HowItWorksV2() {
                 right: -60,
                 width: 420,
                 height: 420,
-                background: "radial-gradient(closest-side, rgba(0,102,178,0.14), transparent 72%)",
+                background: "radial-gradient(closest-side, rgba(10,102,194,0.14), transparent 72%)",
               }}
             />
             <div
@@ -119,7 +119,7 @@ export function HowItWorksV2() {
                       top: 28,
                       bottom: 28,
                       width: 2,
-                      background: "linear-gradient(180deg, rgba(0,102,178,0.28), rgba(15,20,26,0.08))",
+                      background: "linear-gradient(180deg, rgba(10,102,194,0.28), rgba(15,20,26,0.08))",
                       borderRadius: 99,
                     }}
                   />
@@ -160,7 +160,7 @@ export function HowItWorksV2() {
                             color: on ? "#fff" : V2.blue,
                             border: on ? "1px solid transparent" : "1px solid rgba(15,20,26,0.10)",
                             boxShadow: on
-                              ? "0 12px 24px -12px rgba(0,102,178,0.55)"
+                              ? "0 12px 24px -12px rgba(10,102,194,0.55)"
                               : "0 1px 2px rgba(15,20,26,0.04)",
                             transition: "background .2s, color .2s, box-shadow .2s",
                             zIndex: 1,
@@ -174,8 +174,8 @@ export function HowItWorksV2() {
                             padding: "12px 16px 14px",
                             borderRadius: 16,
                             background: on ? "#fff" : "transparent",
-                            border: on ? "1px solid rgba(0,102,178,0.16)" : "1px solid transparent",
-                            boxShadow: on ? "0 16px 40px -28px rgba(0,102,178,0.45)" : "none",
+                            border: on ? "1px solid rgba(10,102,194,0.16)" : "1px solid transparent",
+                            boxShadow: on ? "0 16px 40px -28px rgba(10,102,194,0.45)" : "none",
                             transition: "background .2s, border-color .2s, box-shadow .2s",
                             overflow: "hidden",
                           }}
@@ -212,7 +212,7 @@ export function HowItWorksV2() {
                                 height: 3,
                                 marginTop: 12,
                                 borderRadius: 99,
-                                background: "rgba(0,102,178,0.12)",
+                                background: "rgba(10,102,194,0.12)",
                                 overflow: "hidden",
                               }}
                             >
@@ -222,7 +222,7 @@ export function HowItWorksV2() {
                                   height: "100%",
                                   scaleX: fill,
                                   transformOrigin: "0% 50%",
-                                  background: "linear-gradient(90deg, #0066B2, #1C83D3)",
+                                  background: "linear-gradient(90deg, #0A66C2, #1C83D3)",
                                   borderRadius: 99,
                                 }}
                               />
@@ -276,7 +276,7 @@ export function HowItWorksV2() {
             borderRadius: 9999,
             cursor: "pointer",
             font: "600 15px/1 var(--font-sans-brand)",
-            boxShadow: "0 10px 24px -10px rgba(0,102,178,0.55)",
+            boxShadow: "0 10px 24px -10px rgba(10,102,194,0.55)",
           }}
         >
           Start free for 7 days
@@ -299,7 +299,7 @@ export function PhoneFrame({ step, width = "min(100%, 760px)" }) {
       style={{
         position: "relative", width,
         background: "#0F141A", borderRadius: 22, padding: 10,
-        boxShadow: "0 1px 2px rgba(15,20,26,0.2), 0 34px 70px -34px rgba(0,102,178,0.55), inset 0 0 0 2px rgba(255,255,255,0.08)",
+        boxShadow: "0 1px 2px rgba(15,20,26,0.2), 0 34px 70px -34px rgba(10,102,194,0.55), inset 0 0 0 2px rgba(255,255,255,0.08)",
       }}
     >
       <span aria-hidden style={{ position: "absolute", top: 5, left: "50%", transform: "translateX(-50%)", width: 6, height: 6, borderRadius: 99, background: "#2A3747" }} />
@@ -380,7 +380,7 @@ function DnaScene() {
           <div style={{ display: "flex", justifyContent: "space-between", font: "500 13px/1 var(--font-sans-brand)", color: "#5C6670" }}>
             <span>Profile depth</span><span style={{ color: V2.blue }}>Strong</span>
           </div>
-          <div style={{ marginTop: 7, height: 5, borderRadius: 99, background: "rgba(0,102,178,0.1)", overflow: "hidden" }}>
+          <div style={{ marginTop: 7, height: 5, borderRadius: 99, background: "rgba(10,102,194,0.1)", overflow: "hidden" }}>
             <i className="reel-bar" style={{ "--w": 0.86, ...d(700) }} />
           </div>
         </div>
@@ -535,7 +535,7 @@ function CompoundScene() {
           {weeks.map((h, i) => (
             <i key={i} className="reel-col" style={{
               flex: 1, height: "100%", borderRadius: "6px 6px 2px 2px",
-              background: i === weeks.length - 1 ? "linear-gradient(180deg,#1C83D3,#0066B2)" : "#D6E6F7",
+              background: i === weeks.length - 1 ? "linear-gradient(180deg,#1C83D3,#0A66C2)" : "#D6E6F7",
               "--h": h, ...d(150 + i * 80),
             }} />
           ))}
@@ -565,7 +565,7 @@ function StackedStep({ step }) {
         border: "1px solid rgba(15,20,26,0.08)",
         borderRadius: 22,
         overflow: "hidden",
-        boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 22px 44px -32px rgba(0,102,178,0.45)",
+        boxShadow: "0 1px 2px rgba(15,20,26,0.04), 0 22px 44px -32px rgba(10,102,194,0.45)",
       }}
     >
       <div style={{ display: "flex", gap: 14, padding: "18px 18px 16px" }}>
@@ -589,7 +589,7 @@ function StackedStep({ step }) {
           position: "relative",
           aspectRatio: SHOT_ASPECT,
           borderTop: "1px solid rgba(15,20,26,0.06)",
-          background: "radial-gradient(120% 80% at 80% 0%, rgba(0,102,178,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
+          background: "radial-gradient(120% 80% at 80% 0%, rgba(10,102,194,0.08), transparent 55%), linear-gradient(180deg, #F8FBFF 0%, #EEF5FC 100%)",
         }}
       >
         {seen && (

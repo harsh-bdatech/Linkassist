@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { V2 } from './Tokens';
 import { signInToApp, startFreeTrial } from "@/lib/landingCta";
+import { TRIAL_CTA } from "@/lib/landingCopy";
 
 export function PageNav({ active = "" }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,7 +82,7 @@ export function PageNav({ active = "" }) {
               onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = V2.coral; }}
             >
-              Start free → 7 days
+              {TRIAL_CTA}
             </button>
           </div>
 
@@ -181,7 +182,7 @@ export function PageNav({ active = "" }) {
               onMouseEnter={(e) => { e.currentTarget.style.background = V2.coralHover; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = V2.coral; }}
             >
-              Start free → 7 days
+              {TRIAL_CTA}
             </button>
           </div>
         </div>

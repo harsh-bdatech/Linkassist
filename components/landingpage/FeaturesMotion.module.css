@@ -1,0 +1,222 @@
+/*
+ * FeaturesMotion: the scattered-then-one Features section.
+ * Inner class names stay global under .root so the GSAP timeline can select them by name;
+ * .root keeps every rule scoped to this section.
+ */
+
+.root {
+  --fm-ink: #0F141A;
+  --fm-muted: #525B66;
+  --fm-blue: #0A66C2;
+  --fm-blue-deep: #004C87;
+  --fm-tint: #E5F0FA;
+  --fm-line: rgba(15, 20, 26, 0.08);
+  /* clearance for the fixed site nav (top-4 + 48px bar) */
+  --fm-nav: 72px;
+  position: relative;
+  background: var(--page-bg);
+  overflow: hidden;
+  color: var(--fm-ink);
+  font-family: var(--font-sans-brand), system-ui, sans-serif;
+}
+
+/* ---------- stage ---------- */
+.root :global(.stage) { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+/* quiet dot field: gives the parallax something to move against */
+.root :global(.dots) {
+  position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(15, 20, 26, 0.1) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(60% 55% at 50% 50%, #000 30%, transparent 80%);
+}
+
+.root :global(.head) {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 24px; z-index: 4; pointer-events: none;
+}
+.root :global(.eyebrow) { font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fm-blue); }
+.root :global(.title) {
+  margin: 10px 0 0; max-width: 660px; font-size: clamp(32px, 4.6vw, 62px); line-height: 1.02;
+  font-weight: 800; letter-spacing: -0.035em; color: var(--fm-ink);
+}
+.root :global(.w) { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.root :global(.w > span) { display: inline-block; }
+.root :global(.w.acc) { white-space: nowrap; padding-right: 0.04em; }
+.root :global(.hint) {
+  margin-top: 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fm-muted);
+  display: flex; gap: 8px; align-items: center;
+}
+.root :global(.hint i) {
+  display: block; width: 1px; height: 28px; background: linear-gradient(var(--fm-muted), transparent);
+  transform-origin: top; animation: drip 1.8s ease-in-out infinite;
+}
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- tiles: .tile (scroll drift + flight) > .tin (entry) > .ptr (pointer, depth scale) > .card (idle float) ---------- */
+.root :global(.tiles) { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.root :global(.tile) { position: absolute; left: var(--l); top: var(--t); pointer-events: auto; will-change: transform; }
+.root :global(.card) {
+  background: #fff; border: 1px solid var(--fm-line); border-radius: 18px; display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px 10px 10px; white-space: nowrap; position: relative;
+  box-shadow: 0 1px 0 rgba(15, 20, 26, 0.04), 0 24px 48px -28px rgba(15, 20, 26, 0.45);
+}
+.root :global(.tile.far .card) { box-shadow: 0 12px 24px -20px rgba(15, 20, 26, 0.35); }
+.root :global(.card .ic) {
+  flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--fm-tint); color: var(--fm-blue);
+  display: grid; place-items: center;
+}
+.root :global(.card .nm) { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.root :global(.tile.lg .card) {
+  flex-direction: column; align-items: stretch; width: 248px; padding: 8px 8px 12px; gap: 10px; white-space: normal; border-radius: 20px;
+}
+.root :global(.tile.lg .shot) { height: 140px; border-radius: 13px; overflow: hidden; background: #EEF3F9; }
+.root :global(.tile.lg .shot img) { width: 100%; height: 100%; object-fit: cover; }
+.root :global(.tile.lg .nm) { padding: 0 6px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+.root :global(.tile.lg .nm small) { font: 600 12px/1 ui-monospace, monospace; color: var(--fm-blue); }
+.root :global(.tag) {
+  position: absolute; left: 50%; top: calc(100% + 10px); transform: translate(-50%, 4px); background: var(--fm-ink); color: #fff;
+  font-size: 13px; font-weight: 600; padding: 7px 11px; border-radius: 999px; white-space: nowrap; opacity: 0;
+  transition: 0.2s; pointer-events: none;
+}
+.root :global(.tile:hover .tag) { opacity: 1; transform: translate(-50%, 0); }
+.root :global(.tile:hover .card) { border-color: rgba(10, 102, 194, 0.35); }
+
+/* ---------- the one platform window ---------- */
+.root :global(.one) {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 22px; padding: calc(var(--fm-nav) + 150px) 24px 24px;
+}
+.root :global(.frame) {
+  width: min(980px, 100%); background: #fff; border: 1px solid var(--fm-line); border-radius: 22px;
+  box-shadow: 0 50px 100px -50px rgba(15, 20, 26, 0.45), 0 0 0 8px rgba(10, 102, 194, 0.04);
+  display: flex; overflow: hidden; flex: none; /* leaves room under the payoff for the FloatingScrollDock */
+  height: min(500px, max(260px, calc(100svh - 318px - var(--fm-nav))));
+}
+/* sidebar mirrors the real app (linkedin-autopilot): same items, order, icons and active state */
+.root :global(.side) {
+  position: relative; flex: none; width: 228px; background: #FAFAFA; border-right: 1px solid #E7E9EC;
+  padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+}
+/* rows keep their height: if the window is ever too short, the list is cut at the bottom instead of squashed */
+.root :global(.side > *) { flex-shrink: 0; }
+.root :global(.brand) { display: flex; align-items: center; gap: 10px; padding: 2px 6px 14px; }
+.root :global(.brand img) { width: 30px; height: 30px; border-radius: 8px; }
+.root :global(.brand b) { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.15; }
+.root :global(.brand small) { display: block; font-size: 12px; color: var(--fm-muted); }
+.root :global(.write) {
+  all: unset; position: relative; z-index: 1; cursor: pointer; display: flex; align-items: center; gap: 10px; height: 40px;
+  padding: 0 14px; margin: 0 0 10px; border-radius: 12px; background: var(--fm-blue); color: #fff; font-size: 15px; font-weight: 600;
+  box-shadow: 0 6px 14px -8px rgba(10, 102, 194, 0.7);
+}
+.root :global(.write.on) { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(10, 102, 194, 0.35); }
+.root :global(.row) {
+  all: unset; position: relative; z-index: 1; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  flex: 1 1 0; min-height: 22px; max-height: 34px;
+  padding: 0 10px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #1F2937; overflow: hidden; transition: color 0.3s;
+}
+.root :global(.row .ic), .root :global(.write .ic) { display: grid; place-items: center; flex: none; width: 18px; height: 18px; }
+.root :global(.row .lb) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root :global(.row .end) { font-size: 12.5px; font-weight: 600; color: #374151; display: grid; place-items: center; }
+.root :global(.row.static), .root :global(.row.idle), .root :global(.write.idle) { cursor: default; }
+.root :global(.row:not(.static):not(.idle):hover) { background: #F0F2F5; }
+.root :global(.row.on) { color: var(--fm-blue); font-weight: 600; }
+.root:global(.still) :global(.row.on) { background: var(--fm-tint); }
+/* one highlight that glides between items instead of each item lighting on its own */
+.root :global(.pill) {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 10px; background: var(--fm-tint);
+  pointer-events: none; z-index: 0;
+}
+.root:global(.still) :global(.pill) { display: none; }
+.root :global(.row:focus-visible), .root :global(.write:focus-visible), .root :global(.user:focus-visible) {
+  outline: 2px solid var(--fm-blue); outline-offset: 2px;
+}
+.root :global(.user) {
+  all: unset; position: relative; z-index: 1; margin-top: auto; display: flex; align-items: center; gap: 10px;
+  padding: 8px 6px 2px; border-top: 1px solid #EEF0F2; font-size: 14px; font-weight: 500;
+}
+.root :global(.user img) { width: 28px; height: 28px; border-radius: 8px; }
+.root :global(.user .lb) { flex: 1; }
+.root :global(.main) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+/* each screenshot is cropped at its own sidebar edge (measured per file), scaled to the panel width, top-aligned */
+.root :global(.view) { flex: 1; min-height: 0; background: #fff; overflow: hidden; position: relative; }
+.root :global(.view .layer) {
+  position: absolute; left: 0; top: 0; transform-origin: 50% 0; will-change: transform, clip-path;
+  display: block; max-width: none; height: auto;
+  width: calc(100% * var(--w) / (var(--w) - var(--c)));
+  margin-left: calc(-100% * var(--c) / (var(--w) - var(--c)));
+  margin-top: -3px;
+}
+.root:global(.still) :global(.view .layer:not(.on)) { display: none; }
+/* caption: which part of the app you're looking at, and where you are in the tour */
+.root :global(.cap) {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 12px;
+  padding: 8px 14px 8px 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+  border: 1px solid var(--fm-line); box-shadow: 0 18px 36px -20px rgba(15, 20, 26, 0.5);
+}
+.root :global(.cap .cn) { font: 600 12px/1 ui-monospace, monospace; color: #fff; background: var(--fm-ink); border-radius: 8px; padding: 7px 8px; }
+.root :global(.cap .roll) { display: block; overflow: hidden; height: 36px; }
+.root :global(.cap .roll > span) { display: flex; flex-direction: column; justify-content: center; height: 36px; }
+.root :global(.cap b) { font-size: 14.5px; line-height: 1.2; }
+.root :global(.cap small) { font-size: 12.5px; color: var(--fm-muted); }
+.root :global(.payoff) { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: center; text-align: center; }
+.root :global(.payoff p) { margin: 0; font-size: 18px; color: var(--fm-muted); }
+.root :global(.cta) {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px;
+  border-radius: 999px; background: var(--fm-blue); color: #fff; font-weight: 700; transition: background 0.2s, transform 0.2s;
+}
+.root :global(.cta:hover) { background: var(--fm-blue-deep); transform: translateY(-1px); }
+.root :global(.cta:focus-visible) { outline: 2px solid var(--fm-blue); outline-offset: 3px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .root :global(.tile) { left: var(--pl); top: var(--pt); }
+  .root :global(.tile.sm .card) { padding: 6px 10px 6px 6px; gap: 7px; border-radius: 14px; }
+  .root :global(.tile.sm .ic) { width: 26px; height: 26px; border-radius: 8px; }
+  .root :global(.tile.sm .nm) { font-size: 12.5px; }
+  .root :global(.tag) { display: none; }
+  .root :global(.tile.lg .card) { width: 146px; }
+  .root :global(.tile.lg .shot) { height: 78px; }
+  .root :global(.tile.lg .nm) { font-size: 14px; }
+  .root :global(.tile.lg .nm small) { display: none; }
+  .root :global(.one) { padding-top: calc(var(--fm-nav) + 126px); }
+  .root :global(.side) {
+    width: auto; flex-direction: row; align-items: center; gap: 6px; overflow-x: auto; border-right: 0;
+    border-bottom: 1px solid #E7E9EC; padding: 8px; scrollbar-width: none;
+  }
+  .root :global(.brand), .root :global(.user), .root :global(.row.static) { display: none; }
+  .root :global(.write) { margin: 0; height: 34px; flex: none; font-size: 14px; }
+  .root :global(.row) { flex: none; height: 34px; }
+  .root :global(.row .lb) { overflow: visible; }
+  .root :global(.cap) { left: 8px; bottom: 8px; padding: 5px 10px 5px 5px; gap: 8px; }
+  .root :global(.cap .roll), .root :global(.cap .roll > span) { height: 30px; }
+  .root :global(.cap b) { font-size: 13px; }
+  .root :global(.cap small) { display: none; }
+  /* on a phone the window hugs the screenshot instead of leaving white space under it */
+  .root :global(.frame) { flex-direction: column; height: auto; }
+  .root :global(.view) { flex: none; aspect-ratio: 1316 / 840; }
+}
+
+/* ---------- reduced motion (and before the script runs): no pin, settled state ---------- */
+.root:global(.still) :global(.stage) { height: auto; min-height: 0; padding: 88px 0; }
+.root:global(.still) :global(.head), .root:global(.still) :global(.one) { position: static; }
+.root:global(.still) :global(.one) { padding-top: 32px; }
+.root:global(.still) :global(.tiles), .root:global(.still) :global(.hint), .root:global(.still) :global(.dots) { display: none; }
+/* ---------- laptop-height screens (pinned): the window keeps its full width ----------
+   The title settles smaller and higher (JS: short()) and the gaps tighten, so the window keeps most
+   of its height. Inside it the sidebar rows share whatever height there is (22-34px each, see .row),
+   and a short window drops the brand and profile rows, so the items never overlap. */
+@media (min-width: 768px) and (max-height: 879px) {
+  .root :global(.one) { padding-top: calc(var(--fm-nav) + 118px); gap: 14px; }
+  .root :global(.frame) { height: min(500px, max(260px, calc(100svh - 265px - var(--fm-nav)))); }
+}
+@media (min-width: 768px) {
+  .root :global(.frame) { container-type: size; }
+  /* unpinned, the window no longer has to fit beside the title in one screen, so it keeps its full height */
+  .root:global(.still) :global(.frame) { height: 500px; }
+}
+@container (max-height: 439px) {
+  .root :global(.brand), .root :global(.user) { display: none; }
+  .root :global(.side) { padding: 10px 10px 8px; gap: 1px; }
+  .root :global(.write) { height: 34px; margin-bottom: 6px; }
+}

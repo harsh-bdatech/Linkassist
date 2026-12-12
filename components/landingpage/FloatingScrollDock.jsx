@@ -6,6 +6,7 @@ import { ArrowRight, ChevUp } from "./Icons";
 import { V2 } from "./Tokens";
 import GlassSurface from "./GlassSurface";
 import { startFreeTrial } from "@/lib/landingCta";
+import { TRIAL_CTA } from "@/lib/landingCopy";
 
 export default function FloatingScrollDock() {
   const [visible, setVisible] = useState(false);
@@ -209,12 +210,12 @@ export default function FloatingScrollDock() {
                 style={{
                   background: `linear-gradient(135deg, ${V2.coral} 0%, #1c83d3 100%)`,
                   boxShadow: `
-                  0 6px 16px -4px rgba(0, 102, 178, 0.4),
+                  0 6px 16px -4px rgba(10,102,194, 0.4),
                   inset 0 1px 1.5px rgba(255, 255, 255, 0.6)
                 `,
                 }}
               >
-                <span>Get Started</span>
+                <span>{TRIAL_CTA}</span>
                 <ArrowRight size={11} className="hidden sm:inline-block" />
               </a >
 
@@ -222,7 +223,7 @@ export default function FloatingScrollDock() {
               < button
                 onClick={scrollToTop}
                 title="Back to top"
-                className="w-[26px] h-[26px] sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full bg-[rgba(0,102,178,0.08)] border border-[rgba(0,102,178,0.14)] text-[#0F141A] flex items-center justify-center cursor-pointer relative z-10 shrink-0 transition-all hover:bg-[rgba(0,102,178,0.16)] active:scale-90"
+                className="w-[26px] h-[26px] sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full bg-[rgba(10,102,194,0.08)] border border-[rgba(10,102,194,0.14)] text-[#0F141A] flex items-center justify-center cursor-pointer relative z-10 shrink-0 transition-all hover:bg-[rgba(10,102,194,0.16)] active:scale-90"
                 style={{
                   boxShadow: "inset 0 1px 1px rgba(247, 247, 249, 0.9)",
                 }

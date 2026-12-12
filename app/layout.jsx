@@ -3,8 +3,10 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import MotionProvider from "@/components/MotionProvider";
+import SiteMotion from "@/components/SiteMotion";
 import { SITE_URL } from "@/lib/redirect";
 import { SITE_DESCRIPTION, ldJson, organizationLd, websiteLd } from "@/lib/seo";
+import { INTRO_BOOT } from "@/lib/introBoot";
 
 // The brand sans. Swap the loader here and the whole site follows.
 const brandSans = Bricolage_Grotesque({
@@ -29,7 +31,7 @@ const serifAccentFont = Newsreader({
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "LinkAssist - Your LinkedIn Team. Inside One Software.",
+  title: "LinkAssist - Your LinkedIn Team. Inside One Assistant.",
   description: SITE_DESCRIPTION,
   applicationName: "LinkAssist",
   openGraph: { siteName: "LinkAssist", type: "website", locale: "en_US" },
@@ -48,8 +50,14 @@ export default function RootLayout({ children }) {
     >
       <GoogleTagManager gtmId={gtmId} />
       <body className="antialiased" suppressHydrationWarning>
+        {/* Runs before the page paints: decides whether this visit gets the home-page intro. */}
+        <script id="la-intro-boot" dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd(), websiteLd()) }} />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          {/* after the page, so the page's own pinned sections register their triggers first */}
+          <SiteMotion />
+        </MotionProvider>
         <Toaster />
       </body>
     </html>
